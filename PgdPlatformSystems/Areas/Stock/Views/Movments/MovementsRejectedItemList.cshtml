@@ -1,0 +1,50 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.MovementsItems>
+
+@{
+    ViewData["Title"] = "MovementsRejectedItemList";
+    Layout = null;
+}
+
+
+
+<thead>
+    <tr style="text-align:center">
+        <th>الرقم</th>
+        <th>المورد</th>
+        <th>الصنف</th>
+        <th>وصف الصنف</th>
+        <th>الكمية</th>
+        <th>السعر فردي</th>
+        <th>ملاحظات</th>
+        <th></th> 
+    </tr>
+</thead>
+<tbody>
+    @{ var i = 0;}
+    @foreach (var MovementsItem in Model)
+    {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Movement.SupplierName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Quantity)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Price)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Note)</td>
+            @if (MovementsItem.Movement.MovementStatusId == 12 || MovementsItem.Movement.MovementStatusId == 13 || MovementsItem.Movement.MovementStatusId == 14)
+            {
+                <td>
+                    <a href="#" onclick="DeleteItemsMovement(@MovementsItem.ID,@MovementsItem.MovementId)" class="link-secondary fs-6">حذف</a>
+                </td>
+            } 
+        </tr>
+    }
+
+</tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

@@ -1,0 +1,298 @@
+﻿@model Stocks.Services.Data.Entities.ReturnRequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "CommitteeCheck";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">شاشة تحديد مسار طلبات الإرجاع</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل الرقم التسلسلي</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم هوية صاحب الطلب</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم هوية">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtNationalID" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                <input type="hidden" id="txtID" />
+            </div>
+        </div>
+
+
+        <div class="col-lg-6 col-12 my-4 pt-4">
+
+            <a href="#" id="btnNationalID" onclick="return GetCommitteeCheckMasterList2();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="جرد الاصناف" tabindex="0">
+                بحث
+            </a>
+            <a href="#" id="btnConfermationNo" onclick="return ReloadPage();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="جرد الاصناف" tabindex="0">
+                تحديث
+            </a>
+
+        </div>
+
+
+        <div id="CommitteeCheckMasterList"></div>
+        <input type="hidden" id="RequestMID" />
+        <input type="hidden" id="RequestID" />
+        <div id="CommitteeCheckDetailsList"></div>
+
+        <div class="modal fade" id="comitteDone" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changeDateLabel"> الموافقة على الإرجاع  </h5>
+                        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnDone" alt="تأكيد">
+                            تأكيد
+                        </a>
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                            إلغاء
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="comitteReject" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-body ">
+                        <div class="my-3 col-12">
+                            <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                                <p style="direction: rtl;"><span id="approvSpan"> رفض طلب الإرجاع  </span></p>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="my-3 col-12">
+                            <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                                <input type="text" id="ResonReject" autocomplete="off" class="form-control border-secondary">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnReject" alt="تأكدير الرفض">
+                            تأكيد الرفض
+                        </a>
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                            إلغاء
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+     function ManagerApproval(Id) {
+        $('#RequestID').val(Id);
+        $("#comitteDone").modal({ backdrop: "static", keyboard: false });
+        $('#comitteDone').modal('show');
+    }
+
+    $('#btnDone').click(function () {
+        var dataPost = { RequestID: $('#RequestID').val() };
+        $.ajax({
+            url: "@Url.Action("ApprovalCommittee", "ReturnRequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    swal.fire({
+                        title: 'تم قبول الطلب',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'تم',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        window.location.reload();
+                    });
+                }
+                else if (obj.success == 2) { 
+                    swal.fire({
+                        title: 'تم إصدار قرار لجنة الفحص',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'تم',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        window.location.reload();
+                    });
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+            }
+        });
+    });
+
+    function ManagerReject(Id) {
+        $('#RequestID').val(Id);
+        $("#comitteReject").modal({ backdrop: "static", keyboard: false });
+        $('#comitteReject').modal('show');
+    }
+
+    $('#btnReject').click(function () {
+        if ($('#ResonReject').val() == '') {
+            Swal.fire("يجب كتابة سبب الرفض", Text, "error");
+        }
+        else {
+            var dataPost = { RequestID: $('#RequestID').val(), ResonReject: $('#ResonReject').val()};
+            $.ajax({
+                url: "@Url.Action("RejectCommittee", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        $('#ResonReject').val("");
+                        $('#RequestID').val("");
+                        $('#comitteReject').modal('hide');
+                        swal.fire({
+                            title: 'تم رفض الطلب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+
+
+    $(document).ready(function () {
+        GetCommitteeCheckMasterList();
+    });
+
+    $("#txtNationalID").keyup(function (event) {
+        if (event.keyCode === 13) {
+            $("#btnNationalID").click();
+        }
+    });
+
+    function ReloadPage()
+    {
+        window.location.reload();
+    }
+
+     function GetCommitteeCheckMasterList() {
+
+         var dataPost = { id: 0, NationalID: '' };
+            $.ajax({
+                url: "@Url.Action("CommitteeCheckMasterList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#CommitteeCheckMasterList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+
+
+    function GetCommitteeCheckMasterList2() {
+        if ($('#txtNationalID').val() == '') {
+            Swal.fire("يجب ادخال رقم الهوية", Text, "error");
+        }
+        else {
+            var dataPost = { id: 0, NationalID: $('#txtNationalID').val()};
+
+            $.ajax({
+                url: "@Url.Action("CommitteeCheckMasterList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#CommitteeCheckMasterList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    };
+     
+
+    function ShowDetails(ID) {
+        $('#txtNationalID').val('');
+        var dataPost = { id: ID, NationalID: ''};
+
+            $.ajax({
+                url: "@Url.Action("CommitteeCheckMasterList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#CommitteeCheckMasterList').html(data);
+                    GetCommitteeCheckDetailsListList3(ID);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetCommitteeCheckDetailsListList3(ID) {
+        $('#RequestMID').val(ID);
+        $('#txtNationalID').val('');
+        var dataPost = { id: ID };
+
+            $.ajax({
+                url: "@Url.Action("CommitteeCheckDetailsList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#CommitteeCheckDetailsList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+     
+
+</script>
+ 
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

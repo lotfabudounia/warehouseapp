@@ -1,0 +1,41 @@
+﻿@using PgdPlatformApis.Models
+@model ListResponse<Stocks.Services.Data.Entities.Items>
+@{
+    ViewData["Title"] = "StockItemsList";
+    Layout = null;
+}
+
+<div class="card-body">
+
+    <table class="table table-striped text-center">
+        <thead>
+            <tr style="text-align:center">
+                <th>الرمز</th>
+                <th>اسم الصنف</th>
+                <th>الوصف</th>
+                <th>القياس</th>
+                <th>المجموعه</th>
+                <th>النوع</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.data)
+            {
+                <tr> 
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => item.Code)</td>
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => item.Description)</td>
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => item.ItemsGroup.ItemsGroupName)</td>
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => item.ItemsType.Name)</td> 
+                </tr>
+            }
+
+        </tbody>
+    </table>
+    <div> @Html.Raw(ViewBag.Paging)</div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

@@ -1,0 +1,177 @@
+﻿@model Stocks.Services.Data.Entities.VehiclesCivilCommittee
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row">
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="form-group">
+                            <label asp-for="NationalID" class="control-label"></label>
+                            <input asp-for="NationalID" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control" />
+                            <span asp-validation-for="NationalID" class="text-danger"></span>
+                            <span style="display:none" id="HR_EMP_NOspan" class="text-danger">الرجاء ادخال 10 ارقام</span>
+                            <div class="col-auto">
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="button" value="بحث" class="btn btn-primary" id="btngetEmployeeInfo">
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> الإسم </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="EmployeeName" disabled="disabled" name="EmployeeName" class="form-control border-secondary" placeholder="الاسم">
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> الرتبة</label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="LevelName" name="LevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="form-group">
+                            <label asp-for="VehiclesCivilCommitteeFromID" class="control-label"></label>
+                            <select asp-for="VehiclesCivilCommitteeFromID" class="form-control" asp-items="ViewBag.VehiclesCivilCommitteeFromID"><option value="">اختر</option></select>
+                            <span asp-validation-for="VehiclesCivilCommitteeFromID" class="text-danger"></span>
+
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="form-group">
+                            <label asp-for="MJR_ST_ID" class="control-label"></label>
+                            <select asp-for="MJR_ST_ID" class="form-control" asp-items="ViewBag.MJR_ST_ID"><option value="">اختر</option></select>
+                            <span asp-validation-for="MJR_ST_ID" class="text-danger"></span> 
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="form-group form-check">
+                            </br>
+                            <label class="form-check-label">
+                                <input class="form-check-input" asp-for="Active" checked="checked" /> @Html.DisplayNameFor(model => model.Active)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp;   <input type="submit" value="حفظ" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(Document).ready(function () {
+        $('#NationalID').focus();
+        $('#btngetEmployeeInfo').click(function () {
+
+
+            if ($('#NationalID').val().length == 10) {
+                $('#HR_EMP_NOspan').css("display", "none")
+
+                $.ajax({
+                    url: "@Url.Action("CheckEmployee", "VehiclesCivilCommittees")",
+                    type: "GET",
+                    dataType: "html",
+                    data: { ID: $('#NationalID').val(), },
+                    success: function (data) {
+                        var obj = jQuery.parseJSON(data);
+                        if (obj.success == 1) {
+                            $.ajax({
+                                url: '@Url.Action("GetEmployeeInfo", "Committees")',
+                                type: 'Get',
+                                data: {
+                                    ID: $('#NationalID').val(),
+                                },
+                                dataType: "json",
+                                success: function (data) {
+                                    if (data != false) {
+                                        $('#NationalID').val(data[0].nationalid);
+                                        $('#LevelName').val(data[0].hrgrdname);
+                                        $('#EmployeeName').val(data[0].name);
+                                    }
+                                    else {
+                                        $('#NationalID').val("");
+                                        $('#LevelName').val("");
+                                        $('#EmployeeName').val("");
+                                        alert('غير متاح');
+                                    }
+                                }
+                            });
+                        }
+                        else if (obj.success == 2) {
+                            Swal.fire("غير موجود", "لا يوجد موظف بنفس هذه الهوية", "error");
+                            $('#NationalID').val("");
+                            $('#LevelName').val("");
+                            $('#EmployeeName').val("");
+                        }
+                        else {
+                            Swal.fire("غير متاح التكرار", "هذا الموظف تم تعيينه كعضو لجنة من قبل", "error");
+                            $('#NationalID').val("");
+                            $('#LevelName').val("");
+                            $('#EmployeeName').val("");
+                        }
+                    },
+                    error: function (data) {
+                        $('#EmployeesList').html(data);
+                    },
+                    complete: function (xhr, status) {
+                    }
+                });;
+            }
+            else { $('#HR_EMP_NOspan').css("display", "block") }
+        });
+    })
+
+</script>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+
+

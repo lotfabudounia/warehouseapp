@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.VehicleRequestDetails>
+
+@{
+    ViewData["Title"] = "QuarterMasterCivilianActionList";
+    Layout = null;
+}
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>الشركة</th>
+            <th>السيارة</th>
+            <th>فئة المركبة</th>
+            <th>حالة الطلب</th>
+            <th>الكمية</th>
+            <th>الكمية الموافق عليها</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var vehicleRequestDetails in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Id)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CarsCompany.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Cars.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CategoryCars.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.RequestStatusDetails.StatusName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Quantity)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.QuantityApproved)</td>
+                <td>
+                    @if (vehicleRequestDetails.VehicleRequestDetailsStatusID == 1)
+                    {
+                        <a href="#" onclick="ApproveCarID(@vehicleRequestDetails.Id,@vehicleRequestDetails.Quantity)" class="btn bg-gradient-success" alt="قبول الطلب"> قبول الطلب  </a>
+
+                        <a href="#" onclick="RejectCarID(@vehicleRequestDetails.Id)" class="btn btn-danger" alt="رفض الطلب">    رفض الطلب </a>
+                        <a href="#" onclick="showCustdy(@vehicleRequestDetails.Id,@vehicleRequestDetails.CarId)" class="btn btn-secondary">عرض المركبات المتاحة</a>
+                    }
+                    else if (vehicleRequestDetails.VehicleRequestDetailsStatusID != 4)
+                    {
+                        <a href="#" onclick="showCustdy(@vehicleRequestDetails.Id,@vehicleRequestDetails.CarId)" class="btn btn-secondary">عرض المركبات المتاحة</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

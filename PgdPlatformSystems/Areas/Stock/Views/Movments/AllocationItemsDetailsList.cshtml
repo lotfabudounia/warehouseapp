@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.MovementsItems>
+
+@{
+    ViewData["Title"] = "AllocationItemsDetailsList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>#</th>
+            <th>الباركود</th>
+            <th>اسم الصنف</th>
+            <th>السمات</th>
+            <th>الكمية</th>
+            <th>الكمية الفعلية</th>
+            <th></th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var MovementsItem in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.BarCode)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.AttributeNames)</td> 
+            @* <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.SuppliedQuantity) ( @Html.DisplayFor(modelItem => MovementsItem.Mensuration.MensurationName) )</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.TotalQuantityMovementUnit) ( @Html.DisplayFor(modelItem => MovementsItem.Mensuration2.MensurationName) )</td *@>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.SuppliedQuantity) </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.TotalQuantityMovementUnit) </td>
+            <td>
+                <a href="#" onclick="showData2(@MovementsItem.ID)" class="btn btn-info">توزيع</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+
+

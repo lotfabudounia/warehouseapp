@@ -1,0 +1,52 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestMaster>
+
+@{
+    ViewData["Title"] = "Form7List";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>حالة الطلب</th>
+            <th>هوية مقدم الطلب</th>
+            <th>المستفيد من الطلب</th>
+            <th>تاريخ الصرف</th>
+            <th>التفاصيل</th>
+            <th>نموذج (7)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestMasters in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.Id)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.RequestStatuss.StatusName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.NationalID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.RequestBeneficiarys.BeneficiaryName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.DateForm7S)</td>
+            <td style="text-align:center">
+                <a href="#" onclick="ShowCustdy(@RequestMasters.Id)" class="btn bg-gradient-success" alt="عرض">
+                    عرض الأصناف المصروفة
+                </a>
+            </td>
+            <td>
+                <a href="#" onclick="showData(@RequestMasters.Id)" class="btn btn-info">طباعة</a>
+                @*<a href="#" onclick="SendSHAMELForm7(@RequestMasters.Id)" class="btn btn-info">إرسال شامل</a>*@
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

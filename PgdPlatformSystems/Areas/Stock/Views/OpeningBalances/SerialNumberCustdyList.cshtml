@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.Custdy>
+
+@{
+    ViewData["Title"] = "SerialNumberCustdyList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>رقم العهدة</th>
+            <th>الصنف</th>
+            <th>الرقم التسلسلي</th>
+            <th></th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Custdy in Model)
+        {
+        <tr> 
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdy.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdy.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdy.SerialNumber)</td>
+            <td>
+                <a href="#" onclick="ActionDeleteSerialNumber(@Custdy.ID)" class="btn bg-secondary text-white mb-0">حذف</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+
+

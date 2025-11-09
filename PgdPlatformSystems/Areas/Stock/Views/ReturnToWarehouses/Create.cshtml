@@ -1,0 +1,271 @@
+﻿@model Stocks.Services.Data.Entities.ReturnToWarehouse
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلب إرجاع جديد</h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات النقل</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-5">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger5" aria-controls="test-l-5">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label"> الأصناف</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <form asp-action="Create" enctype="multipart/form-data" id="CreateForm">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="FromWarehousesID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="FromWarehousesID" class="form-control border-secondary" asp-items="ViewBag.FromWarehousesID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ToWarehousesID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="ToWarehousesID" class="form-control border-secondary" asp-items="ViewBag.ToWarehousesID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div> 
+
+                                <div class="my-3 col-lg-12 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label id="CountOfRequest1" class="text-danger"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <button type="button" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper2()">التالي</button>
+                                </div>
+                                 
+                            </div>
+                        </div>
+                        @*ادخال الكميات*@
+                        <div id="test-l-5" role="tabpanel" class="content" aria-labelledby="stepper1trigger5">
+
+                              
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">الأصناف التي تم إختيارها للإرجاع</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedReturnList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">إختر من الأصناف التالية</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedReturnFromCustdyList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+
+                            <div class="col-12 text-start">
+                                <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button id="submitButn" type="submit" class="btn bg-secondary text-white mb-0" disabled="true">ارسال</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+
+    function GetCustdyList() {
+
+        var FromWarehousesID = $("#FromWarehousesID").val();
+        var dataPost = { fromWarehousesID: FromWarehousesID, IsReserved: false};
+
+        $.ajax({
+            url: "@Url.Action("SelectedReturnFromCustdyList", "ReturnToWarehouses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#SelectedReturnFromCustdyList').html(data);
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+            }
+        });
+
+        SelectedReturnList();
+    };
+
+    function SelectedReturnList() {
+        var FromWarehousesID = $("#FromWarehousesID").val();
+        var dataPost = { fromWarehousesID: FromWarehousesID, IsReserved: true };
+
+        $.ajax({
+            url: "@Url.Action("SelectedReturnFromCustdyList", "ReturnToWarehouses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+             success: function (data2) {
+                 $('#SelectedReturnList').html(data2);
+                 var rowCount = $('#SelectedReturnList').html(data2).find('tr').length;
+                 if (rowCount > 1) {
+                     document.getElementById("submitButn").disabled = false;
+                 }
+                 else {
+                     document.getElementById("submitButn").disabled = true;
+                 }
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+            }
+        });
+    }
+
+
+    function selectionItem(Id) {
+
+        var dataPost = { Custdyid: Id, IsReserved: true };
+        $.ajax({
+            url: "@Url.Action("selectionItem", "ReturnToWarehouses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    $('#CustdyID').val('');
+                    $('#ReasonsReturnID').val('');
+                    GetCustdyList();
+                }
+
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+    function UnselectionItem(Id) {
+
+        var dataPost = { Custdyid: Id, IsReserved: false };
+        $.ajax({
+            url: "@Url.Action("selectionItem", "ReturnToWarehouses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    $('#CustdyID').val('');
+                    $('#ReasonsReturnID').val('');
+                    GetCustdyList();
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function IsVaildstepper2() {
+
+        var ToWarehousesID = $("#ToWarehousesID").val();
+        var FromWarehousesID = $("#FromWarehousesID").val();
+        var Text = "";
+
+        if (ToWarehousesID != '0') {
+
+        }
+        else {
+            Text = 'يجب إختيار المستودع المراد نقل الأصناف إليه';
+        }
+
+        if (FromWarehousesID != '0') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+
+        if (Text == '') {
+            stepper1.next();
+            GetCustdyList();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+    };
+
+
+</script>
+

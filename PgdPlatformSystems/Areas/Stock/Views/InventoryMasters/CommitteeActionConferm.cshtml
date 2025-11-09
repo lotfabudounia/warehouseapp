@@ -1,0 +1,201 @@
+﻿@model Stocks.Services.Data.Entities.InventoryMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "CommitteeActionConferm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3"> الموافقة على جرد الأصناف  </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات الجرد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+                                <input type="hidden" asp-for="ID" />
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Warehouses.WarehouseName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Warehouses.WarehouseName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="InventoryMasterType.Name" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="InventoryMasterType.Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="InventoryDate" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="InventoryDate" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="InventoryDateH" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="InventoryDateH" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+
+                                    </div>
+                                    <div class="col-auto">
+                                        </br>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        </br>
+                                        <button type="button" class="btn bg-gradient-success" onclick="ActionToDelivery()">قبول الجرد</button>
+                                    </div>
+                                </div>
+
+                                <div class="bs-stepper-header" role="tablist">
+                                    <div class="step" data-target="#test-l-2">
+                                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                                            <span class="bs-stepper-circle"></span>
+                                            <span class="bs-stepper-label"> جرد الأصناف التالية </span>
+                                        </button>
+                                    </div>
+                                    <div class="line"></div>
+                                </div> 
+
+                                <div class="table-responsive mt-3">
+                                    <table id="ConfermItemsList" class="table table-striped text-center">
+                                        <thead>
+                                        </thead>
+                                    </table>
+                                </div>
+                            </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+      
+
+    function FConfermItemsList() {
+
+        var dataPost = { ID: $('#ID').val() };
+        $.ajax({
+            url: "@Url.Action("ConfermItemsList", "InventoryMasters")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#ConfermItemsList').html(data);
+            },
+            error: function (data) {
+                $('#ConfermItemsList').html(data);
+            },
+            complete: function (xhr, status) {
+            }
+        });
+    }
+
+
+    $(document).ready(function () {
+        FConfermItemsList();
+    });
+
+    function ActionToDelivery() {
+
+            $.ajax({
+                url: "@Url.Action("ApprovCommit", "InventoryMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { id: $('#ID').val() },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: 'تم قبول جرد الأصناف',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/InventoryMasters/CommitteeAction";
+                        });
+                    }
+                    else if (obj.success == 2) {
+                        swal.fire({
+                            title: 'تم إكمال قبول جرد الأصناف',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/InventoryMasters/CommitteeAction";
+                        }); 
+                    } 
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    }
+
+
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

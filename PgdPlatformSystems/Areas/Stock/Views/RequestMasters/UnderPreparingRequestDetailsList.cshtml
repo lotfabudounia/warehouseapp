@@ -1,0 +1,63 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestDetail>
+
+@{
+    ViewData["Title"] = "RequestDetailsListToConferm";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>المجموعة</th>
+            <th>الصنف</th>
+            <th>الوصف</th>
+            <th>الوحدة</th>
+            <th>الحالة</th>
+            @*<th>كود التحقق</th>*@
+            <th>باركود</th>
+            <th>الكمية المطلوبة</th>
+            <th>الكمية الموافق عليها</th>
+           @*  <th>الكمية التي تم تجهيزها</th>
+            <th>تطابق الكمية</th> *@
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.AttributeApprNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Mensuration.MensurationName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.RequestStatusDetails.StatusName)</td>
+            @*<td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.RequestMasters.ActivateCode)</td>*@
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.InternalCode)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Quantity)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.QuantityApproved)</td>
+            @* <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.QuantityInventory)</td>
+            <td style="text-align:center">
+                @if (RequestDetails.QuantityApproved == RequestDetails.QuantityInventory)
+                {
+                    <span class="badge badge-sm badge-success">تم التطابق</span>
+                }
+                else
+                {
+                    <span class="badge badge-sm badge-danger">لم يتم التطابق</span>
+                }
+            </td> *@
+
+        </tr>
+        }
+
+    </tbody> 
+</table>
+
+    @*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

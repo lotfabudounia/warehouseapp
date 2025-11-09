@@ -1,0 +1,457 @@
+﻿@model Stocks.Services.Data.Entities.SellReferenceMasterss
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "SellRefenanceOrders";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ConfermationDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ConfermationDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ConfermationDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ConfermationDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">الطلبات المعروضة للهبات</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم الطلب</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtRequestNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-12 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnConfermationNo" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" alt="تغيير الموعد" tabindex="0">
+                بحث
+            </a>
+        </div>
+
+    </div>
+
+    <div class="row mt-4" id="stepper_data" style="display:none">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">بيانات مقدم الطلب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FromWarehousesID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="FromWarehousesID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ItemID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ItemName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="StartDateH"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="StartDateH" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="StartDateG"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="StartDateG" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="EndDateH"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="EndDateH" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="EndDateG"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="EndDateG" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="AreaName"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="AreaName" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ManagerName"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ManagerName" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ManagerMobail"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ManagerMobail" disabled="disabled" autocomplete="off" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ManagerEmail"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ManagerEmail" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                 
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="Note"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="Note" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                </div>
+
+
+                                <div class="my-3 col-lg-12 col-12">
+
+                                    <div class="table-responsive mt-3">
+                                        <table id="SellRefenanceOrdersDetailsList" class="table table-striped text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>م</th>
+                                                    <th>الصنف</th>
+                                                    <th>الوصف</th>
+                                                    <th>الوحدة</th>
+                                                    <th>الكمية</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+        <h1 class="text-secondary text-md pb-3"> بيانات الأصناف التي تم طلب عرضها للهبة </h1>
+
+        <div id="SellRefenanceOrdersList" class="table-responsive mt-3">
+        </div>
+    </div>
+</div>
+<script>
+    var stepp_status = 0;
+    var ID_status = 0;
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+        var options = {
+            damping: '0.5'
+        }
+        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    //let stepper1 = null;
+    //document.addEventListener("DOMContentLoaded", function () {
+    //    stepper1 = new Stepper(document.querySelector("#stepper1"), {});
+    //});
+    var ComfirmMovmentID;
+
+
+    function showData(RequestID) {
+        $.ajax({
+
+            url: "@Url.Action("RequestDetails", "SellReferenceMastersses")",
+            type: "GET",
+            dataType: "html",
+                     data: { id:RequestID},
+                     success: function (data) {
+                         var obj = jQuery.parseJSON(data); 
+                         $('#FromWarehousesID').val(obj.sellReferenceMasters.warehouses.warehouseName);
+                         $('#ItemName').val(obj.sellReferenceMasters.items.name);
+                         $('#StartDateH').val(obj.sellReferenceMasters.startDateH);
+                         $('#StartDateG').val(obj.sellReferenceMasters.startDateG);
+                         $('#EndDateH').val(obj.sellReferenceMasters.endDateH);
+                         $('#EndDateG').val(obj.sellReferenceMasters.endDateG);
+                         $('#AreaName').val(obj.sellReferenceMasters.areaName);
+                         $('#ManagerMobail').val(obj.sellReferenceMasters.managerMobail);
+                         $('#ManagerName').val(obj.sellReferenceMasters.managerName);
+                         $('#ManagerEmail').val(obj.sellReferenceMasters.managerEmail);
+                         $('#Note').val(obj.sellReferenceMasters.note);
+                         $.ajax({
+
+            url: "@Url.Action("SellRefenanceOrdersDetailsList", "SellReferenceMastersses")",
+            type: "GET",
+            dataType: "html",
+                             data: { id: RequestID },
+                 success: function (data) {
+
+                     $('#SellRefenanceOrdersDetailsList').html(data);
+
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+
+        // alert();
+        var x = document.getElementById("stepper_data");
+        // GetItemDetailsList();
+        if (stepp_status == 1 && ID_status == MovmentID) {
+            x.style.display = "none";
+            stepp_status = 0;
+        } else {
+            x.style.display = "block";
+            stepp_status = 1;
+            //$("test-l-1").addClass("active");
+            //$("#test-l-5").removeClass("active");
+            //$("#test-l-4").removeClass("active");
+            //$("#test-l-3").removeClass("active");
+            //$("#test-l-2").removeClass("active");
+
+        }
+
+    }
+
+</script>
+
+<script>
+    var searchText= 0;
+    $(document).ready(function () {
+
+        $("#txtRequestNo").keyup(function () {
+            if ($("#txtRequestNo").val() != '') {
+                GetStockMovmentsList(1, 10);
+                searchText = 1;
+            }
+            else {
+                searchText = 0;
+                GetStockMovmentsList(1, 10);
+            }
+        })
+        $("#txtRequestNo").click(function () {
+            if ($("#txtRequestNo").val() != '') {
+                searchText = 1;
+                GetStockMovmentsList(1, 10);
+                /*  alert('ok');*/
+            }
+        });
+        $("#btnClose").click(function () {
+            $("#stepper_data").hide();
+
+        })
+
+
+
+
+        GetStockMovmentsList(1, 10);
+
+    });
+
+    function GetStockMovmentsList(pages, takes) {
+
+
+        var searchVal = $("#txtRequestNo").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("SellRefenanceOrdersList", "SellReferenceMastersses")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#SellRefenanceOrdersList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockMovmentsList(1, 10);
+        else
+            GetStockMovmentsList(1, $("#Take").val());
+
+    });
+    function GetpagingData(pages) {
+        var takes = $("#Take").val();
+        GetStockMovmentsList(pages, takes)
+    };
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("SellRefenanceOrdersDetailsList", "SellReferenceMastersses")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#MyRequestDetailsList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+</script>
+<script>
+
+
+    function GetItemDetailsList(pages, takes) {
+
+        $.ajax({
+            url: "@Url.Action("SellRefenanceOrdersDetailsList", "SellReferenceMastersses")",
+            type: "GET",
+            dataType: "html",
+            data: { MovmentID},
+				success: function (data) {
+                    $('#MyRequestDetailsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

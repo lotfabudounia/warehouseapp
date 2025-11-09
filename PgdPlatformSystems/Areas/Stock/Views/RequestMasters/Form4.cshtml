@@ -1,0 +1,305 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.Warehouses>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Form4";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1 class="text-white text-md pb-3">بطاقة صنف</h1>
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+
+        <h1 class="text-secondary text-md pb-3">نموذج 4</h1>
+
+
+        <div id="OpenDetails" class="row mx-0 mt-4">
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"> المستودع </label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-control" id="WarehouseID" name="WarehouseID" asp-items="ViewBag.WarehouseID"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                </div>
+                <div class="col-auto">
+                    <select id="ItemID" class="form-control" onchange="GetAttributes()" asp-items="ViewBag.ItemID"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">قيمة السمة</label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-control" id="ItemDescriptionId" name="ItemDescriptionId" asp-items="ViewBag.ItemDescriptionId"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">السمات المختارة</label>
+                </div>
+                <div class="col-auto">
+                    <input class="form-control" id="AttrebutesValuesName" disabled="disabled" name="Notes" />
+                    <input type="hidden" id="AttrebutesValuesID" />
+                    <input type="hidden" id="AttrebutesID" />
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"></label>
+                </div>
+                <div class="col-auto">
+                    </br>
+                    <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="ShowForm4()">عرض نموذج 4</button>
+                 
+                    <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="ShowForm5()">عرض نموذج 5</button>
+                </div>
+            </div>
+
+            <div class="table-responsive mt-3">
+                <div id="FormNumber4"></div>
+            </div>
+
+            <div class="table-responsive mt-3">
+                <div id="FormNumber5"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function ShowForm4() {
+        var WarehouseID = $('#WarehouseID').val();
+        var ItemID = $('#ItemID').val();
+        var AttrebutesValuesID = $('#AttrebutesValuesID').val();
+
+        var Text = "";
+
+        if (ItemID == "0") {
+            Text = "يجب إختيار الصنف";
+        }
+
+        if (WarehouseID == "0") {
+            Text = "يجب إختيار المستودع";
+        }
+
+        if (AttrebutesValuesID == "") {
+            Text = "-" + "يجب إختيار قيمة السمة";
+        }
+
+
+        if (Text == "") {
+            $.ajax({
+                url: "@Url.Action("FormNumber4", "RequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { Itemid: ItemID, Warehouseid: WarehouseID, AttributeIds: AttrebutesValuesID },
+                success: function (data) {
+                    console.log(data);
+                    $('#FormNumber4').html(data);
+                    $('#FormNumber5').html('');
+                },
+                error: function (data) {
+                    Swal.fire("غير موجود", "الصنف غير موجود", "infornation");
+                    $('#FormNumber4').html('');
+                },
+                complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+        else {
+                Swal.fire("خطأ", Text, "error");
+                return;
+        }
+    }
+
+
+    function ShowForm5() {
+        var WarehouseID = $('#WarehouseID').val();
+        var ItemID = $('#ItemID').val();
+        var AttrebutesValuesID = $('#AttrebutesValuesID').val();
+
+        var Text = "";
+
+        if (ItemID == "0") {
+            Text = "يجب إختيار الصنف";
+        }
+
+        if (WarehouseID == "0") {
+            Text = "يجب إختيار المستودع";
+        }
+
+        if (AttrebutesValuesID == "") {
+            Text = "-" + "يجب إختيار قيمة السمة";
+        }
+
+
+        if (Text == "") {
+            $.ajax({
+                url: "@Url.Action("FormNumber5", "RequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { Itemid: ItemID, Warehouseid: WarehouseID, AttributeIds: AttrebutesValuesID },
+                success: function (data) {
+                    console.log(data);
+                    $('#FormNumber5').html(data);
+                    $('#FormNumber4').html('');
+                },
+                error: function (data) {
+                    Swal.fire("غير موجود", "الصنف غير موجود", "infornation");
+                    $('#FormNumber5').html('');
+                    $('#FormNumber4').html('');
+                },
+                complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+        else {
+                Swal.fire("خطأ", Text, "error");
+                return;
+        }
+    }
+
+    function GetItems() {
+        var id = $('#GroupId').val();
+        if ($('#WarehouseID').val() != "") {
+            var url = '@Url.Action("GetItems3", "Movments")';
+            $('#ItemID').empty();
+            $('#AttributesValueID').empty();
+            if (id != '') {
+                $('#ItemID').append($('<option></option>').text('اختر').val('0'));
+                $('#AttributesValueID').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#ItemID').append($('<option></option>').text(item.text).val(item.id));
+                    });
+                });
+            }
+            else {
+                $('#ItemID').attr('disabled', 'disabled');
+                $('#AttributesValueID').attr('disabled', 'disabled');
+            }
+            $('#Quantity').val("");
+            showData2($('#WarehouseID').val());
+        }
+        else {
+            Swal.fire("خطأ", "يجب إختيار المستودع", "error");
+        }
+
+    };
+
+
+    function GetAttributes() {
+
+        var id = $('#ItemID').val();
+        var url = '@Url.Action("GetAttributes", "OpeningBalances")';
+        $('#ItemDescriptionId').empty();
+        if (id != '') {
+            $('#ItemDescriptionId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ItemDescriptionId').append($('<option></option>').text(item.text).val(item.id));
+                });
+            });
+            $('#AttrebutesValuesID').val('');
+            $('#AttrebutesValuesName').val('');
+        }
+        else {
+            $('#ItemDescriptionId').attr('disabled', 'disabled');
+        }
+        $('#Quantity').val("");
+        showData2($('#WarehouseID').val());
+    };
+
+
+    $('#ItemDescriptionId').change(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetAttrebutes", "RequestMasters")',
+                type: 'Get',
+                data: {
+                    ID: $('#ItemDescriptionId').val(),
+                    attrebutesValuesName: $('#AttrebutesValuesName').val(),
+                    attrebutesValuesID: $('#AttrebutesValuesID').val(),
+                    attrebutesID: $('#AttrebutesID').val(),
+                },
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        if ($('#AttrebutesValuesID').val() != data.passIDs) {
+                            $('#AttrebutesValuesID').val(data.passIDs);
+                            $('#AttrebutesValuesName').val(data.pAssNames);
+                            $('#AttrebutesID').val(data.passMIDs);
+                        }
+                        else {
+                            Swal.fire("تكرار", "لا يمكن إختيار سمتين من نفس نوع السمة", "error");
+                        }
+                    }
+                }
+            });
+        $("#ItemDescriptionId").val('0');
+    });
+
+</script>
+
+
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js" /><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2" /><link rel="stylesheet" href="../../assets/css/stepper.css" /><link rel="stylesheet" href="../../assets/css/style.css" />');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt > <scr' + 'ipt src = "../../assets/js/core/popper.min.js" ></scr' + 'ipt > <scr' + 'ipt src = "../../assets/js/core/bootstrap.min.js" ></sc' + 'ript > <script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt > <script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt > ');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

@@ -1,0 +1,67 @@
+﻿@using PgdPlatformApis.Models
+@model Stocks.Services.Data.Entities.Custdy
+@{
+    ViewData["Title"] = "AllRequestsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>رقم الطلب</th>
+            <th>هوية الطالب</th>
+            <th>إسم الطالب</th>
+            <th>من مستودع</th> 
+            <th>نوع الطلب</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var AllFormss in ViewBag.AllForms)
+        {
+        <tr>
+            <td style="text-align:center">@AllFormss.RequestID</td>
+            <td style="text-align:center">@AllFormss.NationalId</td>
+            @if (AllFormss.ToWarehouseName == null)
+            {
+                <td style="text-align:center">@AllFormss.Name</td>
+            }
+            else
+            {
+                <td style="text-align:center">@AllFormss.Name ( @AllFormss.ToWarehouseName )</td>
+            } 
+            <td style="text-align:center">@AllFormss.WarehouseName</td>
+            <td style="text-align:center">@AllFormss.Type</td>
+            @if (AllFormss.StatusID == 8)
+            {
+                <td>
+                    <a href="#" onclick="GetFormNumber1(@AllFormss.RequestID)" class="btn btn-info">نموذج 1</a>
+                    <a href="#" onclick="GetFormNumber2(@AllFormss.RequestID)" class="btn btn-info">نموذج 2</a>
+                    <a href="#" onclick="GetFormNumber6(@AllFormss.RequestID)" class="btn btn-info">نموذج 6</a>
+                </td>
+            }
+
+            @if (AllFormss.StatusID == 23)
+            {
+                <td>
+                    <a href="#" onclick="GetFormNumber1(@AllFormss.RequestID)" class="btn btn-info">نموذج 1</a>
+                    <a href="#" onclick="GetFormNumber6(@AllFormss.RequestID)" class="btn btn-info">نموذج 6</a>
+                    <a href="#" onclick="GetFormNumber3(@AllFormss.RequestID)" class="btn btn-info">نموذج 3</a>
+                </td>
+            }
+
+            @if (AllFormss.StatusID == 6)
+            {
+                <td>
+                    <a href="#" onclick="showData(@AllFormss.RequestID)" class="btn btn-info">نموذج 7</a>
+                </td>
+            }
+
+        </tr>
+        }
+
+    </tbody>
+</table>
+

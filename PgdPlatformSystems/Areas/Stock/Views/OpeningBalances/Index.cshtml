@@ -1,0 +1,1054 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.Warehouses>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/assets/js/jquery-2.1.1.min.js" type="text/javascript"></script>
+<link href="~/assets/css/select2.css" rel="stylesheet" />
+<script src="~/assets/js/select2.min.js"></script>
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+
+@* <script src="https://code.jquery.com/jquery-2.1.1.min.js" type="text/javascript"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.1/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.1/js/select2.min.js"></script> *@
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var ItemIDs = [];
+        $('#ItemID').each(function () {
+            ItemIDs.push($(this).attr('value'));
+        });
+        $("#ItemID").select2({
+            data: ItemIDs
+        });
+    });
+</script>
+
+<h1 class="text-white text-md pb-3">المستودعات</h1>
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5">
+                <select id="Take" class="form-control" style="width: 80px;" onchange="return GetStockWarehousesList(@ViewBag.Page, this.value);">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            <div class="col-md-7">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="">
+                            @*<label asp-for="FullName" class="focus-label"></label>*@
+                            <select class="form-control" id="searchSelected">
+                                <option value="0" selected>نوع البحث</option>
+                                <option value="1">إسم المستودع</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="">
+                            <input class="form-control" id="txtsearch" placeholder="البحث">
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="text-end">
+                            <button type="button" id="getList" class="btn bg-success text-white mb-0 me-3 toast-btn">بحث</button>
+                            <button type="button" id="resetList" class="btn bg-secondary text-white mb-0">تحديث</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div id="WarehousesList">
+        </div>
+    </div>
+
+
+    <div class="card-body">
+
+        <h1 class="text-secondary text-md pb-3">السمات</h1>
+
+
+        <div id="OpenDetails" class="row mx-0 mt-4">
+            <input type="hidden" id="WarehouseID" name="WarehouseID" />
+
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">المستودع</label>
+                </div>
+                <div class="col-auto">
+                    <input class="form-control" disabled="disabled" id="WarehouseName" name="WarehouseName" />
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-control select2" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                </div>
+                <div class="col-auto">
+                    <select id="ItemID" class="form-control select2" onchange="GetAttributes()" asp-items="ViewBag.ItemID"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">قيمة السمة</label>
+                </div>
+                <div class="col-auto">
+                    <select class="form-control" id="ItemDescriptionId" name="ItemDescriptionId" asp-items="ViewBag.ItemDescriptionId"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"> باركود الصنف </label>
+                </div>
+                <div class="col-auto">
+                    <input class="form-control" id="BarCode" onkeypress="return onlyNumberKey(event)" name="Quantity" />
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">السمات المختارة</label>
+                </div>
+                <div class="col-auto">
+                    <input class="form-control" id="AttrebutesValuesName" disabled="disabled" name="Notes" />
+                    <input type="hidden" id="AttrebutesValuesID" />
+                    <input type="hidden" id="AttrebutesID" />
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">الكمية</label>
+                </div>
+                <div class="col-auto">
+                    <input class="form-control" id="Quantity" name="Quantity" onkeypress="return onlyNumberKey(event)" />
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"></label>
+                </div>
+                <div class="col-auto">
+                    </br>
+                    <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="AddItemDescriptions()">إضافة</button>
+                </div>
+
+            </div>
+
+            <div class="modal fade" id="PrintQRCodeModel" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="changeDateLabel"> طباعة الباركود </h5>
+                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="table-responsive mt-3" style="align-content:center">
+                            <div id="PrintQRCode"> </div>
+                        </div>
+
+                        <div class="modal-footer justify-content-center">
+                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                إغلاق
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" style="bottom: 200%;height:150%" id="AddSerialNumber" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="changeDateLabel"> إضافة الأرقام التسلسلية  </h5>
+                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body ">
+                            <div class="my-3 col-lg-6 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <label for="exampleFormControlInput1" class="form-label">الرقم التسلسلي</label>
+                                </div>
+                                <div class="col-auto">
+                                    <input class="form-control" id="SerialNumber" name="SerialNumber" />
+                                    <input type="hidden" id="OpeningBalanceID" />
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-between">
+                                <button id="AddNewAllocation" type="button" class="btn bg-gradient-success" onclick="ActionAddSerialNO()">اضافة</button>
+                            </div>
+
+                            <div>
+
+                                <div class="card-body">
+                                    <br />
+                                    <div id="SerialNumberCustdyList">
+                                    </div>
+                                </div>
+
+                                @*<div class="my-3 col-12">
+                                <div id="SerialNumberCustdyList"></div>
+                            </div>*@
+                            </div>
+                            <div class="modal-footer justify-content-center">
+                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                                    اغلاق
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="modal fade" style="bottom: 200%;height:150%" id="EditCustdy" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="changeDateLabel"> تعديل الكميات و السمات  </h5>
+                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body ">
+                            <div class="my-3 col-lg-6 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <label for="exampleFormControlInput1" class="form-label">الكمية</label>
+                                </div>
+                                <div class="col-auto">
+                                    <input class="form-control" id="NameOfItem" name="NameOfItem" disabled="disabled" />
+                                    <input type="hidden" id="EditOpeningBalanceID" />
+                                    <input type="hidden" id="EditWarehouseID" />
+                                </div>
+                            </div>
+                            <div class="my-3 col-lg-6 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <label for="exampleFormControlInput1" class="form-label">الكمية</label>
+                                </div>
+                                <div class="col-auto">
+                                    <input class="form-control" id="EditQuantity" name="EditQuantity" />
+                                </div>
+                            </div>
+                            <div class="my-3 col-lg-3 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <label for="exampleFormControlInput1" class="form-label">قيمة السمة</label>
+                                </div>
+                                <div class="col-auto">
+                                    <select class="form-control" id="EditItemDescriptionId" name="EditItemDescriptionId" asp-items="ViewBag.ItemDescriptionId"><option value="0" selected>اختر</option></select>
+                                </div>
+                            </div>
+
+                            <div class="my-3 col-lg-3 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <label for="exampleFormControlInput1" class="form-label">السمات المختارة</label>
+                                </div>
+                                <div class="col-auto">
+                                    <input class="form-control" id="EditAttrebutesValuesName" disabled="disabled" name="Notes" />
+                                    <input type="hidden" id="EditAttrebutesValuesID" />
+                                    <input type="hidden" id="EditAttrebutesID" />
+                                </div>
+                            </div>
+
+                            <div class="modal-footer justify-content-center">
+                                <button id="BtnActionEdit" type="button" class="btn bg-gradient-success" onclick="ActionEdit()">حفظ</button>
+                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                                    اغلاق
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="modal fade" style="bottom: 200%;height:150%" id="DeleteOpen" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                <div class="modal-dialog modal-xl">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="changeDateLabel"> حذف رصيد إفتتاحي  </h5>
+                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+
+                        <div class="modal-body ">
+                            <div class="my-3 col-lg-6 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                    <label for="exampleFormControlInput1" class="form-label">سيتم حذف الرصيد الإفتتاحي برقم</label>
+                                </div>
+                                <div class="col-auto">
+                                    <input type="text" disabled="disabled" id="OpeningBalanceIDDeleteShow" />
+                                    <input type="hidden" id="OpeningBalanceIDDelete" />
+                                    <input type="hidden" id="WareHoueseDeleteID" />
+                                </div>
+                            </div>
+                            <div class="col-12 d-flex justify-content-between">
+                                <button id="BtnDeleteBalance" type="button" class="btn bg-gradient-success" onclick="ActionDelete()">حذف</button>
+                            </div>
+
+                            <div>
+
+                                <div class="card-body">
+                                    <br />
+                                    <div id="SerialNumberCustdyList">
+                                    </div>
+                                </div>
+
+                                @*<div class="my-3 col-12">
+                                <div id="SerialNumberCustdyList"></div>
+                            </div>*@
+                            </div>
+                            <div class="modal-footer justify-content-center">
+                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                                    اغلاق
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="OpeningBalanceTable" class="table-responsive mt-3"></div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+
+    function showDataToDelete(ID, WarehouseID) {
+        $("#DeleteOpen").modal({ backdrop: "static", keyboard: false });
+        $('#DeleteOpen').modal('show');
+        $('#OpeningBalanceIDDeleteShow').val(ID);
+        $('#OpeningBalanceIDDelete').val(ID);
+        $('#WareHoueseDeleteID').val(WarehouseID);
+    }
+
+    function GetOpeningBalancesList(Id,pages, takes) {
+
+        var ItemID = 0;
+        var AttributesValueID = 0;
+        var GroupId = 0;
+        var WarehouseID = Id;
+         
+        if ($('#ItemID').val() != "0") {
+            ItemID = $('#ItemID').val();
+        }
+
+        if ($('#GroupId').val() != "0") {
+            GroupId = $('#GroupId').val();
+        }
+
+        if ($('#AttributesValueID').val() != "0") {
+            AttributesValueID = $('#AttributesValueID').val();
+        }
+
+        var dataPost = { Pages: pages, Takes: takes, id: WarehouseID, itemID: ItemID, groupId: GroupId, attributesValueID: AttributesValueID };
+        $.ajax({
+            url: "@Url.Action("OpeningBalancesList", "OpeningBalances")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#OpeningBalanceTable').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+            }
+        });
+
+    }
+
+    function GetOpeningBalancesList2(pages, takes) {
+
+        var ItemID = 0;
+        var AttributesValueID = 0;
+        var GroupId = 0;
+        var WarehouseID = 0;
+
+        if ($('#ItemID').val() != "0") {
+            ItemID = $('#ItemID').val();
+        }
+
+        if ($('#GroupId').val() != "0") {
+            GroupId = $('#GroupId').val();
+        }
+
+
+        if ($('#WarehouseID').val() != "0") {
+            WarehouseID = $('#WarehouseID').val();
+        }
+
+        if ($('#AttributesValueID').val() != "0") {
+            AttributesValueID = $('#AttributesValueID').val();
+        }
+
+        var dataPost = { Pages: pages, Takes: takes, id: WarehouseID, itemID: ItemID, groupId: GroupId, attributesValueID: AttributesValueID };
+        $.ajax({
+            url: "@Url.Action("OpeningBalancesList", "OpeningBalances")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#OpeningBalanceTable').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+            }
+        });
+
+    }
+ function showData(Id) {
+
+        $.ajax({
+            url: "@Url.Action("OpenItem", "OpeningBalances")",
+            type: "GET",
+            dataType: "json",
+            data: { id: Id },
+            success: function (data) {
+                if (data != false) {
+                    console.log(data);
+                    $('#WarehouseID').val(data.warehouseID);
+                    $('#WarehouseName').val(data.warehouseName);
+                }
+                else {
+                    $('#WarehouseID').val("");
+                    $('#WarehouseName').val("");
+                }
+            },
+        });
+
+
+         // GetOpeningBalancesList(Id,1, 10);
+         GetGroupsByWarehouseID(Id)
+    }
+    function showData2(Id) {
+
+        $.ajax({
+            url: "@Url.Action("OpenItem", "OpeningBalances")",
+            type: "GET",
+            dataType: "json",
+            data: { id: Id },
+            success: function (data) {
+                if (data != false) {
+                    console.log(data);
+                    $('#WarehouseID').val(data.warehouseID);
+                    $('#WarehouseName').val(data.warehouseName);
+                }
+                else {
+                    $('#WarehouseID').val("");
+                    $('#WarehouseName').val("");
+                }
+            },
+        });
+
+
+         GetOpeningBalancesList(Id,1, 10);
+        //GetGroupsByWarehouseID(Id)
+    }
+
+      function GetGroupsByWarehouseID(Id) {
+            var id = Id;
+            var url = '@Url.Action("GetGroupsByWarehouseID", "OpeningBalances")';
+            $('#GroupId').empty();
+            if (id != '') {
+                $('#GroupId').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#GroupId').append($('<option></option>').text(item.text).val(item.id));
+                });
+                });
+            }
+            else {
+                $('#GroupId').attr('disabled', 'disabled');
+            }
+        };
+
+    function ActionEdit() {
+
+
+        var EditQuantity = $('#EditQuantity').val();
+        var EditAttrebutesValuesName = $('#EditAttrebutesValuesName').val();
+        var EditAttrebutesValuesID = $('#EditAttrebutesValuesID').val();
+        var EditOpeningBalanceID = $('#EditOpeningBalanceID').val();
+
+        var Text = "";
+
+        if (Number(EditQuantity) < 1) {
+            Text = "يجب إدخال كمية صحيحة";
+        }
+
+        if (EditQuantity == "") {
+            Text = "يجب إدخال الكمية";
+        }
+
+        if (EditAttrebutesValuesName == "") {
+            Text = Text + " - " + "يجب إختيار قيمة السمة";
+        }
+
+        if (Text == "") {
+
+                $.ajax({
+                    url: "@Url.Action("EditBalance", "OpeningBalances")",
+                    dataType: "html",
+                    data: { EditOpeningBalanceID: EditOpeningBalanceID, EditAttrebutesValuesID: EditAttrebutesValuesID, EditAttrebutesValuesName: EditAttrebutesValuesName, EditQuantity: EditQuantity},
+                    success: function (data) {
+                        var obj = jQuery.parseJSON(data);
+                        if (obj.success == 1) {
+                            Swal.fire("تم", "تم الحفظ بنجاح", "sucsess");
+                            $('#EditQuantity').val("");
+                            $('#EditAttrebutesValuesName').val("");
+                            $('#EditAttrebutesValuesID').val("");
+                            $('#EditOpeningBalanceID').val("");
+                            $('#EditCustdy').modal('hide');
+                            showData2($('#EditWarehouseID').val())
+                        }
+                        else if (obj.success == 2) {
+                            Swal.fire("تكرار", "تم إدخال رصيد إفتتاحي لنفس الصنف و نفس السمة مسبقا", "error");
+                        }
+                    },
+                    error: function (data) {
+                        Swal.fire("خطأ", "خطأ", "error");
+                    },
+                    complete: function (xhr, status) {
+                        //$('#showresults').slideDown('slow')
+                    }
+                });
+        }
+        else {
+                Swal.fire("خطأ", Text, "error");
+                return;
+        }
+
+    }
+
+
+    function ActionDelete() {
+
+        var BalanceID = '0';
+
+        BalanceID = $('#OpeningBalanceIDDelete').val();
+
+        if (Number(BalanceID) > 0) {
+            $.ajax({
+                url: "@Url.Action("DeleteBalance", "OpeningBalances")",
+                dataType: "html",
+                data: { ID: BalanceID },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        Swal.fire("تم", "تم الحذف بنجاح", "sucsess"); 
+                        $('#OpeningBalanceIDDelete').val("");
+                        $('#DeleteOpen').modal('hide');
+                        GetOpeningBalancesList($('#WareHoueseDeleteID').val(), 1, 10); 
+                        $('#WareHoueseDeleteID').val(''); 
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("لا يمكن الحذف", "يوجد كمية من الرصيد الإفتتاحي المدخل تم حجزها لطلب صرف لم يتم تسليمه بعد أرجو تسليم الطلب أولا ثم إعادة محاولة حذف الرصيد الإفتتاحي", "error");
+                        GetOpeningBalancesList($('#WareHoueseDeleteID').val(), 1, 10);
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "حدث خطأ ولم يتم غكمال حذف الكمية", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+        else {
+            Swal.fire("خطأ", "حدث خطأ", "error");
+        }
+    }
+
+    function showData3(Id) {
+        $("#AddSerialNumber").modal({ backdrop: "static", keyboard: false });
+        $('#AddSerialNumber').modal('show');
+        $('#OpeningBalanceID').val(Id);
+        SerialNumberCustdyList(1,10);
+    }
+
+    function showDataToEdit(Id, ItemId, WarehouseID,Name) {
+        $("#EditCustdy").modal({ backdrop: "static", keyboard: false });
+        $('#EditCustdy').modal('show');
+        $('#EditOpeningBalanceID').val(Id);
+        $('#NameOfItem').val(Name);
+        $('#EditWarehouseID').val(WarehouseID);
+        GetAttributesToEdit(ItemId);
+    }
+
+    function GetAttributesToEdit(ItemId) {
+
+        var id = ItemId;
+        var url = '@Url.Action("GetAttributes", "OpeningBalances")';
+        $('#EditItemDescriptionId').empty();
+        if (id != '') {
+            $('#EditItemDescriptionId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#EditItemDescriptionId').append($('<option></option>').text(item.text).val(item.id));
+                });
+            });
+        }
+        else {
+            $('#EditItemDescriptionId').attr('disabled', 'disabled');
+        }
+    };
+
+    function SerialNumberCustdyList(pages, takes) {
+        var searchText = $("#searchSelected").val();
+        var searchVal = $("#txtsearch").val();
+        var OpeningBalanceID = $("#OpeningBalanceID").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal, OpeningBalanceID: OpeningBalanceID};
+         $.ajax({
+            url: "@Url.Action("SerialNumberCustdyList", "OpeningBalances")",
+            type: "GET",
+            dataType: "html",
+             data: dataPost,
+            success: function (data) {
+                $('#SerialNumberCustdyList').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+         });
+    }
+
+    function ActionAddSerialNO() {
+        var SerialNumber = $('#SerialNumber').val();
+
+        if (SerialNumber == "") {
+            Swal.fire("خطأ", "يجب إدخال الرقم التسلسلي", "error");
+        }
+        else if ($('#OpeningBalanceID').val() == "") {
+            Swal.fire("خطأ", "يجب إختيار الصنف", "error");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("ActionSerialNumbertems", "OpeningBalances")",
+                type: "GET",
+                dataType: "html",
+                data: { idDetail: $('#OpeningBalanceID').val(), SerialNO: SerialNumber},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+
+                    if (obj.success == 1) {
+                        showData3($('#OpeningBalanceID').val());
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("خطأ", "الرقم المتسلسل موجود سايقا", "error");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("خطأ", "تم إكمال إدخال الأرقام التسلسلية لهذا الصنف", "error");
+                        showData3($('#OpeningBalanceID').val())
+                    }
+                    else if (obj.success == 4) {
+                        Swal.fire("إكتمل", "تم إكمال إدخال الأرقام التسلسلية لهذا الصنف", "success");
+                        showData3($('#OpeningBalanceID').val())
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+
+    }
+
+    function ActionDeleteSerialNumber(ID) {
+
+        $.ajax({
+            url: "@Url.Action("ActionDeleteSerialNumber", "OpeningBalances")",
+            type: "GET",
+            dataType: "html",
+            data: { id: ID },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    showData3($('#OpeningBalanceID').val())
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function PrintQRCode(RequestID) {
+        $("#PrintQRCodeModel").modal({ backdrop: "static", keyboard: false });
+        $('#PrintQRCodeModel').modal('show');
+
+        $.ajax({
+            url: "@Url.Action("PrintQRCodeFromopeningBalance", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: RequestID },
+            success: function (data) {
+                $('#PrintQRCode').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        GetStockWarehousesList(1,10);
+
+         var GroupIds = [];
+        $('#GroupId').each(function () {
+            GroupIds.push($(this).attr('value'));
+        });
+        $("#GroupId").select2({
+            data: GroupIds
+        });
+
+        var ItemIds = [];
+        $('#ItemId').each(function () {
+            ItemIds.push($(this).attr('value'));
+        });
+        $("#ItemId").select2({
+            data: ItemIds
+        });
+    });
+
+    $('#EditItemDescriptionId').change(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetAttrebutes", "RequestMasters")',
+                type: 'Get',
+                data: {
+                    ID: $('#EditItemDescriptionId').val(),
+                    attrebutesValuesName: $('#EditAttrebutesValuesName').val(),
+                    attrebutesValuesID: $('#EditAttrebutesValuesID').val(),
+                    attrebutesID: $('#EditAttrebutesID').val(),
+                },
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        if ($('#EditAttrebutesValuesID').val() != data.passIDs) {
+                            $('#EditAttrebutesValuesID').val(data.passIDs);
+                            $('#EditAttrebutesValuesName').val(data.pAssNames);
+                            $('#EditAttrebutesID').val(data.passMIDs);
+                        }
+                        else {
+                            Swal.fire("تكرار", "لا يمكن إختيار سمتين من نفس نوع السمة", "error");
+                        }
+                    }
+                }
+            });
+        $("#EditItemDescriptionId").val('0');
+    });
+
+    $('#ItemDescriptionId').change(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetAttrebutes", "RequestMasters")',
+                type: 'Get',
+                data: {
+                    ID: $('#ItemDescriptionId').val(),
+                    attrebutesValuesName: $('#AttrebutesValuesName').val(),
+                    attrebutesValuesID: $('#AttrebutesValuesID').val(),
+                    attrebutesID: $('#AttrebutesID').val(),
+                },
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        if ($('#AttrebutesValuesID').val() != data.passIDs) {
+                            $('#AttrebutesValuesID').val(data.passIDs);
+                            $('#AttrebutesValuesName').val(data.pAssNames);
+                            $('#AttrebutesID').val(data.passMIDs);
+                        }
+                        else {
+                            Swal.fire("تكرار", "لا يمكن إختيار سمتين من نفس نوع السمة", "error");
+                        }
+                    }
+                }
+            });
+        $("#ItemDescriptionId").val('0');
+    });
+
+
+    function GetStockWarehousesList(pages, takes) {
+        var searchText = $("#searchSelected").val();
+        var searchVal = $("#txtsearch").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("WarehousesList", "OpeningBalances")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#WarehousesList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockWarehousesList(1, 10);
+        else
+            GetStockWarehousesList(1, $("#Take").val());
+
+    });
+
+    function GetpagingData(pages) {
+        var takes = $("#Take").val();
+        var x = document.getElementById("AddSerialNumber");
+        if (window.getComputedStyle(x).display == "none" && $('#WarehouseName').val() == "") {
+            GetStockWarehousesList(pages, takes);
+        }
+        else if (window.getComputedStyle(x).display == "none" && $('#WarehouseName').val() != "") {
+            GetOpeningBalancesList2(pages, 10);
+        }
+        else {
+            SerialNumberCustdyList(pages, 10);
+        }
+    };
+
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("WarehousesList", "OpeningBalances")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#WarehousesList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+            }
+        });
+
+
+    function GetAttributes() {
+
+        var id = $('#ItemID').val();
+        var url = '@Url.Action("GetAttributes", "OpeningBalances")';
+        $('#ItemDescriptionId').empty();
+        if (id != '') {
+            $('#ItemDescriptionId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ItemDescriptionId').append($('<option></option>').text(item.text).val(item.id));
+                });
+            });
+            $('#AttrebutesValuesID').val('');
+            $('#AttrebutesValuesName').val('');
+        }
+        else {
+            $('#ItemDescriptionId').attr('disabled', 'disabled');
+        }
+        $('#Quantity').val("");
+        showData2($('#WarehouseID').val());
+    };
+
+
+    function GetSearch() {
+        $('#Quantity').val("");
+        showData2($('#WarehouseID').val());
+    };
+
+
+    function AddItemDescriptions() {
+        var Quantity = $('#Quantity').val();
+        var WarehouseID = $('#WarehouseID').val();
+        var ItemID = $('#ItemID').val();
+        var AttrebutesValuesID = $('#AttrebutesValuesID').val();
+        var AttributesValueNames = $('#AttrebutesValuesName').val();
+        var BarCode = $('#BarCode').val();
+        var Text = "";
+
+        if (ItemID == "0") {
+            Text = "يجب إختيار الصنف";
+        }
+
+        if (Quantity == "") {
+            Text = "يجب إدخال الكمية";
+        }
+
+        if (Number(Quantity) < 1) {
+            Text = "يجب إدخال الكمية الصحيحة";
+        }
+
+        if (WarehouseID == "0") {
+            Text = "يجب إختيار المستودع";
+        }
+
+        if (AttrebutesValuesID == "0") {
+            Text = "-" + "يجب إختيار قيمة السمة";
+        }
+
+
+        if (Text == "") {
+
+                $.ajax({
+                    url: "@Url.Action("AddBalance", "OpeningBalances")",
+                    type: "GET",
+                    dataType: "html",
+                    data: { WarehouseID: WarehouseID, ItemID: ItemID, AttributesValueID: AttrebutesValuesID, AttributesValueNames: AttributesValueNames, Quantity: Quantity, BarCode: BarCode},
+                    success: function (data) {
+                        var obj = jQuery.parseJSON(data);
+                        if (obj.success == 1) {
+                            Swal.fire("تم", "تم الحفظ بنجاح", "sucsess");
+                            $('#ItemID').val("0");
+                            $('#AttrebutesValuesID').val("");
+                            $('#AttrebutesValuesName').val("");
+                            $('#Quantity').val("");
+                            $('#BarCode').val("");
+                            showData2(WarehouseID)
+                        }
+                        else if (obj.success == 2) {
+                            Swal.fire("تكرار", "تم إدخال رصيد إفتتاحي لهذا الصنف و السمة مسبقا", "error");
+                        }
+                    },
+                    error: function (data) {
+                        Swal.fire("خطأ", "خطأ", "error");
+                    },
+                    complete: function (xhr, status) {
+                        //$('#showresults').slideDown('slow')
+                    }
+                });
+        }
+        else {
+                Swal.fire("خطأ", Text, "error");
+                return;
+        }
+    }
+
+    function GetItems() {
+        var id = $('#GroupId').val();
+        if ($('#WarehouseID').val() != "") {
+            var url = '@Url.Action("GetItems3", "Movments")';
+            $('#ItemID').empty();
+            $('#AttributesValueID').empty();
+            if (id != '') {
+                $('#ItemID').append($('<option></option>').text('اختر').val('0'));
+                $('#AttributesValueID').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#ItemID').append($('<option></option>').text(item.text).val(item.id));
+                    });
+                });
+            }
+            else {
+                $('#ItemID').attr('disabled', 'disabled');
+                $('#AttributesValueID').attr('disabled', 'disabled');
+            }
+            $('#Quantity').val("");
+            showData2($('#WarehouseID').val());
+        }
+        else {
+            Swal.fire("خطأ", "يجب إختيار المستودع", "error");
+        }
+       GetOpeningBalancesList($('#WarehouseID').val(),1, 10);
+
+  //  GetOpeningBalancesList($('#WarehouseID').val(),id,1, 10);
+    };
+    
+</script>
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

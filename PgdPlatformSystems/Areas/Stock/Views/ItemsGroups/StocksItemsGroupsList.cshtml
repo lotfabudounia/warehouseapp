@@ -1,0 +1,43 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ItemsGroups>
+
+@{
+    ViewData["Title"] = "StocksItemsGroupsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>الإسم</th>
+            <th>فئة المجموعة</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ItemsGroup in Model)
+        {
+            <tr>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => ItemsGroup.Id)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => ItemsGroup.ItemsGroupName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => ItemsGroup.GroupCategory.GroupCategoryName)</td>
+                <td>
+                    @Html.ActionLink(" ", "Edit", new { id = ItemsGroup.Id }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                    @Html.ActionLink(" ", "Details", new { id = ItemsGroup.Id }, new { @class = "fa fa-info-circle", title = "تفاصيل" })
+
+                </td>
+                @*<td>
+                    @if (ItemsGroup.FalgSHAMEL == false)
+                    {
+                        <a href="#" onclick="showData(@ItemsGroup.Id)" class="btn btn-secondary">إرسال شامل</a>
+                    }
+                </td>*@
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

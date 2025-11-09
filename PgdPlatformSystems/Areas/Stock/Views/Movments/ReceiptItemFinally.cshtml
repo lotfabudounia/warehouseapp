@@ -1,0 +1,374 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "ReceiptItemFinally";
+    Layout = null;
+}
+
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الباركود</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الباركود">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+
+            <div class="col-auto">
+                <input type="text" id="txtBarcodeNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الكمية</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الكمية">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+
+            <div class="col-auto">
+                <input type="text" id="txtQty" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control border-secondary" tabindex="0">
+            </div>
+
+            <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="BtnInvItem" alt="جرد">
+                جرد الصنف
+            </a>
+        </div>
+    </div>
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إتمام الجرد  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> إتمام جرد طلب الأصناف لطلب التوريد  </span> </p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="comitteReject" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> رفض طلب التوريد  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> رفض طلب التوريد  </span></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                            <input type="text" id="ResonReject" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnReject1" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <button id="btnApproval" class="btn bg-gradient-success text-white mb-0 me-3 mt-1 toast-btn" alt="إرسال الطلب للمستودع" tabindex="0"> تم جرد الأصناف</button> &nbsp;|&nbsp;
+        <button id="btnReject" class="btn btn-danger text-white mb-0 me-3 mt-1 toast-btn" alt="إعداة الطلب لضابط الإتصال" tabindex="0"> رفض الطلب</button>
+    </div>
+
+    <div id="ReceiptItemListFinally"></div>
+
+   @*  <div id="OpenDetails" class="row mx-0 mt-4">
+        <input type="hidden" id="MovementsItemsID" />
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+            </div>
+            <div class="col-auto">
+            
+                <select class="form-control" id="ItemId" disabled="disabled" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                <input type="hidden" id="MovementsID" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الوحدة</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" disabled="disabled" id="Unit" name="Unit" />
+                <input type="hidden" id="UnitId" name="UnitId">
+            </div>
+        </div>
+
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الكمية الموردة</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="SuppliedQuantity" disabled="disabled" name="SuppliedQuantity" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الكمية التي تم توزيعها</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="QuantitieTotal" disabled="disabled" name="QuantitieTotal" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الكمية المتبقية للمستودع</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="QuantitieRemainder" disabled="disabled" name="QuantitieRemainder" />
+            </div>
+        </div>
+        <div id="AllocationItemsTable"></div>
+    </div> *@
+</div>
+
+<script>
+
+    $('#btnApproval').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+            $('#comitteApprove').modal('show'); 
+        }
+    });
+
+    $('#btnReject').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteReject").modal({ backdrop: "static", keyboard: false });
+            $('#comitteReject').modal('show'); 
+        }
+    });
+
+    $('#btnApproval1').click(function () {
+        /*debugger;*/
+        if ($('#WarehouseId').val() == 0) {
+            Swal.fire("يجب إختيار مستودع للتوريد", Text, "error");
+        }
+        else {
+            $.ajax({
+                url: '@Url.Action("AcceptOrder", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    Type: 4,
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 17) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم جرد الأصناف بنجاح و إرسال الطلب لمدير المستودع',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                    else {
+                        Swal.fire("لم تتم مطابقة الأصناف", Text, "error");
+                        $('#comitteApprove').modal('hide');
+                    }
+                }
+            });
+        }
+    });
+
+
+    $('#btnReject1').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else if ($('#ResonReject').val() == '')
+        {
+            Swal.fire("يجب كتابة سبب الرفض", Text, "error");
+        }
+        else {
+            $.ajax({
+                url: '@Url.Action("RejectOrder", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    ResonReject: $('#ResonReject').val(),
+                    StatusID: 14
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 14) {
+                        $('#comitteReject').modal('hide');
+                        swal.fire({
+                            title: 'تم رفض طلب التوريد',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                }
+            });
+        }
+    });
+
+    $('#BtnInvItem').click(function () {
+        if ($('#txtQty').val() == "") {
+            Swal.fire("يجب إدخال الباركود", Text, "error");
+        }
+        else if ($('#txtQty').val() == "" || $('#txtQty').val() == "0") {
+            Swal.fire("يجب إدخال الكمية", Text, "error");
+        }
+        else {
+            ReceiptItemList('1', $('#txtBarcodeNo').val(), $('#txtQty').val());
+        }
+    });
+
+    //$("#txtBarcodeNo").keyup(function (event) {
+
+    //    if (event.keyCode === 13) {
+    //        ReceiptItemList('1', $('#txtBarcodeNo   ').val());
+    //    }
+    //});
+       $(document).ready(function () {
+           ReceiptItemList('0','0');
+       });
+
+    function ReceiptItemList(type, Barcode, Qty) {
+
+        var dataPost = { id: @Model.ID, type: type, Barcode: Barcode, InvTypeId: 3, Qty: Qty};
+          $.ajax({
+                url: "@Url.Action("ReceiptItemListFinally", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptItemListFinally').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+
+    function showData2(Id) {
+
+            $.ajax({
+                url: "@Url.Action("OpenDetailsItem", "Movments")",
+                type: "GET",
+                dataType: "json",
+                data: { id: Id },
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#MovementsItemsID').val(data.id);
+                        $("#ItemId option[value=" + data.itemId + "]").attr('selected', 'selected');
+                        $('#Desc').val(data.description);
+                        $('#Unit').val(data.item.mensuration.mensurationName);
+                        $('#SuppliedQuantity').val(data.suppliedQuantity);
+                        $('#MovementsID').val(data.movementId);
+                        $('#QuantitieTotal').val(data.quantitieTotal);
+                        $('#QuantitieRemainder').val(data.quantitieRemainder);
+                    }
+                    else {
+                        $('#GroupId').val("");
+                        $('#ItemId').val("");
+                        $('#Desc').val("");
+                        $('#Unit').val("");
+                        $('#SuppliedQuantity').val("");
+                        $('#MovementsItemsID').val("");
+                    }
+
+                },
+            });
+
+        $.ajax({
+                url: "@Url.Action("AllocationItemsTable", "Movments")",
+                type: "GET",
+                dataType: "html",
+            data: { id: Id },
+                success: function (data) {
+                    $('#AllocationItemsTable').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    }
+
+    function ActionDeleteAllocationItem(AllocationItemId) {
+
+        $.ajax({
+                url: "@Url.Action("ActionDeleteAllocationItem", "Movments")",
+                type: "GET",
+                dataType: "html",
+            data: { id: AllocationItemId },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    Swal.fire("حذف", "تم الحذف بنجاح", "sucsess");
+                    showData2($('#MovementsItemsID').val())
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+            });
+    }
+
+
+</script>

@@ -1,0 +1,202 @@
+﻿@model Stocks.Services.Data.Entities.Vehicles
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+
+
+    function GetItems() {
+        var id = $('#CarCompanyId').val();
+        var url = '@Url.Action("GetCars", "Vehicles")';
+        $('#CarID').empty();
+        if (id != '') {
+            $('#CarID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#CarID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#CarID').attr('disabled', 'disabled');
+        }
+    };
+</script>
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ID" />
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ItemID" class="control-label"></label>
+                            <select asp-for="ItemID" class="form-control" asp-items="ViewBag.ItemID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseID" class="control-label"></label>
+                            <select asp-for="WarehouseID" class="form-control" asp-items="ViewBag.WarehouseID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="TypeOfUseID" class="control-label"></label>
+                            <select asp-for="TypeOfUseID" class="form-control" asp-items="ViewBag.VehicleUseTypeId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="exampleFormControlInput1" class="form-label"> الشركة </label>
+                            <select class="form-control" id="CarCompanyId" name="CarCompanyId" onchange="GetItems()" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CarID" class="control-label"></label>
+                            <select asp-for="CarID" class="form-control" asp-items="ViewBag.CarID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ChassisNumber" class="control-label"></label>
+                            <input asp-for="ChassisNumber" class="form-control" />
+                            <span asp-validation-for="ChassisNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="SerialNumber" class="control-label"></label>
+                            <input asp-for="SerialNumber" class="form-control" />
+                            <span asp-validation-for="SerialNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="PrisonNo" class="control-label"></label>
+                            <input asp-for="PrisonNo" class="form-control" />
+                            <span asp-validation-for="PrisonNo" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CarColorId" class="control-label"></label>
+                            <select asp-for="CarColorId" class="form-control" asp-items="ViewBag.CarColorId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="YearsID" class="control-label"></label>
+                            <select asp-for="YearsID" class="form-control" asp-items="ViewBag.YearsTBId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="StatusID" class="control-label"></label>
+                            <select asp-for="StatusID" class="form-control" asp-items="ViewBag.VehiclesStatusId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="PlateNumber" class="control-label"></label>
+                            <input asp-for="PlateNumber" onkeypress="return onlyNumberKey(event)" maxlength="4" class="form-control" />
+                            <span asp-validation-for="PlateNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="Letter1" class="control-label"></label>
+                            <input asp-for="Letter1" maxlength="1" class="form-control" />
+                            <span asp-validation-for="Letter1" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="Letter2" class="control-label"></label>
+                            <input asp-for="Letter2" maxlength="1" class="form-control" />
+                            <span asp-validation-for="Letter2" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="Letter3" class="control-label"></label>
+                            <input asp-for="Letter3" maxlength="1" class="form-control" />
+                            <span asp-validation-for="Letter3" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="LetterE1" class="control-label"></label>
+                            <input asp-for="LetterE1" maxlength="1" class="form-control" />
+                            <span asp-validation-for="LetterE1" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="LetterE2" class="control-label"></label>
+                            <input asp-for="LetterE2" maxlength="1" class="form-control" />
+                            <span asp-validation-for="LetterE2" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="LetterE3" class="control-label"></label>
+                            <input asp-for="LetterE3" maxlength="1" class="form-control" />
+                            <span asp-validation-for="LetterE3" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp; <input type="submit" value="حفظ" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+ 

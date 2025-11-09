@@ -1,0 +1,204 @@
+﻿@model Stocks.Services.Data.Entities.TotalQuantities
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "StatisticsQuantitiesItems";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">الأصناف</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">كميات الأصناف في المستودعات</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="form-group">
+                <label class="control-label"> المنطقة</label>
+                <div class="col-auto">
+                    <select id="HR_MJR_STSID" name="HR_MJR_STSID" onchange="GetWarehouseID()" class="form-control" asp-items="ViewBag.HR_MJR_STSID"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> المستودع </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="WarehouseId" name="WarehouseId" onchange="GetItems()" asp-items="ViewBag.WarehouseId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+            </div>
+            <div class="col-auto">
+                @*<select asp-for="Item.ItemsGroup.Id" class="form-control" asp-items="ViewBag.Id" OnSelectedIndexChanged="ddl_SelectedIndexChanged"><option value="0" selected>اختر</option></select>*@
+                <select class="form-control" id="ItemId" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-12 my-4 pt-4">
+            <a href="#" id="btnSearch" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="بحث" tabindex="0">
+                بحث
+            </a>
+
+        </div>
+
+        <div id="StatisticsQuantitiesItemsList2"></div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        GetQuantitiItems(1000, 1);
+        GetMJR_STID();
+    });
+
+    function GetMJR_STID() {
+        var id = 1;
+        var url = '@Url.Action("GetMJR_STID", "WarehouseOfficials")';
+        $('#HR_MJR_STSID').empty();
+        if (id != '') {
+            $('#HR_MJR_STSID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#HR_MJR_STSID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#HR_MJR_STSID').attr('disabled', 'disabled');
+        }
+    };
+
+      function GetWarehouseID() {
+        var id = $('#HR_MJR_STSID').val();
+        var url = '@Url.Action("GetWarehouse", "WarehouseOfficials")';
+          $('#WarehouseId').empty();
+        if (id != '') {
+            $('#WarehouseId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#WarehouseId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#WarehouseId').attr('disabled', 'disabled');
+        }
+    };
+
+
+    $("#btnSearch").click(function () {
+        GetQuantitiItems(1000,1)
+    });
+
+    $("#btnClose").click(function () {
+        $("#stepper_data").hide();
+    })
+
+    function GetQuantitiItems(pages, takes) {
+        var dataPost = {WarehouseId: $('#WarehouseId').val(), ItemId: $('#ItemId').val() };
+        $.ajax({
+            url: "@Url.Action("StatisticsQuantitiesItemsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#StatisticsQuantitiesItemsList2').html(data);
+            },
+            error: function (data) {
+                $('#EmployeesList').html(data);
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    };
+
+    function GetItems() {
+        var id = $('#GroupId').val();
+        var url = '@Url.Action("GetItems", "Movments")';
+        $('#ItemId').empty();
+        if (id != '') {
+            $('#ItemId').append($('<option></option>').text('إختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#ItemId').attr('disabled', 'disabled');
+        }
+    };
+
+    function GetItemsDescription() {
+        var id = $('#ItemId').val();
+        var url = '@Url.Action("GetItemsDescription", "Movments")';
+        $('#ItemDescriptionId').empty();
+        if (id != '') {
+            $('#ItemDescriptionId').append($('<option></option>').text('إختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, itemDescription) {
+                    $('#ItemDescriptionId').append($('<option></option>').text(itemDescription.text).val(itemDescription.id));
+            });
+            });
+        }
+        else {
+            $('#ItemDescriptionId').attr('disabled', 'disabled');
+        }
+    };
+
+</script>
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

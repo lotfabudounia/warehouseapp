@@ -1,0 +1,327 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "FormAll";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .modal-content {
+        width: 1200px;
+        align-content: center;
+        align-items: center;
+        vertical-align: central;
+    }
+</style>
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلب صرف جديد</h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-1">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger1" aria-controls="test-l-1">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">طلبات التوريد</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label">طلبات الصرف</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <div id="test-l-1" role="tabpanel" class="content" aria-labelledby="stepper1trigger1">
+                        <div class="row mx-0">
+                            <div class="col-12 text-start">
+                                <button type="button" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper2()">الإنتقال لطلبات الصرف</button>
+                            </div>
+
+                            <div class="my-3 col-lg-12 col-12">
+                                <div id="FormMovements" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="FormNumber2ID" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changeDateLabel"> بيانات المركبات المصروفة </h5>
+                                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+
+                                        <div class="table-responsive mt-3">
+                                            <div id="FormNumber2New"></div>
+                                        </div>
+
+                                        <div class="modal-footer justify-content-center">
+                                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                                إغلاق
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="FormNumber22ID" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changeDateLabel"> بيانات المركبات المصروفة </h5>
+                                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+
+                                        <div class="table-responsive mt-3">
+                                            <div id="FormNumber22New"></div>
+                                        </div>
+
+                                        <div class="modal-footer justify-content-center">
+                                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                                إغلاق
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="FormNumber6ID" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changeDateLabel"> بيانات المركبات المصروفة </h5>
+                                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+
+                                        <div class="table-responsive mt-3">
+                                            <div id="FormNumber6New"></div>
+                                        </div>
+
+                                        <div class="modal-footer justify-content-center">
+                                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                                إغلاق
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                     
+                    </div>
+
+                    <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+                        <div class="row mx-0">
+                            <div class="col-12 text-start">
+                                <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="IsVaildstepper3()">الإنتقال لطلبات التوريد</button>
+                            </div>
+                            <div class="my-3 col-lg-12 col-12">
+                                <div id="Form7List" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="FormNumber7ID" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changeDateLabel"> نموذج 7 </h5>
+                                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+
+                                        <div class="table-responsive mt-3">
+                                            <div id="FormNumber7New"></div>
+                                        </div>
+
+                                        <div class="modal-footer justify-content-center">
+                                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                                إغلاق
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <script>
+
+        var TapNumber = 1;
+        function IsVaildstepper2() {
+            TapNumber = 2;
+            stepper1.next();
+        };
+
+        function IsVaildstepper3() {
+            TapNumber = 1;
+            stepper1.previous(); 
+        };
+
+    function showData(Id) {
+        $("#FormNumber7ID").modal({ backdrop: "static", keyboard: false });
+        $('#FormNumber7ID').modal('show');
+
+        $.ajax({
+            url: "@Url.Action("FormNumber7New", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#FormNumber7New').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+        }
+         
+
+    function GetFormNumber1(Id) {
+        $("#FormNumber2ID").modal({ backdrop: "static", keyboard: false });
+        $('#FormNumber2ID').modal('show');
+        var dataPost = { ConfermationNo: $('#txtConfermationNo').val(), StatusID: 8, id: Id };
+        $.ajax({
+            url: "@Url.Action("FormNumber2", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#FormNumber2New').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+    function GetFormNumber2(Id) {
+        $("#FormNumber22ID").modal({ backdrop: "static", keyboard: false });
+        $('#FormNumber22ID').modal('show');
+
+        var dataPost = { id: Id };
+        $.ajax({
+            url: "@Url.Action("FormNumber22", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#FormNumber22New').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+    function GetFormNumber6(Id) {
+        $("#FormNumber6ID").modal({ backdrop: "static", keyboard: false });
+        $('#FormNumber6ID').modal('show');
+
+        var dataPost = { ConfermationNo: "0", id: Id};
+        $.ajax({
+            url: "@Url.Action("FormNumber6Show", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#FormNumber6New').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function GetStockMovmentsList(pages, takes) {
+        $.ajax({
+            url: "@Url.Action("FormMovements", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            success: function (data) {
+                $('#FormMovements').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    };
+
+    function GetStockRequestsList(pages, takes) {
+        var searchVal = '';
+        var dataPost = { Pages: pages, Takes: takes, searchText: 0, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("Form7ListForAllRequests", "RequestMasters")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#Form7List').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+        };
+
+        function GetpagingData(pages) {
+            if (TapNumber == 1) {
+                GetStockMovmentsList(pages, 10) 
+            }
+            else {
+                GetStockRequestsList(pages, 10)
+            }
+        };
+
+    $(document).ready(function () {
+        GetStockRequestsList(1, 10);
+        GetStockMovmentsList(1, 10);
+    });
+
+
+    </script>
+
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>

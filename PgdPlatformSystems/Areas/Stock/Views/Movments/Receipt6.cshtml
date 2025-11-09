@@ -1,0 +1,324 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "Receipt";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .modal-content {
+        width: 900px;
+        align-content: center;
+        align-items: center;
+        vertical-align: central;
+    }
+</style>
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">لجنة الفحص والمعاينة</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم التعميد</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم التعميد</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم التعميد">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" autocomplete="off" id="txtConfermationNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                <input type="hidden" id="txtID" />
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-12 my-4 pt-3">
+            <a href="#" id="btnConfermationNo" onclick="return GetFormNumber6();" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" alt="بحث" tabindex="0">
+                بحث
+            </a>
+        </div>
+
+        <div id="ReceiptOrder"></div>
+    </div>
+
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> الموافقة على الطلب  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> الموافقة على الطلب  </span>  برقم تعميد <span id="ConfirNoSpan" style="color: #364868; " class="mb-0  p-0"></span></p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="comitteReservation" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> تحفظ   </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyd" class="col-12 d-flex justify-content-between">
+                            <p style="direction: rtl;"><span id="denySpan">تحفظ الطلب</span>  برقم تعميد <span id="ConfirNoSpan1" style="color: #364868; " class="mb-0  p-0"></span></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                            <input type="text" id="ReservationReject" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btndReservation" alt="تحفظ">
+                        تحفظ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="comittedeny" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> رفض الطلب  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyd" class="col-12 d-flex justify-content-between">
+                            <p style="direction: rtl;"><span id="denySpan">رفض الطلب</span>  برقم تعميد <span id="ConfirNoSpan1" style="color: #364868; " class="mb-0  p-0"></span></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                            <input type="text" id="ResonReject" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btndeny1" alt="موافقة">
+                        رفض
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" style="bottom: 200%;height:150%" id="ModelItemsDetails" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> الشروط و المواصفات  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div>
+                        <div class="my-3 col-12">
+                            <div id="GetItemsTermsList"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center"> 
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                            اغلاق
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+        <div id="commiteeToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+
+                <i class="material-icons text-success ms-2">
+
+                </i><strong class="ms-auto">بيانات التوريد</strong>
+                <!-- <small>11 mins ago</small> -->
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body text-center">
+                تم الحفظ
+            </div>
+        </div>
+    </div>
+    <div id="FormNumber6"></div>
+
+
+
+</div>
+<script>
+
+    $(document).ready(function () {
+        GetReceiptOrderAll();
+    });
+
+    function GetReceiptOrderAll() {
+        $('#txtConfermationNo').val('');
+        $('#txtID').val('');
+            var dataPost = { ConfermationNo: '',StatusID: 4};
+
+            $.ajax({
+                url: "@Url.Action("ReceiptOrder", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')s
+                }
+            });
+    };
+
+    function GetTermsItem(ID) {
+        $("#ModelItemsDetails").modal({ backdrop: "static", keyboard: false });
+        $('#ModelItemsDetails').modal('show');
+
+         $.ajax({
+            url: "@Url.Action("ItemsTermsList", "Movments")",
+            type: "GET",
+            dataType: "html",
+             data: { id: ID },
+            success: function (data) {
+                $('#GetItemsTermsList').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+         });
+    }
+
+    function GetReceiptItem(ID) {
+
+        var dataPost = { ConfermationNo: '',StatusID: 4,id:ID};
+        $('#txtID').val(ID);
+        $.ajax({
+            url: "@Url.Action("ReceiptOrder", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#ReceiptOrder').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+
+        var dataPost = { id: ID};
+      	$.ajax({
+				url: "@Url.Action("FormNumber6", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#FormNumber6').html(data);
+				},
+                error: function (data) {
+				},
+                complete: function (xhr, status) {
+
+                }
+            });
+    };
+
+    function GetFormNumber6() {
+
+        var dataPost = { ConfermationNo: $('#txtConfermationNo').val(),StatusID: 4,id:0};
+
+            $.ajax({
+                url: "@Url.Action("ReceiptOrder", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+
+
+</script>
+
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,837 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">حجز موعد توريد</h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+                    <div class="step active" data-target="#test-l-1">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger1" aria-controls="test-l-1">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات التعميد</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label">جدول الكميات</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-3">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger3" aria-controls="test-l-3">
+                            <span class="bs-stepper-circle">3</span>
+                            <span class="bs-stepper-label">جدول المواصفات</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-4">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger4" aria-controls="test-l-4">
+                            <span class="bs-stepper-circle">4</span>
+                            <span class="bs-stepper-label">جدول بيانات الكميات</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-5">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger5" aria-controls="test-l-5">
+                            <span class="bs-stepper-circle">5</span>
+                            <span class="bs-stepper-label">بيانات المندوب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-6">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger6" aria-controls="test-l-6">
+                            <span class="bs-stepper-circle">6</span>
+                            <span class="bs-stepper-label">بيانات ضابط الاتصال</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-7">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger7" aria-controls="test-l-7">
+                            <span class="bs-stepper-circle">7</span>
+                            <span class="bs-stepper-label">اختيار موعد التوريد</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false">
+                        <div id="test-l-1" role="tabpanel" class="content active dstepper-block" aria-labelledby="stepper1trigger1">
+
+                            <div class="row mx-0">
+                                <h3 class="text-secondary text-md pt-3">معلومات التعميد</h3>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم التعميد</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم التعميد">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="123456789">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> تاريخ التعميد</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="تاريخ التعميد">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" class="form-control border-secondary" placeholder="123456789">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم المنافسة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم المنافسة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="123456789">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> اسم المنافسة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="اسم المنافسة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="123456789">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> اسم المورد</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="اسم المورد">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="123456789">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <a href="#" class="btn bg-success text-white mb-0 me-3 toast-btn" data-target="successToast" alt="حفظ">
+                                        حفظ
+                                    </a>
+
+                                    <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                                </div>
+
+
+                                <!-----------------Notifications--------------->
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="successToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">معلومات التعميد</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تم الحفظ بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+
+                        </div>
+
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+                            <div class="row mx-0 mt-4">
+
+                                <h1 class="text-secondary text-md pb-3">إدخال الكميات</h1>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الوصف</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الوصف">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="الوصف">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الوحدة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الوحدة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" class="form-control border-secondary" placeholder="الوحدة">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الكمية</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الكمية">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="الكمية">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> المدة بالشهر</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="المدة بالشهر">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="المدة بالشهر">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> السعر الإفرادي رقماً</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="السعر الإفرادي رقماً">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="السعر الإفرادي رقماً">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> السعر الإفرادي كتابة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="السعر الإفرادي كتابة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="السعر الإفرادي كتابة">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> السعر الإجمالي كتابة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="السعر الإجمالي كتابة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="السعر الإجمالي كتابة">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> السعر الإجمالي كتابة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="السعر الإجمالي كتابة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="السعر الإجمالي كتابة">
+                                    </div>
+                                </div>
+                                <div class="col-12 my-3 text-center">
+                                    <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" data-target="AddToast" alt="إضافة">
+                                        إضافة
+                                    </a>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">جدول الكميات</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تمت الإضافة بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <h3 class="text-secondary text-md py-3 px-3">جدول الكميات</h3>
+                                <table class="table table-striped text-center">
+                                    <tr>
+                                        <th>م</th>
+                                        <th>الوصف</th>
+                                        <th>الوحدة</th>
+                                        <th>الكمية</th>
+                                        <th>المدة بالشهر</th>
+                                        <th>السعر الإفرادي رقماً</th>
+                                        <th>السعر الإفرادي كتابة</th>
+                                        <th>السعر الإجمالي رقماً</th>
+                                        <th>السعر الإجمالي كتابة</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>الوصف</td>
+                                        <td>الوحدة</td>
+                                        <td>10</td>
+                                        <td>3 اشهر</td>
+                                        <td>50</td>
+                                        <td>خمسون </td>
+                                        <td>500</td>
+                                        <td>خمسمائة</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5">
+                                            المبلغ الإجمالي لأعمال الصيانة والدعم الفني
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5">
+                                            مبلغ ضريبة القيمة المضافة
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="5">
+                                            المبلغ الاجمالي للمشروع شاملا قيمة الضريبة المضافة
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                            </div>
+                        </div>
+
+                        <div id="test-l-3" role="tabpanel" class="content" aria-labelledby="stepper1trigger3">
+                            <div class="row mx-0 mt-4">
+
+                                <h1 class="text-secondary text-md pb-3">ادخال المواصفات</h1>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الرقم</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الرقم">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="12345">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> المادة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="المادة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" class="form-control border-secondary" placeholder="المادة">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> المواصفات</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="المواصفات">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="المواصفات">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> وحدة القياس</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="وحدة القياس">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="وحدة القياس">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 my-3 text-center">
+                                    <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" data-target="AddDescripToast" alt="إضافة">
+                                        إضافة
+                                    </a>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddDescripToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">جدول المواصفات</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تمت إضافة المواصفات بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <h3 class="text-secondary text-md py-3 px-3">جدول الكميات</h3>
+                                <table class="table table-striped text-center">
+                                    <tr>
+                                        <th>الرقم</th>
+                                        <th>المادة</th>
+                                        <th>المواصفات</th>
+                                        <th>وحدة القياس</th>
+                                    </tr>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>المادة</td>
+                                        <td>المواصفات</td>
+                                        <td>وحدة القياس</td>
+                                    </tr>
+
+                                </table>
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                            </div>
+                        </div>
+
+
+                        <div id="test-l-4" role="tabpanel" class="content" aria-labelledby="stepper1trigger4">
+                            <div class="row mx-0 mt-4">
+
+                                <h1 class="text-secondary text-md pb-3">ادخال بيانات الكميات</h1>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم البند</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم البند">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="12345">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> وصف البند</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="وصف البند">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" class="form-control border-secondary" placeholder="وصف البند">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> عدد الوحدات</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="عدد الوحدات">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="1000">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الكمية</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الكمية">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="1000">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الكمية الموردة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الكمية الموردة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="500">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> إرفاق ملف الباركود</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="إرفاق ملف الباركود">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <label for="file-upload" class="custom-file-upload">
+                                            <i class="fa fa-cloud-upload text-secondary"></i> اختر الملف
+                                        </label>
+                                        <input id="file-upload" type="file" />
+                                        <input type="file" class="form-control border-secondary" placeholder="إرفاق ملف الباركود">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 my-3 text-center">
+                                    <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" data-target="AddQuantityToast" alt="إضافة">
+                                        إضافة
+                                    </a>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddQuantityToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">جدول بيانات الكميات</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تمت إضافة بيانات الكميات بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <h3 class="text-secondary text-md py-3 px-3">جدول بيانات الكميات</h3>
+                                <table class="table table-striped text-center">
+                                    <tr>
+                                        <th>رقم البند</th>
+                                        <th>وصف البند</th>
+                                        <th>عدد الوحدات</th>
+                                        <th>الكمية</th>
+                                        <th>الكمية الموردة</th>
+                                        <th>إرفاق ملف الباركود</th>
+                                    </tr>
+                                    <tr>
+                                        <td>0123456</td>
+                                        <td>وصف البند</td>
+                                        <td>1000</td>
+                                        <td>1000</td>
+                                        <td>500</td>
+                                        <td>
+                                            <a href="" download="#" class="link-primary">
+                                                barcode.xls
+                                            </a>
+                                        </td>
+                                    </tr>
+
+                                </table>
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                            </div>
+                        </div>
+
+                        <div id="test-l-5" role="tabpanel" class="content" aria-labelledby="stepper1trigger5">
+
+                            <div class="row mx-0 mt-4">
+
+                                <h1 class="text-secondary text-md pb-3">ادخال بيانات المندوب</h1>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الاسم</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الاسم">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="اسم المندوب">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الجوال</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الجوال">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" class="form-control border-secondary" placeholder="0500157230">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الهوية</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الهوية">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="2488543733">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> البريد الالكتروني</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="البريد الالكتروني">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="email" class="form-control border-secondary" placeholder="mail@mail.com">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم التفويض</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم التفويض">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="0123456789">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 my-3 text-center">
+                                    <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" data-target="AddDebutyToast" alt="حفظ">
+                                        حفظ
+                                    </a>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddDebutyToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">بيانات المندوب</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تمت إضافة بيانات المندوب بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                            </div>
+                        </div>
+
+                        <div id="test-l-6" role="tabpanel" class="content" aria-labelledby="stepper1trigger6">
+                            <div class="row mx-0 mt-4">
+
+                                <h1 class="text-secondary text-md pb-3">ادخال بيانات ضابط الاتصال</h1>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الاسم</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الاسم">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="اسم ضابط الاتصال">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الرتبة</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الرتبة">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="الرتبة">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الجوال</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الجوال">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" class="form-control border-secondary" placeholder="0500157230">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الهوية</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الهوية">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" class="form-control border-secondary" placeholder="2488543733">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> البريد الالكتروني</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="البريد الالكتروني">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="email" class="form-control border-secondary" placeholder="mail@mail.com">
+                                    </div>
+                                </div>
+
+
+                                <div class="col-12 my-3 text-center">
+                                    <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" data-target="AddOfficerToast" alt="حفظ">
+                                        حفظ
+                                    </a>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddOfficerToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">بيانات ضابط الاتصال</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تمت إضافة بيانات ضابط الاتصال بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                            </div>
+                        </div>
+
+                        <div id="test-l-7" role="tabpanel" class="content" aria-labelledby="stepper1trigger7">
+                            <div class="row mx-0 mt-4">
+
+                                <h1 class="text-secondary text-md pb-3">اختيار موعد التوريد</h1>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> موعد التوريد</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="موعد التوريد">
+                                            <img src="../assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="datetime-local" class="form-control border-secondary" placeholder="dd/mm/yyyy">
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-3 col-12 my-4 pt-3">
+                                    <a href="#" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" data-target="AddDateToast" alt="إضافة">
+                                        إضافة
+                                    </a>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddDateToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">بيانات موعد التوريد</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تم اختيار موعد التوريد بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button type="submit" class="btn bg-secondary text-white mb-0">ارسال</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+

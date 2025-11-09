@@ -1,0 +1,88 @@
+﻿@using Main.Services.Data;
+@using Main.Services.Data.Entities;
+@model IEnumerable<ApplicationRole>
+ @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewBag.Title = "الصلاحيات";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+
+    <h1 class="text-white text-md pb-3">الصلاحيات </h1>
+    <hr />
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+@if (Model.Any())
+{
+            <a class="btn btn-primary   mt-3 pb-3" style="width:auto" asp-action="CreateRole"
+       asp-controller="administration">أنشاء صلاحية جديدة</a>
+       <table class="table table-striped text-center">
+    <thead>
+                <tr style="text-align:center" class="bg-primary text-white">
+            <th>
+                            @Html.DisplayNameFor(model => model.TitleAr)  
+            </th>
+            <th>
+                            @Html.DisplayNameFor(model => model.TitleEn)
+            </th>
+     
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var role in Model)
+    {
+       @*  <div class="card mb-3">
+            <div class="card-header">
+                Role Id : @role.Id
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">@role.TitleAr</h5>
+            </div>
+            <div class="card-footer">
+                <a href="#" class="btn btn-primary">Edit</a>
+                <a href="#" class="btn btn-danger">Delete</a>
+            </div>
+        </div> *@
+            <tr>
+                <td>
+                    @role.TitleAr
+                </td>
+                <td>
+                    @role.TitleEn
+                </td>
+
+                <td>
+                     
+                     
+                                <a asp-controller="Administration" asp-action="EditRole"
+                                   asp-route-id="@role.Id" class="btn btn-primary">
+                                    تعديل
+                                </a>
+
+                </td>
+            </tr>
+    }
+    </tbody>
+    </table>
+}
+else
+{
+    <div class="card">
+        <div class="card-header">
+           لا توجد صلاحيات مضافة
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">
+                Use the button below to create a role
+            </h5>
+                    <a class="btn btn-primary   mt-3 pb-3" style="width:auto" asp-action="CreateRole"
+                       asp-controller="administration">أنشاء صلاحية جديدة</a>
+        </div>
+    </div>
+}
+</div>
+</div>

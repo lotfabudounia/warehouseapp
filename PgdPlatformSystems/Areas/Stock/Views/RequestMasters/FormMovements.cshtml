@@ -1,0 +1,51 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "FormMovements";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>الإدارة المسؤولة عن التوريد</th>
+            <th>إسم المنافسة</th>
+            <th>المورد</th>
+            <th>نموذج 1</th>
+            <th>نموذج 2</th>
+            <th>نموذج 6</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{var i = 0;}
+        @foreach (var Movment in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplyDepartment.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+            <td>
+                <a href="#" onclick="GetFormNumber1(@Movment.ID)" class="btn btn-info">نموذج 1</a> 
+            </td>
+            <td> 
+                <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 2</a> 
+            </td>
+            <td> 
+                <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+            </td> 
+        </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

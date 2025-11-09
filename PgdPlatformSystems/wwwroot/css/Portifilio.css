@@ -1,0 +1,175 @@
+﻿.center {
+    line-height: 200px;
+    height: 200px;
+    border: 3px solid green;
+    text-align: center;
+}
+
+.e-services-content {
+    margin-bottom: 25px;
+    min-height: 400px;
+    margin-top: 121px;
+}
+
+.Portfolio {
+    position: relative;
+    margin: 5px;
+    float: right;
+    width: 180px;
+    background-color: #fff;
+    transition-duration: 0.4s;
+    border-radius: 5px;
+    animation: winanim 0.5s;
+    -webkit-backface-visibility: visible;
+    backface-visibility: visible;
+    padding: 20px;
+    box-shadow: 0px 0px 7px #ddd;
+    height: 230px;
+    background-image: url('../img/news-bg.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    place-content: center;
+}
+.image-on-hover {
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+    display: inline-block;
+}
+
+    .image-on-hover:hover {
+        -webkit-transition: all 0.5s;
+        transition: all 0.5s;
+        transform: rotatey(180deg);
+    }
+.e-services-content h1 {
+    text-align: center;
+    color: #967540;
+}
+
+hr {
+    box-sizing: content-box;
+    height: 0;
+    overflow: visible;
+    background: #2771512b;
+    width: 50%;
+}
+
+.Portfolio i {
+    font-size: 60px;
+    display: block;
+    text-align: center;
+    color: #fff;
+    background: #f7f7f7;
+    /* margin: 0 auto; */
+    width: 90px;
+    margin: 0 auto;
+    border-radius: 50%;
+    height: 90px;
+    padding-top: 15px;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+}
+
+.inner-services {
+    margin: 0 auto;
+    text-align: center;
+}
+
+.tab-contente {
+    display: inline-block;
+}
+
+.e-services-content ul {
+    margin: 0 auto;
+}
+
+.Portfolio h6 {
+    text-align: center;
+    font-size: 12px;
+    color: #498665;
+    padding-top: 10px;
+}
+.direct{
+    color:red !important;
+}
+
+
+.Portfolio p {
+    text-align: center;
+    font-size: 10px;
+    color: #616161;
+    padding-top: 10px;
+}
+
+
+.Portfolio:hover {
+    box-shadow: 0 12px 16px 0 rgba(0,0,0,.24),0 17px 50px 0 rgba(0,0,0,.19);
+}
+
+    .Portfolio:hover i {
+        background-color: #f7f7f7;
+        color: white;
+        -webkit-transform: rotateY(180deg);
+        transform: rotateY(180deg);
+    }
+
+.Portfolio img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px
+}
+
+.desc {
+    padding: 5px;
+    text-align: center;
+    font-size: 90%;
+    background: black;
+    color: hotpink
+}
+
+
+
+@keyframes winanim {
+    0% {
+        opacity: 0;
+        transform: scale3d(.3,.3,.3)
+    }
+
+    50% {
+        opacity: 1
+    }
+}
+
+@media only screen and (min-device-width : 320px) and (max-device-width : 480px) {
+    .e-services-content {
+        margin-top: 160px !important;
+        margin-bottom: 100px;
+    }
+
+
+    .Portfolio {
+        position: relative;
+        margin: 0px;
+        float: none;
+        width: 265px;
+        transition-duration: 0.4s;
+        border-radius: 5px;
+        animation: winanim 0.5s;
+        -webkit-backface-visibility: visible;
+        backface-visibility: visible;
+        padding: 20px;
+        box-shadow: 0 3px 5px -1px rgba(0,0,0,.2), 0 5px 8px 0 rgba(0,0,0,.14), 0 1px 14px 0 rgba(0,0,0,.12);
+        margin: 0 auto !important;
+        margin-bottom: 15px !important;
+    }
+}
+
+@media only screen and (min-device-width : 768px) and (max-device-width : 1024px) and (orientation : portrait) {
+    .e-services-content {
+        margin-top: 130px;
+    }
+}

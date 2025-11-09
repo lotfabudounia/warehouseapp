@@ -1,0 +1,224 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "OrderToMngRecipient";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">استلام أمين المستودع</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم التعميد</h3>
+
+        <div class="my-3 col-lg-2 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم التعميد</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم التعميد">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtConfermationNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                <input type="hidden" id="txtID" />
+            </div>
+        </div>
+
+        <div class="col-lg-6 col-12 my-4 pt-4">
+
+            <a href="#" id="btnConfermationNo" onclick="return GetReceiptOrder();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="بيانات طلب التوريد" tabindex="0">
+                بحث
+            </a>
+
+        </div>
+
+        <div id="OrderToMngRecipientList"></div>
+        <div id="OrderToMngRecipientDetails"></div>
+    </div>
+
+    <div id="FormNumber6Show"></div>
+    <div id="FormNumber22"></div>
+
+
+</div>
+<script>
+
+
+
+    $("#txtConfermationNo").keyup(function (event) {
+        if (event.keyCode === 13) {
+            $("#btnConfermationNo").click();
+        }
+    });
+
+    function GetFormNumber6(ID) {
+        var dataPost = { ConfermationNo: '', id: ID };
+        $.ajax({
+                url: "@Url.Action("OrderToMngRecipientList", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#OrderToMngRecipientList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+        });
+
+        var dataPost2 = { ConfermationNo: '',id: ID };
+        $('#txtID').val(ID)
+      	$.ajax({
+				url: "@Url.Action("FormNumber6Show", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost2,
+                success: function (data) {
+                    //console.log(data)
+
+                    $('#FormNumber6Show').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+    function GetFormNumber2(ID) {
+        var dataPost = { ConfermationNo: '', id: ID };
+        $('#txtID').val(ID)
+            $.ajax({
+                url: "@Url.Action("OrderToMngRecipientList", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+        var dataPost2 = { id: ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber22", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost2,
+                success: function (data) {
+                    $('#FormNumber22').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    $('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    $(document).ready(function () {
+        GetOrderToMngRecipientListAll();
+    });
+
+
+    function GetOrderToMngRecipientListAll() {
+
+        var dataPost = { ConfermationNo: $('#txtConfermationNo').val(), id: 0  };
+            $.ajax({
+                url: "@Url.Action("OrderToMngRecipientList", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#OrderToMngRecipientList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetReceiptOrder() {
+        GetOrderToMngRecipientListAll();
+    };
+
+
+    function GetReceiptItem(ID) {
+        var dataPost = { id: ID };
+        $('#txtID').val(ID);
+        $.ajax({
+            url: "@Url.Action("OrderToMngRecipientDetails", "Movments")",
+            type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#OrderToMngRecipientDetails').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+        });
+
+        var dataPost2 = { ConfermationNo: '',id:ID };
+            $.ajax({
+                url: "@Url.Action("OrderToMngRecipientList", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost2,
+                success: function (data) {
+                    $('#OrderToMngRecipientList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+
+
+</script>
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

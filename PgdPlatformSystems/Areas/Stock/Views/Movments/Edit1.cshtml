@@ -1,0 +1,132 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ID" />
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label"></label>
+                            <input asp-for="Description" class="form-control" />
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseId" class="control-label"></label>
+                            <select asp-for="WarehouseId" class="form-control" asp-items="ViewBag.WarehouseId"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ConfermationNo" class="control-label"></label>
+                            <input asp-for="ConfermationNo" class="form-control" />
+                            <span asp-validation-for="ConfermationNo" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+
+                            <label asp-for="ConfermationDateH" class="control-label"></label>
+                            <input asp-for="ConfermationDateH" class="form-control" />
+                            <span asp-validation-for="ConfermationDateH" class="text-danger"></span>
+
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ConfermationDateG" class="control-label"></label>
+                            <input asp-for="ConfermationDateG" class="form-control" />
+                            <span asp-validation-for="ConfermationDateG" class="text-danger"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="TenderNo" class="control-label"></label>
+                            <input asp-for="TenderNo" class="form-control" />
+                            <span asp-validation-for="TenderNo" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="TendersName" class="control-label"></label>
+                            <input asp-for="TendersName" class="form-control" />
+                            <span asp-validation-for="TendersName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    @*<div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="SupplierId" class="control-label"></label>
+                            <select asp-for="SupplierId" class="form-control" asp-items="ViewBag.SupplierId"></select>
+                        </div>
+                    </div>*@
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="DelegateName" class="control-label"></label>
+                            <input asp-for="DelegateName" class="form-control" />
+                            <span asp-validation-for="DelegateName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="DelegateMobail" class="control-label"></label>
+                            <input asp-for="DelegateMobail" class="form-control" />
+                            <span asp-validation-for="DelegateMobail" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="DelegateIDNumber" class="control-label"></label>
+                            <input asp-for="DelegateIDNumber" class="form-control" />
+                            <span asp-validation-for="DelegateIDNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="DelegateEmail" class="control-label"></label>
+                            <input asp-for="DelegateEmail" class="form-control" />
+                            <span asp-validation-for="DelegateEmail" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="DelegateNo" class="control-label"></label>
+                            <input asp-for="DelegateNo" class="form-control" />
+                            <span asp-validation-for="DelegateNo" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CommunicationsOfficerID" class="control-label"></label>
+                            <input asp-for="CommunicationsOfficerID" class="form-control" />
+                            <span asp-validation-for="CommunicationsOfficerID" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp; <input type="submit" value="حفظ" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>

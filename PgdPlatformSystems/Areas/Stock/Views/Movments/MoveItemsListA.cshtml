@@ -1,0 +1,48 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.MovementAllocationItems>
+
+@{
+    ViewData["Title"] = "MoveItemsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>المورد</th>
+            <th>الصنف</th>
+            <th>وصف الصنف</th>
+            <th>إلى المنطقة</th>
+            <th>الكمية</th>
+            <th>التفاصيل</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var MovementAllocationItem in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Movment.ConfermationNo)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Movment.SupplierName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Region.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Quantitie)</td>
+            <td>
+                @*<a href="#" onclick="showData(@MovementAllocationItem.Movment.ID)" class="link-secondary fs-6">التفاصيل</a>  &nbsp;|&nbsp;*@
+                <a href="#" onclick="showData2(@MovementAllocationItem.ID)" class="btn btn-info">إسناد للسائقين</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

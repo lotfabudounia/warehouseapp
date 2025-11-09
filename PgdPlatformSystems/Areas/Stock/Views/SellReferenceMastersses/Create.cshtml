@@ -1,0 +1,556 @@
+﻿@model Stocks.Services.Data.Entities.SellReferenceMasterss
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/bootstrap-fileinput/css/fileinput-rtl.css" rel="stylesheet" />
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#EndDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'EndDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#EndDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'EndDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#StartDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'StartDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#StartDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'StartDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">إختيار أصناف للعرض على منصة البوابة </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات أساسية</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-5">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger5" aria-controls="test-l-5">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label"> الأصناف</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <form asp-action="Create" enctype="multipart/form-data" id="CreateForm">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+
+                                <div class="my-3 col-lg-12 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="FromWarehousesID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="FromWarehousesID" class="form-control border-secondary" asp-items="ViewBag.FromWarehousesID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="ItemId" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="StartDateH"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="StartDateH" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="StartDate"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="StartDate" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="EndDateH"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="EndDateH" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="EndDate"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="EndDate" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="AreaName"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="AreaName" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ManagerName"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ManagerName" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ManagerMobail"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ManagerMobail" autocomplete="off" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ManagerEmail"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ManagerEmail" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="form-group">
+                                        <label>
+                                            رفع ملف موافقة الديوان العام للمحاسبة :
+                                        </label>
+                                        <div class="file-loading">
+                                            <input id="input-res-1" name="ImageFile" type="file" />
+                                        </div>
+                                        <input class="form-control" hidden="hidden" asp-for="FileApprovedOfDewan" name="FileApprovedOfDewan" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="Note"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="Note" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-12 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label id="CountOfRequest1" class="text-danger"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <button type="button" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper2()">التالي</button>
+                                </div>
+
+                            </div>
+                        </div>
+                        @*ادخال الكميات*@
+                        <div id="test-l-5" role="tabpanel" class="content" aria-labelledby="stepper1trigger5">
+
+
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">الأصناف التي تم إختيارها للإرجاع</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedForSellList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">إختر من الأصناف التالية</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedItemsFromSellFromCustdyList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+
+                            <div class="col-12 text-start">
+                                <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button id="submitButn" type="submit" class="btn bg-secondary text-white mb-0" disabled="true">ارسال</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    function GetItems() {
+    var id = $('#GroupId').val();
+    var url = '@Url.Action("GetItems", "Movments")';
+        $('#ItemId').empty();
+        if (id != '') {
+            $('#ItemId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
+                });
+            });
+        }
+        else {
+            $('#ItemId').attr('disabled', 'disabled');
+        }
+    };
+
+
+    function GetCustdyList() {
+
+        var FromWarehousesID = $("#FromWarehousesID").val();
+        var ItemId = $("#ItemId").val();
+        var dataPost = { fromWarehousesID: FromWarehousesID, IsReserved: false, ItemId: ItemId};
+
+        $.ajax({
+            url: "@Url.Action("SelectedItemsFromSellFromCustdyList", "SellReferenceMastersses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#SelectedItemsFromSellFromCustdyList').html(data);
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+            }
+        });
+
+        SelectedForSellList();
+    };
+
+
+    function SelectedForSellList() {
+        var FromWarehousesID = $("#FromWarehousesID").val();
+        var ItemId = $("#ItemId").val();
+        var dataPost = { fromWarehousesID: FromWarehousesID, IsReserved: true, ItemId: ItemId };
+
+        $.ajax({
+            url: "@Url.Action("SelectedItemsFromSellFromCustdyList", "SellReferenceMastersses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+             success: function (data2) {
+                 $('#SelectedForSellList').html(data2);
+                 var rowCount = $('#SelectedForSellList').html(data2).find('tr').length;
+                 if (rowCount > 1) {
+                     document.getElementById("submitButn").disabled = false;
+                 }
+                 else {
+                     document.getElementById("submitButn").disabled = true;
+                 }
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+            }
+        });
+    }
+
+
+    function selectionItem(Id) {
+
+        var dataPost = { Custdyid: Id, IsReserved: true };
+        $.ajax({
+            url: "@Url.Action("selectionItem", "SellReferenceMastersses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    $('#CustdyID').val('');
+                    $('#ReasonsReturnID').val('');
+                    GetCustdyList();
+                }
+
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+    function UnselectionItem(Id) {
+
+        var dataPost = { Custdyid: Id, IsReserved: false };
+        $.ajax({
+            url: "@Url.Action("selectionItem", "SellReferenceMastersses")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    $('#CustdyID').val('');
+                    $('#ReasonsReturnID').val('');
+                    GetCustdyList();
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function IsVaildstepper3() {
+        stepper1.next();
+        GetCustdyList();
+    }
+    
+    function IsVaildstepper2() {
+        var ManagerEmail = $("#ManagerEmail").val();
+        var ManagerMobail = $("#ManagerMobail").val();
+        var ManagerName = $("#ManagerName").val();
+        var AreaName = $("#AreaName").val();
+        var EndDateH = $("#EndDateH").val();
+        var StartDateH = $("#StartDateH").val();
+        var EndDate = $("#EndDate").val();
+        var StartDate = $("#StartDate").val();
+        var ItemId = $("#ItemId").val();
+        var FromWarehousesID = $("#FromWarehousesID").val();
+
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = today.getFullYear();
+        today = yyyy + '/' + mm + '/' + dd;
+
+        var Text = "";
+
+        if (today > StartDate) {
+            Text = 'تاريخ بداية العرض لا يمكن أن يكون تاريخ سابق' + ' تاريخ اليوم هو : ' + today;
+        }
+
+        if (today > EndDate) {
+            Text = 'تاريخ نهاية العرض لا يمكن أن يكون تاريخ سابق' + ' تاريخ اليوم هو : ' + today;
+        }
+
+        if (EndDate < StartDate) {
+            Text = 'لا يمكن تاريخ نهاية العرض يسبق تاريخ بداية العرض';
+        }
+
+        if (today > EndDate) {
+            Text = 'تاريخ نهاية العرض لا يمكن أن يكون تاريخ سابق' + ' تاريخ اليوم هو : ' + today;
+        }
+
+        if (StartDateH == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل تاريخ التعميد الهجري';
+        }
+
+        if (EndDateH == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل تاريخ التعميد الميلادي';
+        }
+ 
+        if (FromWarehousesID == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+        if (FromWarehousesID == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+        if (ItemId == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+        if (AreaName == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+        if (ManagerName == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+        if (ManagerMobail == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+        if (ManagerEmail == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+        if (FromWarehousesID == '0') {
+            Text = Text + ' -- ' + 'يجب إختيار مستودع الرجيع ';
+        }
+
+        if (document.getElementById("input-res-1").files.length == 0) {
+            Text = Text + ' -- ' + 'فضلاً قم برفع ملف موافقة الديوان العام للمحاسبة';
+        }
+        else {
+
+            var fileUpload = $("#input-res-1").get(0);
+            var files = fileUpload.files;
+
+            var fileData = new FormData();
+
+            fileData.append(files[0].name, files[0]);
+
+            $.ajax({
+                url: '@Url.Action("UploadFile", "Movments")',
+                type: 'post',
+                contentType: false,
+                processData: false,
+                async: false,
+                data: fileData,
+                success: function (response) {
+                    $("#FileApprovedOfDewan").val(String(response));
+                }
+            });
+        }
+
+        if (Text == '') {
+            stepper1.next();
+            GetCustdyList();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+    };
+
+
+</script>
+
+<script src="~/bootstrap-fileinput/js/fileinput.js"></script>
+<script src="~/bootstrap-fileinput/js/locales/ar.js"></script>
+<script src="~/bootstrap-fileinput/themes/fa/theme.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $(window).keydown(function (event) {
+            if (event.keyCode == 13) {
+                event.preventDefault();
+                return false;
+            }
+        });
+
+
+        $("#input-res-1").fileinput({
+            language: "ar",
+            rtl: false,
+            showCaption: false,
+            dropZoneEnabled: false,
+            uploadUrl: null,
+            initialPreviewAsData: false,
+            theme: 'fa',
+            fileActionSettings: {
+                showZoom: function (config) {
+                    if (config.type === 'pdf' || config.type === 'image') {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        });
+    });
+</script>
+

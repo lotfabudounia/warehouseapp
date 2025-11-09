@@ -1,0 +1,305 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "AllForms";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+
+<style>
+    .modal-content {
+        width: 1500px;
+        align-content: center;
+        align-items: center;
+        vertical-align: central;
+    }
+</style>
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">جميع نماذج الإجراءات</h1>
+
+
+    <div class="row mt-4" id="stepper_data" style="display:none">
+    </div>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtReqID" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control border-secondary" tabindex="0">
+            </div>
+        </div>
+
+
+        <div class="col-lg-3 col-4 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnRequestNo" class="btn bg-success text-white mb-0 me-3 toast-bt" alt="بحث" tabindex="0">
+                بحث
+            </a>
+
+            <a href="javascript:void(0);" id="btnRefrish" class="btn bg-secondary text-white mb-0" alt="بحث" tabindex="0">
+                تحديث
+            </a>
+        </div>
+    </div>
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+        <h1 class="text-secondary text-md pb-3">النماذج</h1>
+
+
+        <div id="AllFormsList"></div>
+    </div>
+
+    <div class="modal fade" id="FormsAll" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> نموذج 7 </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <div id="FormNumber7New"></div>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <div id="FormNumber22"></div>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <div id="FormNumber6Show"></div>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <div id="FormNumber2"></div>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <div id="FormNumber3"></div>
+                </div>
+
+                <div class="modal-footer justify-content-center">
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إغلاق
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+
+    function GetFormNumber1(ID) {
+
+        $("#FormsAll").modal({ backdrop: "static", keyboard: false });
+        $('#FormsAll').modal('show');
+
+            var dataPost = { ConfermationNo: $('#txtConfermationNo').val(),StatusID: 8,id:ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber2", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#FormNumber22').html('');
+                    $('#FormNumber6Show').html('');
+                    $('#FormNumber2').html(data);
+                    $('#FormNumber3').html('');
+                    $('#FormNumber7New').html('');
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetFormNumber2(ID) {
+        $("#FormsAll").modal({ backdrop: "static", keyboard: false });
+        $('#FormsAll').modal('show');
+
+            var dataPost = { id: ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber22", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#FormNumber2').html('');
+                    $('#FormNumber6Show').html('');
+                    $('#FormNumber22').html(data);
+                    $('#FormNumber3').html('');
+                    $('#FormNumber7New').html('');
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetFormNumber6(ID) {
+        $("#FormsAll").modal({ backdrop: "static", keyboard: false });
+        $('#FormsAll').modal('show');
+
+        var dataPost = { ConfermationNo: $('#txtConfermationNo').val(),id:ID};
+      	$.ajax({
+				url: "@Url.Action("FormNumber6Show", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    //console.log(data)
+                    $('#FormNumber6Show').html(data);
+                    $('#FormNumber2').html('');
+                    $('#FormNumber22').html('');
+                    $('#FormNumber3').html('');
+                    $('#FormNumber7New').html('');
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+    function GetFormNumber3(ID) {
+
+        $("#FormsAll").modal({ backdrop: "static", keyboard: false });
+        $('#FormsAll').modal('show');
+
+            var dataPost = { id: ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber3", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#FormNumber2').html('');
+                    $('#FormNumber6Show').html('');
+                    $('#FormNumber22').html('');
+                    $('#FormNumber3').html(data);
+                    $('#FormNumber7New').html('');
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+     function showData(Id) {
+         $("#FormsAll").modal({ backdrop: "static", keyboard: false });
+         $('#FormsAll').modal('show');
+
+        $.ajax({
+            url: "@Url.Action("FormNumber7New", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#FormNumber7New').html(data);
+                $('#FormNumber2').html('');
+                $('#FormNumber6Show').html('');
+                $('#FormNumber22').html('');
+                $('#FormNumber3').html('');
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+    $("#btnRefrish").click(function () {
+        window.location.reload();
+    });
+
+    $("#btnRequestNo").click(function () {
+
+        GetAllFormsList();
+
+    });
+
+    function GetAllFormsList() {
+         
+        var txtReqID = $("#txtReqID").val();
+
+        if (txtReqID == '') {
+            txtReqID = 0;
+        }
+
+        var dataPost = { ID : txtReqID };
+
+         $.ajax({
+                url: "@Url.Action("AllFormsList", "RequestMasters")",
+                type: "GET",
+             dataType: "html",
+             data: dataPost,
+                success: function (data) {
+                    $('#AllFormsList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    }
+
+    $(document).ready(function () {
+        GetAllFormsList();
+    });
+
+</script>
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,48 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "AllocationItemsMaster";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>اسم المنافسة</th>
+            <th>المورد</th>
+            <th>موعد التوريد</th>
+            <th>حالة الطلب</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{var i = 0;}
+        @foreach (var Movment in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+            <td>
+                @if (Movment.MovementStatusId == 11)
+                {
+                    <a href="#" onclick="GetAllocationItemsMasterByID2(@Movment.ID)" class="btn btn-info">عرض الأصناف</a>
+                }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

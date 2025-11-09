@@ -1,0 +1,156 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.Cars>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h1 class="text-white text-md pb-3"> السيارة</h1>
+<!-- /Page Header -->
+
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br /> 
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5">
+                <select id="Take" class="form-control" style="width: 80px;" onchange="return GetStockCarsList(@ViewBag.Page, this.value);">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            <div class="col-md-7">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="">
+                            @*<label asp-for="FullName" class="focus-label"></label>*@
+                            <select class="form-control" id="searchSelected">
+                                <option value="0" selected>نوع البحث</option>
+                                <option value="1">إسم اللون</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="">
+                            <input class="form-control" id="txtsearch" placeholder="البحث">
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="text-end">
+                            <button type="button" id="getList" class="btn bg-success text-white mb-0 me-3 toast-btn">بحث</button>
+                            <button type="button" id="resetList" class="btn bg-secondary text-white mb-0">تحديث</button> 
+                            <a asp-action="Create" class="btn bg-success text-white mb-0 me-3 toast-btn">اضافة</a> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div id="StocksCarsList">
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/Ajax.js"></script>
+<script>
+    $(document).ready(function () {
+        GetStockCarsList(1,10);
+        //$.ajax({
+        //    url: '/api/Items',
+        //    type: "GET",
+        //    contentType: "application/json; charset=utf-8",
+        //    dataType: "json",
+        //    success: function (data) {
+        //        if (data && data.code === '0' && data.data) {
+        //            callBack(data.data);
+        //            result = true;
+        //        }
+        //    },
+        //    error: function (data) {
+        //        console.log("Error !" + data.responseText);
+        //    },
+        //    complete: function (data) {
+
+        //    }
+        //});
+    });
+    function GetStockCarsList(pages, takes) {
+        var searchText = $("#searchSelected").val();
+        var searchVal = $("#txtsearch").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("StocksCarsList", "Cars")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#StocksCarsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockCarsList(1, 10);
+        else
+            GetStockCarsList(1, $("#Take").val());
+
+    });
+    function GetpagingData(pages) {
+        var takes = $("#Take").val();
+        GetStockCarsList(pages, takes)
+    };
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("StocksCarsList", "Cars")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#StocksCarsList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+} 

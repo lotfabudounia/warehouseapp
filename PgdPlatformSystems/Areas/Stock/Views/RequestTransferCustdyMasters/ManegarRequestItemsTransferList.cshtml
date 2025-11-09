@@ -1,0 +1,57 @@
+﻿
+@model IEnumerable<Stocks.Services.Data.Entities.RequestTransferCustdyMaster>
+
+@{
+    ViewData["Title"] = "ManegarRequestItemsTransferList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>حالة الطلب</th>
+            <th>من</th>
+            <th>إلى</th>
+            <th>المدير المباشر لطالب النقل</th>
+            <th>المدير المباشر للمنقول إليه</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestTransferCustdyMaster in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyMaster.Id)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyMaster.RequestTransferCustdyMasterStatus.StatusName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyMaster.FullNameFrom)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyMaster.FullNameTo)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyMaster.FromManagerName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyMaster.ToManagerName)</td>
+            <td>
+                <a href="#" onclick="showData(@RequestTransferCustdyMaster.Id)" class="btn btn-secondary">التفاصيل</a>
+            </td>
+            <td>
+                <a href="#" onclick="confirmData(@RequestTransferCustdyMaster.Id)" class="btn bg-gradient-success" alt="قبول الطلب">
+                    قبول الطلب
+                </a>
+                &nbsp;|&nbsp;
+                <a href="#" onclick="RejectData(@RequestTransferCustdyMaster.Id)" class="btn btn-danger" alt="رفض الطلب">
+                    رفض الطلب
+                </a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

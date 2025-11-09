@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.MovementAllocationItems>
+
+@{
+    ViewData["Title"] = "AllocationItemsTable";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>#</th>
+            <th>الصنف</th>
+            <th>الوصف</th>
+            <th>المنطقة</th>
+            <th>الكمية</th>
+            <th></th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var MovementAllocationItem in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Region.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItem.Quantitie)</td>
+            <td>
+                @if (MovementAllocationItem.Movment.MovementStatusId == 11)
+                {
+                    <a href="#" onclick="ActionDeleteAllocationItem(@MovementAllocationItem.ID)" class="link-secondary fs-6">حذف</a>
+                }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+
+

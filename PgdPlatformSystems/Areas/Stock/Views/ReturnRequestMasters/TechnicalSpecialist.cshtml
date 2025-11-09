@@ -1,0 +1,463 @@
+﻿@model Stocks.Services.Data.Entities.ReturnRequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "TechnicalSpecialist";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">إستلام طلبات الصيانة</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم الطلب</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-12 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnConfermationNo" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" alt="بحث" tabindex="0">
+                بحث
+            </a>
+        </div>
+
+    </div>
+
+    <div class="row mt-4" id="stepper_data" style="display:none">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">بيانات مقدم الطلب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الإسم</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input Id="Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="NationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="STP_ST_ID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="HR_JB_PSTN_ID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="HR_JB_PSTN_Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                </div>
+
+
+                                <div class="my-3 col-lg-12 col-12">
+
+                                    <div class="table-responsive mt-3">
+                                        <table id="MyRequestItemsReturnDetails" class="table table-striped text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>م</th>
+                                                    <th>الصنف</th>
+                                                    <th>الوصف</th>
+                                                    <th>الوحدة</th>
+                                                    <th>الكمية</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+        <div class="modal fade" id="MaintenanceDetailsByID" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changeDateLabel"> تحديد المختص الفني  </h5>
+                        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <br />
+                        <input type="hidden" id="DetailsByID" />
+                        <div class="col-6 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> تكلفة الإصلاح </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="RepairCost" name="RepairCost" onkeypress="return onlyNumberKey(event)" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                        <div class="col-6 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> سعر تقريبي بعد الإصلاح </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="ApproximatePrice" name="ApproximatePrice" onkeypress="return onlyNumberKey(event)" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                        <div class="col-6 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> وصف الإصلاح </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="RepairDescription" name="RepairDescription" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                        <div class="col-6 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> العمر الإفتراضي بعد الصلاحية (بالشهر) </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="ShelfLife" name="ShelfLife" onkeypress="return onlyNumberKey(event)" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                        <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnDone" alt="تأكيد">
+                            تأكيد
+                        </a>
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                            إلغاء
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="modal fade" id="RejectReasonByID" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changeDateLabel"> سبب الرفض  </h5>
+                        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <br />
+                        <input type="hidden" id="DetailsByID" />
+                        <div class="col-6 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> سبب الرفض </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="RejectReason" name="RejectReason" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                         
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                            إلغاء
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h1 class="text-secondary text-md pb-3">طلبات الإرجاع </h1>
+        <input type="hidden" id="RequestID" />
+        <div id="TechnicalSpecialistList" class="table-responsive mt-3">
+        </div>
+        <div id="TechnicalSpecialistDetailsList"></div>
+    </div>
+
+
+
+
+
+</div>
+<script>
+
+     
+
+    function MaintenanceItemByIDDone(Id) {
+        $('#DetailsByID').val(Id);
+        $("#MaintenanceDetailsByID").modal({ backdrop: "static", keyboard: false });
+        $('#MaintenanceDetailsByID').modal('show');
+    }
+
+    function ResonReject(RejectReason) {
+        $('#RejectReason').val(RejectReason);
+        $("#RejectReasonByID").modal({ backdrop: "static", keyboard: false });
+        $('#RejectReasonByID').modal('show');
+    }
+
+    $('#btnDone').click(function () {
+        if ($('#NationalIDH').val() == '') {
+            Swal.fire("يجب إختيار مسؤول لجنة الفحص", Text, "error");
+        }
+        else { 
+            var dataPost = { MaintenanceDetailsID: $('#DetailsByID').val(), RepairCost: $('#RepairCost').val(), RepairDescription: $('#RepairDescription').val(), ShelfLife: $('#ShelfLife').val() , ApproximatePrice: $('#ApproximatePrice').val() };
+            $.ajax({
+                url: "@Url.Action("MaintenanceItemByIDDone", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success != 0) {
+                        $('#DetailsByID').val("");
+                        $('#RepairCost').val("");
+                        $('#ApproximatePrice').val("");
+                        $('#RepairDescription').val("");
+                        $('#ShelfLife').val("");
+                        $('#MaintenanceDetailsByID').modal('hide');
+                        swal.fire({
+                            title: 'تم إكمال صيانة الصنف',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم ',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            TechnicalSpecialistDetailsListShow(obj.success);
+                        });
+                    }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+
+     function ShowDetails(ID) {
+         $('#txtNo').val('');
+         var dataPost = { Pages: 1, Takes: 1, searchText: 1, searchval: ID };
+
+            $.ajax({
+                url: "@Url.Action("TechnicalSpecialistList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#TechnicalSpecialistList').html(data);
+                    TechnicalSpecialistDetailsListShow(ID);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+
+    function TechnicalSpecialistDetailsListShow(ID) {
+        $('#txtNo').val('');
+        var dataPost = { id: ID };
+
+            $.ajax({
+                url: "@Url.Action("TechnicalSpecialistDetailsList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#TechnicalSpecialistDetailsList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    var stepp_status = 0;
+    var ID_status = 0;
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+        var options = {
+            damping: '0.5'
+        }
+        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    function showData(RequestID) {
+        $.ajax({
+
+            url: "@Url.Action("RequestDetails", "ReturnRequestMasters")",
+            type: "GET",
+            dataType: "html",
+                     data: { id:RequestID},
+                     success: function (data) {
+                         var obj = jQuery.parseJSON(data);
+                         $('#Name').val(obj.comsOfficer[0].name);
+                         $('#NationalID').val(obj.comsOfficer[0].nationalid);
+                         $('#DepartmentName').val(obj.comsOfficer[0].stpstname);
+                         $('#LevelName').val(obj.comsOfficer[0].hrgrdname);
+                         $('#HR_JB_PSTN_Name').val(obj.comsOfficer[0].hrjbpstnname);
+                         $('#Mobail').val(obj.returnrequestmaster.mobail);
+                         $.ajax({
+
+            url: "@Url.Action("MyRequestItemsReturnDetails", "ReturnRequestMasters")",
+            type: "GET",
+            dataType: "html",
+                             data: { id: RequestID },
+                 success: function (data) {
+
+                     $('#MyRequestItemsReturnDetails').html(data);
+
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+
+        // alert();
+        var x = document.getElementById("stepper_data");
+        // GetItemDetailsList();
+        if (stepp_status == 1 && ID_status == MovmentID) {
+            x.style.display = "none";
+            stepp_status = 0;
+        } else {
+            x.style.display = "block";
+            stepp_status = 1;
+            //$("test-l-1").addClass("active");
+            //$("#test-l-5").removeClass("active");
+            //$("#test-l-4").removeClass("active");
+            //$("#test-l-3").removeClass("active");
+            //$("#test-l-2").removeClass("active");
+
+        }
+
+    }
+
+</script>
+
+<script>
+    var searchText= 0;
+    $(document).ready(function () {
+
+        $("#txtNo").keyup(function () {
+            if ($("#txtNo").val() != '') {
+                GetStockMovmentsList(1, 10);
+                searchText = 1;
+            }
+            else {
+                searchText = 0;
+                GetStockMovmentsList(1, 10);
+            }
+        })
+        $("#txtNo").click(function () {
+            if ($("#txtNo").val() != '') {
+                searchText = 1;
+                GetStockMovmentsList(1, 10);
+                /*  alert('ok');*/
+            }
+        });
+        $("#btnClose").click(function () {
+            $("#stepper_data").hide();
+
+        })
+        GetStockMovmentsList(1, 10);
+    });
+
+    function GetStockMovmentsList(pages, takes) {
+
+
+        var searchVal = $("#txtNo").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("TechnicalSpecialistList", "ReturnRequestMasters")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#TechnicalSpecialistList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>

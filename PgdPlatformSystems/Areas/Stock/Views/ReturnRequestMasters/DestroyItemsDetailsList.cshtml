@@ -1,0 +1,51 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestDetails>
+
+@{
+    ViewData["Title"] = "DestroyItemsDetailsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center"> 
+            <th>م</th>
+            <th>الصنف</th>
+            <th>رقم الصنف</th> 
+            <th>حالة الطلب</th>
+            <th>الإجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnRequestDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.Item.Name) (@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.AttributeNames))</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.BarCodeInternal)</td> 
+                @if (ReturnRequestDetails.DestroyDetailsStatusId == 0)
+                {
+                <td style="text-align:center"> بإنتظار الإتلاف</td>
+                }
+                else
+                {
+                    <td style="text-align:center;color:darkseagreen"> تم الإتلاف</td>
+                    }
+            <td>
+                @if (ReturnRequestDetails.DestroyDetailsStatusId == 0)
+                {
+                    <a href="#" onclick="DestroyItemByID(@ReturnRequestDetails.ID)" class="btn bg-gradient-success">تم الإتلاف</a>
+                    }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

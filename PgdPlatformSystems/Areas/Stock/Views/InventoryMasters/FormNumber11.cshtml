@@ -1,0 +1,173 @@
+﻿@model Stocks.Services.Data.Entities.InventoryMaster
+
+@{
+    ViewData["Title"] = "FormNumber11";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons">
+            <button onclick='return PrintElem("contents");' class=" btn btn-link active"><i class="fa fa-print"></i></button>
+        </div>
+    </div>
+</div>
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-3 text-end fs-7">
+            <p>المملكة العربية السعودية</p>
+            <p>الوزارة <span>........................</span></p>
+            <p>إدارة المستودعات <span>........................</span></p>
+            <p>الجهة الطالبة <span>........................</span></p>
+            <p>مستودع :<span></span></p>
+        </div>
+        <div class="col-6 text-center d-flex flex-column justify-content-end">
+            <p>استمارة جرد</p>
+            <p>(كلي/مستمر/جزئي)</p>
+        </div>
+        <div class="col-3 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (11)</p>
+                    <p>رقم التسلسل: <span>.........</span></p>
+                    <p>تاريخ بداية الجرد :<span>@Model.InventoryDate</span></p>
+                    <p>تاريخ نهاية الجرد : <span>@Model.InventoryEndDate</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">الرقم</th>
+                    <th scope="col">رقم الصنف</th>
+                    <th scope="col">اسم الصنف ووصفه</th>
+                    <th scope="col">الوحدة</th>
+                    <th colspan="4" class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="4" class="border-top-0 border-end-0 border-start-0">الجرد</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">الموجودالفعلي</th>
+                                <th class="border-bottom-0 border-start-0">الرصيد القيدي</th>
+                                <th class="border-bottom-0 border-start-0">الزيادة</th>
+                                <th class="border-bottom-0 border-start-0">النقصان</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th scope="col">ملاحظات</th>
+
+                </tr>
+                @{ var i = 0;}
+                @foreach (var item in ViewBag.InventoryDetails)
+                {
+            <tr>
+
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td>@item.ItemsId</td>
+                <td>@item.Items.Name ( @item.AttributeNames )</td>
+                <td>@item.Items.Mensuration.MensurationName</td>
+                <td width="16.2%">@item.TotalItemsCountAR</td>
+                <td width="15.4%">@item.TotalInventoryItemsCountAR</td>
+                <td width="8.5%">@item.RemainingItemsCountARP</td>
+                <td width="10.5%">@item.RemainingItemsCountARM</td>
+                @*<td>
+                    <div class="row">
+                        <div class="col-3">@item.TotalItemsCountAR</div>
+                        <div class="col-3">@item.TotalInventoryItemsCountAR</div>
+                        <div class="col-3">@item.RemainingItemsCountARP</div>
+                        <div class="col-3">@item.RemainingItemsCountARM</div>
+                    </div>
+                </td>*@
+                <td></td>
+            </tr>
+                }
+                <tr>
+                    <table class="table mb-0">
+                        <tr>
+                            <td rowspan="5" class="pt-5 text-start">
+                                <p class="mb-1 mb-3">الأسم</p>
+                                <p class="mb-1 mb-3">التوقيع</p>
+                                <p class="mt-2">التاريخ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">
+                                <p>
+                                    أمين المستودع / مأمور العهدة
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    أعضاء لجنة الجرد
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    مدير إدارة المستودع أو الرئيس المختص
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                            @if (ViewBag.HR_Employees2 == null)
+                            {
+                                <td></td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.HR_Employees2)
+                                {
+                                    <td>@item.name</td>
+                                }
+
+                            }
+
+                            <td>..............................</td>
+
+                            @if (ViewBag.HR_Employees == null)
+                            {
+                                <td></td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.HR_Employees)
+                                {
+                                    <td>@item.name</td>
+                                }
+                            }
+
+
+
+                        </tr>
+                        <tr>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                        </tr>
+                    </table>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+
+</div>

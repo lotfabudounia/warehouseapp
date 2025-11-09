@@ -1,0 +1,40 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Suppliers>
+
+@{
+    ViewData["Title"] = "StocksSuppliersList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>الإسم</th>
+            <th>العنوان</th>
+            <th>رقم الجوال</th>
+            <th>الإيميل</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var supplier in Model)
+        {
+        <tr>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => supplier.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => supplier.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => supplier.Address)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => supplier.MobailNo)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => supplier.Email)</td>
+            <td>
+                @Html.ActionLink(" ", "Edit", new { id = supplier.ID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                @Html.ActionLink(" ", "Details", new { id = supplier.ID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

@@ -1,0 +1,55 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnToWarehouseDetails>
+
+@{
+    ViewData["Title"] = "MoveToWarehouseActionList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>المجموعة</th>
+            <th>الصنف</th>
+            <th>الوصف</th>
+            <th>الرقم التسلسلي</th>
+            <th>الرقم التسلسلي الداخلي</th>
+            <th>باركود</th>
+            <th> الجرد </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnToWarehouseDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouseDetails.Custdys.Item.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouseDetails.Custdys.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouseDetails.Custdys.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouseDetails.Custdys.SerialNumber)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouseDetails.Custdys.BarCodeInternal)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouseDetails.Custdys.BarCode)</td>
+            <td style="text-align:center">
+                @if (ReturnToWarehouseDetails.FlagInventoryWarehouse == true)
+                {
+                    <span class="badge badge-sm badge-success">تم الجرد</span>
+                }
+                else
+                {
+                    <span class="badge badge-sm badge-danger">لم يتم الجرد</span>
+                }
+            </td>
+
+        </tr>
+        }
+
+    </tbody>
+</table>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

@@ -1,0 +1,119 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "AllRequests";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+ 
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلبات بإنتظار الإجراء</h1>
+
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtReqID" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control border-secondary" tabindex="0">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> هوية صاحب الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الهوية">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtNationalID" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-4 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnRequestNo" class="btn bg-success text-white mb-0 me-3 toast-bt" alt="بحث" tabindex="0">
+                بحث
+            </a>
+
+            <a href="javascript:void(0);" id="btnRefrish" class="btn bg-secondary text-white mb-0" alt="بحث" tabindex="0">
+                تحديث
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+        <h1 class="text-secondary text-md pb-3">طلبات بإنتظار الإجراء</h1>
+
+
+        <div id="AllRequestsList"></div>
+    </div>
+</div> 
+<script>
+
+    $("#btnRefrish").click(function () {
+        window.location.reload();
+    });
+
+    $("#btnRequestNo").click(function () {
+
+        GetAllFormsList();
+
+    });
+
+    function GetAllFormsList() {
+
+        var txtReqID = $("#txtReqID").val();
+        var NationalID = $("#txtNationalID").val();
+         
+        if (NationalID == '') {
+            NationalID = '0';
+        }
+
+        if (txtReqID == '') {
+            txtReqID = 0;
+        }
+
+        var dataPost = { ID: txtReqID, NationalID: NationalID }; 
+         $.ajax({
+                url: "@Url.Action("AllRequestsList", "RequestMasters")",
+                type: "GET",
+             dataType: "html",
+             data: dataPost,
+                success: function (data) {
+                    $('#AllRequestsList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+         }); 
+    }
+
+    $(document).ready(function () {
+        GetAllFormsList();
+    });
+     
+
+</script> 
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

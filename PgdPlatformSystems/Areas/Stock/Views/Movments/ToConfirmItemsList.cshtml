@@ -1,0 +1,50 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "StocksMovmentsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>حالة الطلب</th>
+            <th>وصف طلب التوريد</th>
+            <th>المستودع</th>
+
+            <th>إسم المنافسة</th>
+            <th>الشركة الموردة</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Movment in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.Description)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.Warehouse.WarehouseName)</td>
+
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+                <td>
+                    @Html.ActionLink(" ", "ItemDetails", new { id = Movment.ID }, new { @class = "far fa-file-alt", title = "تفاصيل" })&nbsp;|&nbsp;
+                    @Html.ActionLink(" ", "Edit", new { id = Movment.ID }, new { @class = "fas fa-edit", title = "تأكيد" })
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

@@ -1,0 +1,119 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "OrderToMngTechnicaleDetails";
+    Layout = null;
+}
+
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إرسال الطلب  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> سيتم إرسال الطلب لمدير ساحة الإستلام  </span> </p>
+
+                        </div> 
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <button id="btnApproval" class="btn bg-gradient-success text-white mb-0 me-3 mt-1 toast-btn" alt="الموافقة على الطلب" tabindex="0"> الموافقة على الطلب</button> &nbsp;|&nbsp;
+
+    </div>
+
+    <div id="OrderToMngTechnicaleDetailsList"></div>
+
+</div>
+
+<script>
+
+
+
+    $('#btnApproval').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else { 
+            $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+            $('#comitteApprove').modal('show');
+        }
+    });
+
+
+    $('#btnApproval1').click(function () {
+         
+            $.ajax({
+                url: '@Url.Action("AcceptOrderFromTechnicale", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    ManagerNationalid: '',
+                    StatusID: 21,
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 21) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم إرسال الطلب لمدير ساحة الإستلام',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                }
+            }); 
+    });
+
+
+    $(document).ready(function () {
+        ReceiptItemList();
+    });
+
+
+    function ReceiptItemList() {
+
+        var dataPost = {id: @Model.ID};
+      	$.ajax({
+				url: "@Url.Action("OrderToMngTechnicaleDetailsList", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#OrderToMngTechnicaleDetailsList').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>

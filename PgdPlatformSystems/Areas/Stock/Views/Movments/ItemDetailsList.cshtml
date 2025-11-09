@@ -1,0 +1,51 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.MovementsItems>
+
+@{
+    ViewData["Title"] = "StocksMovementsItemsList";
+    Layout = null;
+}
+
+
+
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>المورد</th>
+            <th>الصنف</th>
+            <th>وصف الصنف</th>
+            <th>الكمية</th>
+            <th>السعر فردي</th>
+            <th></th>
+            @*<th>المجموع</th>*@
+            @*<th></th>*@
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var MovementsItem in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Movement.SupplierName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Quantity)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Price)</td>
+            @if (MovementsItem.Movement.MovementStatusId == 11)
+            {
+                <td>
+                    @*@Html.ActionLink(" ", "EditItems", new { id = MovementsItem.ID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;*@
+                    @Html.ActionLink(" ", "DeleteItemsConfirmed", new { id = MovementsItem.ID }, new { @class = "fa fa-trash", title = "حذف" })
+                </td>
+            }
+        </tr>
+        }
+
+    </tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

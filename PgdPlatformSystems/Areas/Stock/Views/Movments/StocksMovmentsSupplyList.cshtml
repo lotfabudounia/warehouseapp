@@ -1,0 +1,52 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "StocksMovmentsSupplyList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>إسم المنافسة</th>
+            <th>المورد</th>
+            <th>موعد التوريد</th>
+            <th>حالة الطلب</th>
+            <th>الكراسة</th>          
+            <th>التفاصيل</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Movment in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td> 
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td> 
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td> 
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+                <td style="text-align:center">
+                    @if (Movment.UploadAttach != null && Movment.UploadAttach != "")
+                    {
+                        <a href='~/Attachments/@Movment.UploadAttach' target="_blank" class="btn btn-outline-success btn-sm mr-3"> تحميل </a>
+                    }
+                </td>
+                <td>
+                    <a href="#" onclick="showData(@Movment.ID)" class="btn btn-secondary">التفاصيل</a>  &nbsp;|&nbsp;
+                    @Html.ActionLink("توريد دفعة جديدة", "CreateNewbatches", new { id = Movment.ID }, new { @class = "btn bg-gradient-success", title = "توريد دفعة جديدة" })
+                </td> 
+            </tr>
+        } 
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

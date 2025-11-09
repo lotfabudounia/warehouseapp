@@ -1,0 +1,51 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestMaster>
+
+@{
+    ViewData["Title"] = "CommitteeCheckMasterList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>رقم الطلب</th>
+            <th>رقم الهوية</th>
+            <th>الإسم</th>
+            <th>مسؤول لجنة الفحص</th>
+            <th>عدد الموافقين من لجنة الفحص</th>
+            <th>التفاصيل</th>
+            <th>الإجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnRequestMaster in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMaster.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMaster.NationalID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMaster.FullName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMaster.NationalNameCommittee)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMaster.ApprovedCount)</td>
+            <td>
+                <a href="#" onclick="ShowDetails(@ReturnRequestMaster.ID)" class="btn btn-secondary">إظهار الأصناف</a>
+            </td>
+            <td>
+                <a href="#" onclick="ManagerApproval(@ReturnRequestMaster.ID)" class="btn bg-gradient-success">موافقة</a>
+                <a href="#" onclick="ManagerReject(@ReturnRequestMaster.ID)" class="btn btn-danger">رفض</a>
+            </td>
+
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

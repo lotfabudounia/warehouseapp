@@ -1,0 +1,507 @@
+﻿@model Stocks.Services.Data.Entities.RequestTransferCustdyMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلب نقل عهدة</h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات الموظف</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-5">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger5" aria-controls="test-l-5">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label">جدول العهد</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <form asp-action="Create" enctype="multipart/form-data" id="CreateForm">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FromNationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="FromNationalID2" name="FromNationalID2" disabled="disabled" class="form-control" />
+                                        <input hidden="hidden" asp-for="FromNationalID" name="FromNationalID">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullNameFrom" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullNameFrom" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelNameFrom" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelNameFrom" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="HR_JB_PSTN_NameFrom" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="HR_JB_PSTN_NameFrom" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="MobileFrom" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="MobileFrom" disabled="disabled" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FromManagerName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="FromManagerName2" name="FromManagerName2" disabled="disabled" class="form-control" />
+                                        <input asp-for="FromManagerName" hidden="hidden" class="form-control" />
+                                        <input asp-for="FromManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                        <input hidden="hidden" id="FromManagerFlag" name="FromManagerFlag">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-12 col-12">
+                                </div>
+
+
+                                <div class="my-3 col-lg-5 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ToNationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="ToNationalID" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control" />
+
+                                        <span asp-validation-for="ToNationalID" class="text-danger"></span>
+                                        <input type="hidden" id="ToNationalID2">
+                                        <span style="display:none" id="ToNationalIDspan" class="text-danger">الرجاء ادخال 10 ارقام</span>
+                                        <div class="col-auto">
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-1 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="button" value="بحث" class="btn btn-primary" id="btngetEmployeeInfo">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullNameTo" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullNameTo" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelNameTo" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelNameTo" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="HR_JB_PSTN_NameTo" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="HR_JB_PSTN_NameTo" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="MobileTo" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="MobileTo" disabled="disabled" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ToManagerName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ToManagerName2" name="ToManagerName2" disabled="disabled" class="form-control" />
+                                        <input asp-for="ToManagerName" hidden="hidden" class="form-control" />
+                                        <input asp-for="ToManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                        <input hidden="hidden" id="ToManagerFlag" name="ToManagerFlag">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <button type="button" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper2()">التالي</button>
+                                </div>
+                            </div>
+                        </div>
+                        @*ادخال الكميات*@
+                        <div id="test-l-5" role="tabpanel" class="content" aria-labelledby="stepper1trigger5">
+
+
+                            <div class="modal fade" id="comitteDone" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changeDateLabel"> نقل العهدة </h5>
+                                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body ">
+                                            <div class="my-3 col-12">
+                                                <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                                                    <p style="direction: rtl;"> إختر سبب نقل العهدة </p>
+                                                    <select class="form-control" id="ReasonsTransferID" name="ReasonsTransferID" asp-items="ViewBag.ReasonsTransferID"><option value="0" selected>اختر</option></select>
+                                                    <input type="hidden" id="CustdyID" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer justify-content-center">
+                                            <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnDone" alt="تأكيد">
+                                                تأكيد
+                                            </a>
+                                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                                إلغاء
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">العهد التي تم إختيارها للنقل</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedTransferList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+                            <div style="text-align:center">
+                                <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button id="submitButn" type="submit" class="btn bg-secondary text-white mb-0" disabled="true">ارسال</button>
+                            </div>
+
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">إختر من العهد التالية</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedTransferFromCustdyList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('#ToNationalID').focus();
+    $('#btngetEmployeeInfo').click(function () { 
+        if ($('#ToNationalID').val() == $('#FromNationalID').val()) {
+            alert('لا يمكن نقل العهد لنفس الشخص');
+        }
+        else if ($('#ToNationalID').val().length == 10) {
+                $('#ToNationalIDspan').css("display", "none")
+
+                $.ajax({
+                    url: '@Url.Action("GetEmployeeInfo", "Committees")',
+                    type: 'Get',
+                    data: {
+                        ID: $('#ToNationalID').val(),
+                    },
+                    dataType: "json",
+                    success: function (data) {
+                        if (data != false) {
+                            if (data.managerFlage != 0) {
+                                $('#FullNameTo').val(data.name);
+                                $('#ToNationalID').val(data.nationalid);
+                                $('#ToNationalID2').val(data.nationalid);
+                                $('#LevelNameTo').val(data.hrgrdname);
+                                $('#HR_JB_PSTN_NameTo').val(data.hrjbpstnname);
+                                $('#MobileTo').val(data.mobail);
+                                if (data.managerFlage == 0) {
+                                    $('#ToManagerFlag').val(data.managerFlage);
+                                    $('#ToManagerName').val("يجب تعيين مدير مباشر لإدارتك لكي تبدأ طلب الصرف");
+                                }
+                                else {
+                                    $('#ToManagerName').val(data.managerName);
+                                    $('#ToManagerName2').val(data.managerName);
+                                    $('#ToManagerNationalID').val(data.managerID);
+                                    $('#ToManagerFlag').val(data.managerFlage);
+                                }
+                            }
+                            else {
+                                $('#FullNameTo').val("");
+                                $('#ToNationalID').val("");
+                                $('#LevelNameTo').val("");
+                                $('#HR_JB_PSTN_NameTo').val("");
+                                $('#MobileTo').val("");
+                                alert('لا يوجد مدير مباشر لهذا الموظف');
+                            }
+                        }
+                        else {
+                            $('#FullNameTo').val("");
+                            $('#ToNationalID').val("");
+                            $('#LevelNameTo').val("");
+                            $('#HR_JB_PSTN_NameTo').val("");
+                            $('#MobileTo').val("");
+                            alert('غير متاح');
+                        }
+                    }
+                });
+        }
+        else { $('#ToNationalIDspan').css("display", "block") }
+        });
+
+    function GetpagingData(pages) {
+        GetCustdyList(pages)
+    };
+
+
+    function GetCustdyList(pages) {
+        var dataPost = { Pages: pages };
+        $.ajax({
+            url: "@Url.Action("SelectedTransferFromCustdyList", "RequestTransferCustdyMasters")",
+            type: "GET",
+            data: dataPost,
+            dataType: "html", 
+            success: function (data) {
+                $('#SelectedTransferFromCustdyList').html(data);
+            }, 
+        });
+
+        SelectedTransferList();
+    };
+
+    function SelectedTransferList() { 
+        $.ajax({
+            url: "@Url.Action("SelectedTransferList", "RequestTransferCustdyMasters")",
+            type: "GET",
+            dataType: "html", 
+             success: function (data2) {
+                 $('#SelectedTransferList').html(data2);
+                 var rowCount = $('#SelectedTransferList').html(data2).find('tr').length;
+                 if (rowCount > 1) {
+                     document.getElementById("submitButn").disabled = false;
+                 }
+                 else {
+                     document.getElementById("submitButn").disabled = true;
+                 }
+            }
+        });
+    }
+
+
+    function selectionItem(Id) {
+        $('#CustdyID').val(Id);
+        $("#comitteDone").modal({ backdrop: "static", keyboard: false });
+        $('#comitteDone').modal('show');
+    }
+
+
+    $('#btnDone').click(function () {
+        if ($('#ReasonsTransferID').val() == 0) {
+            Swal.fire("يجب إختيار سبب الإرجاع", Text, "error");
+        }
+        else {
+            $('#comitteDone').modal('hide');
+            var dataPost = { Custdyid: $('#CustdyID').val(), reasonsTransferID: $('#ReasonsTransferID').val() };
+            $.ajax({
+                url: "@Url.Action("selectionItem", "RequestTransferCustdyMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#CustdyID').val('');
+                    $('#ReasonsTransferID').val('');
+                    GetCustdyList(1);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+
+    function UnselectionItem(Id) {
+
+            var dataPost = {Custdyid: Id };
+            $.ajax({
+                url: "@Url.Action("UnselectionItem", "RequestTransferCustdyMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                            GetCustdyList(1);
+                    }
+
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    }
+
+    function IsVaildstepper2() {
+        var FullNameFrom = $("#FullNameFrom").val();
+        var FromNationalID = $("#FromNationalID").val();
+        var MobileFrom = $("#MobileFrom").val();
+
+        var FullNameTo = $("#FullNameTo").val();
+        var ToNationalID = $("#ToNationalID").val();
+        var ToNationalID2 = $("#ToNationalID2").val();
+        var MobileTo = $("#MobileTo").val();
+        var Text = '';
+
+        if (FromNationalID == '') {
+            Text = 'رقم الهوية غير موجود';
+        }
+
+        if (FullNameFrom == '') {
+            Text = Text + ' -- ' + 'رقم الهوية غير موجود';
+        }
+
+        if (MobileFrom.length != 10 || MobileTo.length != 10) {
+            Text = Text + ' -- ' + 'يجب أن يكون رقم الجوال مكون من 10 أرقام';
+        }
+
+        if (MobileFrom == '' || MobileTo == '') {
+            Text = Text + ' -- ' + 'يجب إدخال رقم الجوال';
+        }
+
+        if (FullNameTo == '') {
+            Text = Text + ' -- ' + 'رقم الهوية غير موجود';
+        }
+
+        if (ToNationalID == '') {
+            Text = Text + ' -- ' + 'رقم الهوية غير موجود';
+        }
+
+        if (ToNationalID2 != ToNationalID) {
+            Text = Text + 'رقم هوية الموظف غير متطابقة مع بياناته';
+        }
+
+
+        if (Text == '') {
+            stepper1.next();
+            GetCustdyList(1);
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+    };
+
+
+    $(document).ready(function () {
+      $.ajax({
+                url: '@Url.Action("GetMngEmployeeInfo", "Movments")',
+                type: 'Get',
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#FullNameFrom').val(data.name);
+                        $('#FromNationalID').val(data.nationalid);
+                        $('#FromNationalID2').val(data.nationalid);
+                        $('#LevelNameFrom').val(data.hrgrdname);
+                        $('#HR_JB_PSTN_NameFrom').val(data.hrjbpstnname);
+                        $('#MobileFrom').val(data.mobail);
+                        if (data.managerFlage == 0) {
+                            $('#FromManagerFlag').val(data.managerFlage);
+                            $('#FromManagerName').val("يجب تعيين مدير مباشر لإدارتك لكي تبدأ طلب الصرف");
+                        }
+                        else {
+                            $('#FromManagerName').val(data.managerName);
+                            $('#FromManagerName2').val(data.managerName);
+                            $('#FromManagerNationalID').val(data.managerID);
+                            $('#FromManagerFlag').val(data.managerFlage);
+                        }
+                    }
+                    else {  
+                        $('#FullNameFrom').val("");
+                        $('#FromNationalID').val("");
+                        $('#LevelNameFrom').val("");
+                        $('#LevelId').val("");
+                        $('#HR_JB_PSTN_NameFrom').val("");
+                        $('#MobileFrom').val("");
+                        alert('غير موجود');
+                    }
+                }
+            });
+    });
+
+
+</script>

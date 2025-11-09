@@ -1,0 +1,341 @@
+﻿@model Stocks.Services.Data.Entities.TotalQuantities
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "TotalQuantitieItems";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">كميات الأصناف في المستودعات</h1>
+
+    <div class="card card-custom">
+        <div class="card-header">
+            <div class="card-title">
+                <span class="card-icon">
+                    <i class="flaticon2-list text-primary"></i>
+                </span>
+            </div>
+        </div>
+        <div class="card-body">
+
+            <h1 class="text-secondary text-md pb-3">الكميات</h1>
+
+
+            <div id="OpenDetails" class="row mx-0 mt-4">
+
+                <div class="my-3 col-lg-3 col-12">
+                    <div class="form-group">
+                        <label class="control-label"> المنطقة</label>
+                        <div class="col-auto">
+                            <select id="HR_MJR_STSID" name="HR_MJR_STSID" onchange="GetWarehouseID()" class="form-control" asp-items="ViewBag.HR_MJR_STSID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="my-3 col-lg-3 col-12">
+                    <div class="col-12 d-flex justify-content-between">
+                        <label for="exampleFormControlInput1" class="form-label"> المستودع </label>
+                    </div>
+                    <div class="col-auto">
+                        <select class="form-control" id="WarehouseId" name="WarehouseId" onchange="GetGroupsByWarehouseID()" asp-items="ViewBag.WarehouseId"><option value="0" selected>اختر</option></select>
+                    </div>
+                </div>
+
+                <div class="my-3 col-lg-3 col-12">
+                    <div class="col-12 d-flex justify-content-between">
+                        <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                    </div>
+                    <div class="col-auto">
+                        <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                    </div>
+                </div>
+
+                <div class="my-3 col-lg-3 col-12">
+                    <div class="col-12 d-flex justify-content-between">
+                        <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                    </div>
+                    <div class="col-auto">
+                        <select id="ItemID" class="form-control" onchange="GetAttributes()" asp-items="ViewBag.ItemID"><option value="0" selected>اختر</option></select>
+                    </div>
+                </div>
+
+                <div class="my-3 col-lg-3 col-12">
+                    <div class="col-12 d-flex justify-content-between">
+                        <label for="exampleFormControlInput1" class="form-label">قيمة السمة</label>
+                    </div>
+                    <div class="col-auto">
+                        <select id="AttributesValueID" class="form-control" onchange="GetSearch()" asp-items="ViewBag.AttributesValueID"><option value="0" selected>اختر</option></select>
+                    </div>
+                </div>
+
+                <div class="modal fade" style="bottom: 200%;height:150%" id="ModelItemsDetails" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="changeDateLabel"> تفاصيل الصنف  </h5>
+                                <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body ">
+                                <div>
+                                    <div class="my-3 col-12">
+                                        <div id="ItemsDetails"></div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer justify-content-center">
+                                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                                        اغلاق
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="TotalQuantitieItemsList" class="table-responsive mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+
+    var PWarehouseId = 0;
+    var PItemId = 0;
+    var PAttrIds = 0;
+
+    $(document).ready(function () {
+        GetMJR_STID();
+    });
+
+    function GetMJR_STID() {
+        var id = 1;
+        var url = '@Url.Action("GetMJR_STID", "WarehouseOfficials")';
+        $('#HR_MJR_STSID').empty();
+        if (id != '') {
+            $('#HR_MJR_STSID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#HR_MJR_STSID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#HR_MJR_STSID').attr('disabled', 'disabled');
+        }
+    };
+
+      function GetWarehouseID() {
+        var id = $('#HR_MJR_STSID').val();
+        var url = '@Url.Action("GetWarehouse", "WarehouseOfficials")';
+          $('#WarehouseId').empty();
+        if (id != '') {
+            $('#WarehouseId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#WarehouseId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#WarehouseId').attr('disabled', 'disabled');
+        }
+    };
+
+     function showData3(WarehouseId,ItemId,AttrIds) {
+        $("#ModelItemsDetails").modal({ backdrop: "static", keyboard: false });
+         $('#ModelItemsDetails').modal('show');
+         PWarehouseId = WarehouseId;
+         PItemId = ItemId;
+         PAttrIds = AttrIds;
+         GetItemsDetailsList(1);
+    }
+
+    function GetItemsDetailsList(pages) {
+         $.ajax({
+            url: "@Url.Action("ItemsDetails", "StocksItems")",
+            type: "GET",
+            dataType: "html",
+             data: { Pages: pages, WarehouseID: PWarehouseId, ItemID: PItemId, attrIds: PAttrIds },
+            success: function (data) {
+                $('#ItemsDetails').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+         });
+    };
+
+    function GetpagingData(pages) {
+        GetItemsDetailsList(pages, 15)
+    };
+
+      function GetGroupsByWarehouseID() {
+            var id = $('#WarehouseId').val();
+            var url = '@Url.Action("GetGroupsByWarehouseID", "OpeningBalances")';
+            $('#GroupId').empty();
+            if (id != '') {
+                $('#GroupId').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#GroupId').append($('<option></option>').text(item.text).val(item.id));
+                });
+                });
+            }
+            else {
+                $('#GroupId').attr('disabled', 'disabled');
+            }
+        };
+    function GetItems() {
+        var WarehouseId = $('#WarehouseId').val();
+        var id = $('#GroupId').val();
+        /*if ($('#WarehouseId').val() != "0") {*/
+            var url = '@Url.Action("GetItems", "Movments")';
+            $('#ItemID').empty();
+            $('#AttributesValueID').empty();
+            if (id != '') {
+                $('#ItemID').append($('<option></option>').text('اختر').val('0'));
+                $('#AttributesValueID').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#ItemID').append($('<option></option>').text(item.text).val(item.id));
+                    });
+                });
+            }
+            else {
+                $('#ItemID').attr('disabled', 'disabled');
+                $('#AttributesValueID').attr('disabled', 'disabled');
+        }
+        if (WarehouseId == "0") {
+            Swal.fire("المستودع", "يجب إختيار مستودع", "error");
+        }
+        else {
+            showData2();
+        }
+        //}
+        //else {
+        //    Swal.fire("خطأ", "يجب إختيار المستودع", "error");
+        //}
+
+    };
+
+
+    function GetAttributes() {
+
+        var WarehouseId = $('#WarehouseId').val();
+        var id = $('#ItemID').val();
+        var url = '@Url.Action("GetAttributes", "OpeningBalances")';
+        $('#AttributesValueID').empty();
+        if (id != '') {
+            $('#AttributesValueID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#AttributesValueID').append($('<option></option>').text(item.text).val(item.id));
+                });
+            });
+        }
+        else {
+            $('#AttributesValueID').attr('disabled', 'disabled');
+        }
+        if (WarehouseId == "0") {
+            Swal.fire("المستودع", "يجب إختيار مستودع", "error");
+        }
+        else {
+            showData2();
+        }
+    };
+
+    function GetSearch() {
+        var WarehouseId = $('#WarehouseId').val();
+        if (WarehouseId == "0") {
+            Swal.fire("المستودع", "يجب إختيار مستودع", "error");
+        }
+        else {
+            showData2();
+        }
+    };
+
+
+
+    function showData2() {
+
+        var WarehouseID = 0;
+        var ItemID = 0;
+        var AttributesValueID = 0;
+        var GroupId = 0;
+
+        if ($('#ItemID').val() != "0") {
+            ItemID = $('#ItemID').val();
+        }
+
+        if ($('#GroupId').val() != "0") {
+            GroupId = $('#GroupId').val();
+        }
+
+
+        if ($('#WarehouseId').val() != "0") {
+            WarehouseID = $('#WarehouseId').val();
+        }
+
+        if ($('#AttributesValueID').val() != "0") {
+            AttributesValueID = $('#AttributesValueID').val();
+        }
+
+        $.ajax({
+            url: "@Url.Action("TotalQuantitieItemsList", "StocksItems")",
+            type: "GET",
+            dataType: "html",
+            data: { WarehouseID: WarehouseID, itemID: ItemID, groupId: GroupId, attributesValueID: AttributesValueID},
+            success: function (data) {
+                $('#TotalQuantitieItemsList').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+            }
+        });
+
+    }
+</script>
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="~/assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

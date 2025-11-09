@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.MovementItemTerms>
+
+@{
+    ViewData["Title"] = "ItemsTermsList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>#</th>
+            <th>الرقم</th>
+            <th>الصنف</th>
+            <th>الشرط</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var MovementItemTerms in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementItemTerms.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementItemTerms.MovementsItems.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementItemTerms.TermNote)</td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+
+

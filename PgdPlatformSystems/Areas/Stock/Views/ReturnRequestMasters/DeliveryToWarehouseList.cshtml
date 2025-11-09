@@ -1,0 +1,45 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestMaster>
+
+@{
+    ViewData["Title"] = "DeliveryToWarehouseList";
+    Layout = null;
+}
+ 
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>حالة الطلب</th>
+            <th>المستفيد من الطلب</th>
+            <th>تفاصيل الطلب</th>
+            @*<th>الإجراء</th>*@
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnRequestMasters in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.returnRequestMasterStatus.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.RequestBeneficiarys.BeneficiaryName)</td>
+            <td>
+                <a href="#" onclick="showData(@ReturnRequestMasters.ID)" class="btn btn-secondary">التفاصيل</a>
+            </td>
+            <td>
+                @Html.ActionLink("إستلام الأصناف", "DeliveryToWarehouseAction", new { id = ReturnRequestMasters.ID }, new { @class = "btn bg-gradient-success", title = "تعديل" })
+                <a href="#" onclick="GetFormNumber9(@ReturnRequestMasters.ID)" class="btn btn-info">نموذج 9</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

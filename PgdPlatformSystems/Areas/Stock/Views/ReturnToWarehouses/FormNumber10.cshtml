@@ -1,0 +1,276 @@
+﻿@model Stocks.Services.Data.Entities.ReturnToWarehouse
+
+@{
+    ViewData["Title"] = "FormNumber10";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons">
+            <div class="view-icons">
+                <button onclick='return PrintElem("contents");' class="btn bg-gradient-success">طباعة <i class="fa fa-prin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-4 text-end fs-7">
+            <p>المملكة العربية السعودية</p>
+            <p>الجهة <span>إدارة المستودعات</span></p>
+            <p> الجهة المرجعة <span>........................</span></p>
+            <p>مستودع <span>.......................</span></p>
+        </div>
+        <div class="col-4 text-center d-flex flex-column justify-content-end">
+            <p>مستند صرف أصناف رجيع</p>
+
+            <table class="table">
+               
+                <tr>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-1" style="text-align:center"> - </th>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-0" style="text-align:center"> للإصلاح </th>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-0" style="text-align:center"> - </th>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-0" style="text-align:center"> للمنح </th>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-0" style="text-align:center"> - </th>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-0" style="text-align:center"> للبيع </th>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-0" style="text-align:center"> - </th>
+                            </tr>
+                        </table>
+                    </td>
+                    <td class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th class="border-end-0" style="text-align:center"> للإتلاف </th>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="col-1 text-start fs-6 d-flex flex-column align-items-end">
+        </div>
+        <div class="col-3 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (10)</p>
+                    <p>رقم التسلسل: <span>@*@Model.NoForm2*@</span></p>
+                    <p>التاريخ: <span>@*@Model.DateForm2Ar*@</span></p>
+                    <p>عدد الصفحات:<span>.................</span></p>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            @{ var i = 0;}
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">الرقم</th>
+                    <th scope="col">رقم الصنف</th>
+                    <th scope="col">اسم الصنف ووصفه</th>
+                    <th scope="col">الوحدة</th>
+                    <th scope="col">الكمية</th>
+                    <th scope="col">ملاحظات</th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="6" class="border-top-0 border-end-0 ">توصيات لجنة فحص الرجيع</th>
+                            </tr>
+                            <tr>
+                                <th width="5" class="border-bottom-0 border-end-0">للإصلاح</th>
+                                <th width="5" class="border-bottom-0 border-start-0">للبيع</th>
+                                <th width="5" class="border-bottom-0 border-start-0">للإتلاف</th>
+                                <th colspan="3" scope="col">ملاحظات</th>
+                            </tr>
+                        </table>
+                    </th>
+                </tr>
+                @foreach (var item in ViewBag.ReturnRequestDetails)
+                {
+            <tr>
+                <td>
+                    @{i++;}
+                    @i
+                </td>
+                <td>@item.Custdys.BarCodeInternal</td>
+                @if (item.Custdys.AttributeNames == "")
+                {
+                    <td>@item.Custdys.Item.Name</td>
+                }
+                else
+                {
+                    <td>@item.Custdys.Item.Name (@item.Custdys.AttributeNames) </td>
+                }
+
+                <td>@item.Custdys.Item.Mensuration2.MensurationName</td>
+                <td>1</td>
+                <td></td>
+            </tr>
+                }
+
+                <tr>
+                    <table class="table mb-0">
+                        <tr>
+                            <td rowspan="6" class="pt-5 text-start">
+                                <p class="mb-1 mb-3">الأسم</p>
+                                <p class="mb-1 mb-3">التوقيع</p>
+                                <p class="mt-2">التاريخ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">
+                                <p>
+                                    جهة طلب الصرف
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    إدارة المستودعات
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    أمين الستودع / مأمور العهد
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    المستلم
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+                        </tr>
+                        <tr>
+                        @if(ViewBag.HR_Employees3 == null)
+                            {
+                            < td > .............................. </ td >
+                            }
+                            else
+                        {
+                            @foreach(var item in ViewBag.HR_Employees3)
+                                {
+                                    < td > @item.name </ td >
+                                }
+                        }
+                        @if(ViewBag.HR_Employees2 == null)
+                            {
+                        < td > .............................. </ td >
+                            }
+                            else
+                        {
+                            @foreach(var item in ViewBag.HR_Employees2)
+                                {
+                                    < td > @item.name </ td >
+                                }
+                        }
+                        @if(ViewBag.HR_Employees == null)
+                            {
+                        < td > .............................. </ td >
+                            }
+                            else
+                        {
+                            @foreach(var item in ViewBag.HR_Employees)
+                                {
+                                    < td > @item.name </ td >
+                                }
+                        }
+                        @if(ViewBag.HR_Employees4 == null)
+                            {
+                                < td > .............................. </ td >
+                            }
+                            else
+                        {
+                            @foreach(var item in ViewBag.HR_Employees4)
+                                {
+                                    < td > @item.name </ td >
+                                }
+                        }
+                        </tr>
+
+                        <tr>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                            <td>
+                                ..............................
+                            </td>
+                        </tr>
+                    </table>
+                </tr>
+                <tr>
+                    <table class="table mb-0">
+                        <tr>
+                            <td rowspan="4" class="pt-5 text-start">
+                                <p class="mb-1 mb-3">صاحب الصاحية :</p>
+                                <p class="mb-1 mb-3">التوقيع :</p>
+                            </td>
+                            <td class=" border-end-0">
+                            </td>
+                        </tr>
+                    </table>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>

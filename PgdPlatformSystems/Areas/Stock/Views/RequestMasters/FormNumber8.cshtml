@@ -1,0 +1,116 @@
+﻿@model Stocks.Services.Data.Entities.Custdy
+@{
+    ViewData["Title"] = "FormNumber8";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons">
+            <button onclick='return PrintElem("contents");' class=" btn btn-link active"><i class="fa fa-print"></i></button>
+        </div>
+    </div>
+</div>
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-3 text-end fs-7">
+            <p>المملكة العربية السعودية</p>
+            <p>الجهة <span>........................</span></p>
+            <p>إدارة / قسم / وحدة / مراقبة المخزون</p>
+            <p>مستودع الصرف <span>........................</span></p> 
+        </div>
+        <div class="col-6 text-center d-flex flex-column justify-content-end">
+            <p>بطاقة عهد</p> 
+        </div>
+        <div class="col-3 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (8)</p>
+                    <p>رقم التسلسل: <span>.........</span></p>
+                    <p>الجهة:<span>@Model.DrpartmentName</span></p>
+                    <p>الموظف : <span>@Model.FullName</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">الرقم</th>
+                    <th scope="col">رقم الصنف</th>
+                    <th scope="col">اسم الصنف ووصفه</th>
+                    <th scope="col">الوحدة</th>
+                    <th colspan="3" class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="3" class="border-top-0 border-end-0 border-start-0">العدد</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">صرف</th>
+                                <th class="border-bottom-0 border-start-0">إرجاع</th>
+                                <th class="border-bottom-0 border-start-0">مناقلة</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th scope="col">رصيد العهدة</th>
+                    <th colspan="2" class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0">طلب صرف مواد</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">الرقم</th>
+                                <th class="border-bottom-0 border-end-0">التاريخ</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th colspan="2" class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0">مستند إرجاع</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">الرقم</th>
+                                <th class="border-bottom-0 border-end-0">التاريخ</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th colspan="2" class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0 border-start-0">حالة الصنف</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">جديــد</th>
+                                <th class="border-bottom-0 border-start-0">مستعمل</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th scope="col">ملاحظات</th>
+                </tr>
+                @{ var i = 0;}
+                @foreach (var item in ViewBag.custdys)
+                {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td>@item.BarCodeInternal</td>
+                <td>@item.Item.Name ( @item.AttributeNames )</td>
+                <td>@item.Item.Mensuration.MensurationName</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>1</td>
+                <td width="5.5%">@item.TransactionID</td>
+                <td>@item.CreationDate.ToString("yyyy/MM/dd")</td>
+                <td width="5.3%"></td>
+                <td></td>
+                <td width="5.1%"></td>
+                <td></td>
+                <td></td>
+            </tr>
+            } 
+            </table>
+        </div>
+    </div>
+</div>

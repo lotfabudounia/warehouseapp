@@ -1,0 +1,1774 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/bootstrap-fileinput/css/fileinput-rtl.css" rel="stylesheet" />
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ConfermationDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ConfermationDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ConfermationDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ConfermationDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+
+</script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">حجز موعد توريد</h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات التعميد</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-3">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger3" aria-controls="test-l-3">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label">بيانات ضابط الاتصال</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-4">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger4" aria-controls="test-l-4">
+                            <span class="bs-stepper-circle">3</span>
+                            <span class="bs-stepper-label">بيانات المندوب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-5">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger5" aria-controls="test-l-5">
+                            <span class="bs-stepper-circle">4</span>
+                            <span class="bs-stepper-label">جدول الكميات</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <form asp-action="Create" enctype="multipart/form-data" id="CreateForm">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+                                <div class="my-3 col-lg-1 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="form-group form-check">
+                                            <label class="form-check-label"> 
+                                                <label for="exampleFormControlInput1" class="form-label" asp-for="IsVehicles"></label>
+                                                <input type="checkbox" class="form-check-input" asp-for="IsVehicles" onchange="MovementIsVehicales()" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-11 col-12"> 
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="MovementSupplyTypeId"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="MovementSupplyTypeId" onchange="ChangeSupplayType()" class="form-control border-secondary" asp-items="ViewBag.MovementSupplyTypeId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" asp-for="SupplierName" class="form-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="SupplierName" class="form-control border-secondary"/>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="SupplyDepartmentId"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="SupplyDepartmentId" class="form-control border-secondary" asp-items="ViewBag.SupplyDepartmentId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label class="control-label"> المنطقة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select id="HR_MJR_STSID" name="HR_MJR_STSID" onchange="GetWarehouseID()" class="form-control" asp-items="ViewBag.HR_MJR_STSID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="WarehouseId"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="WarehouseId" id="WarehouseId" name="WarehouseId" class="form-control border-secondary"  asp-items="ViewBag.WarehouseId">
+                                            <option value="0" selected>اختر</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" asp-for="ConfermationNo" class="form-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ConfermationNo" class="form-control border-secondary" asp- placeholder="123456789">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ConfermationDateH"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ConfermationDateH" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ConfermationDateG"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="ConfermationDate" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="Duration"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="Duration" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="DeliveryDateH"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="DeliveryDateH" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="DeliveryDateG"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="DeliveryDate" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="FromHourID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" asp-for="FromHourID" asp-items="ViewBag.HoursTableID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ToHourID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" asp-for="ToHourID" asp-items="ViewBag.HoursTableID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="TenderNo"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="TenderNo" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="TendersName"> </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="TendersName" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                </div>
+
+                                <div class="bs-stepper-header" role="tablist">
+
+                                    <div class="step" data-target="#test-l-2">
+                                        <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                            <span class="bs-stepper-circle"></span>
+                                            <span class="bs-stepper-label">بيانات التركيب المباشر</span>
+                                        </button>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+
+                                <div class="my-3 col-lg-12 col-12">
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">المنطقة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select id="Stp_ST_ID" name="Stp_ST_ID" onchange="GetPrison()" class="form-control" asp-items="ViewBag.RegionID"><option value="0" selected>اختر</option></select>
+                                        <input type="hidden" asp-for="InstallationDepartmentID" name="InstallationDepartmentID" class="form-control border-secondary" placeholder="رقم المنطقة">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-1 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        @* <label for="exampleFormControlInput1" class="form-label">تركيب لسجن</label> *@
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="form-group form-check">
+                                            <label class="form-check-label">
+                                             @*    <input type="checkbox" class="form-check-input" id="ToPRISN" onchange="MovementsToPRISN()" /> *@
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-5 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                     @*    <label for="exampleFormControlInput1" class="form-label">السجن</label> *@
+                                    </div>
+                                    <div class="form-group">
+                                      @*   <select id="PRISN_ID" name="PRISN_ID" onchange="GetPrisonID()" disabled="disabled" class="form-control" asp-items="ViewBag.PRISN_ID"><option value="0" selected>اختر</option></select>
+                                        <input type="hidden" asp-for="InstallationPRISN_ID" class="form-control border-secondary" placeholder="رقم السحن"> *@
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="InstallationBuilding"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="InstallationBuilding" name="InstallationBuilding" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="InstallationNote"> </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="InstallationNote" name="InstallationNote" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-12 col-12">
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> العضو الفني </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="InstallationTechnicaleNationalID2" name="InstallationTechnicaleNationalID2" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="العضو الفن">
+                                        <input type="hidden" asp-for="InstallationTechnicaleNationalID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="العضو الفن">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-9 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="button" value="بحث" class="btn btn-primary" id="btngetTechnicaleNationalInfo">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> إسم العضو الفني </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="TechnicaleEmployeeName" disabled="disabled" name="TechnicaleEmployeeName" class="form-control border-secondary" placeholder="2488543733">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رتبة العضو الفني</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="TechnicaleLevelName" name="TechnicaleLevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الجوال العضو الفني</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="TechnicaleMobail" name="TechnicaleMobail" disabled="disabled" class="form-control border-secondary" placeholder="0500157230">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> المستلم </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="InstallationRecipientNationalID2" name="InstallationRecipientNationalID2" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="المستلم">
+                                        <input type="hidden" asp-for="InstallationRecipientNationalID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="المستلم">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-9 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="button" value="بحث" class="btn btn-primary" id="btngetRecipientNationalInfo">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> إسم المستلم </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="RecipientEmployeeName" disabled="disabled" name="RecipientEmployeeName" class="form-control border-secondary" placeholder="2488543733">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رتبة المستلم</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="RecipientLevelName" name="RecipientLevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الجوال المستلم</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="RecipientMobail" name="RecipientMobail" disabled="disabled" class="form-control border-secondary" placeholder="0500157230">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <button type="button" style="height:50px; width:100px" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper2()">التالي</button>
+                                </div>
+
+
+                                <!-----------------Notifications--------------->
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="successToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">معلومات التعميد</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تم الحفظ بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+
+                        </div>
+                        @*ادخال بيانات ضابط الاتصال*@
+                        <div id="test-l-3" role="tabpanel" class="content" aria-labelledby="stepper1trigger3">
+                            <div class="row mx-0 mt-4">
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الهوية</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="CommunicationsOfficerID2" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="هوية ضابط الاتصال">
+                                        <input type="hidden" asp-for="CommunicationsOfficerID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="هوية ضابط الاتصال">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-9 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="button" value="بحث" class="btn btn-primary" id="btngetEmployeeInfo">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الاسم </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="EmployeeName" disabled="disabled" name="EmployeeName" class="form-control border-secondary" placeholder="2488543733">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الرتبة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="LevelName" name="LevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> رقم الجوال</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="Mobail" name="Mobail" disabled="disabled" class="form-control border-secondary" placeholder="0500157230">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> البريد الالكتروني</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="email" id="email" name="email" disabled="disabled" class="form-control border-secondary" placeholder="mail@mail.com">
+                                    </div>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddOfficerToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">بيانات ضابط الاتصال</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 text-start">
+                                <button type="button" style="height:50px; width:100px" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button type="button" style="height:50px; width:100px" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper3()">التالي</button>
+                            </div>
+                        </div>
+                        @*ادخال بيانات المندوب*@
+                        <div id="test-l-4" role="tabpanel" class="content" aria-labelledby="stepper1trigger4">
+
+                            <div class="row mx-0 mt-4">
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="DelegateName"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="DelegateName" class="form-control border-secondary" placeholder="اسم المندوب">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="DelegateIDNumber"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="DelegateIDNumber" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="2488543733">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="DelegateMobail"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="DelegateMobail" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="0500157230">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="DelegateEmail"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="email" asp-for="DelegateEmail" class="form-control border-secondary" placeholder="mail@mail.com">
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="DelegateNo"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="DelegateNo" class="form-control border-secondary" placeholder="0123456789">
+                                    </div>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddDebutyToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+
+                                            </i><strong class="ms-auto">بيانات المندوب</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تمت اضافة بيانات المندوب بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button type="button" style="height:50px; width:100px" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button type="button" style="height:50px; width:100px" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper4()">التالي</button>
+                            </div>
+                        </div>
+
+                        @*ادخال الكميات*@
+                        <div id="test-l-5" role="tabpanel" class="content" aria-labelledby="stepper1trigger5">
+                            <div class="row mx-0 mt-4">
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الباركود </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="barcode" name="barcode" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="ItemId" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">المواصفات</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Description" name="Description" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">وجود أرقام تسلسلية للصنف</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="form-group form-check">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" class="form-check-input" id="IsSerialNumber" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الوحدة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" disabled="disabled" id="Unit" name="Unit" />
+                                        <input class="form-control" hidden="hidden" id="UnitH" name="UnitH" />
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية الإجمالية @*<span id="ConfirNoSpan1" style="color: #DE5335; " class="mb-0  p-0">( يجب إدخال الكمية بوحدة التوريد )</span>*@</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Qty" name="Qty" onkeypress="return onlyNumberKey(event)" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">توريد على دفعات</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="form-group form-check">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" class="form-check-input" id="Isbatches" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية الموردة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="SuppQuantity" name="SuppQuantity" onkeypress="return onlyNumberKey(event)" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> السعر الافرادي رقماً " بدون ضريبة "</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Price" name="Price" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                    </div>
+                                    <div class="col-auto">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                    </div>
+                                    <div class="col-auto">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">هل يوجد تاريخ انتاج</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="form-group form-check">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" class="form-check-input" id="HaveReleaseAndExpiryDate" onchange="checkHaveReleaseAndExpiryDate()" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">تاريخ الانتاج</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" id="ReleaseDate" autocomplete="off" disabled="disabled" class="form-control border-secondary" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">هل يوجد تاريخ انتهاء</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="form-group form-check">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" class="form-check-input" id="HaveReleaseAndExpiryDate2" onchange="checkHaveReleaseAndExpiryDate2()" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">تاريخ الانتهاء</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" id="ExpiryDate" autocomplete="off" data-date-format="DD/MMMM/YYYY" disabled="disabled" class="form-control border-secondary" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">هل يوجد ضمان</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <div class="form-group form-check">
+                                            <label class="form-check-label">
+                                                <input type="checkbox" class="form-check-input" onchange="checkWarrantyDate()" id="HaveWarrantDate" />
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">تاريخ انتهاء الضمان</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="date" id="WarrantyDate" autocomplete="off" disabled="disabled" class="form-control border-secondary" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الجهة المسؤولة عن الضمان</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="WarrantyName" name="WarrantyName" disabled="disabled" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="form-group">
+                                        <label>اضافة صورة الضمان:</label>
+                                        <div class="file-loading">
+                                            <input id="input-res-1" name="ImageFile" type="file" />
+                                        </div>
+                                        <input class="form-control" hidden="hidden" id="ImageItems" name="ImageItems" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">ملاحظات</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Note" name="Note" />
+                                    </div>
+                                </div>
+
+                                <div class="col-12 my-3 text-center">
+
+                                    <button type="button" style="height:50px; width:100px" class="btn bg-secondary text-white mb-0" onclick="CheckIsVaild()">اضافة</button>
+                                </div>
+
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <h3 class="text-secondary text-md py-3 px-3">جدول الكميات</h3>
+                                <table id="tblitems" border="1" class="table table-striped text-center">
+                                    <thead>
+                                        <tr bgcolor="#C39B14">
+                                            <th>م</th>
+                                            <th>الباركود</th>
+                                            <th style="display:none"></th>
+                                            <th>الصنف</th>
+                                            <th>الوحدة</th>
+                                            <th style="display:none"></th>
+                                            <th>الوصف</th>
+                                            @*<th style="display:none"></th>
+                                                <th>الكمية بالنسبة لوحدة التوريد</th>*@
+                                            <th>الكمية</th>
+                                            <th>الكمية الموردة</th>
+                                            <th>السعر الافرادي رقماً</th>
+                                            <th style="display:none">وجود رقم تسلسلي</th>
+                                            <th style="display:none"></th>
+                                            <th style="display:none"></th>
+                                            <th style="display:none"></th>
+                                            <th>تاريخ الانتاج</th>
+                                            <th>تاريخ الانتهاء</th>
+                                            <th>تاريخ الضمان</th>
+                                            <th>الجهة المسؤولة عن الضمان</th>
+                                            <th>صورة الضمان</th>
+                                            <th>ملاحظات</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                            </div>
+
+                            <div class="col-12 text-start">
+                                </br>
+                                <button type="button" style="height:50px; width:100px" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button id="submitButn" style="height:50px; width:100px" type="submit" class="btn bg-secondary text-white mb-0" disabled="true">ارسال</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    function AddItems() {
+
+        $('#tblitems').append('<tbody><tr id="' + $("#barcode").val() + 'R' + $("#barcode").val() + '"><td>  <input class="PerosnDeptMaped" type="hidden" value="' + 'A' +
+            $("#barcode").val() + 'Z' + $("#ItemId option:selected").text() + 'X' + $('#Unit').val() + 'X' + $('#ItemId').val() + 'X' + $('#Unit').val() + 'X' + $('#Qty').val() + $('#SuppQuantity').val() + 'X' + $('#Price').val() + 'X' + $('#Note').val() + 'X' + $('#WarrantyName').val() + 'X' + $('#ImageItems').val()
+            + '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $("#barcode").val() + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $("#ItemId option:selected").val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $("#ItemId option:selected").text() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Unit').val() + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#UnitH').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Description').val() + '"/></td>' +
+            /*'<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#UnitH2').val() + '"/></td>' +*/
+            /*'<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Qty2').val() + '"/></td>' +*/
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Qty').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#SuppQuantity').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Price').val() + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + document.getElementById("IsSerialNumber").checked + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + document.getElementById("HaveReleaseAndExpiryDate").checked + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + document.getElementById("HaveReleaseAndExpiryDate2").checked + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + document.getElementById("HaveWarrantDate").checked + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#ReleaseDate').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#ExpiryDate').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#WarrantyDate').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#WarrantyName').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#ImageItems').val() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Note').val() + '"/></td>' +
+
+            '<td onclick="RemoveRow(\'' + $("#barcode").val() + 'R' + $("#barcode").val() + '\')"><a   href="javascript::" class="delete" >حذف<i class="glyphicon glyphicon-remove"  title="حذف"></i></a></td></tr></tbody>')
+        $("#barcode").val('');
+        $("#GroupId").val('0');
+        $("#ItemId").val('0');
+        $("#Unit").val('');
+        $("#Qty").val('');
+        $("#Description").val('');
+        //$("#UnitH2").val('');
+        //$("#Unit2").val('');
+        $("#UnitH").val('');
+       /* $("#Qty2").val('');*/
+        $("#SuppQuantity").val('');
+        $("#ReleaseDate").val('');
+        $("#ExpiryDate").val('');
+        $("#WarrantyDate").val('');
+        $("#WarrantyName").val('');
+        $("#Price").val('');
+        $("#Note").val('');
+        $("#input-res-1").val('');
+        $("#ImageItems").val('');
+
+
+        document.getElementById("ReleaseDate").disabled = true;
+        document.getElementById("WarrantyName").disabled = true;
+        document.getElementById("ExpiryDate").disabled = true;
+        document.getElementById("WarrantyDate").disabled = true;
+        document.getElementById("Isbatches").checked = false;
+        document.getElementById("IsSerialNumber").checked = false;
+        document.getElementById("HaveReleaseAndExpiryDate").checked = false;
+        document.getElementById("HaveReleaseAndExpiryDate2").checked = false;
+        document.getElementById("HaveWarrantDate").checked = false;
+        document.getElementById("submitButn").disabled = false;
+    };
+
+    function IsVaildstepper2() {
+        var ConfermationNo = $("#ConfermationNo").val();
+        var ConfermationDateH = $("#ConfermationDateH").val();
+        var ConfermationDate = $("#ConfermationDate").val();
+        var TenderNo = $("#TenderNo").val();
+        var TendersName = $("#TendersName").val();
+        var Duration = $("#Duration").val();
+        var WarehouseId = $("#WarehouseId").val();
+        var FromHourID = $("#FromHoursID").val();
+        var ToHourID = $("#ToHoursID").val();
+        var SupplyDepartmentId = $("#SupplyDepartmentId").val();
+        var DeliveryDateH = $("#DeliveryDateH").val();
+        var DeliveryDate = $("#DeliveryDate").val();
+        var MovementSupplyTypeId = $('#MovementSupplyTypeId').val();
+        var InstallationDepartmentID = $('#InstallationDepartmentID').val();
+        var InstallationBuilding = $('#InstallationBuilding').val();
+        var InstallationTechnicaleNationalID2 = $('#InstallationTechnicaleNationalID2').val();
+        var InstallationRecipientNationalID2 = $('#InstallationRecipientNationalID2').val();
+
+
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = today.getFullYear();
+
+        today = yyyy + '/' + mm + '/' + dd;
+
+        var Text = "";
+
+        if (today < ConfermationDate) {
+            Text = 'تاريخ التعميد لا يمكن أن يكون مستقبلي' + ' تاريخ اليوم هو : ' + today;
+        }
+
+        if (today > DeliveryDate) {
+            Text = 'تاريخ التوريد لا يمكن أن يكون تاريخ سابق' + ' تاريخ اليوم هو : ' + today;
+        }
+
+        if (ConfermationNo != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم التعميد';
+        }
+
+
+        if (MovementSupplyTypeId == "2") {
+            if (InstallationDepartmentID == '0') {
+                Text = Text + ' -- ' + 'فضلاً إختر الإدارة';
+            }
+            if (InstallationBuilding == '') {
+                Text = Text + ' -- ' + 'فضلاً أدخل المبنى';
+            }
+            if (InstallationTechnicaleNationalID2 == '') {
+                Text = Text + ' -- ' + 'فضلاً أدخل رقم العضو الفني';
+            }
+            if (InstallationRecipientNationalID2 == '') {
+                Text = Text + ' -- ' + 'فضلاً أدخل رقم المستلم';
+            }
+        }
+
+        if (DeliveryDateH != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً إختر تاريخ التوريد الهجري';
+        }
+
+
+        if (DeliveryDate != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً إإختر تاريخ التوريد الميلادي';
+        }
+
+        if (Duration == '' || Duration == '0') {
+            Text = Text + ' -- ' + 'فضلاً أدخل مدة التوريد';
+        }
+
+
+        if (WarehouseId != '0') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً اختر المستودع';
+        }
+
+        if (SupplyDepartmentId != '0') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً اختر الإدارة المسؤولة عن التوريد';
+        }
+
+        if (ConfermationDateH != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل تاريخ التعميد الهجري';
+        }
+
+        if (ConfermationDate != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل تاريخ التعميد الميلادي';
+        }
+
+        if (ConfermationDate < DeliveryDate) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'تاريخ التعميد لا يجب أن يتجاوز تاريخ التوريد';
+        }
+
+        if (TenderNo != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم المنافسة';
+        }
+
+        if (TendersName != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل اسم المنافسة';
+        }
+
+        if (Text == '') {
+            stepper1.next();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+
+        $.ajax({
+                url: '@Url.Action("CheckConfermationNo", "Movments")',
+                type: 'Get',
+                data: {
+                    ConfermationNo: $("#ConfermationNo").val(),
+                    warehouseId: $("#WarehouseId").val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        Swal.fire("خطأ", 'رقم التعميد موجود مسبقا لنفس المنطقة ولا يمكن تكرار رقم التعميد', "error");
+                        stepper1.previous();
+                    }
+                }
+            });
+
+    };
+
+    function IsVaildstepper3() {
+        var EmployeeName = $("#EmployeeName").val();
+        var CommunicationsOfficerID2 = $("#CommunicationsOfficerID2").val();
+        var Text = "";
+
+        if (EmployeeName != '') {
+
+        }
+        else {
+            Text = 'فضلاً أدخل بيانات ضابط الاتصال';
+        }
+
+        if (CommunicationsOfficerID2.length == 10) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب أن يكون رقم الهوية مكون من 10 أرقام';
+        }
+
+        if (Text == '') {
+            stepper1.next();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+
+            return;
+        }
+
+    };
+
+    function IsVaildstepper4() {
+        var DelegateNo = $("#DelegateNo").val();
+        var DelegateEmail = $("#DelegateEmail").val();
+        var DelegateIDNumber = $("#DelegateIDNumber").val();
+        var DelegateMobail = $("#DelegateMobail").val();
+        var DelegateName = $("#DelegateName").val();
+
+        var Text = "";
+        if (DelegateName != '') {
+
+        }
+        else {
+            Text = 'فضلاً أدخل اسم المندوب';
+        }
+
+        if (DelegateNo != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم التفويض';
+        }
+
+        if (DelegateEmail != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل الإيميل';
+        }
+
+        if (DelegateMobail != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم جوال المندوب';
+        }
+
+        if (DelegateMobail.length == 10) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب أن يكون رقم الجوال مكون من 10 أرقام';
+        }
+
+        if (DelegateIDNumber != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'فضلاً أدخل هوية المندوب';
+        }
+
+        if (DelegateIDNumber.length == 10) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب أن يكون رقم الهوية مكون من 10 أرقام';
+        }
+
+
+
+        if (Text == '') {
+            stepper1.next();
+            GetGroups();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+
+    };
+
+    function GetGroups() {
+        var IsVehicles = document.getElementById("IsVehicles").checked;
+        var id = $('#SupplyDepartmentId').val();
+        var url = '@Url.Action("GetGroups", "Movments")';
+        $('#GroupId').empty(); 
+            $('#GroupId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, {isVehicles: IsVehicles ,Id:id}, function (response) {
+                $.each(response, function (index, item) {
+                    $('#GroupId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            }); 
+    };
+
+  
+    
+
+    function CheckIsVaild() {
+
+        $.ajax({
+            url: "@Url.Action("MovementCheckBarCode", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: { BarCode: $("#barcode").val(), ItemID: $("#ItemId").val() },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    IsVaild();
+                }
+                else {
+                    Swal.fire("خطأ", "يوجب صنف مختلف بنفس الباركود المدخل", "error");
+                }
+            },
+            error: function (data) {
+                Swal.fire("خطأ", "خطأ", "error");
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+
+    }
+
+    function IsVaild() {
+        var barcode = $("#barcode").val();
+        var ItemId = $("#ItemId").val();
+        var Qty = $("#Qty").val();
+        var SuppQuantity = $("#SuppQuantity").val();
+        var Price = $("#Price").val();
+        var Description = $("#Description").val();
+
+        var Text = "";
+
+
+        var duplicat = 0;
+        $('.PerosnDeptMaped').each(function () {
+            if ($(this).val().indexOf('A' + barcode + 'Z') > -1) {
+                duplicat = 1;
+            }
+        });
+        if (Number(duplicat) > 0) {
+            Swal.fire("تكرار الباركود", "لا يمكن تكرار الباركود", "error");
+            return;
+        }
+
+
+        if (Number(SuppQuantity) > Number(Qty)) {
+            Text = Text + ' -- ' + 'عدد الأصناف الموردة أكبر من عدد الأصناف الكلي';
+        }
+
+        if (Number(SuppQuantity) < 1) {
+            Text = Text + ' -- ' + 'يجب إدخال كمية الأصناف الموردة';
+        }
+
+        if (Number(SuppQuantity) == Number(Qty) && document.getElementById("Isbatches").checked == true) {
+            Text = Text + ' -- ' + 'لا يمكن توريد كامل الكمية على دفعة واحدة بدون تفعيل خيار التوريد على الدفعات';
+        }
+
+        if (Number(SuppQuantity) < Number(Qty) && document.getElementById("Isbatches").checked == false) {
+            Text = Text + ' -- ' + 'توريد كامل كمية الصنف على دفع واحدة';
+        }
+
+        if (ItemId == 0) {
+            Text = Text + ' -- ' + 'فضلاً أدخل الصنف';
+        }
+
+        if (Description == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل المواصفات';
+        }
+
+        if (Qty == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الكمية';
+        }
+
+        if (SuppQuantity == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الكمية الموردة';
+        }
+
+        if (Price == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل السعر';
+        }
+
+        if (Number(Price) < 1) {
+            Text = Text + ' -- ' + 'فضلاً أدخل السعر بشكل صحيح';
+        }
+
+        var HaveReleaseAndExpiryDate = document.getElementById("HaveReleaseAndExpiryDate").checked;
+        var ReleaseDate = $("#ReleaseDate").val();
+        var HaveReleaseAndExpiryDate2 = document.getElementById("HaveReleaseAndExpiryDate2").checked;
+        var ExpiryDate = $("#ExpiryDate").val();
+        var HaveWarrantDate = document.getElementById("HaveWarrantDate").checked;
+        var WarrantyDate = $("#WarrantyDate").val();
+        var WarrantyName = $("#WarrantyName").val();
+        var WarrantyName = $("#WarrantyName").val();
+
+        if (HaveReleaseAndExpiryDate == true) {
+            if (ReleaseDate == '') {
+                Text = Text + ' -- ' + 'فضلاً أدخل تاريخ الإنتاج';
+            }
+        }
+
+        if (HaveReleaseAndExpiryDate2 == true) {
+            if (ExpiryDate == '') {
+                Text = Text + ' -- ' + 'فضلاً أدخل تاريخ الإنتهاء';
+            }
+        }
+
+        if (HaveWarrantDate == true) {
+
+            if (WarrantyDate == '') {
+                Text = Text + ' -- ' + 'فضلاً أدخل تاريخ الضمان';
+            }
+            if (WarrantyName == '') {
+                Text = Text + ' -- ' + 'فضلاً أدخل إسم الضامن';
+            }
+
+
+
+            if (document.getElementById("input-res-1").files.length == 0) {
+                Text = Text + ' -- ' + 'فضلاً أدخل صورة الضامن';
+            }
+            else {
+
+                var fileUpload = $("#input-res-1").get(0);
+                var files = fileUpload.files;
+
+                var fileData = new FormData();
+
+                fileData.append(files[0].name, files[0]);
+
+                $.ajax({
+                    url: '@Url.Action("UploadFile", "Movments")',
+                    type: 'post',
+                    contentType: false,
+                    processData: false,
+                    async: false,
+                    data: fileData,
+                    success: function (response) {
+                        $("#ImageItems").val(String(response));
+                    }
+                });
+            }
+
+
+        }
+        else {
+            $("#ImageItems").val("");
+        }
+
+
+
+        if (Text == '') {
+            AddItems();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+
+    };
+
+    function RemoveRow(trID) {
+        try {
+            $('#' + trID).remove();
+            var rowCount = $('#tblitems tr').length;
+            if (rowCount == 1) {
+                document.getElementById("submitButn").disabled = true;
+            }
+        } catch (e) {
+            alert(e);
+        }
+
+    };
+
+     $('#btngetRecipientNationalInfo').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#InstallationRecipientNationalID2').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#InstallationRecipientNationalID').val(data[0].nationalid);
+                        $('#RecipientLevelName').val(data[0].hrgrdname);
+                        $('#RecipientMobail').val(data[0].mobail);
+                        $('#RecipientEmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#InstallationRecipientNationalID').val("");
+                        $('#RecipientLevelName').val("");
+                        $('#RecipientMobail').val("");
+                        $('#RecipientEmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
+
+
+    $('#btngetTechnicaleNationalInfo').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#InstallationTechnicaleNationalID2').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#InstallationTechnicaleNationalID').val(data[0].nationalid);
+                        $('#TechnicaleLevelName').val(data[0].hrgrdname);
+                        $('#TechnicaleMobail').val(data[0].mobail);
+                        $('#TechnicaleEmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#InstallationTechnicaleNationalID').val("");
+                        $('#TechnicaleLevelName').val("");
+                        $('#TechnicaleMobail').val("");
+                        $('#TechnicaleEmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
+
+    $('#btngetEmployeeInfo').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#CommunicationsOfficerID2').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#CommunicationsOfficerID').val(data[0].nationalid);
+                        $('#LevelName').val(data[0].hrgrdname);
+                        $('#Mobail').val(data[0].mobail);
+                        $('#email').val(data[0].email);
+                        $('#EmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#CommunicationsOfficerID').val("");
+                        $('#LevelName').val("");
+                        $('#Mobail').val("");
+                        $('#email').val("");
+                        $('#EmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
+
+    $('#ItemId').change(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetItemsInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#ItemId').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#Unit').val(data[0].mensuration2.mensurationName);
+                        $('#UnitH').val(data[0].mensuration2.mensurationID);
+                        //$('#Unit2').val(data[0].mensuration2.mensurationName);
+                        //$('#UnitH2').val(data[0].mensuration2.mensurationID);
+                    }
+                    else {
+                        $('#Unit').val("");
+                        $('#UnitH').val("");
+                        //$('#Unit2').val("");
+                        //$('#UnitH2').val("");
+                    }
+
+                }
+            });
+
+    });
+
+
+    function MovementIsVehicales() {
+        var IsVehicles = document.getElementById("IsVehicles").checked;
+
+        if (IsVehicles == false) {
+            document.getElementById("InstallationBuilding").disabled = false;
+            document.getElementById("InstallationNote").disabled = false;
+            // document.getElementById("ToPRISN").disabled = false;
+            document.getElementById("Stp_ST_ID").disabled = false;
+            document.getElementById("InstallationTechnicaleNationalID2").disabled = false;
+            document.getElementById("btngetTechnicaleNationalInfo").disabled = false;
+            document.getElementById("InstallationRecipientNationalID2").disabled = false;
+            document.getElementById("btngetRecipientNationalInfo").disabled = false;
+        }
+        else {
+            document.getElementById("InstallationBuilding").disabled = true;
+            document.getElementById("InstallationNote").disabled = true;
+            // document.getElementById("ToPRISN").disabled = true;
+            document.getElementById("Stp_ST_ID").disabled = true;
+            document.getElementById("InstallationTechnicaleNationalID2").disabled = true;
+            document.getElementById("btngetTechnicaleNationalInfo").disabled = true;
+            document.getElementById("InstallationRecipientNationalID2").disabled = true;
+            document.getElementById("btngetRecipientNationalInfo").disabled = true;
+        }
+        GetSupplyType();
+    };
+
+    function GetSupplyType() {
+        var IsVehicles = document.getElementById("IsVehicles").checked;
+        var url = '@Url.Action("GetSupplyType", "Movments")';
+        $('#MovementSupplyTypeId').empty(); 
+            $('#MovementSupplyTypeId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, {isVehicles: IsVehicles }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#MovementSupplyTypeId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            }); 
+    }; 
+
+    function ChangeSupplayType() {
+        var MovementSupplyTypeId = $('#MovementSupplyTypeId').val();
+
+        if (MovementSupplyTypeId == 2) {
+            document.getElementById("InstallationBuilding").disabled = false;
+            document.getElementById("InstallationNote").disabled = false;
+            // document.getElementById("ToPRISN").disabled = false;
+            document.getElementById("Stp_ST_ID").disabled = false;
+            document.getElementById("InstallationTechnicaleNationalID2").disabled = false;
+            document.getElementById("btngetTechnicaleNationalInfo").disabled = false;
+            document.getElementById("InstallationRecipientNationalID2").disabled = false;
+            document.getElementById("btngetRecipientNationalInfo").disabled = false;
+         }
+        else {
+            document.getElementById("InstallationBuilding").disabled = true;
+            document.getElementById("InstallationNote").disabled = true;
+            // document.getElementById("ToPRISN").disabled = true;
+            document.getElementById("Stp_ST_ID").disabled = true;
+            document.getElementById("InstallationTechnicaleNationalID2").disabled = true;
+            document.getElementById("btngetTechnicaleNationalInfo").disabled = true;
+            document.getElementById("InstallationRecipientNationalID2").disabled = true;
+            document.getElementById("btngetRecipientNationalInfo").disabled = true;
+
+         }
+    };
+
+    function GetItems() {
+        var id = $('#GroupId').val();
+        var SupplyDepartmentId = $("#SupplyDepartmentId").val();
+        var IsVehicles = document.getElementById("IsVehicles").checked;
+        var url = '@Url.Action("GetItems2", "Movments")';
+        $('#ItemId').empty();
+        if (id != '') {
+            $('#ItemId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id, supplyDepartmentId: SupplyDepartmentId, isVehicles: IsVehicles }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#ItemId').attr('disabled', 'disabled');
+        }
+    };
+
+
+    function checkHaveReleaseAndExpiryDate() {
+
+         var HaveReleaseAndExpiryDate = document.getElementById("HaveReleaseAndExpiryDate").checked;
+
+         if (HaveReleaseAndExpiryDate == true) {
+            document.getElementById("ReleaseDate").disabled = false;
+         }
+         else {
+             document.getElementById("ReleaseDate").disabled = true;
+             $('#ReleaseDate').val("")
+         }
+    };
+
+    function checkHaveReleaseAndExpiryDate2() {
+
+        var HaveReleaseAndExpiryDate = document.getElementById("HaveReleaseAndExpiryDate2").checked;
+
+        if (HaveReleaseAndExpiryDate == true) {
+            document.getElementById("ExpiryDate").disabled = false;
+        }
+        else {
+            document.getElementById("ExpiryDate").disabled = true;
+            $('#ExpiryDate').val("")
+        }
+    };
+
+
+     function GetPrison() {
+        var id = $('#Stp_ST_ID').val();
+        var url = '@Url.Action("GetPrison", "Warehouses")';
+        // $('#PRISN_ID').empty();
+        // if (id != '') {
+        //     $('#PRISN_ID').append($('<option></option>').text('اختر').val('0'));
+        //     $.getJSON(url, { Id: id }, function (response) {
+        //         $.each(response, function (index, item) {
+        //             $('#PRISN_ID').append($('<option></option>').text(item.text).val(item.id));
+        //     });
+        //     });
+        // }
+        // else {
+        //     $('#PRISN_ID').attr('disabled', 'disabled');
+        //  }
+         $('#InstallationDepartmentID').val($('#Stp_ST_ID').val());
+    };
+
+      function GetPrisonID() {
+        //  var id = $('#PRISN_ID').val();
+        // if (id != '') {
+        //     $('#InstallationPRISN_ID').val($('#PRISN_ID').val());
+        // }
+        // else {
+        //     $('#InstallationPRISN_ID').val('');
+        //  }
+    };
+
+
+    // function MovementsToPRISN() {
+    //     var ToPRISN = document.getElementById("ToPRISN").checked;
+
+    //     if (ToPRISN == true) {
+    //         document.getElementById("PRISN_ID").disabled = false;
+    //     }
+    //     else {
+    //         document.getElementById("PRISN_ID").disabled = true;
+    //     }
+    // };
+
+    // function MovementsToPRISN() {
+    //     var ToPRISN = document.getElementById("ToPRISN").checked;
+
+    //     if (ToPRISN == true) {
+    //         document.getElementById("PRISN_ID").disabled = false;
+    //     }
+    //     else {
+    //         document.getElementById("PRISN_ID").disabled = true;
+    //     }
+    // };
+
+    function checkWarrantyDate() {
+
+        var HaveWarrantDate = document.getElementById("HaveWarrantDate").checked;
+
+        if (HaveWarrantDate == true) {
+            /*document.getElementById("WarrantyDateH").disabled = false;*/
+            document.getElementById("WarrantyDate").disabled = false;
+            document.getElementById("WarrantyName").disabled = false;
+            document.getElementById("input-res-1").disabled = false;
+            document.getElementById("ImageFile").disabled = false;
+        }
+        else {
+            /*document.getElementById("WarrantyDateH").disabled = true;*/
+            document.getElementById("WarrantyDate").disabled = true;
+            document.getElementById("WarrantyName").disabled = true;
+            document.getElementById("input-res-1").disabled = true;
+            document.getElementById("ImageFile").disabled = true;
+            $('#WarrantyDate').val("")
+            $('#WarrantyName').val("")
+            $('#ImageItems').val("")
+        }
+    };
+
+
+    function GetMJR_STID() {
+        var id = 1;
+        var url = '@Url.Action("GetMJR_STID", "WarehouseOfficials")';
+        $('#HR_MJR_STSID').empty();
+        if (id != '') {
+            $('#HR_MJR_STSID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#HR_MJR_STSID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#HR_MJR_STSID').attr('disabled', 'disabled');
+        }
+    };
+
+    function GetWarehouseID() {
+        var id = $('#HR_MJR_STSID').val();
+        var url = '@Url.Action("GetWarehouseByMJR_ST_ID", "Movments")';
+        $('#WarehouseId').empty();
+        if (id != '') {
+            $('#WarehouseId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#WarehouseId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#WarehouseId').attr('disabled', 'disabled');
+        }
+    };
+
+</script>
+
+<script src="~/bootstrap-fileinput/js/fileinput.js"></script>
+<script src="~/bootstrap-fileinput/js/locales/ar.js"></script>
+<script src="~/bootstrap-fileinput/themes/fa/theme.js"></script>
+<script>
+    $(document).ready(function () {
+        GetMJR_STID();
+
+
+        $(window).keydown(function (event) {
+            if (event.keyCode == 13) {
+                event.preventDefault();
+                return false;
+            }
+        });
+
+
+        $("#input-res-1").fileinput({
+            language: "ar",
+            rtl: false,
+            showCaption: false,
+            dropZoneEnabled: false,
+            uploadUrl: null,
+            initialPreviewAsData: false,
+            theme: 'fa',
+            fileActionSettings: {
+                showZoom: function (config) {
+                    if (config.type === 'pdf' || config.type === 'image') {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        });
+    });
+</script>

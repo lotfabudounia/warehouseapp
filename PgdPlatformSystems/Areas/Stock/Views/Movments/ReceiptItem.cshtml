@@ -1,0 +1,234 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ReceiptItem";
+    Layout = null;
+}
+
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إرسال الطلب للمستودع  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> الموافقة على الطلب  </span></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <label for="exampleFormControlInput1" class="form-label"> إختر المستودع </label>
+                    <select asp-for="WarehouseId" class="form-control border-secondary" asp-items="ViewBag.WarehouseId"><option value="0" selected>اختر</option></select>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="comitteReject" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> رفض طلب التوريد  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> رفض طل التوريد  </span></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                            <input type="text" id="ResonReject" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnReject1" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <button id="btnApproval" class="btn bg-gradient-success text-white mb-0 me-3 mt-1 toast-btn" alt="إرسال الطلب لأمين المستودع" tabindex="0"> إرسال الطلب لأمين المستودع</button>&nbsp;|&nbsp;
+        <button id="btnReject" class="btn btn-danger text-white mb-0 me-3 mt-1 toast-btn" alt="إرسال الطلب لأمين المستودع" tabindex="0"> رفض طلب التوريد</button>
+    </div>
+    <div id="ReceiptItemList"></div>
+</div>
+
+<script>
+    $('#btnApproval').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+            $('#comitteApprove').modal('show'); 
+        }
+    });
+
+    $('#btnReject').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteReject").modal({ backdrop: "static", keyboard: false });
+            $('#comitteReject').modal('show'); 
+        }
+    });
+
+    $('#btnApproval1').click(function () { 
+        if ($('#WarehouseId').val() == 0) {
+            Swal.fire("يجب إختيار مستودع للتوريد", Text, "error");
+        }
+        else {
+            $.ajax({
+                url: '@Url.Action("AcceptOrder", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    Type: 1,
+                    WarehouseId: $('#WarehouseId').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 7) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم إرسال الطلب لأمين المستودع',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                    else {
+                        Swal.fire("لم تتم مطابقة الأصناف", Text, "error");
+                        $('#comitteApprove').modal('hide');
+                    }
+                }
+            });
+        }
+    });
+
+    $('#btnReject1').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else if ($('#ResonReject').val() == '')
+        {
+            Swal.fire("يجب كتابة سبب الرفض", Text, "error");
+        }
+        else {
+            $.ajax({
+                url: '@Url.Action("RejectOrder", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    ResonReject: $('#ResonReject').val(),
+                    StatusID: 13
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 13) {
+                        $('#comitteReject').modal('hide');
+                        swal.fire({
+                            title: 'تم رفض طلب التوريد',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                }
+            });
+        }
+    });
+
+    $("#txtBarcodeNo").keyup(function (event) {
+
+        if (event.keyCode === 13) {
+            ReceiptItemList('1', $('#txtBarcodeNo   ').val());
+        }
+    });
+
+    function MoveStatus() {
+        $.ajax({
+            url: "@Url.Action("AllocationItemsDetailsStatus", "Movments")",
+            type: "GET",
+            dataType: "json",
+            data: { id: @Model.ID  },
+            success: function (data) {
+                if (data != false) {
+                    console.log(data);
+                    if (data.movementStatusId != 6) {
+                        document.getElementById("btnApproval").disabled = true;
+                    }
+                    else {
+                        document.getElementById("btnApproval").disabled = false;
+                    }
+                }
+            },
+        });
+    }
+
+    $(document).ready(function () {
+        MoveStatus();
+        ReceiptItemList('0', '0');
+    });
+
+    function ReceiptItemList(type, Barcode) {
+
+        var dataPost = { id: @Model.ID, type: type, Barcode: Barcode, InvTypeId: 1 };
+
+      	$.ajax({
+				url: "@Url.Action("ReceiptItemList", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#ReceiptItemList').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>

@@ -1,0 +1,545 @@
+﻿@model Stocks.Services.Data.Entities.ReturnRequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلب إرجاع جديد</h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات الموظف</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-5">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger5" aria-controls="test-l-5">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label">جدول العهد</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <form asp-action="Create" enctype="multipart/form-data" id="CreateForm">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="WarehouseID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="WarehouseID" class="form-control border-secondary" asp-items="ViewBag.WarehouseID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="RequestBeneficiaryID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="RequestBeneficiaryID" class="form-control border-secondary" asp-items="ViewBag.RequestBeneficiaryID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ItemsGroupID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="ItemsGroupID" class="form-control border-secondary" asp-items="ViewBag.ItemsGroupID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="NationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="STP_ST_ID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="DepartmentName" disabled="disabled" class="form-control" />
+                                        <input type="hidden" asp-for="STP_ST_ID">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                        <input type="hidden" asp-for="LevelId">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="HR_JB_PSTN_ID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="HR_JB_PSTN_Name" disabled="disabled" class="form-control" />
+                                        <input type="hidden" asp-for="HR_JB_PSTN_ID">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ManagerName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
+                                        <input asp-for="ManagerName" hidden="hidden" class="form-control" />
+                                        <input asp-for="ManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                        <input hidden="hidden" id="ManagerFlag" name="ManagerFlag">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-12 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label id="CountOfRequest1" class="text-danger"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <button type="button" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper2()">التالي</button>
+                                </div>
+
+
+                                <!-----------------Notifications--------------->
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="successToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+
+                                            </i><strong class="ms-auto">معلومات الموظف</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تم الحفظ بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @*ادخال الكميات*@
+                        <div id="test-l-5" role="tabpanel" class="content" aria-labelledby="stepper1trigger5">
+
+
+                            <div class="modal fade" id="comitteDone" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="changeDateLabel"> إختيار صنف للإرجاع  </h5>
+                                            <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body ">
+                                            <div class="my-3 col-12">
+                                                <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                                                    <p style="direction: rtl;"> إختر سبب الإرجاع </p>
+                                                    <select class="form-control" id="ReasonsReturnID" name="ReasonsReturnID" asp-items="ViewBag.ReasonsReturnID"><option value="0" selected>اختر</option></select>
+                                                    <input type="hidden" id="CustdyID" />
+                                                    <input type="hidden" id="ItemIDToBookAll" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer justify-content-center">
+                                            <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnDone" alt="تأكيد">
+                                                تأكيد
+                                            </a>
+                                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                                إلغاء
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">العهد التي تم إختيارها للإرجاع</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedReturnList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+
+                            <div style="text-align:center">
+                                <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button id="submitButn" type="submit" class="btn bg-secondary text-white mb-0" disabled="true">ارسال</button>
+                            </div>
+
+                            <div class="bs-stepper-header" role="tablist">
+
+                                <div class="step" data-target="#test-l-2">
+                                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                        <span class="bs-stepper-circle"></span>
+                                        <span class="bs-stepper-label">إختر من العهد التالية</span>
+                                    </button>
+                                </div>
+                                <div class="line"></div>
+                            </div>
+
+                            <div class="my-3 col-lg-3 col-12">
+                                <div class="col-auto">
+                                    <label for="exampleFormControlInput1" class="form-label"> تصفية بالصنف </label>
+                                    <select id="ItemID" class="form-control" onchange="GetCustdyList()"><option value="0" selected>اختر</option></select>
+
+                                </div>
+                            </div>
+
+                            <div class="my-3 col-lg-3 col-12">
+                                <div class="col-auto">
+                                    <button type="button" class="btn bg-gradient-success" onclick="BookAll()">حجز الكل</button>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <div id="SelectedReturnFromCustdyList" class="table-responsive mt-3">
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+
+    function GetItems() {
+        var id = $('#ItemsGroupID').val();
+        var url = '@Url.Action("GetItems3", "Movments")';
+        $('#ItemID').empty();
+        if (id != '') {
+            $('#ItemID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ItemID').append($('<option></option>').text(item.text).val(item.id));
+                });
+            });
+        }
+        else {
+            $('#ItemID').attr('disabled', 'disabled');
+        };
+    };
+
+
+    function GetCustdyList() {
+
+        var ItemID = $("#ItemID").val();
+        var ItemsGroupID = $("#ItemsGroupID").val();
+        var RequestBeneficiaryID = $("#RequestBeneficiaryID").val();
+        var dataPost = { RequestBeneficiaryId: RequestBeneficiaryID, ItemsGroupID: ItemsGroupID ,ItemID: ItemID};
+
+        $.ajax({
+            url: "@Url.Action("SelectedReturnFromCustdyList", "ReturnRequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#SelectedReturnFromCustdyList').html(data);
+            }
+        });
+    };
+
+    function SelectedReturnList() {
+        var ItemsGroupID = $("#ItemsGroupID").val();
+        var RequestBeneficiaryID = $("#RequestBeneficiaryID").val();
+        var dataPost = { BeneficiaryId: RequestBeneficiaryID, ItemsGroupID: ItemsGroupID };
+
+        $.ajax({
+            url: "@Url.Action("SelectedReturnList", "ReturnRequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+             success: function (data2) {
+                 $('#SelectedReturnList').html(data2);
+                 var rowCount = $('#SelectedReturnList').html(data2).find('tr').length;
+                 if (rowCount > 1) {
+                     document.getElementById("submitButn").disabled = false;
+                 }
+                 else {
+                     document.getElementById("submitButn").disabled = true;
+                 }
+            }
+        });
+    }
+
+    function BookAll() {
+        var ItemID = $("#ItemID").val(); 
+
+        if (ItemID == '' || ItemID == '0') {
+            Swal.fire("خطأ", "يجب تحديد الصنف ليتم الحجز", "error");
+            return;
+        }
+
+        $('#CustdyID').val(0);
+        $('#ItemIDToBookAll').val(ItemID);
+        $("#comitteDone").modal({ backdrop: "static", keyboard: false });
+        $('#comitteDone').modal('show');
+    }
+
+    function selectionItem(Id) {
+        $('#CustdyID').val(Id);
+        $('#ItemIDToBookAll').val(0);
+        $("#comitteDone").modal({ backdrop: "static", keyboard: false });
+        $('#comitteDone').modal('show');
+    }
+
+
+    $('#btnDone').click(function () {
+        if ($('#ReasonsReturnID').val() == 0) {
+            Swal.fire("يجب إختيار سبب الإرجاع", Text, "error");
+        }
+        else {
+            $('#comitteDone').modal('hide');
+             
+            var dataPost = { Custdyid: $('#CustdyID').val(), ItemIDToBookAll: $('#ItemIDToBookAll').val(), RequestBeneficiaryID: $("#RequestBeneficiaryID").val(), reasonsReturnID: $('#ReasonsReturnID').val() };
+            $.ajax({
+                url: "@Url.Action("selectionItem", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#CustdyID').val("");
+                    $('#ReasonsReturnID').val("");
+                    $('#ItemIDToBookAll').val('0');
+                    GetCustdyList();
+                    SelectedReturnList();
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        } 
+    });
+
+    function UnselectionItem(Id) {
+
+            var dataPost = {Custdyid: Id };
+            $.ajax({
+                url: "@Url.Action("UnselectionItem", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    //GetCustdyList();
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+
+        GetCustdyList();
+        SelectedReturnList();
+    }
+
+    function IsVaildstepper2() {
+        var NationalID = $("#NationalID").val();
+        var DepartmentID = $("#DepartmentID").val();
+        var LevelName = $("#LevelName").val();
+        var HR_JB_ID = $("#HR_JB_ID").val();
+        var Mobail = $("#Mobail").val();
+        var RequestBeneficiaryID = $("#RequestBeneficiaryID").val();
+        var ItemsGroupID = $("#ItemsGroupID").val();
+        var WarehouseID = $("#WarehouseID").val();
+        var ManagerName = $("#ManagerName").val();
+        var Text = "";
+
+        if (NationalID != '') {
+
+        }
+        else {
+            Text = 'رقم الهوية غير موجود';
+        }
+
+
+        if (ManagerName == '') {
+            Text = Text + ' -- ' + 'يجب تعيين مدير مباشر على الإدارة لكي يتم إكمال الطلب';
+        }
+
+
+        if (DepartmentID != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'لا يوجد لديك ادارة محددة';
+        }
+
+        if (LevelName != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'لا يوجد لديك رتبة محدده';
+        }
+
+        if (HR_JB_ID != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'لا يوجد لديك مسمى وظيفي';
+        }
+
+        if (Mobail != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب ادخال رقم الهوية';
+        }
+
+        if (Mobail.length == 10) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب أن يكون رقم الجوال مكون من 10 أرقام';
+        }
+
+        if (RequestBeneficiaryID != 0) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب اختيار نوع المستفيد';
+        }
+
+        if (ItemsGroupID != 0) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب اختيار المجموعة';
+        }
+
+        if (WarehouseID != 0) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب اختيار مستودع الرجيع';
+        }
+
+        if (Text == '') {
+            stepper1.next();
+            GetCustdyList();
+            SelectedReturnList();
+            GetItems();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+    };
+
+
+    $(document).ready(function () {
+      $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "ReturnRequestMasters")',
+                type: 'Get',
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#FullName').val(data.name);
+                        $('#NationalID').val(data.nationalid);
+                        $('#DepartmentID').val(data.stpstid);
+                        $('#DepartmentName').val(data.stpstname);
+                        $('#LevelName').val(data.hrgrdname);
+                        $('#LevelId').val(data.hrgrdid);
+                        $('#HR_JB_PSTN_ID').val(data.hrjbpstnid);
+                        $('#HR_JB_PSTN_Name').val(data.hrjbpstnname);
+                        $('#Mobail').val(data.mobail);
+                        if (data.managerFlage == 0) {
+                            $('#ManagerFlag').val(data.managerFlage);
+                            $('#ManagerName').val("يجب تعيين مدير مباشر لإدارتك لكي تبدأ طلب الصرف");
+                        }
+                        else {
+                            $('#ManagerName').val(data.managerName);
+                            $('#ManagerName2').val(data.managerName);
+                            $('#ManagerNationalID').val(data.managerID);
+                            $('#ManagerFlag').val(data.managerFlage);
+                        }
+                        if (data.countOfRequest > 0) {
+                            const CountOfRequest1 = document.getElementById('CountOfRequest1');
+                            CountOfRequest1.textContent = '* يوجد لديك عدد ' + data.countOfRequest + ' من الطلبات تحت الاجراء حاليا .';
+                        }
+                        else {
+                            const CountOfRequest1 = document.getElementById('CountOfRequest1');
+                            CountOfRequest1.textContent = '';
+                        }
+                    }
+                    else {
+                        $('#FullName').val("");
+                        $('#NationalID').val("");
+                        $('#DepartmentID').val("");
+                        $('#DepartmentName').val("");
+                        $('#LevelName').val("");
+                        $('#LevelId').val("");
+                        $('#HR_JB_PSTN_ID').val("");
+                        $('#HR_JB_PSTN_Name').val("");
+                        $('#Mobail').val("");
+                        alert('غير موجود');
+                    }
+                }
+            });
+    });
+
+
+</script>

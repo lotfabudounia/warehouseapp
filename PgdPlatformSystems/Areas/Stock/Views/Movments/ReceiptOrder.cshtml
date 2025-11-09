@@ -1,0 +1,138 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "ReceiptOrder";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>الإدارة المسؤولة عن التوريد</th>
+            <th>إسم المنافسة</th>
+            <th>المورد</th>
+            <th>موعد التوريد</th>
+            <th>نوع التوريد</th>
+            <th>حالة الطلب</th>
+            <th>الكراسة</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var i = 0;
+        }
+        @foreach (var Movment in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{
+                        i++;
+                    }
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplyDepartment.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+                @if (Movment.MovementStatusId == 7 || Movment.MovementStatusId == 8 || Movment.MovementStatusId == 17)
+                {
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH)</td>
+                }
+                else
+                {
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH) </td>
+                }
+
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementSupplyType.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+                <td style="text-align:center">
+                    @if (Movment.UploadAttach != null && Movment.UploadAttach != "")
+                    {
+                        <a href='~/Attachments/@Movment.UploadAttach' target="_blank" class="btn btn-outline-success btn-sm mr-3"> تحميل </a>
+                    }
+                </td>
+                @if (Movment.MovementStatusId == 3)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 1</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> جرد الاصناف</a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 25)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 1</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> تأكيد إستلام الأصناف     </a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 26)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 1</a>
+                        <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> الإجراء </a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 6)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 1</a>
+                        <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> إرسال الطلبات إلى المستودع </a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 7)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 2</a>
+                        <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> جرد الاصناف</a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 17)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 2</a>
+                        <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> إستلام الأصناف في المستودع </a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 8)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber1(@Movment.ID)" class="btn btn-info">نموذج 1</a>
+                        <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 2</a>
+                        <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> عرض الاصناف</a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 23)
+                {
+                    <td>
+                        <a href="#" onclick="GetFormNumber1(@Movment.ID)" class="btn btn-info">نموذج 1</a>
+                        <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                        <a href="#" onclick="GetFormNumber3(@Movment.ID)" class="btn btn-info">نموذج 3</a>
+                        <a href="#" onclick="GetFormNumber7(@Movment.ID)" class="btn btn-info">نموذج 7</a>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> عرض الاصناف</a>
+                    </td>
+                }
+                @if (Movment.MovementStatusId == 4 || Movment.MovementStatusId == 10)
+                {
+                    <td>
+                        <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> إجراء </a>
+                        <a href="#" onclick="GetTermsItem(@Movment.ID)" class="btn btn-info"> عرض الشروط و المواصفات </a>
+                    </td>
+                }
+
+            </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

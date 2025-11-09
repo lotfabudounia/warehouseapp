@@ -1,0 +1,45 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestDetails>
+
+@{
+    ViewData["Title"] = "ActionItemStatusDetailsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الصنف</th>
+            <th>الرقم التسلسلي</th>
+            <th>الرقم التسلسلي الداخلي</th>
+            <th>حالة الطلب</th>
+            <th>مسار الصنف</th> 
+            <th>الإجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnRequestDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.Item.Name) (@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.AttributeNames))</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.SerialNumber)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.BarCodeInternal)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.ReturnRequestMasters.returnRequestMasterStatus.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.returnRequestDetailsStatus.Name)</td> 
+            <td>
+                <a href="#" onclick="ActionDetails(@ReturnRequestDetails.ID)" class="btn btn-secondary">تحديد الإجراء</a>
+                 
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

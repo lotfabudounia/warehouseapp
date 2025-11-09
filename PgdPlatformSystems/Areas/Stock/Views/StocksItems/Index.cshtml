@@ -1,0 +1,581 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.Items>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://code.jquery.com/jquery-2.1.1.min.js" type="text/javascript"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.1/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.1/js/select2.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var AttributeIDs = [];
+        $('#AttributeID').each(function () {
+            AttributeIDs.push($(this).attr('value'));
+        });
+        $("#AttributeID").select2({
+            data: AttributeIDs
+        });
+
+        var AttributesValueIDs = [];
+        $('#AttributesValueID').each(function () {
+            AttributesValueIDs.push($(this).attr('value'));
+        });
+        $("#AttributesValueID").select2({
+            data: AttributesValueIDs
+        });
+    });
+</script>
+
+<h1 class="text-white text-md pb-3">بيانات الاصناف</h1>
+<!-- /Page Header -->
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5">
+                <select id="Take" class="form-control" style="width: 80px;" onchange="return GetStockItemsList(@ViewBag.Page, this.value);">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            <div class="col-md-7">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="">
+                            @*<label asp-for="FullName" class="focus-label"></label>*@
+                            <select class="form-control" id="searchSelected">
+                                <option value="0" selected>نوع البحث</option>
+                                <option value="1">إسم الصنف</option>
+                                <option value="2">الوصف</option>
+                                <option value="3">المجموعه</option>
+                                <option value="4">النوع</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="">
+                            <input class="form-control" id="txtsearch" placeholder="البحث">
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="text-end">
+                            <button type="button" id="getList" class="btn bg-success text-white mb-0 me-3 toast-btn">بحث</button>
+                            <button type="button" id="resetList" class="btn bg-secondary text-white mb-0">تحديث</button>
+                            <a asp-action="Create" class="btn bg-success text-white mb-0 me-3 toast-btn">اضافة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div id="StocksItemsList">
+        </div>
+    </div>
+
+    <div class="card-body">
+
+        <h1 class="text-secondary text-md pb-3">السمات</h1>
+
+
+        <div id="OpenDetails" class="row mx-0 mt-4">
+            <input type="hidden" id="ItemID" />
+
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                </div>
+                <div class="col-auto">
+                    <input class="form-control" disabled="disabled" id="ItemName" name="ItemName" />
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">السمة</label>
+                </div>
+                <div class="col-auto">
+                    <select id="AttributeID" class="form-control" onchange="GetAttributesValue()" asp-items="ViewBag.AttributeID"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">قيمة السمة</label>
+                </div>
+                <div class="col-auto">
+                    <select id="AttributesValueID" class="form-control" asp-items="ViewBag.AttributesValueID"><option value="0" selected>اختر</option></select>
+                </div>
+            </div>
+
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">فعال</label>
+                </div>
+                <div class="form-group form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="form-check-input" checked="checked" id="Active" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">إجباري عند طلب الصرف</label>
+                </div>
+                <div class="form-group form-check">
+                    <label class="form-check-label">
+                        <input type="checkbox" class="form-check-input" checked="checked" id="ActiveForRequests" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-3 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"></label>
+                </div>
+                <div class="col-auto">
+                    </br>
+                    <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="AddItemDescriptions()">إضافة</button>
+                </div>
+
+            </div>
+
+            <div id="AllItemDescriptionsTable"></div>
+        </div>
+    </div>
+
+    <div class="modal fade" style="bottom: 200%;height:150%" id="AddDepartment" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إضافة الإدارة المسؤولة عن الصنف  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body ">
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                        </div>
+                        <div class="col-auto">
+                            <input class="form-control" id="NameOfItem" disabled="disabled" name="NameOfItem" />
+                            <input type="hidden" id="ItemIDForDepartment" />
+                        </div>
+                        <br />
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> اختر الإدارة </label>
+                        </div>
+                        <div class="col-auto">
+                            <select id="SupplyDepartmentId" class="form-control" asp-items="ViewBag.SupplyDepartmentId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+
+                    <div class="center">
+                        <button id="AddNewAllocation" type="button" class="btn bg-gradient-success" onclick="ActionAddDepartment()">اضافة</button>
+                    </div>
+
+                    <div>
+                        <div class="my-3 col-12">
+                            <div id="ItemsOfDepartmentList"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                            اغلاق
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" style="bottom: 200%;height:150%" id="AddDepartment" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إضافة الإدارة المسؤولة عن الصنف  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body ">
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                        </div>
+                        <div class="col-auto">
+                            <input class="form-control" id="NameOfItem" disabled="disabled" name="NameOfItem" />
+                            <input type="hidden" id="ItemIDForDepartment" />
+                        </div>
+                        <br />
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> اختر الإدارة </label>
+                        </div>
+                        <div class="col-auto">
+                            <select id="SupplyDepartmentId" class="form-control" asp-items="ViewBag.SupplyDepartmentId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+
+                    <div class="center">
+                        <button id="AddNewAllocation" type="button" class="btn bg-gradient-success" onclick="ActionAddDepartment()">اضافة</button>
+                    </div>
+
+                    <div>
+                        <div class="my-3 col-12">
+                            <div id="ItemsOfDepartmentList"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                            اغلاق
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script src="~/js/Ajax.js"></script>
+<script>
+
+
+    function showData(ItemID) {
+        $.ajax({
+            url: "@Url.Action("SendItems", "StocksItems")",
+            type: "GET",
+            dataType: "html",
+            data: { id: ItemID },
+             success: function (data) {
+                // console.log(data)
+                 var obj = jQuery.parseJSON(data);
+                 if (obj.success == 1) {
+                     Swal.fire("تم", "تم إرسال الصنف", "success");
+                 }
+                 else {
+                     Swal.fire("خطأ", "لم يتم الإرسال", "error");
+                 }
+            },
+        });
+    }
+
+    function showData3(Id,NameOfItem) {
+
+
+        $("#AddDepartment").modal({ backdrop: "static", keyboard: false });
+        $('#AddDepartment').modal('show');
+        $('#NameOfItem').val(NameOfItem);
+        $('#ItemIDForDepartment').val(Id);
+
+         $.ajax({
+            url: "@Url.Action("ItemsOfDepartmentList", "StocksItems")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#ItemsOfDepartmentList').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+         });
+    }
+
+    function ActionDeleteDepartment(ID) {
+
+        $.ajax({
+            url: "@Url.Action("ActionDeleteDepartment", "StocksItems")",
+            type: "GET",
+            dataType: "html",
+            data: { id: ID },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    showData3($('#ItemIDForDepartment').val(), $('#NameOfItem').val());
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function ActionAddDepartment() {
+        var ItemIDForDepartment = $('#ItemIDForDepartment').val();
+        var SupplyDepartmentId = $('#SupplyDepartmentId').val();
+
+        if (SupplyDepartmentId == "") {
+            Swal.fire("خطأ", "يجب إدخال إدارة", "error");
+        }
+        else if (ItemIDForDepartment == "") {
+            Swal.fire("خطأ", "يجب إختيار الصنف", "error");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("ActionDepartmentForItem", "StocksItems")",
+                type: "GET",
+                dataType: "html",
+                data: { ItemID: $('#ItemIDForDepartment').val(), supplyDepartmentId: SupplyDepartmentId},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        showData3(ItemIDForDepartment, $('#NameOfItem').val());
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("خطأ", "تم إسناد نفس الإدارة لنفس الصنف مسبقا", "error");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("خطأ", "لا يمكن إسناد أكثر من إدارة لنفس الصنف", "error");
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+
+    }
+
+
+    function AddItemDescriptions() {
+        var AttributeID = $('#AttributeID').val();
+        var ItemID = $('#ItemID').val();
+        var AttributesValueID = $('#AttributesValueID').val();
+        var Text = "";
+
+        if (ItemID == "") {
+            Text = "يجب إختيار الصنف";
+        }
+
+        if (AttributeID == "") {
+            Text = "-" + "يجب إختيار السمة";
+        }
+
+        if (AttributesValueID == "") {
+            Text = "-" + "يجب إختيار قيمة السمة";
+        }
+
+
+        if (Text == "") {
+
+                $.ajax({
+                    url: "@Url.Action("AddAttributesValues", "StocksItems")",
+                    type: "GET",
+                    dataType: "html",
+                    data: { ItemID: ItemID, AttributeID: AttributeID, AttributesValueID: AttributesValueID, Active: document.getElementById("Active").checked, ActiveForRequests: document.getElementById("ActiveForRequests").checked},
+                    success: function (data) {
+                        var obj = jQuery.parseJSON(data);
+                        if (obj.success == 1) {
+                            Swal.fire("تم", "تم الحفظ بنجاح", "sucsess");
+
+                            showData2(ItemID)
+                        }
+                        else if (obj.success == 2) {
+                            Swal.fire("تكرار", "لا يمكن تكرار قيمة السمة لنفس الصنف", "error");
+                        }
+                    },
+                    error: function (data) {
+                        Swal.fire("خطأ", "خطأ", "error");
+                    },
+                    complete: function (xhr, status) {
+                        //$('#showresults').slideDown('slow')
+                    }
+                });
+        }
+        else {
+                Swal.fire("خطأ", Text, "error");
+                return;
+        }
+    }
+
+    function showData2(Id) {
+
+        $.ajax({
+            url: "@Url.Action("OpenItemDescriptions", "StocksItems")",
+            type: "GET",
+            dataType: "json",
+            data: { id: Id },
+            success: function (data) {
+                if (data != false) {
+                    console.log(data);
+                    $('#ItemID').val(data.itemID);
+                    $('#ItemName').val(data.name);
+                        /*$('#Unit').val(data.mensuration.mensurationName);*/
+                    }
+                    else {
+                        $('#ItemID').val("");
+                        $('#ItemName').val("");
+                        /*$('#Unit').val("");*/
+                    }
+                },
+            });
+
+        $.ajax({
+            url: "@Url.Action("ItemsAttributesByItemID", "StocksItems")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#AllItemDescriptionsTable').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+
+    function ActiveChange(ID, Flage, ItemID, Type) {
+
+      	$.ajax({
+				url: "@Url.Action("ActiveChange", "StocksItems")",
+				type: "GET",
+                dataType: "html",
+                data: { id: ID, flage: Flage, type: Type },
+				success: function (data) {
+
+				},
+                error: function (data) {
+
+				},
+				complete: function (xhr, status) {
+
+				}
+            });
+
+        $.ajax({
+            url: "@Url.Action("ItemsAttributesByItemID", "StocksItems")",
+            type: "GET",
+            dataType: "html",
+            data: { id: ItemID },
+            success: function (data) {
+                $('#AllItemDescriptionsTable').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+    function GetAttributesValue() {
+
+        var id = $('#AttributeID').val();
+        var url = '@Url.Action("GetAttributesValue", "StocksItems")';
+        $('#AttributesValueID').empty();
+        if (id != '') {
+            $('#AttributesValueID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#AttributesValueID').append($('<option></option>').text(item.text).val(item.id));
+                });
+            });
+        }
+        else {
+            $('#AttributesValueID').attr('disabled', 'disabled');
+        }
+    };
+
+    $(document).ready(function () {
+        GetStockItemsList(1,10);
+    });
+
+    function GetStockItemsList(pages, takes) {
+        var searchText = $("#searchSelected").val();
+        var searchVal = $("#txtsearch").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("StocksItemsList", "StocksItems")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#StocksItemsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockItemsList(1, 10);
+        else
+            GetStockItemsList(1, $("#Take").val());
+
+    });
+    function GetpagingData(pages) {
+        var takes = $("#Take").val();
+        GetStockItemsList(pages, takes)
+    };
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("StocksItemsList", "StocksItems")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#StocksItemsList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

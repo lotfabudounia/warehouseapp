@@ -1,0 +1,51 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Main.Services.Data.Entities.ApplicationUser>
+
+@{
+    ViewData["Title"] = "UsersList";
+    Layout = null;
+}
+@if (TempData["ResetSuccess"] != null)
+{
+    <div class="alert alert-success text-center">
+        @TempData["ResetSuccess"]
+    </div>
+}
+@if (TempData["ResetError"] != null)
+{
+    <div class="alert alert-danger text-center">
+        @TempData["ResetError"]
+    </div>
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center"  >
+            <th>رقم الهوية</th>
+            <th>الإسم</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => user.UserName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => user.FullName)</td>
+                <td>
+                    @Html.ActionLink("تعديل الصلاحيات", "Edit", new { id = user.Id }, new { @class = "btn bg-gradient-success", title = "تعديل الصلاحيات" })
+               
+                    @using (Html.BeginForm("ResetPassword", "ManageUserRoles", FormMethod.Post, new { @class = "d-inline" }))
+                    {
+                        @Html.Hidden("id", user.Id)
+                        <input type="submit" value="إعادة تعيين كلمة المرور"
+                               class="btn bg-gradient-warning"
+                               onclick="return confirm('هل أنت متأكد من إعادة تعيين كلمة المرور لهذا المستخدم؟');" />
+                    }
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>

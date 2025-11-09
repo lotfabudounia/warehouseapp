@@ -1,0 +1,73 @@
+﻿@using PgdPlatformSystems.Areas.Stock.ViewModels
+@model EditRoleViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewBag.Title = "تعديل الصلاحيات";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>تعديل الصلاحيات</h2>
+
+<hr />
+<div class="row  mt-3 pb-3 bg-white border-radius-lg">
+    <div class="col-md-4">
+
+
+        <form method="post" class="mt-3">
+            <div class="form-group">
+                <label asp-for="RoleName" class=" col-form-label"></label>
+                <input asp-for="RoleName" disabled class="form-control">
+                <input type="hidden" asp-for="RoleName" name="RoleName" value="@Model.RoleName">
+            </div>
+            <div class="form-group ">
+                <label asp-for="RoleNameAr" class="col-form-label"></label>
+                <input asp-for="RoleNameAr" class="form-control" name="RoleNameAr">
+                <span asp-validation-for="RoleNameAr" class="text-danger"></span>
+            </div>
+            <div class="form-group ">
+                <label asp-for="RoleDeitails" class="col-form-label"></label>
+                <textarea class="form-control" asp-for="RoleDeitails" rows="3"  name="RoleDeitails"></textarea>
+                <span asp-validation-for="RoleDeitails" class="text-danger"></span>
+            </div>
+
+
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="form-group  mt-3 pb-3 ">
+
+                <button type="submit" class="btn btn-primary">حفظ التعديل</button>
+                <a asp-action="ListRoles" class="btn btn-primary">العودة لشاشة الصلاحيات</a>
+
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h5>المستخدمين في هذة الصلاحية</h5>
+                    <hr />
+                </div>
+                <div class="card-body">
+                   
+                    <ul style="list-style-type:arabic-indic">
+                       
+                        @if (Model.Users.Any())
+                        {
+                            foreach (var user in Model.Users)
+                            {
+                                <li> <h6 class="card-title">@user</h6></li>
+                            }
+                        }
+                        else
+                        {
+                            <h6 class="card-title text-danger">لا يوجد مستخدمين على هذه الصلاحية</h6>
+                        }
+                    </ul>
+                </div>
+                <div class="card-footer  mt-3 pb-3">
+                    <a asp-controller="Administration" asp-action="EditUsersInRole"
+                       asp-route-roleId="@Model.Id" class="btn btn-primary">
+                        إضافة او حذف المستخدمين من الصلاحية
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

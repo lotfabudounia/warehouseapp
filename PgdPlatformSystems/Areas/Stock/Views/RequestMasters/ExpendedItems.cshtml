@@ -1,0 +1,449 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ExpendedItems";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/bootstrap-fileinput/css/fileinput-rtl.css" rel="stylesheet" />
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ToDeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ToDeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ToDeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ToDeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">الأصناف التي تم صرفها</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> من المنطقة </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="من المنطقة">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="FromRegionId" name="FromRegionId" onchange="FromGetWarehouseID()" asp-items="ViewBag.FromRegionId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> من المستودع </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="من المستودع">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="FromWarehouseId" name="FromWarehouseId" asp-items="ViewBag.FromWarehouseId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> إلى المنطقة </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="إلى المنطقة">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="ToRegionId" name="ToRegionId" onchange="ToGetWarehouseID()" asp-items="ViewBag.ToRegionId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> إلى المستودع </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="إلى المستودع">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="ToWarehouseId" name="ToWarehouseId" asp-items="ViewBag.ToWarehouseId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="المجموعة">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الصنف </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الصنف">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="ItemId" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الهوية </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الهوية">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtNationalID" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> من تاريخ الصرف هجري </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="DeliveryDateH" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> من تاريخ الصرف ميلادي </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="DeliveryDate" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> إلى تاريخ الصرف هجري </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="ToDeliveryDateH" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> إلى تاريخ الصرف ميلادي </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="ToDeliveryDate" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-4 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnRequestNo" class="btn bg-success text-white mb-0 me-3 toast-bt" alt="بحث" tabindex="0">
+                بحث
+            </a>
+
+            <a href="javascript:void(0);" id="btnRefrish" class="btn bg-secondary text-white mb-0" alt="بحث" tabindex="0">
+                تحديث
+            </a>
+        </div>
+
+        <div class="col-lg-3 col-2 my-4 pt-3">
+
+        </div>
+
+    </div>
+
+    <div class="modal fade" style="bottom: 200%;height:150%" id="ModelExpendedItemsDetails" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> تفاصيل الصنف  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div>
+                        <div class="my-3 col-12">
+                            <div id="ExpendedItemsDetailsList"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <button type="button" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" onclick="CloseModel()">اغلاق</button>
+                        @*<a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                                اغلاق
+                            </a>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h1 class="text-secondary text-md pb-3">الأصناف المصروفة</h1>
+        <div id="ExpendedItemsList" class="table-responsive mt-3">
+        </div>
+    </div>
+
+</div>
+<script>
+
+    var PId = 0;
+    var ModelExpendedItemsDetailsShow = 0;
+
+    function CloseModel() {
+        ModelExpendedItemsDetailsShow = 0;
+        $('#ModelExpendedItemsDetails').modal('hide');
+    }
+
+    function showData3(Id) {
+        $("#ModelExpendedItemsDetails").modal({ backdrop: "static", keyboard: false });
+        $('#ModelExpendedItemsDetails').modal('show');
+
+        ModelExpendedItemsDetailsShow = 1;
+        PId = Id;
+        GetItemsDetailsList(1);
+    }
+
+     function GetItemsDetailsList(pages) {
+         $.ajax({
+            url: "@Url.Action("ExpendedItemsDetailsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+             data: { Pages: pages, id: PId },
+            success: function (data) {
+                $('#ExpendedItemsDetailsList').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+         });
+    };
+
+
+     function FromGetWarehouseID() {
+         var id = $('#FromRegionId').val();
+        var url = '@Url.Action("GetWarehouse", "WarehouseOfficials")';
+         $('#FromWarehouseId').empty();
+        if (id != '') {
+            $('#FromWarehouseId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#FromWarehouseId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#FromWarehouseId').attr('disabled', 'disabled');
+        }
+    };
+
+    function ToGetWarehouseID() {
+        var id = $('#ToRegionId').val();
+        var url = '@Url.Action("GetWarehouse", "WarehouseOfficials")';
+        $('#ToWarehouseId').empty();
+        if (id != '') {
+            $('#ToWarehouseId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ToWarehouseId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#ToWarehouseId').attr('disabled', 'disabled');
+        }
+    };
+
+    function FromGetMJR_STID() {
+        var id = 1;
+        var url = '@Url.Action("GetMJR_STID", "WarehouseOfficials")';
+        $('#FromRegionId').empty();
+        if (id != '') {
+            $('#FromRegionId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#FromRegionId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#FromRegionId').attr('disabled', 'disabled');
+        }
+    };
+
+    function ToGetMJR_STID() {
+        var id = 1;
+        var url = '@Url.Action("GetMJR_STIDAll", "WarehouseOfficials")';
+        $('#ToRegionId').empty();
+        if (id != '') {
+            $('#ToRegionId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#ToRegionId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#ToRegionId').attr('disabled', 'disabled');
+        }
+    };
+    function GetItems() {
+        var id = $('#GroupId').val();
+
+        var url = '@Url.Action("GetItems3", "Movments")';
+            $('#ItemId').empty();
+            if (id != '') {
+                $('#ItemId').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
+                    });
+                });
+            }
+            else {
+                $('#ItemId').attr('disabled', 'disabled');
+            }
+    };
+
+
+    $(document).ready(function () {
+        FromGetMJR_STID();
+        ToGetMJR_STID();
+    });
+
+
+    $("#btnRequestNo").click(function () {
+
+            GetExpendedItemsList(1, 10);
+
+    });
+
+    $("#btnRefrish").click(function () {
+        window.location.reload();
+    });
+
+    function GetpagingData(pages) {
+        if (ModelExpendedItemsDetailsShow == 1) {
+            GetItemsDetailsList(pages, 15)
+        }
+        else {
+            GetExpendedItemsList(pages, 10)
+        }
+    };
+
+    function GetExpendedItemsList(pages, takes) {
+
+        var NationalID = $("#txtNationalID").val();
+        var ItemId = $("#ItemId").val();
+        var GroupId = $("#GroupId").val();
+        var ToWarehouseId = $("#ToWarehouseId").val();
+        var FromWarehouseId = $("#FromWarehouseId").val();
+        var ToRegionId = $("#ToRegionId").val();
+        var FromRegionId = $("#FromRegionId").val();
+        var DeliveryDateH = $("#DeliveryDateH").val();
+        var ToDeliveryDateH = $("#ToDeliveryDateH").val();
+
+        var dataPost = { Pages: pages, Takes: takes, toDeliveryDateH: ToDeliveryDateH, deliveryDateH: DeliveryDateH, NationalID: NationalID, ItemId: ItemId, GroupId: GroupId, ToWarehouseId: ToWarehouseId, FromWarehouseId: FromWarehouseId, FromRegionId: FromRegionId, ToRegionId: ToRegionId };
+      	$.ajax({
+				url: "@Url.Action("ExpendedItemsList", "RequestMasters")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#ExpendedItemsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetExpendedItemsList(1, 10);
+        else
+            GetExpendedItemsList(1, $("#Take").val());
+
+    });
+
+</script>
+<script>
+
+
+    function GetItemDetailsList(pages, takes) {
+
+        $.ajax({
+            url: "@Url.Action("RequestDetailsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { MovmentID},
+				success: function (data) {
+                    $('#RequestDetailsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

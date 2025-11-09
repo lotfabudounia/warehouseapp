@@ -1,0 +1,63 @@
+﻿
+@model IEnumerable<Stocks.Services.Data.Entities.VehicleRequestMaster>
+
+@{
+    ViewData["Title"] = "AllReceiptRequestsCivilianList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>طلب مركبة</th>
+            <th>الإسم</th>
+            <th>الهوية</th>
+            <th>المنطقة</th>
+            <th>حالة الطلب</th>
+            <th>تفاصيل الطلب</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var vehicleRequestMaster in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.Id)</td>
+                <td style="text-align:center">
+                    @if (vehicleRequestMaster.VehicleRequestCivilianMasterStatusID == 0)
+                    {
+                        <span class="badge badge-sm badge-success">رسمية</span>
+                    }
+                    else
+                    {
+                        <span class="badge badge-sm badge-danger">مدنية</span>
+                    }
+                </td>
+
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.FullName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.NationalID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.MJR_ST_NAME)</td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => vehicleRequestMaster.StatusName) @if (vehicleRequestMaster.ReasonRefuse is not null)
+                    {
+                        @Html.DisplayFor(modelItem => vehicleRequestMaster.ReasonRefuse)
+                    }
+                </td>
+                <td>
+                    <a href="#" onclick="showData(@vehicleRequestMaster.Id)" class="btn btn-secondary">التفاصيل</a>
+                    <a href="#" onclick="GetFormNumber7(@vehicleRequestMaster.Id)" class="btn btn-info">نموذج 7</a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

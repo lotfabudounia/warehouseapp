@@ -1,0 +1,51 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.InventoryDetails> 
+@{
+    ViewData["Title"] = "ConfermItemsList";
+    Layout = null;
+}
+
+<thead>
+    <tr style="text-align:center">
+        <th>م</th>
+        <th>الصنف</th>
+        <th>السمات</th>
+        <th>الكمية</th>
+        <th>الكمية المسجلة في النظام</th>
+        <th>فارق الكمية</th>
+        <th></th>
+    </tr>
+</thead>
+<tbody>
+    @{ var i = 0;}
+    @foreach (var InventoryDetail in Model)
+    {
+    <tr>
+        <td style="text-align:center">
+            @{i++;}
+            @i
+        </td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.Items.Name)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.AttributeNames)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.TotalInventoryItemsCount)</td>
+        @if (InventoryDetail.FlagInventory == true)
+        {
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.TotalItemsCount)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.RemainingItemsCount)</td>
+            <td style="text-align:center"></td>
+
+        }
+        else
+        {
+            <td style="text-align:center">ستتاح الكمية بعد جرد الصنف</td>
+            <td style="text-align:center">ستتاح الكمية بعد جرد الصنف</td>
+            <td style="text-align:center">
+                <a href="#" onclick="ActionDetails(@InventoryDetail.ID)" class="btn bg-gradient-success">إدخال الكمية</a>
+            </td>
+        }
+    </tr>
+    }
+</tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

@@ -1,0 +1,259 @@
+﻿@model Stocks.Services.Data.Entities.Items
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/bootstrap-fileinput/css/fileinput-rtl.css" rel="stylesheet" />
+ 
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Create" id="CreateItem" enctype="multipart/form-data" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Code" class="control-label"></label>
+                            <input asp-for="Code" class="form-control" />
+                            <span asp-validation-for="Code" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label asp-for="Name" class="control-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label"></label>
+                            <input asp-for="Description" class="form-control" />
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="GroupId" class="control-label"></label>
+                            <select asp-for="GroupId" class="form-control" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MensurationMovementID" class="control-label"></label>
+                            <select asp-for="MensurationMovementID" class="form-control" asp-items="ViewBag.MensurationID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label asp-for="MensurationRequestsID" class="control-label"></label>
+                            <select asp-for="MensurationRequestsID" class="form-control" asp-items="ViewBag.MensurationID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6"> 
+                        <div class="form-group">
+                            <label asp-for="CustdysByid" class="control-label"></label>
+                            <select asp-for="CustdysByid" class="form-control" asp-items="ViewBag.CustdysByid"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <div class="form-group">
+                            <label asp-for="TypeId" class="control-label"></label>
+                            <select asp-for="TypeId" class="form-control" asp-items="ViewBag.TypeId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Maximum" class="control-label"></label>
+                            <input asp-for="Maximum" class="form-control" />
+                            <span asp-validation-for="Maximum" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Minimum" class="control-label"></label>
+                            <input asp-for="Minimum" class="form-control" />
+                            <span asp-validation-for="Minimum" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MinimumAllWarehouseSupply" class="control-label"></label>
+                            <input asp-for="MinimumAllWarehouseSupply" class="form-control" />
+                            <span asp-validation-for="MinimumAllWarehouseSupply" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MinimumOneWarehouseSupply" class="control-label"></label>
+                            <input asp-for="MinimumOneWarehouseSupply" class="form-control" />
+                            <span asp-validation-for="MinimumOneWarehouseSupply" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MinimumOneWarehouse" class="control-label"></label>
+                            <input asp-for="MinimumOneWarehouse" class="form-control" />
+                            <span asp-validation-for="MinimumOneWarehouse" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MaximumOneWarehouse" class="control-label"></label>
+                            <input asp-for="MaximumOneWarehouse" class="form-control" />
+                            <span asp-validation-for="MaximumOneWarehouse" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="DefaultDuration" class="control-label"></label>
+                            <input asp-for="DefaultDuration" class="form-control" />
+                            <span asp-validation-for="DefaultDuration" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    @*<div class="col-md-6">
+            <div class="form-group">
+                <label asp-for="STP_ST_ID" class="control-label"></label>
+                <select asp-for="STP_ST_ID" class="form-control" asp-items="ViewBag.STP_ST_ID"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>*@
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>اضافة صورة:</label>
+                            <div class="file-loading">
+                                <input id="input-res-1" name="ImageFile" type="file">
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-6">
+                        <div class="form-group form-check">
+                            <label class="form-check-label">
+                                <input class="form-check-input" asp-for="Custody" /> @Html.DisplayNameFor(model => model.Custody)
+                            </label>
+                            <br/>
+                            <label class="form-check-label">
+                                <input class="form-check-input" checked="checked" asp-for="IsActive" /> @Html.DisplayNameFor(model => model.IsActive)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group form-check">
+                           
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    @*<button id="your-id">submit</button>*@
+                    <input value="حفظ" onclick="submitForm()" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/bootstrap-fileinput/js/fileinput.js"></script>
+<script src="~/bootstrap-fileinput/js/locales/ar.js"></script>
+<script src="~/bootstrap-fileinput/themes/fa/theme.js"></script>
+<script>
+
+
+    function submitForm() { 
+        var Name = $('#Name').val();
+        var Text = "";
+
+        if (Name == '') {
+            Text = "يجب كتابة إسم الصنف";
+        } 
+
+        var form = document.getElementById("CreateItem");
+
+        //document.getElementById("your-id").addEventListener("click", function () {
+        //    form.submit();
+        //});
+
+        if (Text == "") {
+            $.ajax({
+                url: "@Url.Action("CheckAboutItemName", "StocksItems")",
+                type: "GET",
+                dataType: "html",
+                data: { ItemName: Name},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    console.log(obj);
+                    if (obj.success == 1) {
+                        form.submit();
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("لم يتم الحفظ", "تم إدخال نفس المسمى سابقا", "error"); 
+                    } 
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+        else {
+            Swal.fire("لم يتم الإرسال", Text, "error");
+            return false;
+        }
+    }
+
+    $(document).ready(function () {
+        $("#input-res-1").fileinput({
+            language: "ar",
+            rtl: false,
+            showCaption: false,
+            dropZoneEnabled: false,
+            uploadUrl: null,
+            initialPreviewAsData: false,
+            theme: 'fa',
+            fileActionSettings: {
+                showZoom: function (config) {
+                    if (config.type === 'pdf' || config.type === 'image') {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        });
+    });
+
+
+</script>

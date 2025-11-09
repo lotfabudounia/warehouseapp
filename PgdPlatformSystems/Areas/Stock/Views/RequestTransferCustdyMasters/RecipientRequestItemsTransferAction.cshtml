@@ -1,0 +1,411 @@
+﻿@model Stocks.Services.Data.Entities.RequestTransferCustdyMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "RecipientRequestItemsTransferAction";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ConfermationDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ConfermationDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ConfermationDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ConfermationDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+</script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3"> تسليم الطلبات </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+
+                        <input type="hidden" asp-for="Id" />
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FromNationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FromNationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullNameFrom" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullNameFrom" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ToNationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="ToNationalID" autocomplete="off" disabled="disabled" onkeypress="return onlyNumberKey(event)" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullNameTo" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullNameTo" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                @*<div class="my-3 col-lg-12 col-12">
+                                        <div class="col-auto">
+                                            <input type="hidden" asp-for="Id" name="Id" disabled="disabled" class="form-control" />
+                                        </div>
+                                    </div>*@
+
+                                <div class="my-3 col-lg-12 col-12">
+
+                                    <div class="table-responsive mt-3">
+                                        <table id="RecipientRequestItemsTransferActionList" class="table table-striped text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>م</th>
+                                                    <th>الصنف</th>
+                                                    <th>الوصف</th>
+                                                    <th>الوحدة</th>
+                                                    <th>الكمية</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="ComfirmDatemodal" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel">الموافقة على الطلب</h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="my-3 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            سيتم نقل الصنف كعهدة عليك
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="my-3 col-12">
+                        <div class="col-auto">
+                            كود التحقق
+                            <input type="text" id="ActiveCode" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="confirmDatafrommodal()" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="الغاء">
+                        الغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="RejectRequsetForm" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> رفض الطلب</h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="my-3 col-12"> 
+                        <div class="col-auto">
+                            سبب الرفض
+                            <input type="text" id="ReasonReject" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="RejectDatafrommodal()" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="الغاء">
+                        الغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+     var DetailsID = 0;
+    function confirmData(ID) {
+        $("#ComfirmDatemodal").modal({ backdrop: "static", keyboard: false });
+        DetailsID = ID;
+        $('#ComfirmDatemodal').modal('show');
+    }
+
+
+    function confirmDatafrommodal()
+    {
+        var ActiveCode = $("#ActiveCode").val()
+
+        if (ActiveCode != "") {
+            $.ajax({
+
+                url: "@Url.Action("ActionForDetails", "RequestTransferCustdyMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { id: DetailsID, Type: 3, Reason: $("#ActiveCode").val() },
+                success: function (data) {
+                    // console.log(data)
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        $('#ComfirmDatemodal').modal('hide');
+                        window.location.reload();
+                        Swal.fire("تم", "تم قبول الطلب", "success");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("خطأ", "كود التحقق غير مطابق", "error");
+                    }
+                    else if (obj.success == 2) {
+                        $('#ComfirmDatemodal').modal('hide');
+                        swal.fire({
+                            title: 'تم الإنتهاء من الإجراء على الطلب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stocks/RequestTransferCustdyMasters/RecipientRequestItemsTransfer";
+                        });
+                    }
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });;
+        }
+        else {
+            Swal.fire("تنبيه", "يجب إدخال كود التحقق", "information");
+        }
+
+    }
+
+        function RejectData(ID) {
+        $("#RejectRequsetForm").modal({ backdrop: "static", keyboard: false });
+            DetailsID = ID
+        $('#RejectRequsetForm').modal('show');
+    }
+
+    function RejectDatafrommodal()
+    {
+        var ReasonReject = $("#ReasonReject").val();
+
+        var Text = "";
+
+        if (ReasonReject == "") {
+            Text = 'فضلاً أذكر سبب الرفض';
+        }
+
+        if (Text == '') {
+            $.ajax({
+            url: "@Url.Action("ActionForDetails", "RequestTransferCustdyMasters")",
+            type: "GET",
+            dataType: "html",
+                data: { id: DetailsID, Type: 2, Reason: ReasonReject },
+             success: function (data) {
+                // console.log(data)
+                 var obj = jQuery.parseJSON(data);
+                 if (obj.success == 1) {
+                     $('#RejectRequsetForm').modal('hide');
+                     window.location.reload();
+                     Swal.fire("تم الرفض", "تم رفض الطلب بسبب :" + ReasonReject, "success");
+                 }
+                 else if (obj.success == 2) {
+                     $('#ComfirmDatemodal').modal('hide'); 
+                     swal.fire({
+                         title: 'تم الإنتهاء من الإجراء على الطلب',
+                         type: 'success',
+                         buttonsStyling: false,
+                         confirmButtonText: 'موافق',
+                         confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                     }).then((result) => {
+                         window.location = "/Stock/RequestTransferCustdyMasters/RecipientRequestItemsTransfer";
+                     }); 
+                 }
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});;
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+    }
+
+    $(document).ready(function () {
+        $.ajax({
+            url: "@Url.Action("RecipientRequestItemsTransferActionList", "RequestTransferCustdyMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#Id').val() },
+            success: function (data2) {
+                $('#RecipientRequestItemsTransferActionList').html(data2);
+				}
+        });
+
+    });
+
+
+
+    function ActionDone() {
+
+        if ($('#txtactivateCode').val() == "") {
+            Swal.fire("فضلا", "أدخل كود التحقق", "error");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("ActionDone", "RequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { id: $('#Id').val(), activateCode: $('#txtactivateCode').val() },
+                success: function (data) {
+                    document.getElementById("BtnActionDone").disabled = true;
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: 'تم تسليم الطلب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/RequestMasters/DeliveryItems";
+                        });
+                    }
+                    else if (obj.success == 2)
+                    {
+                        document.getElementById("BtnActionDone").disabled = false;
+                        Swal.fire("خطأ في كود التحقق", "أدخل كود التحقق الصحيح", "error");
+                    }
+
+                },
+                error: function (data) {
+                    document.getElementById("BtnActionDone").disabled = false;
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    }
+
+
+</script>
+ 
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

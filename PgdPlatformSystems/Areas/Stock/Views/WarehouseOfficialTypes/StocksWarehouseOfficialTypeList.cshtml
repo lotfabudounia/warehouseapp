@@ -1,0 +1,36 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.WarehouseOfficialTypes>
+
+@{
+    ViewData["Title"] = "StocksWarehouseOfficialTypeList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>الإسم</th>
+            <th>الوصف</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var WarehouseOfficialType in Model)
+        {
+        <tr>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => WarehouseOfficialType.WarehouseOfficialTypeID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => WarehouseOfficialType.WarehouseOfficialTypeName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => WarehouseOfficialType.Description)</td>
+            <td>
+                @Html.ActionLink(" ", "Edit", new { id = WarehouseOfficialType.WarehouseOfficialTypeID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                @Html.ActionLink(" ", "Details", new { id = WarehouseOfficialType.WarehouseOfficialTypeID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

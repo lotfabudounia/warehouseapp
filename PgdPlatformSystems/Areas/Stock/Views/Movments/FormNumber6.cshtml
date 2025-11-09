@@ -1,0 +1,649 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "FormNumber6";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons">
+            <div class="view-icons">
+                <button onclick='return PrintElem("contents");' class="btn bg-gradient-success">طباعة <i class="fa fa-prin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-3 text-end fs-7">
+
+            <p>المملكة العربية السعودية</p>
+            <p>الجهة <span> قوات أمن المنشآت </span></p>
+            <p><span>ادارة المستودعات</span></p>
+        </div>
+        <div class="col-6 text-center d-flex flex-column justify-content-end">
+            <p>محضر فحص ومعاينة</p>
+        </div>
+        <div class="col-3 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (6)</p>
+                    <p>الرقم: <span>@Model.NoForm6</span></p>
+                    <p>تاريخ: <span>@Model.DateForm6.ToString("yyyy/MM/dd")</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            @{ var i = 0;}
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">الرقم</th>
+                    <th scope="col">اسم الصنف و وصفه بالكامل</th>
+                    <th scope="col">رقم الصنف التسلسلي</th>
+                    <th scope="col">النوع وسنة الصنع</th>
+                    <th scope="col">الوحدة</th>
+                    <th scope="col">الكمية</th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0 border-start-0">سعر الوحدة</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">ه</th>
+                                <th class="border-bottom-0 border-start-0">ريال</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0 border-start-0">مبلغ الضريبة</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">ه</th>
+                                <th class="border-bottom-0 border-start-0">ريال</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 invoice-border-right border-start-0">مجموع القيمة</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 invoice-border-right">ه</th>
+                                <th class="border-bottom-0 border-start-0">ريال</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th scope="col">رقم المبنى / الدور / الغرفة</th>
+                    <th scope="col">القسم</th>
+                    <th scope="col">ملاحظات</th>
+
+                </tr>
+                @foreach (var item in ViewBag.Movments)
+                {
+                <tr>
+                    <td>
+                        @{i++;}
+                        @i
+                    </td>
+
+                    <td>@item.Item.Name (@item.Description) </td>
+                    <td>@item.BarCode</td>
+                    @if (item.HaveReleaseAndExpiryDate == true)
+                        {
+                    <td>@item.ReleaseDateG.ToString("yyyy/MM/dd")</td>
+                        }
+                        else
+                        {
+                    <td></td>
+                        }
+                    <td>@item.Item.Mensuration.MensurationName</td>
+                    <td>@item.SuppliedQuantity</td>
+                    <td>@item.Price</td>
+                    <td>@item.TaxPrice</td>
+                    <td>@item.TotalPrice</td>
+                    <td>@Model.Warehouse.WarehouseName</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                }
+            </table>
+
+        </div>
+        <div class="col-12 mb-3">
+            <p style="direction: rtl;">
+                لقد تم فحص ومعاينة الأصناف الموضحة بعاليه بموجب تعميد رقم <span> @Model.ConfermationNo </span>  وتاريخ <span> @Model.ConfermationDateH </span> ه و الوارد من
+                <span> @Model.SupplierName </span>
+            </p>
+            <p style="direction: rtl;">
+                وتم إستلام الأصناف بتاريخ  @Model.DeliveryDateH هـ لجهة <span> @Model.Warehouse.WarehouseName </span> وحالة الأصناف جديدة وقد
+                تم إستلامها من قبل الجهة .
+
+            </p>
+
+        </div>
+
+        <div class="row p-0 m-0">
+            <div class="col-4 my-0">
+
+                <p>عضو اللجنة : الإسم : <span id="commitID0">.......................</span> <span id="commitID000"></span></p>
+            </div>
+
+            <div class="col-6 my-0">
+
+                <p>التوقيع : <span id="commitID00">.......................</span></p>
+            </div>
+        </div>
+        <div class="row p-0 m-0">
+            <div class="col-4 my-0">
+
+                <p>عضو اللجنة : الإسم : <span id="commitID1">.......................</span><span id="commitID111"></span></p>
+            </div>
+
+            <div class="col-6 my-0">
+
+                <p>التوقيع : <span id="commitID11">.......................</span></p>
+            </div>
+        </div>
+        <div class="row p-0 m-0">
+            <div class="col-4 my-0">
+
+                <p>عضو اللجنة : الإسم : <span id="commitID2">.......................</span><span id="commitID222"></span></p>
+            </div>
+
+            <div class="col-6 my-0">
+
+                <p>التوقيع : <span id="commitID22">.......................</span></p>
+            </div>
+        </div>
+        <div class="row p-0 m-0">
+            <div class="col-4 ms-0 ps-0 my-0">
+
+                <p>مأمور عهدة ساحة الاستلام: الاسم : <span>@ViewBag.EmployeeName</span></p>
+            </div>
+            <div class="col-5 ps-0 my-0	">
+
+                <p>التوقيع : <span>تم التوقيع إلكترونيا</span></p>
+            </div>
+            <div class="col-3 my-0 d-flex flex-column align-items-center">
+                <p>رئيس اللجنة</p>
+                <p>الاسم : <span id="commitIDhead">.......................</span></p>
+                <p><span id="commitIDhead22"></span></p>
+                <p>التوقيع : <span id="commitIDhead2">.......................</span></p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-11 col-xs-12">
+                <h3 style="font-size: 12px;text-align:right;line-height: normal; margin: 0px !important; ">هذه الوثيقة موقعة ومصدقة إلكترونياً ولا تحتاج توقيع يدوي وفقاً لقرار مجلس الوزراء رقم (80) وتاريخ 7/3/1428هـ المنظم للتعاملات الإلكترونية .</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+
+
+    <div class="row">
+        <div class="my-3 float-lg-start  col-12">
+            <a href="javascript:void(0);" id="btnApproval" class="btn bg-gradient-success text-white mb-0 me-3 mt-1 float-lg-start toast-btn" data-bs-toggle="modal" alt="موافقة">
+                موافقة
+            </a>
+            <a href="javascript:void(0);" id="btnReservation" class="btn bg-gradient-success text-white mb-0 me-3 mt-1 float-lg-start toast-btn" data-bs-toggle="modal" alt="تحفظ">
+                تحفظ
+            </a>
+            <a href="javascript:void(0);" id="btndeny" class="btn btn-danger float-lg-start text-white mb-0 me-3 mt-1 toast-btn" alt="رفض">
+                رفض
+            </a>
+
+        </div>
+        <div class="my-3 col-lg-2 col-12">
+
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+
+
+    <div id="Receipt6CommitteeDecisionsList"></div>
+
+</div>
+
+<script>
+
+
+    var id = @ViewBag.MovementID;
+
+    function fetchdata()
+    {
+
+         var dataPost = { ID: id};
+
+            $.ajax({
+                url: "@Url.Action("Receipt6CommitteeDecisionsList", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#Receipt6CommitteeDecisionsList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+
+            $.ajax({
+                url: "@Url.Action("commitApprovaldetails", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: { id: id},
+                success: function (data) {
+                    //alert("okb");
+                    var obj = jQuery.parseJSON(data);
+                    //console.log(obj.list.length)
+                    for (var i = 0; i < obj.list.length; i++) {
+                        $('#commitID' + i).html(obj.list[i].name)
+                        if (obj.list[i].isReservation != null) {
+                            $('#commitID' + i + i + i).html(" تم التحفظ على التوريد بسبب ( " + obj.list[i].resonReject + " )")
+                        }
+                        else if (obj.list[i].resonReject != null) {
+                            $('#commitID' + i + i + i).html(" تم رفض التوريد بسبب ( " + obj.list[i].resonReject + " )")
+                        } 
+                        $('#commitID' + i + i).html("تم التوقيع إلكترونيا")
+                    }
+                    //$('#commitID1').html(obj.list[1].name)
+                    //$('#commitID2').html(obj.list[2].name)
+                    $('#commitIDhead').html(obj.head)
+                },
+                error: function (data) {
+                    alert("error"+data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+         $.ajax({
+                url: "@Url.Action("commitApprovaldetails", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: { id: id},
+                success: function (data) {
+                    //alert("okb");
+                    var obj = jQuery.parseJSON(data);
+                    //console.log(obj.list.length)
+                    for (var i = 0; i < obj.list.length; i++) {
+                        $('#commitID' + i).html(obj.list[i].name)
+                        if (obj.list[i].reservationReject != null) {
+                            $('#commitID' + i + i + i).html(" تم التحفظ على التوريد بسبب ( " + obj.list[i].reservationReject + " )")
+                        }
+                        else if (obj.list[i].resonReject != null) {
+                            $('#commitID' + i + i + i).html(" تم رفض التوريد بسبب ( " + obj.list[i].resonReject + " )")
+                        } 
+                        $('#commitID' + i + i).html("تم التوقيع إلكترونيا")
+                    }
+
+                    for (var i = 0; i < obj.head.length; i++) {
+                        $('#commitIDhead').html(obj.head[i].name)
+                        if (obj.list[i].reservationReject != null) {
+                            $('#commitID' + i + i + i).html(" تم التحفظ على التوريد بسبب ( " + obj.list[i].reservationReject + " )")
+                        }
+                        else if (obj.head[i].resonReject != null) {
+                            $('#commitIDhead22').html(" تم رفض التوريد بسبب ( " + obj.head[i].resonReject + " )")
+                        }
+                        $('#commitIDhead2').html("تم التوقيع إلكترونيا")
+                    }
+                    //$('#commitID1').html(obj.list[1].name)
+                    //$('#commitID2').html(obj.list[2].name)
+
+                },
+                error: function (data) {
+                    alert("error"+data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+
+
+    }
+    $(document).ready(function () {
+        fetchdata();
+        $('#btnApproval').click(function () {
+            $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+            $('#comitteApprove').modal('show'); 
+        });
+
+        $('#btnReservation').click(function () {
+            $("#comitteReservation").modal({ backdrop: "static", keyboard: false });
+            $('#comitteReservation').modal('show'); 
+        });
+
+        $('#btndeny').click(function () {
+            $("#comittedeny").modal({ backdrop: "static", keyboard: false });
+            $('#comittedeny').modal('show');
+
+
+
+        });
+
+
+
+
+        $('#btnApproval1').click(function () {
+
+
+            $.ajax({
+                url: "@Url.Action("commitApproval", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: { id: id, resonReservation: '',IsReservation: 0},
+                success: function (data) {
+                    fetchdata();
+                    var obj = jQuery.parseJSON(data);
+                    console.log(obj.success);
+
+                    if (obj.success == 1) {
+                        $('#comitteApprove').modal('hide');
+
+                        swal.fire({
+                            title: 'تم قبول الطلب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            $('#comitteApprove').modal('hide');
+                        });
+
+                    }
+                    else if (obj.success == 3) {
+                        /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'يجب إصدار قرار قبول من قبل 3 أعضاء اللجنة أولا',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            $('#comitteApprove').modal('hide');
+                        });
+                    }
+                    else if (obj.success == 4) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم فحص الأصناف وفي إنتظار قبول رئيس اللجنة',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            $('#comitteApprove').modal('hide');
+                        });
+
+
+                    }
+                    else if (obj.success == 5) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم فحص الأصناف وهي مطابقة للمواصفات الواردة في المنافسة',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+
+                        //$('#approvSpan').html('تم فحص الأصناف وهي مطابقة للمواصفات الواردة في المنافسة');
+                        //$('#comitteApprove').modal('hide');
+                    }
+                    else if (obj.success == 0) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'يوجد موافقة او رفض مسبق  على الطلب',
+                            type: 'information',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            $('#comitteApprove').modal('hide');
+                        });
+
+                    }
+                    else {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط',
+                            type: 'information',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            $('#comitteApprove').modal('hide');
+                        });
+
+                    }
+
+                },
+                error: function (data) {
+                    alert("error"+data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        });
+
+        $('#btndReservation').click(function () {
+
+            if ($('#ReservationReject').val() == '') {
+                Swal.fire("يجب شرح التحفظ", Text, "error");
+            }
+            else {
+
+                $.ajax({
+                    url: "@Url.Action("commitApproval", "Movments")",
+                    type: "GET",
+                    dataType: "html",
+                    data: { id: id, resonReservation: $('#ReservationReject').val(),IsReservation: 1},
+                    success: function (data) {
+                        fetchdata();
+                        var obj = jQuery.parseJSON(data);
+                        console.log(obj.success);
+
+                        if (obj.success == 1) {
+                            $('#comittedeny').modal('hide');
+                            $('#commiteedenyToast').toast('show');
+
+                            swal.fire({
+                                title: 'تم التحفظ الطلب',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'تم الرفض',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+
+                        }
+                        else if (obj.success == 0) {
+                            swal.fire({
+                                title: 'توجد موافقة او رفض مسبق علي الطلب',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'بوجد قرار سابق',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+                        }
+                        else if (obj.success == 3) {
+                            /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
+                            $('#comittedeny').modal('hide');
+                            swal.fire({
+                                title: 'يجب إصدار قرار رفض من قبل 3 أعضاء اللجنة أولا',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'موافق',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+                        }
+                        else if (obj.success == 4) {
+                            $('#comittedeny').modal('hide');
+                            swal.fire({
+                                title: 'تم فحص الأصناف وفي إنتظار إجراء من قبل رئيس اللجنة',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'موافق',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+                        }
+                        else if (obj.success == 5) {
+                            $('#comittedeny').modal('hide');
+                            swal.fire({
+                                title: 'تم إكمال فحص الأصناف',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'تم الفحص',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                window.location.reload();
+                            });
+                        }
+                        else {
+                            swal.fire({
+                                title: 'المستخدم ليس  من لجنة الفحص والمعاينة او غير نشطتم إكمال فحص الأصناف',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'لم يتم الإجراء',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                 
+                            }); 
+                        }
+                    },
+                    error: function (data) {
+                        alert("error" + data);
+                    },
+                    complete: function (xhr, status) {
+                        //$('#showresults').slideDown('slow')
+                    }
+                });
+            }
+        });
+
+        $('#btndeny1').click(function () {
+
+            if ($('#ResonReject').val() == '') {
+                Swal.fire("يجب كتابة سبب الرفض", Text, "error");
+            }
+            else {
+
+                $.ajax({
+                    url: "@Url.Action("commitDeny", "Movments")",
+                    type: "GET",
+                    dataType: "html",
+                    data: { id: id, resonReject: $('#ResonReject').val()},
+                    success: function (data) {
+                        fetchdata();
+                        var obj = jQuery.parseJSON(data);
+                        console.log(obj.success);
+
+                        if (obj.success == 1) {
+                            $('#comittedeny').modal('hide');
+                            $('#commiteedenyToast').toast('show');
+
+                            swal.fire({
+                                title: 'تم رفض الطلب',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'تم الرفض',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+
+                        }
+                        else if (obj.success == 0) {
+                            swal.fire({
+                                title: 'توجد مواقفة او رفض مسبق علي الطلب',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'بوجد قرار سابق',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+                        }
+                        else if (obj.success == 3) {
+                            /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
+                            $('#comittedeny').modal('hide');
+                            swal.fire({
+                                title: 'يجب إصدار قرار رفض من قبل 3 أعضاء اللجنة أولا',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'موافق',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+                        }
+                        else if (obj.success == 4) {
+                            $('#comittedeny').modal('hide');
+                            swal.fire({
+                                title: 'تم فحص الأصناف وفي إنتظار إجراء من قبل رئيس اللجنة',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'موافق',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                $('#comittedeny').modal('hide');
+                            });
+                        }
+                        else if (obj.success == 5) {
+                            $('#comittedeny').modal('hide');
+                            swal.fire({
+                                title: 'تم فحص الأصناف وهي غير مطابقة للمواصفات الواردة في المنافسة',
+                                type: 'success',
+                                buttonsStyling: false,
+                                confirmButtonText: 'تم الرفض',
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            }).then((result) => {
+                                window.location.reload();
+                            });
+                        }
+                        else if (obj.success == 6) {
+                            $('#denySpan').html('تم رفض طلب التوريد من قبل 3 أعضاء من لجنة الفحص و المعاينة');
+                        }
+                        else {
+                            $('#denySpan').html('المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط');
+                        }
+                    },
+                    error: function (data) {
+                        alert("error" + data);
+                    },
+                    complete: function (xhr, status) {
+                        //$('#showresults').slideDown('slow')
+                    }
+                });
+            }
+        });
+
+
+    });
+</script>

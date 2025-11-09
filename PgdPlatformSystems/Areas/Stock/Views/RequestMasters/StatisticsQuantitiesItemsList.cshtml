@@ -1,0 +1,75 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.TotalQuantities>
+
+@{
+    ViewData["Title"] = "StatisticsQuantitiesItemsList3";
+    Layout = null;
+}
+ 
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>المستودع</th>
+            <th>الصنف</th>
+            <th>المواصفات</th>
+            <th>وحدة الصرف</th>
+            <th>الكمية</th>
+            <th>الحد الأعلى للصنف في المستودع</th>
+            <th>الحد الأدنى للصنف في المستودع</th>
+            <th>الحد لإعادة طلب التوريد</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{var i = 0;}
+        @foreach (var TotalQuantitie in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.Warehouse.WarehouseName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.Item.Mensuration.MensurationName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.Quantitie)</td>
+            <td style="text-align:center">
+                @if (TotalQuantitie.Quantitie < TotalQuantitie.Item.MaximumOneWarehouse || TotalQuantitie.Item.MaximumOneWarehouse == 0)
+                {
+                    @Html.DisplayFor(modelItem => TotalQuantitie.Item.MaximumOneWarehouse)
+                }
+                else
+                {
+                    @Html.DisplayFor(modelItem => TotalQuantitie.Item.MaximumOneWarehouse)
+                    <span class="badge badge-sm badge-danger">وصل الحد الأعلى</span>
+                }
+            </td>
+            <td style="text-align:center">
+                @if (TotalQuantitie.Quantitie > TotalQuantitie.Item.MinimumOneWarehouse || TotalQuantitie.Item.MinimumOneWarehouse == 0)
+                {
+                    @Html.DisplayFor(modelItem => TotalQuantitie.Item.MinimumOneWarehouse)
+                }
+                else
+                {
+                    @Html.DisplayFor(modelItem => TotalQuantitie.Item.MinimumOneWarehouse)
+                    <span class="badge badge-sm badge-danger">وصل الحد الأدنى</span>
+                }
+            </td>
+            <td style="text-align:center">
+                @if (TotalQuantitie.Quantitie > TotalQuantitie.Item.MinimumOneWarehouseSupply || TotalQuantitie.Item.MinimumOneWarehouseSupply == 0)
+                {
+                    @Html.DisplayFor(modelItem => TotalQuantitie.Item.MinimumOneWarehouseSupply)
+                }
+                else
+                {
+                    @Html.DisplayFor(modelItem => TotalQuantitie.Item.MinimumOneWarehouseSupply)
+                    <span class="badge badge-sm badge-danger"> يجب توريد الصنف لهذا المستودع</span>
+                }
+            </td>
+        </tr>
+        } 
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

@@ -1,0 +1,39 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestDetails>
+
+@{
+    ViewData["Title"] = "MyRequestItemsReturnDetails";
+    Layout = null;
+}
+
+
+
+<thead>
+    <tr style="text-align:center">
+        <th>م</th>
+        <th>الصنف</th>
+        <th>الوصف</th>
+        <th>سبب الإرجاع</th>
+        <th>حالة الطلب</th>
+    </tr>
+</thead>
+<tbody>
+    @{ var i = 0;}
+    @foreach (var ReturnRequestDetails in Model)
+    {
+    <tr>
+        <td style="text-align:center">
+            @{i++;}
+            @i
+        </td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.Item.Name)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.AttributeNames)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.reasonsReturn.Name)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.returnRequestDetailsStatus.Name)</td>
+    </tr>
+    }
+
+</tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

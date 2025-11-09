@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.ItemsOfDepartment>
+
+@{
+    ViewData["Title"] = "ItemsOfDepartmentList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>#</th>
+            <th>الصنف</th>
+            <th> الإدراة </th> 
+            <th>  </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ItemsOfDepartments in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => ItemsOfDepartments.Item.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => ItemsOfDepartments.SupplyDepartment.Name)</td>
+                <td>
+                    <a href="#" onclick="ActionDeleteDepartment(@ItemsOfDepartments.ID)" class="btn bg-secondary text-white mb-0">حذف</a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+
+

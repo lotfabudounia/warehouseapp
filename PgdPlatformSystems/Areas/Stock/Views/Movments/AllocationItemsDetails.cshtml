@@ -1,0 +1,349 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "AllocationItemsDetails";
+    Layout = null;
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إرسال الطلب لتأكيد الموعد  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> ارسال الطلب لتأكيد الموعد  </span></p>
+
+                        </div>
+                    </div>
+                </div> 
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="الغاء">
+                        الغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+    <div id="AllocationItemsDetailsList"></div>
+
+    <div id="OpenDetails" class="row mx-0 mt-4">
+        <input type="hidden" id="MovementsItemsID" />
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+            </div>
+            <div class="col-auto">
+                @*<select asp-for="Item.ItemsGroup.Id" class="form-control" asp-items="ViewBag.Id" OnSelectedIndexChanged="ddl_SelectedIndexChanged"><option value="0" selected>اختر</option></select>*@
+                <select class="form-control" id="ItemId" disabled="disabled" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                <input type="hidden" id="MovementsID" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الوحدة</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" disabled="disabled" id="Unit" name="Unit" />
+                <input type="hidden" id="UnitId" name="UnitId">
+            </div>
+        </div>
+
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الكمية الموردة</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="SuppliedQuantity" disabled="disabled" name="SuppliedQuantity" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الكمية التي تم توزيعها</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="QuantitieTotal" disabled="disabled" name="QuantitieTotal" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الكمية المتبقية للمستودع</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="QuantitieRemainder" disabled="disabled" name="QuantitieRemainder" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الجهة </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="RegionId" name="RegionId" asp-items="ViewBag.RegionID"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الكمية للمنطقة</label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="Quantitie" onkeypress="return onlyNumberKey(event)" name="Quantitie" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"></label>
+            </div>
+            <div class="col-auto">
+                <br />
+                <button id="AddNewAllocation" type="button" class="btn bg-secondary text-white mb-0" onclick="ActionAllocationItems()">اضافة</button>
+            </div>
+
+        </div>
+
+        <div id="AllocationItemsTable"></div>
+
+        <div style="text-align:center">
+            <button id="btnApproval" class="btn bg-gradient-success" alt="ارسال الطلب لتأكيد الموعيد" tabindex="0"> ارسال الطلب لتأكيد الموعيد</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+
+    function MoveStatus() {
+        $.ajax({
+            url: "@Url.Action("AllocationItemsDetailsStatus", "Movments")",
+            type: "GET",
+            dataType: "json",
+            data: { id: @Model.ID  },
+            success: function (data) {
+                if (data != false) {
+                    console.log(data);
+                    if (data.movementStatusId != 11) { 
+                        document.getElementById("btnApproval").disabled = true;
+                        document.getElementById("AddNewAllocation").disabled = true;
+                    }
+                    else { 
+                        document.getElementById("btnApproval").disabled = false;
+                        document.getElementById("AddNewAllocation").disabled = false;
+                    }
+                }
+            },
+        });
+    }
+
+    $('#btnApproval').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب ادخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+            $('#comitteApprove').modal('show'); 
+        }
+    });
+
+    $('#btnApproval1').click(function () {
+            $.ajax({
+                url: '@Url.Action("AcceptToConfermDate", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 2) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم ارسال الطلب لتأكيد الموعد',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                    else {
+                        Swal.fire("لم تتم مطابقة الأصناف", Text, "error");
+                        $('#comitteApprove').modal('hide');
+                    }
+                }
+            });
+    });
+
+    $(document).ready(function () {
+        MoveStatus();
+        AllocationItemsDetailsList();
+    });
+
+    function AllocationItemsDetailsList() {
+
+        var dataPost = { id: @Model.ID };
+
+      	$.ajax({
+				url: "@Url.Action("AllocationItemsDetailsList", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#AllocationItemsDetailsList').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+    function showData2(Id) {
+
+            $.ajax({
+                url: "@Url.Action("OpenDetailsItem", "Movments")",
+                type: "GET",
+                dataType: "json",
+                data: { id: Id },
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#MovementsItemsID').val(data.id);
+                        $("#ItemId option[value=" + data.itemId + "]").attr('selected', 'selected');
+                        $('#Desc').val(data.description);
+                        $('#Unit').val(data.item.mensuration.mensurationName);
+                        $('#SuppliedQuantity').val(data.suppliedQuantity);
+                        $('#MovementsID').val(data.movementId);
+                        $('#QuantitieTotal').val(data.quantitieTotal);
+                        $('#QuantitieRemainder').val(data.quantitieRemainder);
+                    }
+                    else {
+                        $('#GroupId').val("");
+                        $('#ItemId').val("");
+                        $('#Desc').val("");
+                        $('#Unit').val("");
+                        $('#SuppliedQuantity').val("");
+                        $('#MovementsItemsID').val("");
+                    }
+                },
+            });
+
+        $.ajax({
+				url: "@Url.Action("AllocationItemsTable", "Movments")",
+				type: "GET",
+                dataType: "html",
+            data: { id: Id },
+				success: function (data) {
+                    $('#AllocationItemsTable').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    }
+
+    function ActionDeleteAllocationItem(AllocationItemId) {
+
+        $.ajax({
+				url: "@Url.Action("ActionDeleteAllocationItem", "Movments")",
+				type: "GET",
+                dataType: "html",
+            data: { id: AllocationItemId },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    Swal.fire("حذف", "تم الحذف بنجاح", "sucsess");
+                    showData2($('#MovementsItemsID').val())
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+			});
+    }
+
+    function ActionAllocationItems() {
+        var ItemId = $('#ItemId').val();
+         var RegionId = $('#RegionId').val();
+         var SuppliedQuantity = $('#SuppliedQuantity').val();
+         var Quantitie = $('#Quantitie').val();
+
+         if (RegionId == 0) {
+            Swal.fire("خطأ", "يجب اختيار المنطقة", "error");
+        }
+         else if (Number(Quantitie) == "" || Number(Quantitie) == "0") {
+            Swal.fire("خطأ", "يجب تحديد الكمية", "error");
+        }
+         else if (Number(Quantitie) > Number(SuppliedQuantity)) {
+             Swal.fire("خطأ", "الكمية المراد توزيعها أكبر من الكمية الموردة", "error");
+         }
+        else {
+            $.ajax({
+                url: "@Url.Action("ActionAllocationItems", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: { idDetail: $('#MovementsItemsID').val(), RegionId: $('#RegionId').val(), SuppliedQuantity: SuppliedQuantity, Quantitie: Quantitie, ItemId: ItemId},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+
+                    if (obj.success == 1) { 
+                        $('#Quantitie').val('');
+                        $('#RegionId').val('');
+                        Swal.fire("اضافة", "تم الحفظ بنجاح", "sucsess");
+                        showData2($('#MovementsItemsID').val());
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("خطأ", "تم التوزيع للمنطقة المختارة مسبقا", "error");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("خطأ", "كمية التوريد أقل من مجموع التوزيع", "error");
+                    }
+
+
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+
+    }
+
+</script>

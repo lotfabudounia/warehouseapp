@@ -1,0 +1,47 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestDetails>
+
+@{
+    ViewData["Title"] = "MaintenanceReceiptDetailstList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>الصنف</th>
+            <th>هوية المختص</th>
+            <th>إسم المختص</th>
+            <th>الرقم التسلسلي الداخلي</th>
+            <th>مسار الصنف</th>
+            <th>حالة الطلب</th>
+            <th>الإجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnRequestDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.Item.Name) (@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.AttributeNames))</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.TechnicalSpecialistNationalId)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.TechnicalSpecialistName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.BarCodeInternal)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.returnRequestDetailsStatus.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.MaintenanceDetailsStatus.Name)</td>
+            <td>
+                <a href="#" onclick="MaintenanceDetailsByIDApproval(@ReturnRequestDetails.ID)" class="btn btn-secondary">تحديد المختص الفني</a> 
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

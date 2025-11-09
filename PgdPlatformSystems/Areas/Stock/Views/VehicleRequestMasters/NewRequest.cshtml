@@ -1,0 +1,397 @@
+﻿@model Stocks.Services.Data.Entities.VehicleRequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "NewRequest";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+  
+<script>
+    function onlyNumberKey(evt) {
+         
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلب مركبة رسمية</h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات الموظف</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-5">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger5" aria-controls="test-l-5">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label"> المركبة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="bs-stepper-content">
+                    <form asp-action="NewRequest" enctype="multipart/form-data" id="CreateForm"> 
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="NationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label class="control-label">الموقع</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="MJR_ST_NAME" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ManagerName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
+                                        <input asp-for="ManagerName" hidden="hidden" class="form-control" />
+                                        <input asp-for="ManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                        <input hidden="hidden" id="ManagerFlag" name="ManagerFlag">
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-12 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label id="CountOfRequest1" class="text-danger"></label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <button type="button" class="btn bg-secondary text-white mb-0" onclick="IsVaildstepper2()">التالي</button>
+                                </div>
+
+
+                                <!-----------------Notifications--------------->
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="successToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+
+                                            </i><strong class="ms-auto">معلومات الموظف</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تم الحفظ بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                            </div>
+
+
+                        </div>
+                        @*ادخال الكميات*@
+                        <div id="test-l-5" role="tabpanel" class="content" aria-labelledby="stepper1trigger5">
+                            <div class="row mx-0 mt-4">
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الشركة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="CarCompanyId" name="CarCompanyId" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الفئة </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="CategoryCarsId" name="CategoryCarsId" onchange="GetCarId()" asp-items="ViewBag.CategoryCarsId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">السيارة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="CarId" name="CarId" asp-items="ViewBag.CarId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div> 
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Quantity" name="Quantity" />
+                                    </div>
+                                </div>
+                                 
+                                <div class="col-12 my-3 text-center">
+                                    <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" alt="اضافة" onclick="IsVaild()">
+                                        اضافة
+                                    </a>
+                                </div>
+
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="AddToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+                                                check
+                                            </i><strong class="ms-auto">جدول الكميات</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تمت الاضافة بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <h3 class="text-secondary text-md py-3 px-3">جدول الأصناف</h3>
+                                <table id="tblitems" class="table table-striped text-center">
+                                    <thead>
+                                        <tr>
+                                            <th>م</th>
+                                            <th>الفئة</th>
+                                            <th>السيارة</th> 
+                                            <th>الكمية</th>
+                                            <th style="display:none"></th>
+                                            <th style="display:none"></th>  
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                </table>
+
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button id="submitButn" type="submit" class="btn bg-secondary text-white mb-0" disabled="true">ارسال</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    function AddItems() {
+
+        $('#tblitems').append('<tbody><tr id="' + $("#CarId option:selected").val() + 'R' + '"><td>  <input class="PerosnDeptMaped" type="hidden" value="' +
+            $("#CarId option:selected").text() + 'X' + $('#CarId').val() + 'X' + $('#CategoryCarsId').val() + 'X' + $('#Quantity').val()
+            + '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").text() + '"/></td>' +
+            '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarId option:selected").text() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $('#Quantity').val() + '"/></td>' +
+
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarId option:selected").val() + '"/></td>' +
+
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").val() + '"/></td>' +
+
+            '<td onclick="RemoveRow(\'' + $("#CarId option:selected").val() + 'R' + '\')"><a   href="javascript::" class="delete" >حذف<i class="glyphicon glyphicon-remove"  title="حذف"></i></a></td></tr></tbody>')
+
+        $("#CategoryCarsId").val('0');
+        $("#CarCompanyId").val('0');
+        $("#CarId").val('0');
+        $("#Quantity").val('');
+        document.getElementById("submitButn").disabled = false;
+    };
+
+
+    function IsVaildstepper2() {
+        var NationalID = $("#NationalID").val();
+        var Mobail = $("#Mobail").val();
+        var ManagerFlag = $("#ManagerFlag").val();
+        var Text = "";
+
+        if (NationalID != '') {
+
+        }
+        else {
+            Text = 'رقم الهوية غير موجود';
+        }
+
+        if (ManagerFlag == '0') {
+            Text = Text + ' -- ' + 'يجب تعيين مدير مباشر على الإدارة لكي يتم إكمال الطلب';
+        }
+
+        if (Mobail != '') {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب ادخال رقم الهوية';
+        }
+
+        if (Mobail.length == 10) {
+
+        }
+        else {
+            Text = Text + ' -- ' + 'يجب أن يكون رقم الجوال مكون من 10 أرقام';
+        }
+
+        if (Text == '') {
+            stepper1.next();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+    };
+
+
+    function IsVaild() {
+        var CategoryCarsId = $("#CategoryCarsId").val();
+        var CarCompanyId = $("#CarCompanyId").val();
+        var CarId = $("#CarId").val();
+        var Quantity = $("#Quantity").val();
+
+        var Text = "";
+
+        if (CategoryCarsId == 0) {
+            Text = Text + ' -- ' + 'فضلاً اختيار الفئة';
+        }
+
+        if (CarCompanyId == 0) {
+            Text = Text + ' -- ' + 'فضلاً اختيار الشركة';
+        }
+
+        if (CarId == 0) {
+            Text = Text + ' -- ' + 'فضلاً اختيار السيارة';
+        }
+
+        if (Quantity == '' || Quantity == '0') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الكمية';
+        }
+
+        if (Text == '') {
+            AddItems();
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+
+    };
+
+    function RemoveRow(trID) {
+        try {
+            $('#' + trID).remove();
+            var rowCount = $('#tblitems tr').length;
+            if (rowCount == 1) {
+                document.getElementById("submitButn").disabled = true;
+            }
+        } catch (e) {
+            alert(e);
+        }
+
+    };
+
+    $(document).ready(function () {
+       $.ajax({
+
+            url: "@Url.Action("GetEmpData", "VehicleRequestMasters")",
+            type: "GET",
+            dataType: "html",
+                     success: function (data) {
+                         var obj = jQuery.parseJSON(data); 
+                         $('#NationalID').val(obj.hR_Employee.nationalid);
+                         $('#FullName').val(obj.hR_Employee.name);
+                         $('#MJR_ST_NAME').val(obj.hR_Employee.stpstdesc);
+                         $('#LevelName').val(obj.hR_Employee.hrgrdname);
+                         $('#Mobail').val(obj.hR_Employee.mobail);
+                         if (obj.hR_Employee.managerFlage == 0) {
+                             $('#ManagerFlag').val(obj.hR_Employee.managerFlage);
+                             $('#ManagerName').val("يجب تعيين مدير مباشر لإدارتك لكي تبدأ طلب الصرف");
+                         }
+                         else {
+                             $('#ManagerName').val(obj.hR_Employee.managerName);
+                             $('#ManagerName2').val(obj.hR_Employee.managerName);
+                             $('#ManagerNationalID').val(obj.hR_Employee.managerID);
+                             $('#ManagerFlag').val(obj.hR_Employee.managerFlage);
+                         }
+            },
+            error: function (data) {
+                $('#EmployeesList').html(data);
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    });
+
+    function GetCarId() {
+        var id = $('#CarCompanyId').val();
+        var id2 = $('#CategoryCarsId').val();
+        var url = '@Url.Action("GetCarId", "VehicleRequestMasters")';
+        $('#CarId').empty();
+        if (id != '') {
+            $('#CarId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id, CategoryCarsId: id2 }, function (response) {
+                $.each(response, function (index, itemDescription) {
+                    $('#CarId').append($('<option></option>').text(itemDescription.text).val(itemDescription.id));
+            });
+            });
+        }
+        else {
+            $('#CarId').attr('disabled', 'disabled');
+        }
+    };
+
+</script>

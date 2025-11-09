@@ -1,0 +1,44 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestMaster>
+
+@{
+    ViewData["Title"] = "Form7ListForAllRequests";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>حالة الطلب</th>
+            <th>هوية مقدم الطلب</th>
+            <th>المستفيد من الطلب</th> 
+            <th>نموذج (7)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestMasters in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.Id)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.RequestStatuss.StatusName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.NationalID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.RequestBeneficiarys.BeneficiaryName)</td> 
+                <td>
+                    <a href="#" onclick="showData(@RequestMasters.Id)" class="btn btn-info">طباعة</a>  @*&nbsp;|&nbsp;*@
+                    @*@Html.ActionLink(" ", "Edit", new { id = RequestMasters.Id }, new { @class = "fa fa-edit", title = "تعديل" })*@
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

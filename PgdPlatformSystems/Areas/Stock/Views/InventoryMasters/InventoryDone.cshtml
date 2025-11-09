@@ -1,0 +1,379 @@
+﻿@model Stocks.Services.Data.Entities.InventoryMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "InventoryDone";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلبات جرد لدى أعضاء اللجنة</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم الطلب</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtRequestNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-12 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnConfermationNo" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" tabindex="0">
+                بحث
+            </a>
+        </div>
+
+    </div>
+
+    <div class="row mt-4" id="stepper_data" style="display:none">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger1" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">معلومات الجرد</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-3">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-3">
+                            <span class="bs-stepper-circle">2</span>
+                            <span class="bs-stepper-label">جدول الأصناف</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                    <div class="step" data-target="#test-l-4">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger3" aria-controls="test-l-4">
+                            <span class="bs-stepper-circle">3</span>
+                            <span class="bs-stepper-label">لجنة الجرد</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات الجرد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger1">
+
+                            <div class="row mx-0">
+                                <div class="my-3 col-lg-6 col-12">
+                                    <label asp-for="WarehouseId" class="control-label"></label>
+                                    <select asp-for="WarehouseId" class="form-control" disabled="disabled" asp-items="ViewBag.WarehouseId"><option value="0" selected>اختر</option></select>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <label asp-for="InventoryTypeId" class="control-label"></label>
+                                    <select asp-for="InventoryTypeId" class="form-control" disabled="disabled" asp-items="ViewBag.InventoryTypeId"><option value="0" selected>اختر</option></select>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" disabled="disabled" asp-for="InventoryDateH"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="InventoryDateH" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="InventoryDateG"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" asp-for="InventoryDate" disabled="disabled" autocomplete="off" class="form-control border-secondary">
+                                    </div>
+                                </div>
+
+                                <div class="col-12 text-start">
+                                    <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        @*ادخال الكميات*@
+                        <div id="test-l-3" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+
+                            <div class="table-responsive mt-3">
+                                <h3 class="text-secondary text-md py-3 px-3">جدول الأصناف</h3>
+                                <table id="InventoryDetailsList" class="table table-striped text-center">
+                                    <thead>
+                                        <tr>
+                                            <th>م</th>
+                                            <th>المجموعة</th>
+                                            <th>الصنف</th>
+                                            <th>الوحدة</th>
+                                            <th></th>
+                                            <th>السمات</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                </table>
+
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button class="btn bg-secondary text-white mb-0" onclick="stepper1.next()">التالي</button>
+                            </div>
+                        </div>
+
+                        @*لجنة الجرد*@
+                        <div id="test-l-4" role="tabpanel" class="content" aria-labelledby="stepper1trigger3">
+
+                            <div class="table-responsive mt-3">
+                                <h3 class="text-secondary text-md py-3 px-3">أعضاء اللجنة</h3>
+                                <table id="InventoryCommitteeList" class="table table-striped text-center">
+                                    <thead>
+                                        <tr>
+                                            <th>م</th>
+                                            <th>الهوية</th>
+                                            <th>الإسم</th>
+                                            <th>الرتبة</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                </table>
+
+                            </div>
+
+                            <div class="col-12 text-start">
+                                <button class="btn btn-outline-secondary mb-0 me-3" onclick="stepper1.previous()">عودة</button>
+                                <button type="button" id="btnClose" class="btn bg-secondary text-white mb-0">اغلاق</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+        <h1 class="text-secondary text-md pb-3">طلبات الجرد </h1>
+
+        <div id="InventoryDoneList" class="table-responsive mt-3">
+        </div>
+    </div>
+    <div id="FormNumber11"></div>
+</div>
+<script>
+    var stepp_status = 0;
+    var ID_status = 0;
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+        var options = {
+            damping: '0.5'
+        }
+        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    //let stepper1 = null;
+    //document.addEventListener("DOMContentLoaded", function () {
+    //    stepper1 = new Stepper(document.querySelector("#stepper1"), {});
+    //});
+    var ComfirmMovmentID;
+
+
+
+     function GetFormNumber11(ID) {
+            var dataPost = { ConfermationNo: $('#txtConfermationNo').val(),StatusID: 8,id:ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber11", "InventoryMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) { 
+                    $('#FormNumber11').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function showData(InventoryMasterID) {
+        $.ajax({
+
+            url: "@Url.Action("InventoryMasterData", "InventoryMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: InventoryMasterID },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+
+                $('#InventoryDate').val(obj.inventoryMaster.inventoryDate);
+                $('#InventoryDateH').val(obj.inventoryMaster.inventoryDateH);
+                $("#WarehouseId option[value=" + obj.inventoryMaster.warehouseId + "]").attr('selected', 'selected');
+                $("#InventoryTypeId option[value=" + obj.inventoryMaster.inventoryTypeId + "]").attr('selected', 'selected');
+
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+            }
+        });
+
+
+
+        $.ajax({
+            url: "@Url.Action("InventoryDetailsList", "InventoryMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: InventoryMasterID },
+            success: function (data) {
+                $('#InventoryDetailsList').html(data);
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+
+            }
+        });
+
+        $.ajax({
+            url: "@Url.Action("InventoryCommitteeList", "InventoryMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: InventoryMasterID },
+            success: function (data) {
+                $('#InventoryCommitteeList').html(data);
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+
+            }
+        });
+
+        // alert();
+        var x = document.getElementById("stepper_data");
+        // GetItemDetailsList();
+        if (stepp_status == 1 && ID_status == MovmentID) {
+            x.style.display = "none";
+            stepp_status = 0;
+        } else {
+            x.style.display = "block";
+            stepp_status = 1;
+            //$("test-l-1").addClass("active");
+            //$("#test-l-5").removeClass("active");
+            //$("#test-l-4").removeClass("active");
+            //$("#test-l-3").removeClass("active");
+            //$("#test-l-2").removeClass("active");
+
+        }
+
+    }
+
+
+</script>
+
+<script>
+    var searchText = 0;
+    $(document).ready(function () {
+
+        $("#txtRequestNo").keyup(function () {
+            if ($("#txtRequestNo").val() != '') {
+                GetStockMovmentsList(1, 10);
+                searchText = 1;
+            }
+            else {
+                searchText = 0;
+                GetStockMovmentsList(1, 10);
+            }
+        })
+        $("#txtRequestNo").click(function () {
+            if ($("#txtRequestNo").val() != '') {
+                searchText = 1;
+                GetStockMovmentsList(1, 10);
+                /*  alert('ok');*/
+            }
+        });
+        $("#btnClose").click(function () {
+            $("#stepper_data").hide();
+
+        })
+
+
+
+
+        GetStockMovmentsList(1, 10);
+
+    });
+
+    function GetStockMovmentsList(pages, takes) {
+
+
+        var searchVal = $("#txtRequestNo").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+        $.ajax({
+            url: "@Url.Action("InventoryDoneList", "InventoryMasters")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                $('#InventoryDoneList').html(data);
+            },
+            error: function (data) {
+
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    };
+
+</script>
+<script>
+
+
+    function GetItemDetailsList(pages, takes) {
+
+        $.ajax({
+            url: "@Url.Action("MyRequestDetailsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { MovmentID },
+            success: function (data) {
+                $('#MyRequestDetailsList').html(data);
+            },
+            error: function (data) {
+                $('#EmployeesList').html(data);
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    };
+
+
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

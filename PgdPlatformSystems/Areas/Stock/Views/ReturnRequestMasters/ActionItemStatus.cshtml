@@ -1,0 +1,301 @@
+﻿@model Stocks.Services.Data.Entities.ReturnRequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ActionItemStatus";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+ 
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">شاشة تحديد مسار طلبات الإرجاع</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل الرقم التسلسلي</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم هوية صاحب الطلب</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم هوية">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtNationalID" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                <input type="hidden" id="txtID" />
+            </div>
+        </div>
+
+
+        <div class="col-lg-6 col-12 my-4 pt-4">
+
+            <a href="#" id="btnNationalID" onclick="return GetActionItemStatusMasterList2();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="جرد الاصناف" tabindex="0">
+                بحث
+            </a>
+            <a href="#" id="btnConfermationNo" onclick="return ReloadPage();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="جرد الاصناف" tabindex="0">
+                تحديث
+            </a>
+
+        </div>
+
+        <div class="modal fade" id="comitteDone" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changeDateLabel">  مسار الصنف  </h5>
+                        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="my-3 col-12">
+                            <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                                <p style="direction: rtl;"> إختر مسار الصنف </p>
+                                <select class="form-control" id="ReturnRequestDetailsStatusID" name="ReturnRequestDetailsStatusID" asp-items="ViewBag.ReturnRequestDetailsStatusID"></select>
+
+                                <input type="hidden" id="RequestDID" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnDone" alt="تأكيد">
+                            تأكيد
+                        </a>
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                            إلغاء
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changeDateLabel"> ارسال الطلب  </h5>
+                        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body ">
+                        <div class="my-3 col-12">
+                            <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                                <p style="direction: rtl;"><span id="approvSpan"> ارسال الطلب على المسارات المختارة للأصناف  </span></p>
+                                <input type="hidden" id="RequestMID2" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                            موافقة
+                        </a>
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="الغاء">
+                            الغاء
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="ActionItemStatusMasterList"></div>
+        <input type="hidden" id="RequestMID" />
+        <div id="ActionItemStatusDetailsList"></div>
+
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+        GetActionItemStatusMasterList();
+    });
+
+    $("#txtNationalID").keyup(function (event) {
+        if (event.keyCode === 13) {
+            $("#btnNationalID").click();
+        }
+    });
+
+    function ReloadPage()
+    {
+        window.location.reload();
+    }
+
+     function GetActionItemStatusMasterList() {
+
+         var dataPost = { id: 0, NationalID: '' };
+            $.ajax({
+                url: "@Url.Action("ActionItemStatusMasterList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ActionItemStatusMasterList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+
+
+    function GetActionItemStatusMasterList2() {
+        if ($('#txtNationalID').val() == '') {
+            Swal.fire("يجب ادخال رقم الهوية", Text, "error");
+        }
+        else {
+            var dataPost = { id: 0, NationalID: $('#txtNationalID').val()};
+
+            $.ajax({
+                url: "@Url.Action("ActionItemStatusMasterList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ActionItemStatusMasterList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    };
+    function ConfermRequest(ID) { 
+            $.ajax({
+				url: "@Url.Action("CheckItems", "ReturnRequestMasters")",
+				type: "GET",
+                dataType: "html",
+                data: { id: ID },
+                success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+                    $('#comitteApprove').modal('show'); 
+                    $('#RequestMID2').val(ID);
+                }
+                else if (obj.success == 2) {
+                    Swal.fire("لم يتم الإرسال", "لم يتم إكمال إختيار المسارات للأصناف", "sucsess");
+                    }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            }); 
+    }
+
+    $('#btnApproval1').click(function () {
+            $.ajax({
+                url: '@Url.Action("ConfermTrackItems", "ReturnRequestMasters")',
+                type: 'Get',
+                data: {
+                    id: $('#RequestMID2').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data); 
+                    window.location.reload();
+                }
+            });
+    });
+
+
+    function ShowDetails(ID) {
+        $('#txtNationalID').val('');
+        var dataPost = { id: ID, NationalID: ''};
+
+            $.ajax({
+                url: "@Url.Action("ActionItemStatusMasterList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ActionItemStatusMasterList').html(data);
+                    GetActionItemStatusDetailsListList3(ID);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetActionItemStatusDetailsListList3(ID) {
+        $('#RequestMID').val(ID);
+        $('#txtNationalID').val('');
+        var dataPost = { id: ID };
+
+            $.ajax({
+                url: "@Url.Action("ActionItemStatusDetailsList", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ActionItemStatusDetailsList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+     
+    function ActionDetails(Id) {
+        $('#RequestDID').val(Id);
+        $("#comitteDone").modal({ backdrop: "static", keyboard: false });
+        $('#comitteDone').modal('show');
+    }
+
+
+    $('#btnDone').click(function () {
+        if ($('#ReturnRequestDetailsStatusID').val() == 1) {
+            Swal.fire("يجب إختيار مسار الصنف", Text, "error");
+        }
+        else {
+            var dataPost = { RequestID: $('#RequestDID').val(), ReturnRequestDetailsStatusID: $('#ReturnRequestDetailsStatusID').val() };
+            $.ajax({
+                url: "@Url.Action("ActionDetails", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        $('#RequestDID').val('');
+                        /*$('#RequestMID').val('');*/
+                        $('#ReturnRequestDetailsStatusID').val('');
+                        $('#comitteDone').modal('hide');
+                        Swal.fire("تم إختيار المسار للصنف", Text, "success");
+
+                        swal.fire({
+                            title: 'تم إختيار المسار للصنف',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم ',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            GetActionItemStatusDetailsListList3($('#RequestMID').val());
+                        });
+
+                        
+                    } 
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+
+</script>
+  
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

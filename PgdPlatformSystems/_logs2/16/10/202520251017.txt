@@ -1,0 +1,306 @@
+2025-10-17 00:00:57.682 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/AddAttachment?ID=45 - -
+2025-10-17 00:00:57.726 +03:00 [INF] Authorization was successful.
+2025-10-17 00:00:57.726 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment (PgdPlatformSystems)'
+2025-10-17 00:00:57.727 +03:00 [INF] Route matched with {area = "Stock", action = "AddAttachment", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.JsonResult AddAttachment(Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:01:09.449 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment (PgdPlatformSystems) in 11721.3721ms
+2025-10-17 00:01:09.465 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment (PgdPlatformSystems)'
+2025-10-17 00:01:09.485 +03:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Incorrect Content-Type: 
+   at Microsoft.AspNetCore.Http.Features.FormFeature.ReadForm()
+   at Microsoft.AspNetCore.Http.DefaultHttpRequest.get_Form()
+   at PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment(Int32 ID) in E:\New2024\PgdPlatformSystems2\PgdPlatformSystems\Areas\Stock\Controllers\MovmentsController.cs:line 1181
+   at lambda_method1230(Closure , Object , Object[] )
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncActionResultExecutor.Execute(IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|24_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.HandleAsync(RequestDelegate next, HttpContext context, AuthorizationPolicy policy, PolicyAuthorizationResult authorizeResult)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.MigrationsEndPointMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware.Invoke(HttpContext context)
+2025-10-17 00:01:09.706 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:01:09.740 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:01:09.791 +03:00 [INF] Executed DbCommand (42ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-10-17 00:01:09.890 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:01:09.897 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-17 00:01:09.907 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-17 00:01:09.911 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:01:09.917 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:01:09.926 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-10-17 00:01:10.366 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:01:10.367 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-17 00:01:10.370 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-17 00:01:10.385 +03:00 [ERR] An exception occurred while calculating the database error page content. Skipping display of the database error page.
+System.InvalidOperationException: StatusCode cannot be set because the response has already started.
+   at Microsoft.AspNetCore.Server.IIS.Core.IISHttpContext.ThrowResponseAlreadyStartedException(String name)
+   at Microsoft.AspNetCore.Server.IIS.Core.IISHttpContext.set_StatusCode(Int32 value)
+   at Microsoft.AspNetCore.Server.IIS.Core.IISHttpContext.Microsoft.AspNetCore.Http.Features.IHttpResponseFeature.set_StatusCode(Int32 value)
+   at Microsoft.AspNetCore.Http.DefaultHttpResponse.set_StatusCode(Int32 value)
+   at Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.Views.DatabaseErrorPage.ExecuteAsync()
+   at Microsoft.Extensions.RazorViews.BaseView.ExecuteAsync(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.DatabaseDeveloperPageExceptionFilter.HandleExceptionAsync(ErrorContext errorContext, Func`2 next)
+2025-10-17 00:01:10.388 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/AddAttachment?ID=45 - - - 500 - text/html;+charset=utf-8 12706.5307ms
+2025-10-17 00:05:44.746 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberItems - -
+2025-10-17 00:05:44.762 +03:00 [INF] Authorization was successful.
+2025-10-17 00:05:44.762 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems)'
+2025-10-17 00:05:44.764 +03:00 [INF] Route matched with {area = "Stock", action = "SerialNumberItems", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult SerialNumberItems() on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:05:44.765 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:05:45.135 +03:00 [INF] Executing ViewResult, running view SerialNumberItems.
+2025-10-17 00:05:45.145 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:05:45.149 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-10-17 00:05:45.152 +03:00 [INF] Executed ViewResult - view SerialNumberItems executed in 385.7038ms.
+2025-10-17 00:05:45.152 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems) in 387.8511ms
+2025-10-17 00:05:45.152 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems)'
+2025-10-17 00:05:45.158 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberItems - - - 200 - text/html;+charset=utf-8 411.6355ms
+2025-10-17 00:05:45.192 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-10-17 00:05:45.208 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 16.5160ms
+2025-10-17 00:05:45.371 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberAttributesMAster?id=0&ConfermationNo=&StatusId=16 - -
+2025-10-17 00:05:45.388 +03:00 [INF] Authorization was successful.
+2025-10-17 00:05:45.388 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems)'
+2025-10-17 00:05:45.390 +03:00 [INF] Route matched with {area = "Stock", action = "SerialNumberAttributesMAster", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult SerialNumberAttributesMAster(Int32, System.String, Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:05:45.391 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:05:45.394 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__StatusID_0='?' (DbType = Int32), @__GetUserName_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT [m].[ID], [m].[ActivateCode], [m].[CommunicationsOfficerID], [m].[ConfermationDateG], [m].[ConfermationDateH], [m].[ConfermationNo], [m].[CreatedBy], [m].[CreationDate], [m].[DateForm1], [m].[DateForm2], [m].[DateForm6], [m].[DateForm7], [m].[DelegateActivateCode], [m].[DelegateEmail], [m].[DelegateIDNumber], [m].[DelegateMobail], [m].[DelegateName], [m].[DelegateNo], [m].[DeliveryDateG], [m].[DeliveryDateH], [m].[Description], [m].[Duration], [m].[FinanceYear], [m].[FromHourID], [m].[InstallationBuilding], [m].[InstallationDepartmentID], [m].[InstallationManegarTechnicaleNationalID], [m].[InstallationNote], [m].[InstallationPRISN_ID], [m].[InstallationRecipientMnglID], [m].[InstallationRecipientNationalID], [m].[InstallationTechnicaleNationalID], [m].[IsDistributed], [m].[IsVehicles], [m].[Isbatches], [m].[ModifiedBy], [m].[ModifiedDate], [m].[MovementStatusId], [m].[MovementSupplyTypeId], [m].[MovementTypeId], [m].[NoForm1], [m].[NoForm2], [m].[NoForm6], [m].[NoForm7], [m].[ReasonReject], [m].[SupplierName], [m].[SupplyDepartmentId], [m].[TaxValue], [m].[TenderNo], [m].[TendersName], [m].[ToHourID], [m].[UploadAttach], [m].[WarehouseId], [m].[WarehouseId2], [w].[WarehouseID], [w].[CityID], [w].[CreatedBy], [w].[CreationDate], [w].[Description], [w].[HR_MJR_ST_ID], [w].[InMain], [w].[IsActive], [w].[Mechanisms], [w].[ModifiedBy], [w].[ModifiedDate], [w].[Note], [w].[PRISN_ID], [w].[Stp_ST_ID], [w].[SupplyDepartmentID], [w].[WarehouseName], [w].[WarehouseNatureID], [w].[WarehousesCategoryID], [s].[ID], [s].[Name], [s].[STP_ST_ID], [m0].[ID], [m0].[Name], [m1].[ID], [m1].[Name], [m1].[SortID]
+FROM [Movment] AS [m]
+INNER JOIN [Warehouse] AS [w] ON [m].[WarehouseId] = [w].[WarehouseID]
+INNER JOIN [SupplyDepartments] AS [s] ON [m].[SupplyDepartmentId] = [s].[ID]
+INNER JOIN [MovementType] AS [m0] ON [m].[MovementTypeId] = [m0].[ID]
+INNER JOIN [MovementStatus] AS [m1] ON [m].[MovementStatusId] = [m1].[ID]
+WHERE ([m].[MovementStatusId] = @__StatusID_0) AND ([m].[CommunicationsOfficerID] = @__GetUserName_1)
+2025-10-17 00:05:45.395 +03:00 [INF] Executing ViewResult, running view SerialNumberAttributesMAster.
+2025-10-17 00:05:45.398 +03:00 [INF] Executed ViewResult - view SerialNumberAttributesMAster executed in 3.0343ms.
+2025-10-17 00:05:45.398 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems) in 8.5347ms
+2025-10-17 00:05:45.398 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems)'
+2025-10-17 00:05:45.399 +03:00 [WRN] Unable to configure Browser Link script injection on the response. 
+2025-10-17 00:05:45.399 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberAttributesMAster?id=0&ConfermationNo=&StatusId=16 - - - 200 - text/html;+charset=utf-8 27.7374ms
+2025-10-17 00:05:55.809 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/AddAttachment?ID=45 - -
+2025-10-17 00:05:55.812 +03:00 [INF] Authorization was successful.
+2025-10-17 00:05:55.812 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment (PgdPlatformSystems)'
+2025-10-17 00:05:55.814 +03:00 [INF] Route matched with {area = "Stock", action = "AddAttachment", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.JsonResult AddAttachment(Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:06:43.241 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment (PgdPlatformSystems) in 47427.3806ms
+2025-10-17 00:06:43.243 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment (PgdPlatformSystems)'
+2025-10-17 00:06:43.257 +03:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: Incorrect Content-Type: 
+   at Microsoft.AspNetCore.Http.Features.FormFeature.ReadForm()
+   at Microsoft.AspNetCore.Http.DefaultHttpRequest.get_Form()
+   at PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment(Int32 ID) in E:\New2024\PgdPlatformSystems2\PgdPlatformSystems\Areas\Stock\Controllers\MovmentsController.cs:line 1181
+   at lambda_method1868(Closure , Object , Object[] )
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncActionResultExecutor.Execute(IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeNextResourceFilter>g__Awaited|24_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Rethrow(ResourceExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.InvokeFilterPipelineAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|6_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.Policy.AuthorizationMiddlewareResultHandler.HandleAsync(RequestDelegate next, HttpContext context, AuthorizationPolicy policy, PolicyAuthorizationResult authorizeResult)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.MigrationsEndPointMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddleware.Invoke(HttpContext context)
+2025-10-17 00:06:43.269 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:43.282 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:06:43.285 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-10-17 00:06:43.301 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:06:43.303 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-17 00:06:43.305 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-17 00:06:43.306 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:43.308 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:06:43.310 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+
+IF EXISTS
+    (SELECT *
+     FROM [sys].[objects] o
+     WHERE [o].[type] = 'U'
+     AND [o].[is_ms_shipped] = 0
+     AND NOT EXISTS (SELECT *
+         FROM [sys].[extended_properties] AS [ep]
+         WHERE [ep].[major_id] = [o].[object_id]
+             AND [ep].[minor_id] = 0
+             AND [ep].[class] = 1
+             AND [ep].[name] = N'microsoft_database_tools_support'
+    )
+)
+SELECT 1 ELSE SELECT 0
+2025-10-17 00:06:43.639 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-17 00:06:43.640 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-17 00:06:43.644 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-17 00:06:43.646 +03:00 [ERR] An exception occurred while calculating the database error page content. Skipping display of the database error page.
+System.InvalidOperationException: StatusCode cannot be set because the response has already started.
+   at Microsoft.AspNetCore.Server.IIS.Core.IISHttpContext.ThrowResponseAlreadyStartedException(String name)
+   at Microsoft.AspNetCore.Server.IIS.Core.IISHttpContext.set_StatusCode(Int32 value)
+   at Microsoft.AspNetCore.Server.IIS.Core.IISHttpContext.Microsoft.AspNetCore.Http.Features.IHttpResponseFeature.set_StatusCode(Int32 value)
+   at Microsoft.AspNetCore.Http.DefaultHttpResponse.set_StatusCode(Int32 value)
+   at Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.Views.DatabaseErrorPage.ExecuteAsync()
+   at Microsoft.Extensions.RazorViews.BaseView.ExecuteAsync(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore.DatabaseDeveloperPageExceptionFilter.HandleExceptionAsync(ErrorContext errorContext, Func`2 next)
+2025-10-17 00:06:43.648 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/AddAttachment?ID=45 - - - 500 - text/html;+charset=utf-8 47838.8164ms
+2025-10-17 00:06:47.810 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberItems - -
+2025-10-17 00:06:47.814 +03:00 [INF] Authorization was successful.
+2025-10-17 00:06:47.815 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems)'
+2025-10-17 00:06:47.816 +03:00 [INF] Route matched with {area = "Stock", action = "SerialNumberItems", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult SerialNumberItems() on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:06:47.817 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:48.005 +03:00 [INF] Executing ViewResult, running view SerialNumberItems.
+2025-10-17 00:06:48.014 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:48.017 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-10-17 00:06:48.019 +03:00 [INF] Executed ViewResult - view SerialNumberItems executed in 201.4072ms.
+2025-10-17 00:06:48.019 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems) in 202.3607ms
+2025-10-17 00:06:48.019 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems)'
+2025-10-17 00:06:48.020 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberItems - - - 200 - text/html;+charset=utf-8 209.4176ms
+2025-10-17 00:06:48.041 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-10-17 00:06:48.055 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 13.6420ms
+2025-10-17 00:06:48.160 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberAttributesMAster?id=0&ConfermationNo=&StatusId=16 - -
+2025-10-17 00:06:48.177 +03:00 [INF] Authorization was successful.
+2025-10-17 00:06:48.177 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems)'
+2025-10-17 00:06:48.182 +03:00 [INF] Route matched with {area = "Stock", action = "SerialNumberAttributesMAster", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult SerialNumberAttributesMAster(Int32, System.String, Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:06:48.183 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:48.186 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__StatusID_0='?' (DbType = Int32), @__GetUserName_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT [m].[ID], [m].[ActivateCode], [m].[CommunicationsOfficerID], [m].[ConfermationDateG], [m].[ConfermationDateH], [m].[ConfermationNo], [m].[CreatedBy], [m].[CreationDate], [m].[DateForm1], [m].[DateForm2], [m].[DateForm6], [m].[DateForm7], [m].[DelegateActivateCode], [m].[DelegateEmail], [m].[DelegateIDNumber], [m].[DelegateMobail], [m].[DelegateName], [m].[DelegateNo], [m].[DeliveryDateG], [m].[DeliveryDateH], [m].[Description], [m].[Duration], [m].[FinanceYear], [m].[FromHourID], [m].[InstallationBuilding], [m].[InstallationDepartmentID], [m].[InstallationManegarTechnicaleNationalID], [m].[InstallationNote], [m].[InstallationPRISN_ID], [m].[InstallationRecipientMnglID], [m].[InstallationRecipientNationalID], [m].[InstallationTechnicaleNationalID], [m].[IsDistributed], [m].[IsVehicles], [m].[Isbatches], [m].[ModifiedBy], [m].[ModifiedDate], [m].[MovementStatusId], [m].[MovementSupplyTypeId], [m].[MovementTypeId], [m].[NoForm1], [m].[NoForm2], [m].[NoForm6], [m].[NoForm7], [m].[ReasonReject], [m].[SupplierName], [m].[SupplyDepartmentId], [m].[TaxValue], [m].[TenderNo], [m].[TendersName], [m].[ToHourID], [m].[UploadAttach], [m].[WarehouseId], [m].[WarehouseId2], [w].[WarehouseID], [w].[CityID], [w].[CreatedBy], [w].[CreationDate], [w].[Description], [w].[HR_MJR_ST_ID], [w].[InMain], [w].[IsActive], [w].[Mechanisms], [w].[ModifiedBy], [w].[ModifiedDate], [w].[Note], [w].[PRISN_ID], [w].[Stp_ST_ID], [w].[SupplyDepartmentID], [w].[WarehouseName], [w].[WarehouseNatureID], [w].[WarehousesCategoryID], [s].[ID], [s].[Name], [s].[STP_ST_ID], [m0].[ID], [m0].[Name], [m1].[ID], [m1].[Name], [m1].[SortID]
+FROM [Movment] AS [m]
+INNER JOIN [Warehouse] AS [w] ON [m].[WarehouseId] = [w].[WarehouseID]
+INNER JOIN [SupplyDepartments] AS [s] ON [m].[SupplyDepartmentId] = [s].[ID]
+INNER JOIN [MovementType] AS [m0] ON [m].[MovementTypeId] = [m0].[ID]
+INNER JOIN [MovementStatus] AS [m1] ON [m].[MovementStatusId] = [m1].[ID]
+WHERE ([m].[MovementStatusId] = @__StatusID_0) AND ([m].[CommunicationsOfficerID] = @__GetUserName_1)
+2025-10-17 00:06:48.187 +03:00 [INF] Executing ViewResult, running view SerialNumberAttributesMAster.
+2025-10-17 00:06:48.190 +03:00 [INF] Executed ViewResult - view SerialNumberAttributesMAster executed in 2.6795ms.
+2025-10-17 00:06:48.190 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems) in 7.4854ms
+2025-10-17 00:06:48.190 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems)'
+2025-10-17 00:06:48.190 +03:00 [WRN] Unable to configure Browser Link script injection on the response. 
+2025-10-17 00:06:48.190 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberAttributesMAster?id=0&ConfermationNo=&StatusId=16 - - - 200 - text/html;+charset=utf-8 29.7179ms
+2025-10-17 00:06:53.010 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberItems - -
+2025-10-17 00:06:53.013 +03:00 [INF] Authorization was successful.
+2025-10-17 00:06:53.013 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems)'
+2025-10-17 00:06:53.013 +03:00 [INF] Route matched with {area = "Stock", action = "SerialNumberItems", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult SerialNumberItems() on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:06:53.014 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:53.014 +03:00 [INF] Executing ViewResult, running view SerialNumberItems.
+2025-10-17 00:06:53.015 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:53.017 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-10-17 00:06:53.019 +03:00 [INF] Executed ViewResult - view SerialNumberItems executed in 4.9199ms.
+2025-10-17 00:06:53.019 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems) in 5.5678ms
+2025-10-17 00:06:53.019 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberItems (PgdPlatformSystems)'
+2025-10-17 00:06:53.019 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberItems - - - 200 - text/html;+charset=utf-8 9.2208ms
+2025-10-17 00:06:53.039 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-10-17 00:06:53.049 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 10.0277ms
+2025-10-17 00:06:53.089 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberAttributesMAster?id=0&ConfermationNo=&StatusId=16 - -
+2025-10-17 00:06:53.092 +03:00 [INF] Authorization was successful.
+2025-10-17 00:06:53.092 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems)'
+2025-10-17 00:06:53.092 +03:00 [INF] Route matched with {area = "Stock", action = "SerialNumberAttributesMAster", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult SerialNumberAttributesMAster(Int32, System.String, Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).
+2025-10-17 00:06:53.093 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-10-17 00:06:53.095 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__StatusID_0='?' (DbType = Int32), @__GetUserName_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT [m].[ID], [m].[ActivateCode], [m].[CommunicationsOfficerID], [m].[ConfermationDateG], [m].[ConfermationDateH], [m].[ConfermationNo], [m].[CreatedBy], [m].[CreationDate], [m].[DateForm1], [m].[DateForm2], [m].[DateForm6], [m].[DateForm7], [m].[DelegateActivateCode], [m].[DelegateEmail], [m].[DelegateIDNumber], [m].[DelegateMobail], [m].[DelegateName], [m].[DelegateNo], [m].[DeliveryDateG], [m].[DeliveryDateH], [m].[Description], [m].[Duration], [m].[FinanceYear], [m].[FromHourID], [m].[InstallationBuilding], [m].[InstallationDepartmentID], [m].[InstallationManegarTechnicaleNationalID], [m].[InstallationNote], [m].[InstallationPRISN_ID], [m].[InstallationRecipientMnglID], [m].[InstallationRecipientNationalID], [m].[InstallationTechnicaleNationalID], [m].[IsDistributed], [m].[IsVehicles], [m].[Isbatches], [m].[ModifiedBy], [m].[ModifiedDate], [m].[MovementStatusId], [m].[MovementSupplyTypeId], [m].[MovementTypeId], [m].[NoForm1], [m].[NoForm2], [m].[NoForm6], [m].[NoForm7], [m].[ReasonReject], [m].[SupplierName], [m].[SupplyDepartmentId], [m].[TaxValue], [m].[TenderNo], [m].[TendersName], [m].[ToHourID], [m].[UploadAttach], [m].[WarehouseId], [m].[WarehouseId2], [w].[WarehouseID], [w].[CityID], [w].[CreatedBy], [w].[CreationDate], [w].[Description], [w].[HR_MJR_ST_ID], [w].[InMain], [w].[IsActive], [w].[Mechanisms], [w].[ModifiedBy], [w].[ModifiedDate], [w].[Note], [w].[PRISN_ID], [w].[Stp_ST_ID], [w].[SupplyDepartmentID], [w].[WarehouseName], [w].[WarehouseNatureID], [w].[WarehousesCategoryID], [s].[ID], [s].[Name], [s].[STP_ST_ID], [m0].[ID], [m0].[Name], [m1].[ID], [m1].[Name], [m1].[SortID]
+FROM [Movment] AS [m]
+INNER JOIN [Warehouse] AS [w] ON [m].[WarehouseId] = [w].[WarehouseID]
+INNER JOIN [SupplyDepartments] AS [s] ON [m].[SupplyDepartmentId] = [s].[ID]
+INNER JOIN [MovementType] AS [m0] ON [m].[MovementTypeId] = [m0].[ID]
+INNER JOIN [MovementStatus] AS [m1] ON [m].[MovementStatusId] = [m1].[ID]
+WHERE ([m].[MovementStatusId] = @__StatusID_0) AND ([m].[CommunicationsOfficerID] = @__GetUserName_1)
+2025-10-17 00:06:53.096 +03:00 [INF] Executing ViewResult, running view SerialNumberAttributesMAster.
+2025-10-17 00:06:53.098 +03:00 [INF] Executed ViewResult - view SerialNumberAttributesMAster executed in 2.0374ms.
+2025-10-17 00:06:53.098 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems) in 5.6183ms
+2025-10-17 00:06:53.098 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.SerialNumberAttributesMAster (PgdPlatformSystems)'
+2025-10-17 00:06:53.098 +03:00 [WRN] Unable to configure Browser Link script injection on the response. 
+2025-10-17 00:06:53.098 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/Movments/SerialNumberAttributesMAster?id=0&ConfermationNo=&StatusId=16 - - - 200 - text/html;+charset=utf-8 9.3820ms
+2025-10-17 00:07:01.023 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/Movments/AddAttachment?ID=45 - -
+2025-10-17 00:07:01.026 +03:00 [INF] Authorization was successful.
+2025-10-17 00:07:01.026 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController.AddAttachment (PgdPlatformSystems)'
+2025-10-17 00:07:01.028 +03:00 [INF] Route matched with {area = "Stock", action = "AddAttachment", controller = "Movments", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.JsonResult AddAttachment(Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.MovmentsController (PgdPlatformSystems).

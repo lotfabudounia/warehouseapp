@@ -1,0 +1,49 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestDetail>
+
+@{
+    ViewData["Title"] = "ExpendedItemsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>رقم الطلب</th>
+            <th>الصنف</th>
+            <th>السمات</th>
+            <th>الكمية</th>
+            <th>إسم الطالب</th>
+            <th>من مستودع</th>
+            <th>إلى مستودع</th>
+            <th>المستفيد</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestDetail in Model)
+        {
+        <tr>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.Id)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.Id)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.AttributeApprNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.QuantityApproved)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.FullName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.WarehouseName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.ToWarehouseName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.RequestBeneficiarys.BeneficiaryName)</td>
+            <td>
+                <a href="#" onclick="showData3(@RequestDetail.Id)" class="btn btn-info">تفاصيل</a>
+            </td>
+                 
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

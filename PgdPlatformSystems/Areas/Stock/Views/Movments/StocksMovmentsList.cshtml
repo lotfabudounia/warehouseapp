@@ -1,0 +1,49 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "StocksMovmentsList";
+    Layout = null;
+
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>رقم التعميد</th>
+            <th>حالة الطلب</th>
+            <th>وصف طلب التوريد</th>
+            <th>المستودع</th> 
+            <th>إسم المنافسة</th>
+            <th>الشركة الموردة</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Movment in Model)
+        {
+        <tr>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.Description)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.Warehouse.WarehouseName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td> 
+            @if (Movment.MovementStatusId == 12)
+            {
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ReasonReject)</td>
+            }
+            else
+            {
+                <td>
+                    @Html.ActionLink(" ", "Edit", new { id = Movment.ID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                    @Html.ActionLink(" ", "Details", new { id = Movment.ID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })
+                </td>
+            } 
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

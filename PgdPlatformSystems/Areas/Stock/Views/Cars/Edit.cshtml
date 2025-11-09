@@ -1,0 +1,51 @@
+﻿@model Stocks.Services.Data.Entities.Cars
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ID" />
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Name" class="control-label"></label>
+                            <input asp-for="Name" class="form-control" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="CarCompanyId" class="control-label"></label>
+                            <select asp-for="CarCompanyId" class="form-control" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label asp-for="CarCategoryId" class="control-label"></label>
+                                <select asp-for="CarCategoryId" class="form-control" asp-items="ViewBag.CarCategoryId"><option value="0" selected>اختر</option></select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp; <input type="submit" value="حفظ" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+ 

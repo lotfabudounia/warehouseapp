@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.MovementAllocationItemsDelevriy>
+
+@{
+    ViewData["Title"] = "AllocationItemsDriversTableCheck";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>#</th>
+            <th>هوية السائق</th>
+            <th>السيارة</th>
+            <th>الصنف</th>
+            <th>الباركود</th>
+            <th>الى المستودع</th>
+            <th>الكمية</th> 
+            <th>الكمية الفعلية</th>
+            <th>الجرد</th>
+            <th>تطابق الكمية</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var MovementAllocationItemsDelevriy in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.Driver.NationalID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.Driver.Car.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.MovementsItem.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.MovementsItem.BarCode)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.Region.Name) - @Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.Warehouse.WarehouseName)</td> 
+     @*        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.Quantities) ( @Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.MovementsItem.Mensuration.MensurationName) )</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.TotalQuantityMovementUnit) ( @Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.MovementsItem.Mensuration2.MensurationName) )</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.QuantitiesCheck) ( @Html.DisplayFor(modelItem => MovementAllocationItemsDelevriy.MovementsItem.Mensuration.MensurationName) )</td> *@
+            <td style="text-align:center">
+                @if (MovementAllocationItemsDelevriy.QuantitiesCheck == MovementAllocationItemsDelevriy.TotalQuantityMovementUnit)
+                {
+                    <span class="badge badge-sm badge-success">تم التطابق </span>
+                }
+                else
+                {
+                    <span class="badge badge-sm badge-danger">لم يتم التطابق</span>
+
+                }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+
+

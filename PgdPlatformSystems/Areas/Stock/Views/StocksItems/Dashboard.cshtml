@@ -1,0 +1,426 @@
+﻿@model IEnumerable<PgdPlatformSystems.Areas.Stock.Models.HepDeskDashbord>
+
+@inject IJsonHelper Json;
+@using System.Text.Json
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{ ViewData["Title"] = "Dashboard";
+                Layout = "~/Views/Shared/_Layout.cshtml"; }
+<link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+<link href="assets/plugins/custom/prismjs/prismjs.bundle.css" rel="stylesheet" type="text/css" />
+<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+
+<style>
+    .modal-content {
+        width: 1000px;
+    }
+
+    .cardhid {
+        height: 400;
+        margin-bottom: 100px;
+    }
+</style>
+
+
+<h1 class="text-white text-md pb-3">لوحة المؤشرات للأصناف في المستودعات</h1>
+
+<div class="row">
+    <div class="col-lg-12 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">كميات مصروفة ومخزنة بالمستودعات</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Columnchart" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+   
+</div>
+
+<div class="row">
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في قوات أمن المنشآت</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة الباحه</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart1" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة الجوف</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart2" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة الحدود الشماليه</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart3" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة الرياض</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart4" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون المنطقة الشرقية</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart5" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة القصيم</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart6" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة المدينة</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart7" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة تبوك</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart8" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة حائل</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart9" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة جازان</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart10" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة عسير</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart11" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية سجون منطقة نجران</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart12" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+    <div class="col-lg-6 cardhid">
+        <!--begin::Card-->
+        <div class="card card-custom gutter-b">
+            <div class="card-header">
+                <div class="card-title">
+                    <h3 class="card-label">عدد الأصناف في مديرية السجون في منطقة مكة المكرمة</h3>
+                </div>
+            </div>
+            <div class="card-body">
+                <!--begin::Chart-->
+                <div id="Piechart13" class="d-flex justify-content-center"></div>
+                <!--end::Chart-->
+            </div>
+        </div>
+        <!--end::Card-->
+    </div>
+</div>
+
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-ajax-unobtrusive/jquery.unobtrusive-ajax.min.js"></script>
+<script>
+    var settings = {
+        validClass: "is-valid",
+        errorClass: "is-invalid"
+
+    };
+    $.validator.setDefaults(settings);
+    $.validator.unobtrusive.options = settings;</script>
+<script src="~/assets/plugins/global/plugins.bundle.js"></script>
+<script src="~/assets/plugins/custom/prismjs/prismjs.bundle.js"></script>
+<script src="~/assets/js/scripts.bundle.js"></script>
+<script src="~/assets/js/pages/features/charts/apexcharts.js"></script>
+
+
+<script>
+        @{
+            var Charts = Model.ToList();
+            var chart0 = Charts[0].PiechartOptions;
+            var chart1 = Charts[1].PiechartOptions;
+            var chart2 = Charts[2].PiechartOptions;
+            var chart3 = Charts[3].PiechartOptions;
+            var chart4 = Charts[4].PiechartOptions;
+            var chart5 = Charts[5].PiechartOptions;
+            var chart6 = Charts[6].PiechartOptions;
+            var chart7 = Charts[7].PiechartOptions;
+            var chart8 = Charts[8].PiechartOptions;
+            var chart9 = Charts[9].PiechartOptions;
+            var chart10 = Charts[10].PiechartOptions;
+            var chart11 = Charts[11].PiechartOptions;
+            var chart12 = Charts[12].PiechartOptions;
+            var chart13 = Charts[13].PiechartOptions;
+    
+            var Columnchart1 = Charts[0].ColumnChartOptions;
+        }
+
+        $(document).ready(function () {
+
+
+            const apexChart = "#Piechart";
+            var options =
+            @Html.Raw(JsonSerializer.Serialize(chart0));
+            var chart = new ApexCharts(document.querySelector(apexChart), options);
+            chart.render();
+
+            const apexChart1 = "#Piechart1";
+            var options1 =
+            @Html.Raw(JsonSerializer.Serialize(chart1));
+            var chart1 = new ApexCharts(document.querySelector(apexChart1), options1);
+            chart1.render();
+
+            const apexChart2 = "#Piechart2";
+            var options2 =
+            @Html.Raw(JsonSerializer.Serialize(chart2));
+            var chart2 = new ApexCharts(document.querySelector(apexChart2), options2);
+            chart2.render();
+
+            const apexChart3 = "#Piechart3";
+            var options3 =
+            @Html.Raw(JsonSerializer.Serialize(chart3));
+            var chart3 = new ApexCharts(document.querySelector(apexChart3), options3);
+            chart3.render();
+
+            const apexChart4 = "#Piechart4";
+            var options4 =
+            @Html.Raw(JsonSerializer.Serialize(chart4));
+            var chart4 = new ApexCharts(document.querySelector(apexChart4), options4);
+            chart4.render();
+
+            const apexChart5 = "#Piechart5";
+            var options5 =
+            @Html.Raw(JsonSerializer.Serialize(chart5));
+            var chart5 = new ApexCharts(document.querySelector(apexChart5), options5);
+            chart5.render();
+
+            const apexChart6 = "#Piechart6";
+            var options6 =
+            @Html.Raw(JsonSerializer.Serialize(chart6));
+            var chart6 = new ApexCharts(document.querySelector(apexChart6), options6);
+            chart6.render();
+
+            const apexChart7 = "#Piechart7";
+            var options7 =
+            @Html.Raw(JsonSerializer.Serialize(chart7));
+            var chart7 = new ApexCharts(document.querySelector(apexChart7), options7);
+            chart7.render();
+
+            const apexChart8 = "#Piechart8";
+            var options8 =
+            @Html.Raw(JsonSerializer.Serialize(chart8));
+            var chart8 = new ApexCharts(document.querySelector(apexChart8), options8);
+            chart8.render();
+
+            const apexChart9 = "#Piechart9";
+            var options9 =
+            @Html.Raw(JsonSerializer.Serialize(chart9));
+            var chart9 = new ApexCharts(document.querySelector(apexChart9), options9);
+            chart9.render();
+
+            const apexChart10 = "#Piechart10";
+            var options10 =
+            @Html.Raw(JsonSerializer.Serialize(chart10));
+            var chart10 = new ApexCharts(document.querySelector(apexChart10), options10);
+            chart10.render();
+
+            const apexChart11 = "#Piechart11";
+            var options11 =
+            @Html.Raw(JsonSerializer.Serialize(chart11));
+            var chart11 = new ApexCharts(document.querySelector(apexChart11), options11);
+            chart11.render();
+
+            const apexChart12 = "#Piechart12";
+            var options12 =
+            @Html.Raw(JsonSerializer.Serialize(chart12));
+            var chart12 = new ApexCharts(document.querySelector(apexChart12), options12);
+            chart12.render();
+
+            const apexChart13 = "#Piechart13";
+            var options13 =
+            @Html.Raw(JsonSerializer.Serialize(chart13));
+            var chart13 = new ApexCharts(document.querySelector(apexChart13), options13);
+            chart13.render();
+            debugger;
+        const apexColumnChart = "#Columnchart";
+        var Columnchartoptions =
+            @Html.Raw(JsonSerializer.Serialize(Columnchart1)) ;
+
+        var Columnchart = new ApexCharts(document.querySelector(apexColumnChart), Columnchartoptions);
+            Columnchart.render();
+
+        });
+
+</script>

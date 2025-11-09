@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.InventoryDetails>
+
+@{
+    ViewData["Title"] = "InventoryDetailsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th> المجموعة </th>
+            <th>الصنف</th>
+            <th>بجميع السمات</th>
+            <th>السمات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var InventoryDetail in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.Items.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.Items.Name)</td>
+            <td>
+                @if (InventoryDetail.FlagAllAttributes == true)
+                {
+                    <label for="exampleFormControlInput1" class="form-label"> بجميع السمات</label>
+                }
+                else
+                {
+                    <label for="exampleFormControlInput1" class="form-label">بسمات محددة</label>
+                }
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.AttributeNames)</td> 
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

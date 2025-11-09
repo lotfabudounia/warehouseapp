@@ -1,0 +1,59 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Items>
+
+@{
+    ViewData["Title"] = "StocksItemsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>اسم الصنف</th>
+            <th>الوصف</th>
+            <th>القياس</th>
+            <th>المجموعه</th>
+            <th>النوع</th>
+            <th>إسناد لإدارة</th>
+            <th></th>
+            @*<th></th>*@
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => item.Description)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => item.Mensuration.MensurationName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => item.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => item.ItemsType.Name)</td>
+            <td> <a href="#" onclick="showData3(@item.ItemID,'@item.Name')" class="btn bg-secondary text-white mb-0">إسناد لإدارة</a> </td>
+            <td>
+                @Html.ActionLink(" ", "Edit", new { id = item.ItemID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                @Html.ActionLink(" ", "Details", new { id = item.ItemID }, new { @class = "fa fa-info-circle", title = "تفاصيل" }) &nbsp;|&nbsp;
+                @if (item.ItemsGroup.Mechanisms == false)
+                {
+                    <a href="#" onclick="showData2(@item.ItemID)" class="btn bg-success text-white mb-0 me-3 toast-btn">إضافة السمات</a>
+                }
+            </td>
+            @*<td>
+                @if (item.FalgSHAMEL == false)
+                {
+                    <a href="#" onclick="showData(@item.ItemID)" class="btn btn-secondary">إرسال شامل</a>
+                }
+            </td>*@ 
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

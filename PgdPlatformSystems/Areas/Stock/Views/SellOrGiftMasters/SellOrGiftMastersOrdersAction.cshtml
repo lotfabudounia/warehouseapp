@@ -1,0 +1,295 @@
+﻿@model Stocks.Services.Data.Entities.SellOrGiftMasters
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "SellOrGiftMastersOrdersAction";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3"> تسليم الأصناف المباعة أو الهبة </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+                                <input type="hidden" asp-for="Id" /> 
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="SellOrGiftMasterTypes.TypeName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="SellOrGiftMasterTypes.TypeName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="PlaceName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="PlaceName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DelegateName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="DelegateName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DelegateMobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="DelegateMobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DelegateEmail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="DelegateEmail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Quantity" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Quantity" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Amount" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Amount" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">  الرقم التسلسلي</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title=" الرقم التسلسلي">
+                                            <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="txtBarcodeNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                                        <span class="text-danger">ادخال الرقم التسلسلي للجرد </span>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">  كود التحقق </label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title=" كود التحقق ">
+                                            <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="txtCode" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                                        <span class="text-danger">ادخال كود التحقق  </span>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-9 col-12">
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="button" class="btn bg-gradient-success" onclick="CheckActiveCode()">تم تسليم الأصناف </button>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+                                </div>
+
+                                <div class="table-responsive mt-3">
+                                    <table id="SellOrGiftMastersOrdersActionList" class="table table-striped text-center">
+                                    </table>
+
+                                </div>
+                            </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    $("#txtBarcodeNo").keyup(function (event) {
+
+        if (event.keyCode === 13) {
+            FlagInventory($('#txtBarcodeNo').val());
+        }
+    });
+
+    $(document).ready(function () {
+        ReceiptItemList();
+    });
+
+    function FlagInventory(BarCode) {
+
+        var dataPost = { id: $('#Id').val(), barCode: BarCode};
+
+        $.ajax({
+            url: "@Url.Action("FlagInventoryByBarCode", "SellOrGiftMasters")",
+            type: "GET",
+            dataType: "html",
+            data: dataPost,
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    swal.fire({
+                        title: 'تم جرد الصنف',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'تم',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        ReceiptItemList();
+                    });
+                }
+                else if (obj.success == 2) {
+                    Swal.fire("عدم تطابق", "لم يتم الجرد", "error");
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    };
+
+
+    function ReceiptItemList() {
+
+        var dataPost = { id: $('#Id').val()};
+
+      	$.ajax({
+				url: "@Url.Action("SellOrGiftMastersOrdersActionList", "SellOrGiftMasters")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#SellOrGiftMastersOrdersActionList').html(data);
+				},
+                error: function (data) {
+				},
+                complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+            });
+    };
+
+    $(document).ready(function () {
+
+    });
+
+
+    function CheckActiveCode() {
+
+        $.ajax({
+            url: "@Url.Action("CheckActiveCode", "SellOrGiftMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#Id').val(), ActiveCode: $('#txtCode').val() },
+            success: function (data) {
+                if (data == 'true') {
+                    ActionToDelivery();
+                }
+                else if (data == 'false') {
+                    Swal.fire("رمز التحقق", "رمز التحقق غير صحيح", "error");
+                } 
+            },
+            error: function (data) {
+                Swal.fire("خطأ", "خطأ", "error");
+            },
+            complete: function (xhr, status) { 
+            }
+        });
+    }
+
+    function ActionToDelivery() {
+
+        $.ajax({
+            url: "@Url.Action("ActionSellOrGiftDone", "SellOrGiftMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#Id').val() },
+            success: function (data) {
+                if (data == 'true') {
+                    swal.fire({
+                        title: 'تم جرد الأصناف و تسليمها للجهة المطلوبة',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'موافق',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        window.location = "/Stock/SellOrGiftMasters/SellOrGiftMastersOrders";
+                    });
+                }
+                else if (data == 'false') {
+                    Swal.fire("عدم تطابق", "هناك أصناف لم يتم جردها", "error");
+                } 
+            },
+            error: function (data) {
+                Swal.fire("خطأ", "خطأ", "error");
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

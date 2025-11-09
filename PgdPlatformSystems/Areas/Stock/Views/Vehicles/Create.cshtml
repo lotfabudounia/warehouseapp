@@ -1,0 +1,377 @@
+﻿@model Stocks.Services.Data.Entities.Vehicles
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+
+    function WithoutSpace(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode == 32)
+            return false;
+        return true;
+    }
+
+
+    $(document).ready(function () {
+        $("#LetterE1").keypress(function (e) {
+            var key = e.keyCode;
+            if (key >= 48 && key <= 57) {
+                e.preventDefault();
+            }
+        });
+        $("#LetterE2").keypress(function (e) {
+            var key = e.keyCode;
+            if (key >= 48 && key <= 57) {
+                e.preventDefault();
+            }
+        });
+        $("#LetterE3").keypress(function (e) {
+            var key = e.keyCode;
+            if (key >= 48 && key <= 57) {
+                e.preventDefault();
+            }
+        });
+        $("#Letter1").keypress(function (e) {
+            var key = e.keyCode;
+            if (key >= 48 && key <= 57) {
+                e.preventDefault();
+            }
+        });
+        $("#Letter2").keypress(function (e) {
+            var key = e.keyCode;
+            if (key >= 48 && key <= 57) {
+                e.preventDefault();
+            }
+        });
+
+        $("#Letter3").keypress(function (e) {
+            var key = e.keyCode;
+            if (key >= 48 && key <= 57) {
+                e.preventDefault();
+            }
+        });
+
+    });
+
+
+    function GetItems() {
+        var id = $('#CarCompanyId').val();
+        var url = '@Url.Action("GetCars", "Vehicles")';
+        $('#CarID').empty();
+        if (id != '') {
+            $('#CarID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#CarID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#CarID').attr('disabled', 'disabled');
+        }
+    };
+</script>
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Create" onsubmit="return submitForm()" name="Vehicleform">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ItemID" class="control-label"></label>
+                            <select asp-for="ItemID" class="form-control" asp-items="ViewBag.ItemID"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseID" class="control-label"></label>
+                            <select asp-for="WarehouseID" class="form-control" asp-items="ViewBag.WarehouseID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="TypeOfUseID" class="control-label"></label>
+                            <select asp-for="TypeOfUseID" class="form-control" asp-items="ViewBag.VehicleUseTypeId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                       
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="exampleFormControlInput1" class="form-label"> الشركة </label>
+                            <select class="form-control" id="CarCompanyId" name="CarCompanyId" onchange="GetItems()" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CarID" class="control-label"></label>
+                            <select asp-for="CarID" class="form-control" asp-items="ViewBag.CarID"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ChassisNumber" class="control-label"></label>
+                            <input asp-for="ChassisNumber"  onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="ChassisNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="SerialNumber" class="control-label"></label>
+                            <input asp-for="SerialNumber"  onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="SerialNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="YearsID" class="control-label"></label>
+                            <select asp-for="YearsID" class="form-control" asp-items="ViewBag.YearsTBId"><option value="0" selected>اختر</option></select>
+                            <span asp-validation-for="YearsID" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CarColorId" class="control-label"></label>
+                            <select asp-for="CarColorId" class="form-control" asp-items="ViewBag.CarColorId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                  
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="PlateNumber" class="control-label"></label>
+                            <input asp-for="PlateNumber" onkeypress="return onlyNumberKey(event)" maxlength="4" class="form-control" />
+                            <span asp-validation-for="PlateNumber" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="StatusID" class="control-label"></label>
+                            <select asp-for="StatusID" class="form-control" asp-items="ViewBag.VehiclesStatusId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                   
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="Letter1" class="control-label"></label>
+                            <input asp-for="Letter1" maxlength="1" onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="Letter1" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="Letter2" class="control-label"></label>
+                            <input asp-for="Letter2" maxlength="1" onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="Letter2" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="Letter3" class="control-label"></label>
+                            <input asp-for="Letter3" maxlength="1" onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="Letter3" class="text-danger"></span>
+                        </div>
+                    </div> 
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @*   <label asp-for="PrisonNo" class="control-label"></label>
+                            <input asp-for="PrisonNo" onkeypress="return onlyNumberKey(event)" class="form-control" /> *@
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                   
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="LetterE1" class="control-label"></label>
+                            <input asp-for="LetterE1" maxlength="1" onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="LetterE1" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="LetterE2" class="control-label"></label>
+                            <input asp-for="LetterE2" maxlength="1" onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="LetterE2" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label asp-for="LetterE3" class="control-label"></label>
+                            <input asp-for="LetterE3" maxlength="1" onkeypress="return WithoutSpace(event)" class="form-control" />
+                            <span asp-validation-for="LetterE3" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp;   @*<input type="submit" value="حفظ" class="btn btn-primary" />*@
+                    <button type="button" class="btn btn-primary" onclick="submitForm()">حفظ</button>
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    function submitForm() {
+
+        var TypeOfUseID = $('#TypeOfUseID').val(); 
+        var CarID = $('#CarID').val();
+        var CarCompanyId = $('#CarCompanyId').val();
+        var YearsID = $('#YearsID').val();
+        var StatusID = $('#StatusID').val();
+        var CarColorId = $('#CarColorId').val();
+        var ChassisNumber = $('#ChassisNumber').val();
+        var SerialNumber = $('#SerialNumber').val();
+        var PlateNumber = $('#PlateNumber').val();
+        var Letter1 = $('#Letter1').val();
+        var Letter2 = $('#Letter2').val();
+        var Letter3 = $('#Letter3').val();
+        var LetterE1 = $('#LetterE1').val();
+        var LetterE2 = $('#LetterE2').val();
+        var LetterE3 = $('#LetterE3').val();
+        var Text = "";
+
+        if (YearsID == 0) {
+            Text = 'فضلاً إختر الموديل';
+        }
+        if (TypeOfUseID == '') {
+            Text = 'فضلاً إختر طبيعة الإستخدام';
+        }
+         
+
+        if (CarID == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر السيارة';
+        }
+
+        if (CarCompanyId == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر شركة السيارة';
+        }
+
+        if (YearsID == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر صنة الصنع';
+        }
+
+        if (StatusID == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر حالة المركبة';
+        }
+
+        if (CarColorId == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر اللون';
+        }
+
+        if (ChassisNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم الهيكل';
+        }
+
+        if (SerialNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الرقم التسلسلي';
+        }
+
+        if (PlateNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم اللوحة';
+        }
+
+        if (Letter1 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الأول العربي';
+        }
+
+        if (Letter2 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثاني العربي';
+        }
+
+        if (Letter3 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثالث العربي';
+        }
+
+        if (LetterE1 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الأول العربي';
+        }
+
+        if (LetterE2 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثاني العربي';
+        }
+
+        if (LetterE3 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثالث العربي';
+        }
+
+        if (Text != '') {
+            Swal.fire("يجب إكمال البيانات", Text, "error");
+        }
+        else { 
+            $.ajax({
+                url: "@Url.Action("CheckVehicles", "Vehicles")",
+                type: "GET",
+                dataType: "html",
+                data: { SerialNumber: SerialNumber, ChassisNumber: ChassisNumber, PlateNumber: PlateNumber, Letter1: Letter1, Letter2: Letter2, Letter3: Letter3, LetterE1: LetterE1, LetterE2: LetterE2, LetterE3: LetterE3},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        document.Vehicleform.submit()
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("لم يتم الإدخال", "رقم الهيكل المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("لم يتم الإدخال", "الرقم التسلسلي المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                    else if (obj.success == 4) {
+                        Swal.fire("لم يتم الإدخال", "رقم اللوحة المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    } 
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    }
+
+</script>

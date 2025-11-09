@@ -1,0 +1,63 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Custdy>
+
+@{
+    ViewData["Title"] = "ItemTrackingList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>صاحب العهدة</th>
+            <th>الصنف</th>
+            <th>الرقم التسلسلي الداخلي</th>
+            <th>النوع</th>
+            <th>نوع الحركة</th>
+            <th>المستودع</th>
+            <th>تاريخ العهدة</th>
+            <th>QRCode</th>
+            <th>حالة العهدة ( فعالة )</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{var i = 0;}
+        @foreach (var Custdys in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.FullName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Item.Name) - (@Html.DisplayFor(modelItem => Custdys.AttributeNames))</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.BarCodeInternal)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Item.ItemsType.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.CustdyBy.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.WarehouseName)</td>
+            <td style="text-align:center">@Custdys.StartDate.ToString("yyyy/MM/dd") </td>
+            <td style="text-align:center">
+                @*<img style="width:100px;" src="@Html.DisplayFor(modelItem => Custdys.ImageQRCode)" alt="Image" />*@
+                <br />
+                <a href="#" onclick="PrintQRCode(@Custdys.ID)" class="btn btn-info">طباعة</a>
+            </td>
+            <td style="text-align:center">
+                @if (Custdys.Active)
+                {
+                    <span class="badge badge-sm badge-success">فعال</span>
+                }
+                else
+                {
+                    <span class="badge badge-sm badge-danger">غير فعال</span>
+
+                }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

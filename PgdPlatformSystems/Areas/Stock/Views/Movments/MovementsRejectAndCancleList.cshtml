@@ -1,0 +1,71 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "MovementsRejectAndCancleList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>إسم المنافسة</th>
+            <th>المورد</th>
+            <th>حالة الطلب</th>
+            <th>سبب الرفض</th>
+            <th>التفاصيل</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Movment in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ReasonReject)</td>
+                <td>
+                    @if (Movment.MovementStatusId == 12 || Movment.MovementStatusId == 13 || Movment.MovementStatusId == 14 || Movment.MovementStatusId == 18)
+                    {
+                        <a href="#" onclick="showData(@Movment.ID)" class="btn btn-info">تعديل</a>
+                    }
+                    else
+                    {
+                        <a href="#" onclick="showData(@Movment.ID)" class="btn btn-secondary">التفاصيل</a>
+                    }
+                    @if (Movment.MovementStatusId == 12 || Movment.MovementStatusId == 13 || Movment.MovementStatusId == 14 || Movment.MovementStatusId == 18)
+                    {
+                        <a href="#" onclick="SendMovement(@Movment.ID)" class="btn bg-gradient-success">إرسال الطلب</a>
+                    }
+                    @if (Movment.MovementStatusId == 12 || Movment.MovementStatusId == 13 || Movment.MovementStatusId == 14 || Movment.MovementStatusId == 18)
+                    {
+                        <a href="#" onclick="CancelMovement(@Movment.ID)" class="btn btn-danger">إلغاء الطلب</a>
+                    }
+                    @if (Movment.MovementStatusId == 18 || Movment.MovementStatusId == 15)
+                    {
+                        <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                    }
+
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+

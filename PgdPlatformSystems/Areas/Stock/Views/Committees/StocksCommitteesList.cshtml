@@ -1,0 +1,49 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Committees>
+
+@{
+    ViewData["Title"] = "StocksCommitteesList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>إسم المسؤول</th>
+            <th>رقم الهوية</th>
+            <th>المنطقة</th>
+            <th>الوظيفة</th>
+            <th> </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Committee in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.EmpName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.HR_EMP_NO)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.MJR_NAME)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.CreatedBy)</td>
+            <td>
+                <a href="~/Stock/Committees/Edit/@Committee.ID" class="link-secondary fs-6"><i title="تعديل" class="edit"></i></a>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="~/Stock/Committees/Details/@Committee.ID" class="link-secondary fs-6"><i title="تفاصيل" class="detailicon"></i></a>
+
+                @*@Html.ActionLink(" ", "Edit", new { id = Committee.ID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;*@
+                <!--@Html.ActionLink(" ", "Details", new { id = Committee.ID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })-->
+                @*@Html.ActionLink(" ", "Delete", new { id = Committee.ID }, new { @class = "fa fa-trash", title = "حذف" })*@
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

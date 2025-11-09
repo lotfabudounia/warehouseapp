@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.SerialNumberToMovementItems>
+
+@{
+    ViewData["Title"] = "SerialNumberTable";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>#</th>
+            <th>الصنف</th> 
+            <th>الرقم التسلسلي</th>
+            <th></th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var SerialNumberToMovementItem in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SerialNumberToMovementItem.MovementsItem.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SerialNumberToMovementItem.SerialNumber)</td>
+            <td>
+                @if (SerialNumberToMovementItem.MovementsItem.Movement.MovementStatusId == 16)
+                {
+                    <a href="#" onclick="ActionDeleteSerialNumber(@SerialNumberToMovementItem.ID)" class="btn bg-secondary text-white mb-0">حذف</a>
+                }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+
+

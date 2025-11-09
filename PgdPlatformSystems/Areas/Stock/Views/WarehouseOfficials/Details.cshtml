@@ -1,0 +1,87 @@
+﻿@model Stocks.Services.Data.Entities.WarehouseOfficials
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Details">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseID" class="control-label"></label>
+                            <select asp-for="WarehouseID" disabled="disabled" class="form-control" asp-items="ViewBag.WarehouseID"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="HR_EMP_ID" class="control-label"></label>
+                            <input asp-for="HR_EMP_ID" disabled="disabled" class="form-control" />
+                            <span asp-validation-for="HR_EMP_ID" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseOfficialTypeID" class="control-label"></label>
+                            <select asp-for="WarehouseOfficialTypeID" disabled="disabled" class="form-control" asp-items="ViewBag.WarehouseOfficialTypeID"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="StartDateG" class="control-label"></label>
+                            <input asp-for="StartDateG" disabled="disabled" class="form-control" />
+                            <span asp-validation-for="StartDateG" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="EndDateG" class="control-label"></label>
+                            <input asp-for="EndDateG" disabled="disabled" class="form-control" />
+                            <span asp-validation-for="EndDateG" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="StartDateH" class="control-label"></label>
+                            <input asp-for="StartDateH" disabled="disabled" class="form-control" />
+                            <span asp-validation-for="StartDateH" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="EndDateH" class="control-label"></label>
+                            <input asp-for="EndDateH" disabled="disabled" class="form-control" />
+                            <span asp-validation-for="EndDateH" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group form-check">
+                            <label class="form-check-label">
+                                <input class="form-check-input" disabled="disabled" asp-for="Active" /> @Html.DisplayNameFor(model => model.Active)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp; <a asp-action="Index" class="btn bg-success text-white mb-0 me-3 toast-btn">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

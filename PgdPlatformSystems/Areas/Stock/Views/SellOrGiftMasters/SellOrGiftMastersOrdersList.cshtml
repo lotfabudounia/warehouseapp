@@ -1,0 +1,54 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.SellOrGiftMasters>
+
+@{
+    ViewData["Title"] = "SellOrGiftMastersOrdersList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>النوع</th>
+            <th>الجهة</th>
+            <th>إسم المستلم</th>
+            <th>جوال المستلم</th>
+            <th>إيميل المستلم</th>
+            <th>حالة الطلب</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var SellOrGiftMaster in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellOrGiftMaster.Id)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellOrGiftMaster.SellOrGiftMasterTypes.TypeName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellOrGiftMaster.PlaceName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellOrGiftMaster.DelegateName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellOrGiftMaster.DelegateMobail)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellOrGiftMaster.DelegateEmail)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellOrGiftMaster.SellOrGiftMasterStatuss.StatusName)</td> 
+            <td>
+                <a href="#" onclick="showData(@SellOrGiftMaster.Id)" class="btn btn-secondary">التفاصيل</a>
+            </td>
+            <td>
+                @if (SellOrGiftMaster.SellOrGiftMasterStatusId == 1)
+                {
+                    @Html.ActionLink("تسليم الأصناف", "SellOrGiftMastersOrdersAction", new { id = SellOrGiftMaster.Id }, new { @class = "btn bg-gradient-success", title = "تعديل" })
+                }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

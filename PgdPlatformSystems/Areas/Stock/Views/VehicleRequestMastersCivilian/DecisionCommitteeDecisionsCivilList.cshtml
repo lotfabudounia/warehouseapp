@@ -1,0 +1,46 @@
+﻿
+@model IEnumerable<Stocks.Services.Data.Entities.VehiclesDecisionCivilCommittee>
+
+@{
+    ViewData["Title"] = "DecisionCommitteeDecisionsCivilList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>طبيعة العمل</th>
+            <th>الإسم</th>
+            <th>القرار</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var VehiclesDecisionCivilCommittees in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => VehiclesDecisionCivilCommittees.VehiclesCivilCommittees.VehiclesCivilCommitteeFrom.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => VehiclesDecisionCivilCommittees.VehiclesCivilCommittees.FullName)</td>
+            <td style="text-align:center">
+                @if (VehiclesDecisionCivilCommittees.Approved == true)
+                {
+                    <span class="badge badge-sm badge-success">تم قبول الطلب</span>
+                }
+                else
+                {
+                    <span class="badge badge-sm badge-danger">تم رفض الطلب</span>
+                }
+            </td> 
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

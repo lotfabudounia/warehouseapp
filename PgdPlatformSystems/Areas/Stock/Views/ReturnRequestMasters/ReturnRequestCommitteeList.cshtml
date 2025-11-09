@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestCommittee>
+
+@{
+    ViewData["Title"] = "ReturnRequestCommitteeList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>#</th>
+            <th>الهوية</th>
+            <th>الإسم</th>
+            <th>الرتبة</th>
+            <th></th>
+
+
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnRequestCommittees in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestCommittees.NationalID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestCommittees.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestCommittees.LevelName)</td>
+            <td>
+                <a href="#" onclick="ActionDeleteCommittees(@ReturnRequestCommittees.ID)" class="btn bg-secondary text-white mb-0">حذف</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+
+

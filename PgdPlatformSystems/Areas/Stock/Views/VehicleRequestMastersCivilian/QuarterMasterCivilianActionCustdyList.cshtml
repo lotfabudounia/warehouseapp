@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.Custdy>
+
+@{
+    ViewData["Title"] = "QuarterMasterCivilianActionCustdyList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>المركبة</th>
+            <th>اللون</th>
+            <th>رقم اللوحة</th>
+            <th>رقم الإستمارة</th>
+            <th>رقم الهيكل</th>
+            <th>الإجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Custdys in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.Car.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.CarColor.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.Letter1) @Html.DisplayFor(modelItem => Custdys.Vehicle.Letter2) @Html.DisplayFor(modelItem => Custdys.Vehicle.Letter3) @Html.DisplayFor(modelItem => Custdys.Vehicle.PlateNumber)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.SerialNumber)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.ChassisNumber)</td>
+                <td style="text-align:center">
+                    @if (Custdys.WarehouseSelected == true)
+                    {
+                        <a href="#" onclick="ApproveManager(@Custdys.ID)" class="btn bg-gradient-success" alt="قبول الطلب">
+                            إختيار
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="badge badge-sm badge-success">يجب تحديد الكمية الموافق عليها أولا</span>
+                    }
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

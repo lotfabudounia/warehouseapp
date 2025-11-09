@@ -1,0 +1,239 @@
+﻿@model Stocks.Services.Data.Entities.WarehouseExchangeOfficer
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Create" onsubmit="return submitForm()" name="form">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label"> المنطقة</label>
+                            <div class="col-auto">
+                                <select id="HR_MJR_STSID" name="HR_MJR_STSID" onchange="GetWarehouseID()" class="form-control" asp-items="ViewBag.HR_MJR_STSID"><option value="0" selected>اختر</option></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehousesId" class="control-label"></label>
+                            <select asp-for="WarehousesId" class="form-control" asp-items="ViewBag.WarehousesId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="SupplyDepartmentId" class="control-label"></label>
+                            <select asp-for="SupplyDepartmentId" class="form-control" asp-items="ViewBag.SupplyDepartmentId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="NationalID" class="control-label"></label>
+                            <input asp-for="NationalID" onkeypress="return onlyNumberKey(event)" class="form-control" />
+                            <span asp-validation-for="NationalID" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <br />
+                            <input type="button" value="بحث" class="btn btn-primary" id="btngetEmployeeInfo">
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> الإسم </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="EmployeeName" disabled="disabled" name="EmployeeName" class="form-control border-secondary" placeholder="الاسم">
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> الرتبة</label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" id="LevelName" name="LevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group form-check">
+                            <label class="form-check-label">
+                                <input class="form-check-input" asp-for="Active" /> @Html.DisplayNameFor(model => model.Active)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp;   @*<input type="submit" value="حفظ" class="btn btn-primary" />*@
+                    <button type="button" class="btn btn-primary" onclick="submitForm()">حفظ</button>
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        GetMJR_STID();
+    });
+
+    function GetMJR_STID() {
+        var id = 1;
+        var url = '@Url.Action("GetMJR_STID", "WarehouseOfficials")';
+        $('#HR_MJR_STSID').empty();
+        if (id != '') {
+            $('#HR_MJR_STSID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#HR_MJR_STSID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#HR_MJR_STSID').attr('disabled', 'disabled');
+        }
+    };
+
+     function GetWarehouseID() {
+        var id = $('#HR_MJR_STSID').val();
+        var url = '@Url.Action("GetWarehouse", "WarehouseOfficials")';
+         $('#WarehousesId').empty();
+        if (id != '') {
+            $('#WarehousesId').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#WarehousesId').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#WarehousesId').attr('disabled', 'disabled');
+        }
+    };
+
+    function submitForm() {
+        var Active = document.getElementById("Active").checked;
+        var NationalID = $('#NationalID').val();
+        var EmployeeName = $('#EmployeeName').val();
+        var WarehousesId = $('#WarehousesId').val();
+        var SupplyDepartmentId = $('#SupplyDepartmentId').val();
+        var Text = "";
+
+        if (NationalID == '') {
+            Text = "يجب إختيار موظف";
+        }
+        if (EmployeeName == '') {
+            Text = Text + "-" + "يجب إختيار الموظف الصحيح";
+        }
+        if (SupplyDepartmentId == '' || SupplyDepartmentId == 0) {
+            Text = Text + "-" + "يجب إختيار الإدارة المسؤولة";
+        }
+        if (WarehousesId == '' || WarehousesId == 0) {
+            Text = Text + "-" + "يجب إختيار المستودع";
+        }
+
+        if (Text == "") {
+            $.ajax({
+                url: "@Url.Action("CheckwarehouseExchangeOfficial", "WarehouseExchangeOfficers")",
+                type: "GET",
+                dataType: "html",
+                data: { NationalID: NationalID, SupplyDepartmentId: SupplyDepartmentId, warehouseID: WarehousesId, active: Active},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: 'تم الحفظ بنجاح',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/WarehouseExchangeOfficers/Index";
+                        });
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("لم يتم الحفظ", "هذا الموظف مسجل منقبل لنفس المسؤولية المختارة للمستةدع", "error");
+                    }
+                    else {
+                        Swal.fire("لم يتم الحفظ", Text, "error");
+                    }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+        else {
+            Swal.fire("لم يتم الإرسال", Text, "error");
+            return false;
+        }
+    }
+
+    $('#btngetEmployeeInfo').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "WarehouseOfficials")',
+                type: 'Get',
+                data: {
+                    ID: $('#NationalID').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#NationalID').val(data[0].nationalid);
+                        $('#LevelName').val(data[0].hrgrdname);
+                        $('#EmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#NationalID').val("");
+                        $('#LevelName').val("");
+                        $('#EmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
+
+</script>
+

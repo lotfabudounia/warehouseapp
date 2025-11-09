@@ -1,0 +1,46 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Warehouses>
+
+@{
+    ViewData["Title"] = "StocksWarehousesList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>المستودع</th>
+            <th>المنطقة</th>
+            <th>المدينة</th>
+       @*      <th>السجن</th> *@
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Warehouse in Model)
+        {
+            <tr>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Warehouse.WarehouseID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Warehouse.WarehouseName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Warehouse.HR_MJR_ST_Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Warehouse.City.NameAr)</td>
+             @*    <td style="text-align:center">@Html.DisplayFor(modelItem => Warehouse.PRISN_Name)</td> *@
+                <td>
+                    @Html.ActionLink(" ", "Edit", new { id = Warehouse.WarehouseID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                    @Html.ActionLink(" ", "Details", new { id = Warehouse.WarehouseID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })
+                </td>
+                @*<td>
+                    @if (Warehouse.FalgSHAMEL == false)
+                    {
+                        <a href="#" onclick="showData(@Warehouse.WarehouseID)" class="btn btn-secondary">إرسال شامل</a>
+                    }
+                </td>*@
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

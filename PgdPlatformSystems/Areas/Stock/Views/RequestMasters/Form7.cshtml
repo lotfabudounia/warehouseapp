@@ -1,0 +1,499 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Form7";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+ 
+<link href="~/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/bootstrap-fileinput/css/fileinput-rtl.css" rel="stylesheet" />
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ToDeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ToDeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ToDeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ToDeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+
+</script>
+<style>
+    .modal-content {
+        width: 1200px;
+        align-content: center;
+        align-items: center;
+        vertical-align: central;
+    }
+</style>
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">طلبات الصرف</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم الطلب</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtRequestNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الهوية </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtNationalID" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> من تاريخ الصرف هجري </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="DeliveryDateH" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> من تاريخ الصرف ميلادي </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="DeliveryDate" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> إلى تاريخ الصرف هجري </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="ToDeliveryDateH" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> إلى تاريخ الصرف ميلادي </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="ToDeliveryDate" autocomplete="off" class="form-control border-secondary">
+            </div>
+        </div>
+
+
+        <div class="col-lg-3 col-12 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnRequestNo" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" alt="بحث" tabindex="0">
+                بحث
+            </a>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="PrintQRCodeModel" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> طباعة الباركود </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="table-responsive mt-3" style="align-content:center">
+                    <div id="PrintQRCode"> </div>
+                </div>
+
+                <div class="modal-footer justify-content-center">
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إغلاق
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+        <div id="RequestCustdyList"> </div>
+
+        <h1 class="text-secondary text-md pb-3">نموذج رقم 7 لطلبات الصرف</h1>
+
+
+        <div id="Form7ListNew" class="table-responsive mt-3">
+        </div>
+    </div>
+    <div class="modal fade" id="FormNumber7ID" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> نموذج 7 </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <div id="FormNumber7New"></div>
+                </div>
+
+                <div class="modal-footer justify-content-center">
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إغلاق
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<script>
+
+    function PrintQRCode(RequestID) {
+        $("#PrintQRCodeModel").modal({ backdrop: "static", keyboard: false });
+        $('#PrintQRCodeModel').modal('show');
+
+        $.ajax({
+            url: "@Url.Action("PrintQRCode", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: RequestID },
+            success: function (data) {
+                $('#PrintQRCode').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function ShowCustdy(Id) {
+        $("#txtRequestNo").val(Id)
+        searchText = 1;
+        GetStockMovmentsList(1, 10);
+
+        $.ajax({
+            url: "@Url.Action("RequestCustdyList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id},
+            success: function (data) {
+                $('#RequestCustdyList').html(data);
+            },
+            error: function (data) {
+                $('#RequestCustdyList').html(data);
+            },
+            complete: function (xhr, status) {
+            }
+        });
+    }
+
+
+    var stepp_status = 0;
+    var ID_status = 0;
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+        var options = {
+            damping: '0.5'
+        }
+        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    //let stepper1 = null;
+    //document.addEventListener("DOMContentLoaded", function () {
+    //    stepper1 = new Stepper(document.querySelector("#stepper1"), {});
+    //});
+    var ComfirmMovmentID;
+
+
+     function showData(Id) {
+        $("#FormNumber7ID").modal({ backdrop: "static", keyboard: false });
+        $('#FormNumber7ID').modal('show');
+
+        $.ajax({
+            url: "@Url.Action("FormNumber7New", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#FormNumber7New').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    @*function showData(RequestID) {
+        $.ajax({
+            url: "@Url.Action("FormNumber7New", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: RequestID },
+            success: function (data) {
+                $('#FormNumber7New').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }*@
+
+</script>
+
+<script>
+
+
+     function SendSHAMELForm7(ID)
+    {
+            $.ajax({
+                url: "@Url.Action("SHAMELSendForm7", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+                data: { id: ID},
+             success: function (data) {
+                // console.log(data)
+                 var obj = jQuery.parseJSON(data);
+                 if (obj.success == 1) {
+                     Swal.fire("تم الإرسال", "تم إرسال نموذج 6", "success");
+                 }
+                 else {
+                     Swal.fire("خطأ في الإرسال", "لم يتم الإرسال", "success");
+                 }
+
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    }
+
+
+    var searchText= 0;
+    $(document).ready(function () {
+
+        $("#txtRequestNo").keyup(function () {
+            if ($("#txtRequestNo").val() != '' || $("#txtNationalID").val() != '') {
+                GetStockMovmentsList(1, 10);
+                searchText = 1;
+            }
+            else {
+                searchText = 0;
+                GetStockMovmentsList(1, 10);
+            }
+        })
+        $("#btnRequestNo").click(function () {
+            if ($("#txtRequestNo").val() != '' || $("#txtNationalID").val() != '' || $("#DeliveryDate").val() != '' || $("#ToDeliveryDate").val() != '') {
+                searchText = 1;
+                GetStockMovmentsList(1, 10);
+                /*  alert('ok');*/
+            }
+        });
+        $("#btnClose").click(function () {
+            $("#stepper_data").hide();
+
+        })
+
+
+
+
+        GetStockMovmentsList(1, 10);
+
+    });
+
+    function GetpagingData(pages) {
+        GetStockMovmentsList(pages, 10)
+    };
+
+    function GetStockMovmentsList(pages, takes) {
+
+        var searchVal = "";
+        var DeliveryDate = "";
+        var ToDeliveryDate = "";
+        if ($("#txtRequestNo").val() != "") {
+            searchVal = $("#txtRequestNo").val();
+            searchText = 1;
+        }
+        else if ($("#txtNationalID").val() != "") {
+            searchVal = $("#txtNationalID").val();
+            searchText = 2;
+        }
+        else if ($("#DeliveryDateH").val() != "") {
+            DeliveryDate = $("#DeliveryDateH").val();
+            searchText = 3;
+
+            if ($("#ToDeliveryDateH").val() != "") {
+                ToDeliveryDate = $("#ToDeliveryDateH").val();
+                searchText = 3;
+            }
+        }
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal, deliveryDate: DeliveryDate, toDeliveryDate: ToDeliveryDate };
+      	$.ajax({
+				url: "@Url.Action("Form7List", "RequestMasters")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#Form7ListNew').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockMovmentsList(1, 10);
+        else
+            GetStockMovmentsList(1, $("#Take").val());
+
+    });
+
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("RequestDetailsList", "RequestMasters")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#RequestDetailsList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+</script>
+<script>
+
+
+    function GetItemDetailsList(pages, takes) {
+
+        $.ajax({
+            url: "@Url.Action("RequestDetailsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { MovmentID},
+				success: function (data) {
+                    $('#RequestDetailsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

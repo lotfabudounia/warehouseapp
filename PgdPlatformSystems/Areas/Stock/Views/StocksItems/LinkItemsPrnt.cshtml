@@ -1,0 +1,45 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Items>
+
+@{
+    ViewData["Title"] = "LinkItemsPrnt";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>اسم الصنف</th>
+            <th>الوصف</th>
+            <th>القياس</th>
+            <th>المجموعه</th>
+            <th>النوع</th>
+            <th>ربط صنف</th> 
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => item.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => item.Description)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => item.Mensuration.MensurationName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => item.ItemsGroup.ItemsGroupName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => item.ItemsType.Name)</td> 
+                <td> 
+                    <a href="#" onclick="showData2(@item.ItemID)" class="btn bg-success text-white mb-0 me-3 toast-btn">ربط صنف</a> 
+                </td> 
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

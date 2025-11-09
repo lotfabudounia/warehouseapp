@@ -1,0 +1,51 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestTransferCustdyDetails>
+
+@{
+    ViewData["Title"] = "MyRequestItemsTransferDetails RecipientRequestItemsTransferActionList";
+    Layout = null;
+}
+
+
+
+<thead>
+    <tr style="text-align:center">
+        <th>م</th>
+        <th>الصنف</th>
+        <th>الوصف</th>
+        <th>سبب نقل العهدة</th>
+        <th>حالة الطلب</th>
+        <th></th>
+    </tr>
+</thead>
+<tbody>
+    @{ var i = 0;}
+    @foreach (var RequestTransferCustdyDetails in Model)
+    {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyDetails.Custdy.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyDetails.Custdy.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyDetails.ReasonsTransfer.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestTransferCustdyDetails.RequestTransferCustdyDetailsStatus.StatusName)</td>
+            <td>
+                @if (RequestTransferCustdyDetails.StatusID == 1)
+                { 
+                    <a href="#" onclick="confirmData(@RequestTransferCustdyDetails.Id)" class="btn bg-gradient-success" alt="قبول الطلب">
+                        قبول الطلب
+                    </a>
+                    <a href="#" onclick="RejectData(@RequestTransferCustdyDetails.Id)" class="btn btn-danger" alt="رفض الطلب">
+                        رفض الطلب
+                    </a>
+                }
+            </td>
+        </tr>
+    }
+
+</tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

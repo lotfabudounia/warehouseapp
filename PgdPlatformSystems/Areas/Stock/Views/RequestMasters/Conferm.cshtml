@@ -1,0 +1,1022 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Conferm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ConfermationDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ConfermationDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ConfermationDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ConfermationDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+</script>
+
+<style>
+    .modal-content {
+        width: 900px;
+        align-content: center;
+        align-items: center;
+        vertical-align: central;
+    }
+</style>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3"> اصدار اجراء على طلب صرف </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+                                <input type="hidden" asp-for="Id" />
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> اسم مقدم الطلب</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input Id="Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label class="control-label">هوية مقدم الطلب</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="HR_JB_PSTN_ID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="HR_JB_PSTN_Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> اسم المستودع </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="WarehouseId" name="WarehouseId" onchange="GetWarehouseId()" asp-items="ViewBag.WarehouseId"></select>
+                                    </div>
+                                </div>
+
+                                <!-----------------Notifications--------------->
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="successToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+
+                                            </i><strong class="ms-auto">معلومات الموظف</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تم الحفظ بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="table-responsive mt-3">
+                                <table id="RequestDetailsListToConferm" class="table table-striped text-center">
+                                    <thead>
+                                        <tr>
+                                            <th>م</th>
+                                            <th>الصنف</th>
+                                            <th>الوصف</th>
+                                            <th>الوحدة</th>
+                                            <th>الكمية</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+
+                            </div>
+
+                            <div class="step" data-target="#test-l-2">
+                                <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                                    <span class="bs-stepper-circle"></span>
+                                    <span class="bs-stepper-label">تفاصيل الصنف</span>
+                                </button>
+                            </div>
+                            <div class="line"></div>
+
+                            <div id="OpenDetails" class="row mx-0 mt-4">
+                                <input type="hidden" id="IdDetail" />
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="GroupId" name="GroupId" disabled="disabled" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                                        <input type="hidden" id="RequestMasterID" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        @*<select asp-for="Item.ItemsGroup.Id" class="form-control" asp-items="ViewBag.Id" OnSelectedIndexChanged="ddl_SelectedIndexChanged"><option value="0" selected>اختر</option></select>*@
+                                        <select class="form-control" id="ItemId" disabled="disabled" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الوحدة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" disabled="disabled" id="Unit" name="Unit" />
+                                        <input type="hidden" id="UnitId" name="UnitId">
+                                    </div>
+                                </div>
+
+                                @*<div class="my-3 col-lg-4 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                <label for="exampleFormControlInput1" hidden="hidden" class="form-label">الحد الأدنى لكل المستودعات</label>
+                                </div>
+                                <div class="col-auto">
+                                <input class="form-control" disabled="disabled" id="Minimum" name="Minimum" />
+                                </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                <label for="exampleFormControlInput1" class="form-label">الحد الأعلى لكل المستودعات</label>
+                                </div>
+                                <div class="col-auto">
+                                <input class="form-control" disabled="disabled" id="Maximum" name="Maximum" />
+                                </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                <label for="exampleFormControlInput1" class="form-label">الحد الأعلى للمستودع الواحد</label>
+                                </div>
+                                <div class="col-auto">
+                                <input class="form-control" disabled="disabled" id="MaximumOneWarehouse" name="MaximumOneWarehouse" />
+                                </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                <label for="exampleFormControlInput1" class="form-label">الحد الأدنى للمستودع الواحد</label>
+                                &nbsp;&nbsp;
+                                <div>
+                                <label id="ApproveRate" class="text-danger"></label>
+                                </div>
+
+                                </div>
+                                <div class="col-auto">
+                                <input class="form-control" disabled="disabled" id="MinimumOneWarehouse" name="MinimumOneWarehouse" />
+                                </div>
+                                </div>*@
+
+                                @*<div class="my-3 col-lg-4 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                <label for="exampleFormControlInput1" class="form-label">الحد الأدنى لاعادة طلب التوريد لكل المستودعات</label>
+                                </div>
+                                <div class="col-auto">
+                                <input class="form-control" disabled="disabled" id="MinimumAllWarehouseSupply" name="MinimumAllWarehouseSupply" />
+                                </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                <div class="col-12 d-flex justify-content-between">
+                                <label for="exampleFormControlInput1" class="form-label">الحد الأدنى لاعادة طلب التوريد للمستودع الواحد</label>
+                                &nbsp;&nbsp;
+                                <div>
+                                <label id="SupplyRate" class="text-danger"></label>
+                                </div>
+                                </div>
+                                <div class="col-auto">
+                                <input class="form-control" disabled="disabled" id="MinimumOneWarehouseSupply" name="MinimumOneWarehouseSupply" />
+                                </div>
+                                </div>*@
+
+
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية المطلوبة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Qty" disabled="disabled" name="Qty" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية المتوفره في المستودعات لديك</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" disabled="disabled" id="ItemsQuantitiesInAllWarehouse" name="ItemsQuantitiesInAllWarehouse" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية المتوفره في المستودع المختار</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" disabled="disabled" id="ItemsQuantitiesInWarehouse" name="ItemsQuantitiesInWarehouse" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">السمات المطلوبة</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="AttrebuteValuesNames" disabled="disabled" name="AttrebuteValuesNames" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">السمات</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        @*<select asp-for="Item.ItemsGroup.Id" class="form-control" asp-items="ViewBag.Id" OnSelectedIndexChanged="ddl_SelectedIndexChanged"><option value="0" selected>اختر</option></select>*@
+                                        <select class="form-control" id="AttrebuteValuesID" name="AttrebuteValuesID" onchange="GetQuant()" asp-items="ViewBag.AttrebuteValuesID"><option value="0" >اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية الموافق عليها</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="QtyApprove" name="QtyApprove" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">سبب الرفض</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="ReasonRefuse" name="ReasonRefuse" asp-items="ViewBag.ReasonRefuse"></select>
+
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">سبب الرفض " أخرى "</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Description" name="Description" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">ملاحظات</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" id="Notes2" name="Notes2" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-2 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">الكمية لدى المستودع الطالب</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input class="form-control" disabled="disabled" id="QuantitieInReqWarehouse" name="QuantitieInReqWarehouse" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-4 col-12">
+                                    <br />
+                                    <button type="button" class="btn bg-success text-white mb-0 me-3 toast-btn" onclick="ActionDetail()">حفظ الاجراء</button>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </form>
+                </div>
+                <div class="step" data-target="#test-l-2">
+                    <button type="button" class="btn btn-link step-trigger" role="tab" aria-controls="test-l-2">
+                        <span class="bs-stepper-circle"></span>
+                        <span class="bs-stepper-label">كميات الصنف في جميع المستودعات</span>
+                    </button>
+                </div>
+                <div id="ItemsQuantitiesList"></div>
+
+
+                <div class="modal fade" id="RequestsOld" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="changeDateLabel"> الطلبات المصروفة مسبقا </h5>
+                                <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <div id="ShowRequestsAccepted"></div>
+                            </div>
+
+                            <div class="modal-footer justify-content-center">
+                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                    إغلاق
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="ItemsChild" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="changeDateLabel"> أصناف مرتبطة بالصنف المطلوب </h5>
+                                <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+
+                            <div class="table-responsive mt-3">
+                                <div id="ItemsChildList"></div>
+                                <input type="hidden" id="RequestMasterID" name="RequestMasterID">
+                                <input type="hidden" id="RequestPrntID" name="RequestPrntID">
+                            </div>
+
+                            <div class="modal-footer justify-content-center">
+                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                    إغلاق
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+
+
+    function AddChild(ChildItemId, Quan) {
+        if (Quan == "0" || Quan == "") {
+            Swal.fire("خطأ", "يجب إدخال كمية صحيحة", "error");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("AddChild", "RequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { ChildItemID: ChildItemId, RequestID: $('#RequestMasterID').val(), RequestPrntId: $('#RequestPrntID').val(), Quan: Quan },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        Swal.fire("تم", "تمت الإضافة", "sucsses");
+                        window.location = "/Stock/RequestMasters/Conferm/" + $('#Id').val();
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    }
+
+    function showChild(Id, RequestID) {
+        $("#ItemsChild").modal({ backdrop: "static", keyboard: false });
+        $('#ItemsChild').modal('show');
+        $('#RequestPrntID').val(Id);
+        $('#RequestMasterID').val(RequestID);
+
+        $.ajax({
+            url: "@Url.Action("ItemsChildList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#ItemsChildList').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function showData3(Id) {
+        $("#RequestsOld").modal({ backdrop: "static", keyboard: false });
+        $('#RequestsOld').modal('show');
+
+        $.ajax({
+            url: "@Url.Action("ShowRequestsAccepted", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#ShowRequestsAccepted').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    $(document).ready(function () {
+
+        $("#QtyApprove").keyup(function () {
+
+            var qtyApprove = $('#QtyApprove').val();
+
+            if (qtyApprove == 0) {
+                $('#ReasonRefuse').val("1");
+                document.getElementById("ReasonRefuse").disabled = false;
+                document.getElementById("Description").disabled = false;
+            }
+            else {
+                $('#ReasonRefuse').val("1");
+                document.getElementById("ReasonRefuse").disabled = true;
+                document.getElementById("Description").disabled = true;
+            }
+        })
+
+        $.ajax({
+
+            url: '@Url.Action("GetEmployeeInfo2", "RequestMasters")',
+            type: 'Get',
+            data: { id: $('#Id').val() },
+            dataType: "json",
+            success: function (data) {
+                if (data != false) {
+                 //   $('#Name').val(data[0].name);
+                   // $('#NationalID').val(data[0].nationalid);
+                    //$('#DepartmentID').val(data[0].stpstid);
+                    //$('#DepartmentName').val(data[0].stpstname);
+                   // $('#LevelName').val(data[0].hrgrdname);
+                    //$('#LevelId').val(data[0].hrgrdid);
+                   // $('#HR_JB_PSTN_ID').val(data[0].hrjbpstnid);
+                   // $('#HR_JB_PSTN_Name').val(data[0].hrjbpstnname);
+                  //  $('#Mobail').val(data[0].mobail);
+                        $('#Name').val(data.name);
+                        $('#NationalID').val(data.nationalid);
+                        $('#DepartmentID').val(data.stpstid);
+                        $('#DepartmentName').val(data.stpstname);
+                        $('#LevelName').val(data.hrgrdname);
+                        $('#LevelId').val(data.hrgrdid);
+                        $('#HR_JB_PSTN_ID').val(data.hrjbpstnid);
+                        $('#HR_JB_PSTN_Name').val(data.hrjbpstnname);
+                        $('#Mobail').val(data.mobail);
+                }
+                else {
+                    $('#Name').val("");
+                    $('#NationalID').val("");
+                    $('#DepartmentID').val("");
+                    $('#DepartmentName').val("");
+                    $('#LevelName').val("");
+                    $('#LevelId').val("");
+                    $('#HR_JB_PSTN_ID').val("");
+                    $('#HR_JB_PSTN_Name').val("");
+                    $('#Mobail').val("");
+                    alert('غير موجود');
+                }
+            }
+
+        });
+
+        $.ajax({
+            url: "@Url.Action("GetWarehouseID", "RequestMasters")",
+            type: "GET",
+            dataType: "json",
+            data: { id: $('#Id').val() },
+            success: function (data) {
+                console.log(data);
+                if (data.warehouseID != 0) {
+                    $("#WarehouseId option[value=" + data.warehouseID + "]").attr('selected', 'selected');
+                    if (data.toWarehouseID != 0) {
+                        $('#Name').val($('#Name').val() + " ( الطلب لصالح " + data.toWarehouseName + " ) ");
+                    }
+                }
+            }
+        });
+
+        $.ajax({
+            url: "@Url.Action("RequestDetailsListToConferm", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#Id').val() },
+            success: function (data2) {
+                $('#RequestDetailsListToConferm').html(data2);
+            }
+        });
+
+    });
+
+    function GetAttributesValueList() {
+        var idT = $('#ItemId').val();
+        var idW = $("#WarehouseId").val();
+        var url = '@Url.Action("GetAttributesValueList", "RequestMasters")';
+        $('#AttrebuteValuesID').empty();
+        if (idT != '') {
+            // $('#AttrebuteValuesID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Idt: idT, idw: idW }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#AttrebuteValuesID').append($('<option></option>').text(item.text).val(item.id));
+                });
+                // التأكد من تحديد أول عنصر كـ selected (اختياري)
+                $('#AttrebuteValuesID option:first').prop('selected', true);
+
+                  //  GetQuant()
+            });
+        }
+        else {
+            $('#AttrebuteValuesID').attr('disabled', 'disabled');
+        }
+    };
+
+    function GetAttributesValueList(ItemId, WarehouseId) {
+        var idT = ItemId;
+        var idW = WarehouseId;
+        var url = '@Url.Action("GetAttributesValueList", "RequestMasters")';
+        $('#AttrebuteValuesID').empty();
+        if (idT != '') {
+           // $('#AttrebuteValuesID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Idt: idT, idw: idW }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#AttrebuteValuesID').append($('<option></option>').text(item.text).val(item.id));
+                });
+                // التأكد من تحديد أول عنصر كـ selected (اختياري)
+                $('#AttrebuteValuesID option:first').prop('selected', true);
+
+            });
+        }
+        else {
+            $('#AttrebuteValuesID').attr('disabled', 'disabled');
+        }
+    };
+
+
+    var DetailsID = 0;
+
+    function showData2(Id) {
+        DetailsID = Id;
+        var WarehouseId = $("#WarehouseId").val();
+       
+        if (WarehouseId != 0) {
+            $.ajax({
+                url: "@Url.Action("OpenDetailsItem", "RequestMasters")",
+                type: "GET",
+                dataType: "json",
+                data: { id: Id, warehouseid: WarehouseId, AttrebuteValuesIDs: 0 },
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#IdDetail').val(data.id);
+                        $("#GroupId option[value=" + data.groupID + "]").attr('selected', 'selected');
+                        $("#ItemId option[value=" + data.itemID + "]").attr('selected', 'selected');
+                        $('#Unit').val(data.mensuration.mensurationName);
+
+                        /*$('#Desc').val(data.itemDescription.description);*/
+                        $('#Qty').val(data.quantity);
+                        $('#QtyApprove').val(data.quantityApproved);
+                      
+                        $('#Description').val(data.description);
+                        $('#RequestMasterID').val(data.id);
+                        $('#ItemsQuantitiesInAllWarehouse').val(data.itemsQuantitiesInAllWarehouse);
+                        $('#ItemsQuantitiesInWarehouse').val(data.itemsQuantitiesInWarehouse);
+                        $('#QuantitieInReqWarehouse').val(data.quantitieInReqWarehouse);
+                        $('#AttrebuteValuesNames').val(data.attributeNames);
+                        $('#Minimum').val(data.item.minimum);
+                        $('#Maximum').val(data.item.maximum);
+                        $('#MaximumOneWarehouse').val(data.item.maximumOneWarehouse);
+                        $('#MinimumOneWarehouse').val(data.item.minimumOneWarehouse);
+                        $('#MinimumAllWarehouseSupply').val(data.item.minimumAllWarehouseSupply);
+                        $('#MinimumOneWarehouseSupply').val(data.item.minimumOneWarehouseSupply);
+                        GetAttributesValueList(data.itemID, $("#WarehouseId").val());
+                                                if (data.attributeApprIds != null) {
+                            // $('#AttrebuteValuesID').val(data.attributeApprIds);
+                            $("#AttrebuteValuesID option[value=" + data.attributeApprIds + "]").attr('selected', 'selected');
+                        }
+                        //var x = (Number($('#MinimumOneWarehouse').val()) * 100) / Number($('#ItemsQuantitiesInWarehouse').val())
+                        //var y = Number($('#ItemsQuantitiesInWarehouse').val()) - Number($('#MinimumOneWarehouse').val())
+                        //const label = document.getElementById('ApproveRate');
+                        ////if (x > 50) {
+                        ////    label.textContent = "تبقى أقل من 50% للوصول للحد الأدنى والحد الأعلى للكمية المسموح قبولها حاليا هي " + y;
+                        ////}
+                        ////else {
+                        ////    label.textContent = "";
+                        ////}
+
+                        //var z = (Number($('#MinimumOneWarehouseSupply').val()) * 100) / Number($('#ItemsQuantitiesInWarehouse').val())
+                        //const label2 = document.getElementById('SupplyRate');
+                        //if (z > 50) {
+                        //    label2.textContent = "لتجنب نقص الكمية يجب طلب توريد لهذا الصنف في أقرب فرصة ";
+                        //}
+                        //else {
+                        //    label2.textContent = "";
+                        //}
+
+                    }
+                    else {
+
+                        $('#GroupId').val("");
+                        $('#ItemId').val("");
+                        /*$('#AttrebuteValuesID').val("");*/
+                        $('#Unit').val("");
+                        $('#Qty').val("");
+                        $('#QtyApprove').val("");
+                        $('#Description').val("");
+                        $('#RequestMasterID').val("");
+                    }
+
+                },
+            });
+        }
+        else {
+            Swal.fire("خطأ", "يجب اختيار المستودع", "error");
+        }
+
+    }
+
+
+    function showDataQuant(Id, attrebuteValuesIDs) {
+
+        DetailsID = Id;
+        var WarehouseId = $("#WarehouseId").val();
+        if (WarehouseId != 0) {
+            $.ajax({
+                url: "@Url.Action("OpenDetailsItem", "RequestMasters")",
+                type: "GET",
+                dataType: "json",
+                data: { id: Id, warehouseid: WarehouseId, AttrebuteValuesIDs: attrebuteValuesIDs },
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#IdDetail').val(data.id);
+                        $("#GroupId option[value=" + data.groupID + "]").attr('selected', 'selected');
+                        $("#ItemId option[value=" + data.itemID + "]").attr('selected', 'selected');
+                        $('#Unit').val(data.mensuration.mensurationName);
+
+                        /*$('#Desc').val(data.itemDescription.description);*/
+                        $('#Qty').val(data.quantity);
+                        $('#QtyApprove').val(data.quantityApproved);
+                        $('#Description').val(data.description);
+                        $('#RequestMasterID').val(data.id);
+                        $('#ItemsQuantitiesInAllWarehouse').val(data.itemsQuantitiesInAllWarehouse);
+                        $('#ItemsQuantitiesInWarehouse').val(data.itemsQuantitiesInWarehouse);
+                        $('#QuantitieInReqWarehouse').val(data.quantitieInReqWarehouse);
+                        $('#AttrebuteValuesNames').val(data.attributeNames);
+                        $('#Minimum').val(data.item.minimum);
+                        $('#Maximum').val(data.item.maximum);
+                        $('#MaximumOneWarehouse').val(data.item.maximumOneWarehouse);
+                        $('#MinimumOneWarehouse').val(data.item.minimumOneWarehouse);
+                        $('#MinimumAllWarehouseSupply').val(data.item.minimumAllWarehouseSupply);
+                        $('#MinimumOneWarehouseSupply').val(data.item.minimumOneWarehouseSupply);
+
+                        var x = (Number($('#MinimumOneWarehouse').val()) * 100) / Number($('#ItemsQuantitiesInWarehouse').val())
+                        var y = Number($('#ItemsQuantitiesInWarehouse').val()) - Number($('#MinimumOneWarehouse').val())
+                        const label = document.getElementById('ApproveRate');
+                        //if (x > 50) {
+                        //    label.textContent = "تبقى أقل من 50% للوصول للحد الأدنى والحد الأعلى للكمية المسموح قبولها حاليا هي " + y;
+                        //}
+                        //else {
+                        //    label.textContent = "";
+                        //}
+
+                        var z = (Number($('#MinimumOneWarehouseSupply').val()) * 100) / Number($('#ItemsQuantitiesInWarehouse').val())
+                        const label2 = document.getElementById('SupplyRate');
+                        //if (z > 50) {
+                        //    label2.textContent = "لتجنب نقص الكمية يجب طلب توريد لهذا الصنف في أقرب فرصة ";
+                        //}
+                        //else {
+                        //    label2.textContent = "";
+                        //}
+                         
+                        if (data.attributeApprIds != null) {
+                            // $('#AttrebuteValuesID').val(data.attributeApprIds);
+                            $("#AttrebuteValuesID option[value=" + data.attributeApprIds + "]").attr('selected', 'selected');
+                        }
+                    }
+                    else {
+
+                        $('#GroupId').val("");
+                        $('#ItemId').val("");
+                        /*$('#AttrebuteValuesID').val("");*/
+                        $('#Unit').val("");
+                        $('#Qty').val("");
+                        $('#QtyApprove').val("");
+                        $('#Description').val("");
+                        $('#RequestMasterID').val("");
+                    }
+
+                },
+            });
+        }
+        else {
+            Swal.fire("خطأ", "يجب اختيار المستودع", "error");
+        }
+
+    }
+
+    function GetWarehouseId() {
+        if (DetailsID != 0) {
+            showData2(DetailsID);
+        }
+    }
+
+    function GetQuant() {
+        showDataQuant($('#IdDetail').val(), $("#AttrebuteValuesID").val());
+    }
+
+    function showData(Id) {
+        $.ajax({
+            url: "@Url.Action("ItemsQuantitiesList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#ItemsQuantitiesList').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+
+    }
+
+
+    function ActionDetail() {
+        var ItemId = $("#ItemId option:selected").val();
+        var AttrebuteValuesID = $("#AttrebuteValuesID option:selected").val();
+        var AttrebuteValuesName = $("#AttrebuteValuesID option:selected").text();
+        var StatusId = 4;
+        var description = "";
+        description = $('#Description').val();
+        var StatusName = "تم رفض طلب";
+        var qtyApprove = $('#QtyApprove').val();
+        var qty = $('#Qty').val();
+        var Note = $('#Notes2').val();
+        var reasonRefuse = $('#ReasonRefuse').val();
+        var ItemsQuantitiesInWarehouse = $('#ItemsQuantitiesInWarehouse').val();
+        var ItemId = $('#ItemId').val();
+
+        if (ItemId == 0) {
+            Swal.fire("خطأ", "يجب تحديد الصنف", "error");
+        }
+        else if (AttrebuteValuesID == "" && Number(qtyApprove) != 0 && qtyApprove != "") {
+            Swal.fire("خطأ", "يجب إختيار سمات الصنف", "error");
+        }
+        else if (AttrebuteValuesID == "0" && Number(qtyApprove) != 0 && qtyApprove != "") {
+            Swal.fire("خطأ", "يجب إختيار سمات الصنف", "error");
+        }
+        else if (qtyApprove == "") {
+            Swal.fire("خطأ", "يجب تحديد الكمية", "error");
+        }
+        else if (Number(qtyApprove) > Number(qty)) {
+            Swal.fire("خطأ", "الكمية الموافق عليها أكبر من الكمية المطلوبة", "error");
+        }
+        else if (Number(qtyApprove) > Number(ItemsQuantitiesInWarehouse)) {
+            Swal.fire("خطأ", "الكمية المتوفرة في المستودع أقل من الكمية الموافق عليها", "error");
+        }
+        else if (reasonRefuse == "1" && Number(qtyApprove) == 0) {
+            Swal.fire("خطأ", "يجب إختيار سبب الرفض", "error");
+        }
+        else {
+            if (Number(qtyApprove) > 0 && Number(qty) > Number(qtyApprove)) {
+                StatusId = 3;
+                StatusName = " تم القبول مع تغيير الكمية لطلب الصنف  ";
+            }
+            else if (Number(qtyApprove) > 0 && Number(qty) == Number(qtyApprove)) {
+                StatusId = 2;
+                StatusName = " تم قبول طلب الصنف  ";
+            }
+            $.ajax({
+                url: "@Url.Action("ActionDetail", "RequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { idDetail: $('#IdDetail').val(), warehouseid: $('#WarehouseId').val(), statusId: StatusId, qtyapprove: qtyApprove, reasonrefuse: reasonRefuse, attrebuteValuesID: AttrebuteValuesID, attrebuteValuesName: AttrebuteValuesName, Description: description, Notes: Note },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: StatusName + " " + $("#ItemId option:selected").text(),
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "../InventoryController";
+                        });
+                    }
+                    else if (obj.success == 2) {
+                        /*GetStockMovmentsList(1, 10);*/
+                        swal.fire({
+                            title: 'تم ارسال الطلبات الموافق عليها الى مدير المستودعات والتموين',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "../InventoryController";
+                        });
+                    }
+                    else if (obj.success == 5) {
+                        /*GetStockMovmentsList(1, 10);*/
+                        swal.fire({
+                            title: 'تم ارسال الطلبات الموافق عليها الى صاحب الصلاحية',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "../WarehouseLogisticsManager";
+                        });
+                    }
+                    else if (obj.success == 6) {
+                        /*GetStockMovmentsList(1, 10);*/
+                        swal.fire({
+                            title: 'تم ارسال الطلبات الموافق عليها الى مدير المستودع',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "../OwnerAuthority";
+                        });
+                    }
+                    else if (obj.success == 3) {
+                        swal.fire({
+                            title: 'تم رفض جميع الطلبات',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "../InventoryController";
+                        });
+                    }
+                      else if (obj.success == 13) {
+                        swal.fire({
+                            title: 'تم رفض جميع الطلبات',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "../WarehouseLogisticsManager";
+                        });
+                    }
+                      else if (obj.success == 14) {
+                        swal.fire({
+                            title: 'تم رفض جميع الطلبات',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "../OwnerAuthority";
+                        });
+                    }
+                    else if (obj.success == 4) {
+                        swal.fire({
+                            title: 'لا يمكن قبول صنفين متطابقين في السمات',
+                            type: 'error',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/RequestMasters/Conferm/" + $('#Id').val();
+                        });
+                    }
+
+
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+
+    }
+
+
+</script>

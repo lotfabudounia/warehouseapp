@@ -1,0 +1,44 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestDetail>
+
+@{
+    ViewData["Title"] = "DeliveryItemsDetailsList";
+    Layout = null;
+}
+
+
+
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>المجموعة</th>
+            <th>الصنف</th>
+            <th>الوحدة</th>
+            <th>الحالة</th>
+            <th>الكمية الموافق عليها</th>
+            <th>الكمية</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Mensuration.MensurationName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.RequestStatusDetails.StatusName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.QuantityApproved)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Quantity)</td>
+            
+        </tr>
+        }
+
+    </tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

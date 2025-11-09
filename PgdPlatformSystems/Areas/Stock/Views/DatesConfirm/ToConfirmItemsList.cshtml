@@ -1,0 +1,69 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "ToConfirmItemsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>الإدارة المسؤولة عن التوريد</th>
+            <th>المورد</th>
+            <th>موعد التوريد</th>
+            <th>موعد التوريد</th>
+            <th>حالة الطلب</th>
+            <th>التفاصيل</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Movment in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplyDepartment.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+            <td style="text-align:center">@Convert.ToDateTime(@Movment.DeliveryDateG).ToString("yyyy/MM/dd")</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+            <td>
+                <a href="#" onclick="confirmData(@Movment.ID,@Movment.ConfermationNo)" class="btn bg-gradient-success" alt="تأكيد الموعد">
+                    تأكيد
+                </a>
+
+                @*<a href="#" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" data-target="ConfirmDateToast" alt="تأكيد">
+                تأكيد
+            </a>*@
+                <a href="#" class="btn btn-info" onclick="changeDate(@Movment.ID,@Movment.ConfermationNo)" data-bs-toggle="modal" alt="تغيير الموعد و التأكيد">
+                    تغيير الموعد و التأكيد
+                </a>
+
+                <input id="HTim_@Movment.ID" type="hidden" value="@(@Movment.DeliveryDateH)">
+                <input id="GTim_@Movment.ID" type="hidden" value="@Convert.ToDateTime(@Movment.DeliveryDateG).ToString("yyyy/MM/dd")">
+                    <input id="FTim_@Movment.ID" type="hidden" value="@(@Movment.FromHourID)">
+                    <input id="TTim_@Movment.ID" type="hidden" value="@(@Movment.ToHourID)">
+            </td>
+
+            <td>
+                <a href="#" onclick="showData(@Movment.ID)" class="link-secondary fs-6">التفاصيل</a>
+            </td>
+            <!--<td>
+    @Html.ActionLink(" ", "ItemDetails", new { id = Movment.ID }, new { @class = "far fa-file-alt", title = "تفاصيل" })&nbsp;|&nbsp;-->
+            @*@Html.ActionLink(" ", "Edit", new { id = Movment.ID }, new { @class = "fas fa-edit", title = "تأكيد" })*@
+            <!--</td>-->
+        </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

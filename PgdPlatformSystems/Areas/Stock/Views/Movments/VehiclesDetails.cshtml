@@ -1,0 +1,760 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "VehiclesDetails";
+    Layout = null;
+}
+<link href="~/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/bootstrap-fileinput/css/fileinput-rtl.css" rel="stylesheet" />
+<script src="~/bootstrap-fileinput/js/fileinput.js"></script>
+<script src="~/bootstrap-fileinput/js/locales/ar.js"></script>
+<script src="~/bootstrap-fileinput/themes/fa/theme.js"></script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> ارسال الطلب  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> ارسال الطلب  </span></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="الغاء">
+                        الغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="VehiclesDetailsList"></div>
+
+    <div id="OpenDetails" class="row mx-0 mt-4">
+        <input type="hidden" id="MovementsItemsID" />
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">الصنف</label>
+            </div>
+            <div class="col-auto">
+                @*<select asp-for="Item.ItemsGroup.Id" class="form-control" asp-items="ViewBag.Id" OnSelectedIndexChanged="ddl_SelectedIndexChanged"><option value="0" selected>اختر</option></select>*@
+                <select class="form-control" id="ItemId" disabled="disabled" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                <input type="hidden" id="MovementsID" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-9 col-12">
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الهيكل </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="ChassisNumber" name="ChassisNumber" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الرقم التسلسلي </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="SerialNumber" name="SerialNumber" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> طبيعة الاستخدام </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="TypeOfUseID" name="TypeOfUseID" asp-items="ViewBag.VehicleUseTypeId"><option value="0" selected>اختر</option></select>
+
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الشركة المصنعة </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="CarCompanyId" name="CarCompanyId" onchange="GetItems()" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
+
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> نوع السيارة </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="CarID" name="CarID" asp-items="ViewBag.CarID"><option value="0" selected>اختر</option></select>
+
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> سنة الصنع </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="YearsID" name="YearsID" asp-items="ViewBag.YearsTBId"><option value="0" selected>اختر</option></select>
+
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> حالة المركبة </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="StatusID" name="StatusID" asp-items="ViewBag.VehiclesStatusId"><option value="0" selected>اختر</option></select>
+
+            </div>
+        </div>
+
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> اللون </label>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="CarColorId" name="CarColorId" asp-items="ViewBag.CarColorId"><option value="0" selected>اختر</option></select>
+
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+        </div>
+
+        <div class="my-3 col-lg-4 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم اللوحة </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="PlateNumber" name="PlateNumber" onkeypress="return onlyNumberKey(event)" maxlength="4" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الحرف الأول عربي </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="Letter1" name="Letter1" />
+            </div>
+        </div>
+        <div class="my-3 col-lg-1 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الحرف الثاني عربي </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="Letter2" name="Letter2" />
+            </div>
+        </div>
+        <div class="my-3 col-lg-1 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الحرف الثالث عربي </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="Letter3" name="Letter3" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+        </div>
+
+        <div class="my-3 col-lg-1 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الحرف الأول إنجليزي </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="LetterE1" name="LetterE1" />
+            </div>
+        </div>
+        <div class="my-3 col-lg-1 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الحرف الثاني إنجليزي </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="LetterE2" name="LetterE2" />
+            </div>
+        </div>
+        <div class="my-3 col-lg-1 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الحرف الثالث إنجليزي </label>
+            </div>
+            <div class="col-auto">
+                <input class="form-control" id="LetterE3" name="LetterE3" />
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-12 col-12">
+            <div style="text-align:center">
+                <br />
+                <button id="AddNewAllocation" type="button" class="btn bg-secondary text-white mb-0" onclick="ActionAddVehicles()">اضافة</button>
+            </div>
+        </div>
+
+        <div id="Vehicles"></div>
+
+        <div class="my-3 col-lg-12 col-12">
+            <div style="text-align:center">
+                <br />
+                <button id="btnApproval" class="btn bg-gradient-success" alt="ارسال الطلب" tabindex="0"> ارسال الطلب</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" style="bottom: 200%;height:150%" id="AddMovementItemTerms" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إضافة الشروط و المواصفات  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body ">
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label">أدخل الشرط</label>
+                        </div>
+                        <div class="col-auto" style="align-content:center">
+                            <input type="hidden" id="MovementsItemsID3" />
+                            <div class="col-auto">
+                                <input class="form-control" id="TermNote" name="TermNote" />
+                            </div>
+                            <button id="AddItemTerms" type="button" class="btn bg-gradient-success" onclick="ActionAddTermNote()">حفظ</button>
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex justify-content-between">
+
+                    </div>
+
+                    <div>
+                        <div class="my-3 col-12">
+                            <div id="MovementItemTermsTable"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer justify-content-center">
+                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                            اغلاق
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>
+
+<script>
+
+        function ActionAddTermNote() {
+            var TermNote = $('#TermNote').val();
+
+            if ($('#TermNote').val() == "") {
+                Swal.fire("خطأ", "يجب إختيار الصنف", "error");
+            }
+            else if ($('#TermNote').val() == "") {
+                Swal.fire("خطأ", "يجب إختيار الصنف", "error");
+            }
+            else
+            {
+                $.ajax({
+                    url: "@Url.Action("ActionAddItemTerms", "Movments")",
+                    type: "GET",
+                    dataType: "html",
+                    data: { idDetail: $('#MovementsItemsID3').val(), termNote: TermNote },
+                    success: function (data) {
+                        var obj = jQuery.parseJSON(data);
+                        if (obj.success == 1) {
+                            VehiclesDetailsList();
+                            showData4($('#MovementsItemsID3').val());
+                            Swal.fire("اضافة", "تم الحفظ بنجاح", "sucsess");
+                        }
+                    },
+                    error: function (data) {
+                        Swal.fire("خطأ", "خطأ", "error");
+                    },
+                    complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                    }
+                });
+            }
+    }
+
+
+    function ActionDeleteTerm(ID) {
+        $.ajax({
+            url: "@Url.Action("ActionDeleteTerm", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: { id: ID },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    showData4($('#MovementsItemsID3').val())
+                }
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+    function showData4(Id) {
+            $("#AddMovementItemTerms").modal({ backdrop: "static", keyboard: false });
+            $('#AddMovementItemTerms').modal('show');
+            $('#MovementsItemsID3').val(Id);
+
+            $.ajax({
+                url: "@Url.Action("MovementItemTermsTable", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: { id: Id },
+                success: function (data) {
+                    $('#MovementItemTermsTable').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+
+    function GetItems() {
+        var id = $('#CarCompanyId').val();
+        var url = '@Url.Action("GetCars", "Vehicles")';
+        $('#CarID').empty();
+        if (id != '') {
+            $('#CarID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#CarID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#CarID').attr('disabled', 'disabled');
+        }
+    };
+
+    function ActionAddVehicles () {
+        var TypeOfUseID = $('#TypeOfUseID').val(); 
+        var CarID = $('#CarID').val();
+        var CarCompanyId = $('#CarCompanyId').val();
+        var YearsID = $('#YearsID').val();
+        var StatusID  = $('#StatusID').val();
+        var CarColorId = $('#CarColorId').val();
+        var ChassisNumber = $('#ChassisNumber').val();
+        var SerialNumber = $('#SerialNumber').val();
+        var PlateNumber = $('#PlateNumber').val();
+        var Letter1 = $('#Letter1').val();
+        var Letter2 = $('#Letter2').val();
+        var Letter3 = $('#Letter3').val();
+        var LetterE1 = $('#LetterE1').val();
+        var LetterE2 = $('#LetterE2').val();
+        var LetterE3 = $('#LetterE3').val();
+        var Text = "";
+
+
+        if (TypeOfUseID == '') {
+            Text = 'فضلاً إختر طبيعة الإستخدام';
+        }
+         
+
+        if (CarID == '0') {
+            Text = Text + ' -- ' + 'فضلاً إختر السيارة';
+        }
+
+        if (CarCompanyId == '0') {
+            Text = Text + ' -- ' + 'فضلاً إختر شركة السيارة';
+        }
+
+        if (YearsID == '0') {
+            Text = Text + ' -- ' + 'فضلاً إختر صنة الصنع';
+        }
+
+        if (StatusID == '0') {
+            Text = Text + ' -- ' + 'فضلاً إختر حالة المركبة';
+        }
+
+        if (CarColorId == '0') {
+            Text = Text + ' -- ' + 'فضلاً إختر اللون';
+        }
+
+        if (ChassisNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم الهيكل';
+        }
+
+        if (SerialNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الرقم التسلسلي';
+        }
+
+        if (PlateNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم اللوحة';
+        }
+
+        if (Letter1 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الأول العربي';
+        }
+
+        if (Letter2 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثاني العربي';
+        }
+
+        if (Letter3 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثالث العربي';
+        }
+
+        if (LetterE1 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الأول العربي';
+        }
+
+        if (LetterE2 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثاني العربي';
+        }
+
+        if (LetterE3 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثالث العربي';
+        }
+
+        if (Text != '') {
+            Swal.fire("يجب إكمال البيانات", Text, "error");
+        }
+        else {
+
+
+            $.ajax({
+				url: "@Url.Action("CheckVehicles", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: { id: $('#MovementsItemsID').val(),TypeOfUseID: $('#TypeOfUseID').val(),CarColorId: $('#CarColorId').val(), StatusID: $('#StatusID').val(), YearsID: $('#YearsID').val(), CarID: $('#CarID').val(),ChassisNumber: $('#ChassisNumber').val(), SerialNumber: $('#SerialNumber').val(), PlateNumber: $('#PlateNumber').val(), Letter1: $('#Letter1').val(), Letter2: $('#Letter2').val(), Letter3: $('#Letter3').val(), LetterE1: $('#LetterE1').val(), LetterE2: $('#LetterE2').val(), LetterE3: $('#LetterE3').val() },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    console.log(data);
+                    if (obj.success == 1) {
+                        Swal.fire("تم", "تم إدخال المركبة بنجاح", "success");
+                        VehiclesDetailsList();
+                        showData2($('#MovementsItemsID').val()); 
+                        document.getElementById("CarID").disabled = true;
+                        document.getElementById("YearsID").disabled = true;
+                        document.getElementById("CarCompanyId").disabled = true;
+                        $('#TypeOfUseID').val('0'); 
+                        $('#StatusID').val('0');
+                        $('#CarColorId').val('0');
+                        $('#ChassisNumber').val('');
+                        $('#SerialNumber').val('');
+                        $('#PlateNumber').val('');
+                        $('#Letter1').val('');
+                        $('#Letter2').val('');
+                        $('#Letter3').val('');
+                        $('#LetterE1').val('');
+                        $('#LetterE2').val('');
+                        $('#LetterE3').val('');
+                }
+                else if (obj.success == 2) {
+                    Swal.fire("لم يتم الإدخال", "رقم الهيكل المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                else if (obj.success == 3) {
+                    Swal.fire("لم يتم الإدخال", "الرقم التسلسلي المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                else if (obj.success == 4) {
+                    Swal.fire("لم يتم الإدخال", "رقم اللوحة المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                else if (obj.success == 5) {
+                    Swal.fire("لم يتم الإدخال", "تم إكمال إدخال جميع المركبات المراد توريدها", "error");
+                }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    };
+
+
+    $('#btnApproval').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب ادخال رقم التعميد", Text, "error");
+        }
+        else {
+            $.ajax({
+				url: "@Url.Action("CheckDataOfVehicles", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: { id: $('#txtID').val() },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    console.log(data);
+                if (obj.success == 1) {
+                    $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+                    $('#comitteApprove').modal('show');
+                }
+                else if (obj.success == 2) {
+                    Swal.fire("لم يتم الإرسال", "لم يتم إكمال إدخال بيانات المركبات", "sucsess");
+                    }
+                else if (obj.success == 3) {
+                    Swal.fire("لم يتم الإرسال", "يجب تحديد الشروط والمواصفات", "sucsess");
+                }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+
+    $('#btnApproval1').click(function () {
+            $.ajax({
+                url: '@Url.Action("AcceptToAllocation", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 11) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم ارسال الطلب لتحديد موعد التوريد',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            /* window.location = "/Stock/Movments/AllocationItems";*/
+                            window.location.reload();
+                        });
+                    }
+                    if (data.movementStatusId == 2) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم ارسال الطلب لمأمور الساحة لتأكيد موعد التوريد',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                }
+            });
+    });
+
+    $(document).ready(function () {
+        VehiclesDetailsList();
+    });
+
+        function VehiclesDetailsList() {
+
+        var dataPost = { id: @Model.ID };
+
+      	$.ajax({
+				url: "@Url.Action("VehiclesDetailsList", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#VehiclesDetailsList').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+    function showData2(Id) {
+
+            $.ajax({
+                url: "@Url.Action("OpenDetailsItem", "Movments")",
+                type: "GET",
+                dataType: "json",
+                data: { id: Id },
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#MovementsItemsID').val(data.id);
+                        $("#ItemId option[value=" + data.itemId + "]").attr('selected', 'selected');
+                        if (data.haveVehicle == 1) {
+                            $("#CarID option[value=" + data.vehicleCarID + "]").attr('selected', 'selected');
+                            $("#YearsID option[value=" + data.yearsID + "]").attr('selected', 'selected');
+                            $("#CarCompanyId option[value=" + data.vehicleCarCompanyId + "]").attr('selected', 'selected');
+
+                            document.getElementById("CarID").disabled = true;
+                            document.getElementById("YearsID").disabled = true;
+                            document.getElementById("CarCompanyId").disabled = true;
+                        }
+                        else {
+                            $('#CarID').val('0');
+                            $('#YearsID').val('0');
+                            $('#CarCompanyId').val('0'); 
+                            document.getElementById("CarID").disabled = false;
+                            document.getElementById("YearsID").disabled = false;
+                            document.getElementById("CarCompanyId").disabled = false;
+                        }
+                    }
+                    else {
+                        $('#ItemId').val("");
+                        $('#MovementsItemsID').val("");
+                    }
+                },
+            });
+
+
+        $.ajax({
+            url: "@Url.Action("Vehicles", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#Vehicles').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+
+        function ActionAddSerialNO() {
+            var ImageItems = $('#ImageItems').val();
+        var fileUpload = $("#UploadExcel").get(0);
+        var files = fileUpload.files;
+        var fileData = new FormData();
+        fileData.append(files[0].name, files[0]);
+
+        if ($('#MovementsItemsID2').val() == "") {
+            Swal.fire("خطأ", "يجب إختيار الصنف", "error");
+        }
+        else if (document.getElementById("UploadExcel").files.length == 0) {
+            Swal.fire("خطأ", "يجب إرفاق ملف يحتوي على الأرقام التسلسلية", "error");
+        }
+        else
+        {
+            var fileUpload = $("#UploadExcel").get(0);
+            var files = fileUpload.files;
+            var fileData = new FormData();
+
+            fileData.append(files[0].name, files[0]);
+            $.ajax({
+                url: '@Url.Action("UploadFile", "Movments")',
+                type: 'post',
+                contentType: false,
+                processData: false,
+                async: false,
+                data: fileData,
+                success: function (response) {
+                    ImageItems = String(response);
+                }
+            });
+
+            $.ajax({
+                url: "@Url.Action("ActionSerialNumbertems", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: { idDetail: $('#MovementsItemsID2').val(), ImageItems: ImageItems},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: 'تم إضافة الأرقام التسلسلية بنجاح',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم ',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            VehiclesDetailsList();
+                            showData3($('#MovementsItemsID2').val());
+                        });
+
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("خطأ", "تم إدراج الأرقام التسلسلية لهذا الصنف مسبقا", "error");
+                        showData3($('#MovementsItemsID2').val())
+                    }
+                    else if (obj.success == 3) {
+                        alert(@TempData["test"]);
+                        Swal.fire("خطأ", "الأرقام التسلسلية في الملف المرفق لا تساوي كمية الأصناف المدخلة", "error");
+                        showData3($('#MovementsItemsID2').val())
+                    }
+                    else if (obj.success == 4) {
+                        Swal.fire("خطأ", "يوجد رقم تسلسلي في الملف المرفق مطابق لرقم موجود مسبقا : " + obj.havemumber, "error");
+                        showData3($('#MovementsItemsID2').val())
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    }
+
+</script>

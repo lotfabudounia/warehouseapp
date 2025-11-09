@@ -1,0 +1,1032 @@
+﻿@using Microsoft.AspNet.Identity;
+@using Microsoft.Extensions.Hosting;
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment hostEnvironment
+
+<div class="sidenav-header">
+    <i class="fas fa-times p-3 cursor-pointer text-dark opacity-5 position-absolute start-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
+    @*<a class="navbar-brand m-0" href="~/Stock/StocksItems/Dashboard">*@
+    <a class="navbar-brand m-0" href="~/Home/Main">
+        <img src="~/assets/img/fsf_logo.png" class="navbar-brand-img h-100" alt="main_logo">
+        <span class="me-1 text-dark">   قوات أمن المنشآت  </span>
+    </a>
+</div>
+<hr class="horizontal light mt-0 mb-2">
+<div class="collapse navbar-collapse px-0 w-auto " id="sidenav-collapse-main">
+    <ul class="navbar-nav">
+        <li class="nav-item">
+            <a class="nav-link active" href="~/Home/Main">
+                <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                    <i class="nav-icons home-nav"></i>
+                </div>
+                <span class="nav-link-text me-1"> الرئيسية </span>
+            </a>
+        </li>
+        <li class="nav-item">
+            @*<a class="nav-link active" href="~/Stock/StocksItems/Dashboard">*@
+            <a class="nav-link active" href="~/Home/Main">
+                <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                    <i class="nav-icons home-nav"></i>
+                </div>
+                <span class="nav-link-text me-1"> الرسم البياني للمستودعات </span>
+            </a>
+        </li>
+
+        @if (User.IsInRole("SettingsAll") || User.IsInRole("SettingsWarehouseOfficials") || User.IsInRole("InspectionandSurveyCommittee") || User.IsInRole("ReceivingYardOfficer"))
+        {
+            <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#pagesExamples" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                        <i class="nav-icons recieve-prisoner-nav"></i>
+                    </div>
+                    <span class="nav-link-text ms-2 ps-1">الاعدادات</span>
+                </a>
+
+                <div class="collapse" id="pagesExamples" style="">
+                    <ul class="nav ">
+
+                        <li class="nav-item">
+                            @if (User.IsInRole("SettingsAll") || User.IsInRole("SettingsWarehouseOfficials"))
+                            {
+                                <a data-bs-toggle="collapse" href="#pagesExamples2" class="nav-link text-dark" aria-controls="pagesExamples2" role="button" aria-expanded="false">
+                                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                                        <i class="nav-icons recieve-prisoner-nav"></i>
+                                    </div>
+                                    <span class="nav-link-text ms-2 ps-1">اعدادات المستودع</span>
+                                </a>
+                            }
+                            <div class="collapse" id="pagesExamples2" style="">
+                                <ul class="nav ">
+                                    @if (User.IsInRole("SettingsAll"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Warehouses/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> المستودعات </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("SettingsWarehouseOfficials"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/WarehouseOfficials/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> مسؤولين المستودع </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("SettingsAll"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/WarehouseExchangeOfficers/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> مسؤولين الصرف للمستودعات </span>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+
+                            </div>
+                        </li>
+                        <li class="nav-item ">
+                            @if (User.IsInRole("SettingsAll"))
+                            {
+                                <a data-bs-toggle="collapse" href="#pagesExamples3" class="nav-link text-dark" aria-controls="pagesExamples2" role="button" aria-expanded="false">
+                                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                                        <i class="nav-icons recieve-prisoner-nav"></i>
+                                    </div>
+                                    <span class="nav-link-text ms-2 ps-1">اعدادات المجموعات</span>
+                                </a>
+
+                                <div class="collapse" id="pagesExamples3" style="">
+                                    <ul class="nav ">
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ItemsGroups/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> المجموعات </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Attributes/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> السمات </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/AttributesValues/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> قيم السمات </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            }
+                        </li>
+                        @if (User.IsInRole("SettingsAll") || User.IsInRole("TechnicalManager"))
+                        {
+
+                            <li class="nav-item ">
+                                <a data-bs-toggle="collapse" href="#pagesExamples4" class="nav-link text-dark" aria-controls="pagesExamples2" role="button" aria-expanded="false">
+                                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                                        <i class="nav-icons recieve-prisoner-nav"></i>
+                                    </div>
+                                    <span class="nav-link-text ms-2 ps-1">اعدادات الأصناف</span>
+                                </a>
+                                <div class="collapse" id="pagesExamples4" style="">
+                                    <ul class="nav ">
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/StocksItems/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> الأصناف </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/StocksItems/LinkItems">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> ربط الأصناف </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ItemsTypes/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> أنواع الأصناف </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Mensurations/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> وحدات الأصناف </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            @if (User.IsInRole("TechnicalManager"))
+                            {
+                                <li class="nav-item ">
+                                    <a data-bs-toggle="collapse" href="#pagesExamples9" class="nav-link text-dark" aria-controls="pagesExamples2" role="button" aria-expanded="false">
+                                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                                        <i class="nav-icons recieve-prisoner-nav"></i>
+                                    </div>
+                                    <span class="nav-link-text ms-2 ps-1">اعدادات المركبات</span>
+                                </a>
+                                <div class="collapse" id="pagesExamples9" style="">
+                                    <ul class="nav ">
+                                        @*   <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/Drivers/Index">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> السائقين </span>
+                                    </a>
+                                </li> *@
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Cars/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> السيارات </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/CarsCompanies/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> شركات السيارات </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/CarsColors/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> ألوان السيارة </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/CategoryCars/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> فئات السيارة </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                            }
+                        }
+
+                        @if (User.IsInRole("SettingsAll") || User.IsInRole("InspectionandSurveyCommittee") || User.IsInRole("ReceivingYardOfficer") || User.IsInRole("ReceivingYardManager"))
+                        {
+                            <li class="nav-item ">
+                                <a data-bs-toggle="collapse" href="#pagesExamples8" class="nav-link text-dark" aria-controls="pagesExamples2" role="button" aria-expanded="false">
+                                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                                        <i class="nav-icons recieve-prisoner-nav"></i>
+                                    </div>
+                                    <span class="nav-link-text ms-2 ps-1">اللجان</span>
+                                </a>
+                                <div class="collapse" id="pagesExamples8" style="">
+                                    <ul class="nav ">
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Committees/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> أعضاء اللجنة </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                            </li>
+                        }
+                    </ul>
+                </div>
+
+            </li>
+        }
+
+        @if (User.IsInRole("MovementAddNew") || User.IsInRole("StockController") || User.IsInRole("SupplyandDispensing") || User.IsInRole("InspectionandSurveyCommittee") || User.IsInRole("ReceivingYardOfficer") || User.IsInRole("ReceivingYardManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("WarehouseManager"))
+        {
+            <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#pagesExamples5" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                        <i class="nav-icons recieve-prisoner-nav"></i>
+                    </div>
+                    <span class="nav-link-text ms-2 ps-1">التوريد</span>
+                </a>
+
+                <div class="collapse" id="pagesExamples5" style="">
+                    <ul class="nav ">
+                        <li class="nav-item ">
+                            <div class="collapse" id="pagesExamples5" style="">
+                                <ul class="nav ">
+                                    @if (User.IsInRole("MovementAddNew"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/Create">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> حجز موعد توريد جديد </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("MovementAddNew"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/MyMovements">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات التوريد الجديدة </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("MovementAddNew"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/MovementSupply">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات توريد بكميات متبقية </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("MovementAddNew"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/MovementsRejected">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات التوريد المرفوضة </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReceivingYardOfficer"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/DatesConfirm/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> تأكيد موعد التوريد </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("MovementAddNew"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/SerialNumberItems">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إدخال الأرقام التسلسلية </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @* @if (User.IsInRole("MovementAddNew"))
+                                {
+                                <li class="nav-item ">
+                                <a class="nav-link text-dark " href="~/Stock/Movments/AllocationItems">
+                                <span class="sidenav-mini-icon"> </span>
+                                <span class="sidenav-normal  ms-2  ps-1"> توزيع التوريد </span>
+                                </a>
+                                </li>
+                                } *@
+                                    @if (User.IsInRole("ReceivingYardOfficer"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/ReceiptTemporary">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> استلام مؤقت تحت الفحص </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("InspectionandSurveyCommittee"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/Receipt6">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> الفحص والمعاينة </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("InspectionandSurveyCommittee"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/ReceiptDoneReceipt6">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات التوريد للجنة المعاينة </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReceivingYardOfficer"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/Receipt">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إرسال الطلبات إلى المستودع </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("WarehouseKeeper"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/ReceiptFinally">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> شاشة الجرد لأمين المستودع </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("WarehouseManager"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/ReceiptConfirm">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> شاشة إجراء مدير المستودع </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("WarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("InspectionandSurveyCommittee") || User.IsInRole("StockController") || User.IsInRole("ReceivingYardOfficer") || User.IsInRole("ReceivingYardManager"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/ReceiptDone">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> الطلبات الموردة </span>
+                                            </a>
+                                        </li>
+                                        @*   }
+                                @if (User.IsInRole("WarehouseKeeper"))
+                                { 
+                                <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/Movments/MoveRequestAllocationItems">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> اسناد الأصناف الموزعة للسائقين </span>
+                                    </a>
+                                </li> 
+                                   }
+                                @if (User.IsInRole("WarehouseKeeper"))
+                                { 
+                                <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/Movments/DeliveryItems">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> تسليم الطلبات للسائقين </span>
+                                    </a>
+                                </li>*@
+                                    }
+                                    @if (User.IsInRole("WarehouseKeeper"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Movments/DeliveryToWarehouseItems">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إستلام الطلبات للمستودعات المنقول اليها </span>
+                                            </a>
+                                        </li>
+                                    }
+
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+        <li class="nav-item">
+            <a data-bs-toggle="collapse" href="#pagesExamples6" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                    <i class="nav-icons recieve-prisoner-nav"></i>
+                </div>
+                <span class="nav-link-text ms-2 ps-1">طلبات الصرف</span>
+            </a>
+            <div class="collapse" id="pagesExamples6" style="">
+                <ul class="nav ">
+                    <li class="nav-item ">
+                        <div class="collapse" id="pagesExamples6" style="">
+                            <ul class="nav ">
+                                @if (User.IsInRole("Requests"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/AddNew">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلب صرف جديد </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/MyRequests">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلبات الصرف </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.Identity.GetUserName() == "1111111111" || User.Identity.GetUserName() == "1044780490")
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/RquestRejected">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلبات الصرف المرفوضة </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/InventoryController">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلبات لدى مسؤول الصرف </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("WarehouseManager"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/WarehouseManger">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلبات لدى مدير المستودع </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("DepartmentManager"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/DepartmentManager">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلبات في انتظار الاعتماد </span>
+                                        </a>
+                                    </li>
+
+                                }
+                                @if (User.IsInRole("WarehouseKeeper"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/UnderPreparing">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> تجهيز الطلبات </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("WarehouseKeeper"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/DeliveryItems">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> تسليم الطلبات </span>
+                                        </a>
+                                    </li>
+                                }
+
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="nav-item">
+            <a data-bs-toggle="collapse" href="#pagesExamples7" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                    <i class="nav-icons recieve-prisoner-nav"></i>
+                </div>
+                <span class="nav-link-text ms-2 ps-1">الرجيع</span>
+            </a>
+            <div class="collapse" id="pagesExamples7" style="">
+                <ul class="nav ">
+                    <li class="nav-item ">
+                        <div class="collapse" id="pagesExamples7" style="">
+                            <ul class="nav ">
+                            @if (!User.IsInRole("TechnicalManager"))
+                                  { <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="#">
+                                        <span class="sidenav-mini-icon"></span>
+                                        <span class="sidenav-normal  ms-2  ps-1 direct fa-bold">سيتم تدشينها قريبا</span>
+                                    </a>
+                                </li>
+                                  }
+                                  @if (User.IsInRole("TechnicalManager"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/Create">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلب رجيع جديد </span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/MyRequestItemsReturn">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> طلباتي </span>
+                                        </a>
+                                    </li>
+                                    @if (User.IsInRole("ReturnDeptMngrs"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/ManagerApproval">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات بإنتظار الإعتماد </span>
+                                            </a>
+                                        </li>
+
+                                    }
+                                    @if (User.IsInRole("ReturnStorekeepers"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/ChooseReturnDate">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> تحديد موعد إرجاع الطلبات </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReturnStorekeepers"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/DeliveryToWarehouse">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إستلام أصناف طلبات الإرجاع </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReturnStorekeepers"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnToWarehouses/Create">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> نقل الأصناف الرجيعة لمستودع نظامي </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReturnStorekeepers"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnToWarehouses/MyReturnToWarehouses">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات نقل الأصناف الرجيع </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReturnStorekeepers") || User.IsInRole("WarehouseKeeper"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnToWarehouses/ReceiveItem">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إستلام الأصناف من مستودع الرجيع </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReturnMaintenanceReceipt"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/MaintenanceReceipt">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إستلام طلبات الصيانة </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/MaintenanceManager">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إكمال إجراءات طلبات الصيانة </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReturnTechnicalSpecialist"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/TechnicalSpecialist">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> المختصين الفنيين </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("ReturnDestroyItems"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/DestroyItems">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1">  إتلاف الأصناف </span>
+                                            </a>
+                                        </li>
+                                    }
+
+                                    @if (User.IsInRole("ReturnSellReferenceMastersses"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/SellReferenceMastersses/Create">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إختيار أصناف للعرض على منصة البوابة </span>
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/SellReferenceMastersses/SellRefenanceOrders">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> الطلبات المعروضة للهبات </span>
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/SellOrGiftMasters/Create">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إسناد أصناف ما بعد عرضها للهبة </span>
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/SellOrGiftMasters/SellOrGiftMastersOrders">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات تحت الإجراء للبيع أو للهبة </span>
+                                            </a>
+                                        </li>
+                                    }
+
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        @if (User.IsInRole("InventoryAddNews") || User.IsInRole("InventoryInventorys"))
+        {
+            <li class="nav-item">
+
+                <a data-bs-toggle="collapse" href="#pagesExamples11" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                        <i class="nav-icons recieve-prisoner-nav"></i>
+                    </div>
+                    <span class="nav-link-text ms-2 ps-1">الجرد</span>
+                </a>
+                <div class="collapse" id="pagesExamples11" style="">
+                    <ul class="nav ">
+                        <li class="nav-item ">
+                            <div class="collapse" id="pagesExamples11" style="">
+                                <ul class="nav ">
+                                    @if (!User.IsInRole("TechnicalManager"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="#">
+                                                <span class="sidenav-mini-icon"></span>
+                                                <span class="sidenav-normal  ms-2  ps-1 direct fa-bold">سيتم تدشينها قريبا</span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("TechnicalManager"))
+                                    {
+                                        @if (User.IsInRole("InventoryAddNews"))
+                                        {
+                                            <li class="nav-item ">
+                                                <a class="nav-link text-dark " href="~/Stock/InventoryMasters/Create">
+                                                    <span class="sidenav-mini-icon"> </span>
+                                                    <span class="sidenav-normal  ms-2  ps-1"> طلب جرد جديد </span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item ">
+                                                <a class="nav-link text-dark " href="~/Stock/InventoryMasters/InventoryMastersRequests">
+                                                    <span class="sidenav-mini-icon"> </span>
+                                                    <span class="sidenav-normal  ms-2  ps-1"> طلبات الجرد  </span>
+                                                </a>
+                                            </li>
+                                        }
+                                        @if (User.IsInRole("InventoryInventorys"))
+                                        {
+                                            <li class="nav-item ">
+                                                <a class="nav-link text-dark " href="~/Stock/InventoryMasters/StartInventory">
+                                                    <span class="sidenav-mini-icon"> </span>
+                                                    <span class="sidenav-normal  ms-2  ps-1">  بداية الجرد  </span>
+                                                </a>
+                                            </li>
+                                        }
+                                        @if (User.IsInRole("InventoryInventorys"))
+                                        {
+                                            <li class="nav-item ">
+                                                <a class="nav-link text-dark " href="~/Stock/InventoryMasters/CommitteeAction">
+                                                    <span class="sidenav-mini-icon"> </span>
+                                                    <span class="sidenav-normal  ms-2  ps-1">  طلبات الجرد لدى لجان الفحص  </span>
+                                                </a>
+                                            </li>
+                                        }
+                                        @if (User.IsInRole("InventoryAddNews"))
+                                        {
+                                            <li class="nav-item ">
+                                                <a class="nav-link text-dark " href="~/Stock/InventoryMasters/InventoryDone">
+                                                    <span class="sidenav-mini-icon"> </span>
+                                                    <span class="sidenav-normal  ms-2  ps-1">  طلبات الجرد المكتملة  </span>
+                                                </a>
+                                            </li>
+                                        }
+
+                                    }
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+
+
+
+        @if (User.IsInRole("MovementAddNew"))
+        {
+            <li class="nav-item">
+                <a data-bs-toggle="collapse" href="#pagesExamples10" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                        <i class="nav-icons recieve-prisoner-nav"></i>
+                    </div>
+                    <span class="nav-link-text ms-2 ps-1">المركبات</span>
+                </a>
+                <div class="collapse" id="pagesExamples10" style="">
+                    <ul class="nav ">
+                        <li class="nav-item ">
+                            <div class="collapse" id="pagesExamples10" style="">
+                                <ul class="nav ">
+                                    @if (!User.IsInRole("TechnicalManager"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="#">
+                                                <span class="sidenav-mini-icon"></span>
+                                                <span class="sidenav-normal  ms-2  ps-1 direct fa-bold">سيتم تدشينها قريبا</span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("TechnicalManager"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Vehicles/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> المركبات </span>
+                                            </a>
+                                        </li>
+                                    }  
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        }
+
+
+        <li class="nav-item">
+            @if (User.IsInRole("OpeningBalances") || User.IsInRole("WarehouseKeeper"))
+            {
+                <a data-bs-toggle="collapse" href="#pagesExamples12" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                        <i class="nav-icons recieve-prisoner-nav"></i>
+                    </div>
+                    <span class="nav-link-text ms-2 ps-1">الأرصدة الإفتتاحية</span>
+                </a>
+
+                <div class="collapse" id="pagesExamples12" style="">
+                    <ul class="nav ">
+                        <li class="nav-item ">
+                            <div class="collapse" id="pagesExamples12" style="">
+                                <ul class="nav ">
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/OpeningBalances/Index">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> إدخال الأرصدة الإفتتاحية </span>
+                                        </a>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            }
+        </li>
+
+        <li class="nav-item">
+            <a data-bs-toggle="collapse" href="#pagesExamples13" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                    <i class="nav-icons recieve-prisoner-nav"></i>
+                </div>
+                <span class="nav-link-text ms-2 ps-1">مناقلة العهد</span>
+            </a>
+            <div class="collapse" id="pagesExamples13" style="">
+                <ul class="nav ">
+                    <li class="nav-item ">
+                        <div class="collapse" id="pagesExamples13" style="">
+                            <ul class="nav ">
+                                @if (!User.IsInRole("TechnicalManager"))
+                                  { <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="#">
+                                        <span class="sidenav-mini-icon"></span>
+                                        <span class="sidenav-normal  ms-2  ps-1 direct fa-bold">سيتم تدشينها قريبا</span>
+                                    </a>
+                                </li>
+                                  }
+                                  @if (User.IsInRole("TechnicalManager"))
+                                  {
+                                  <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/RequestTransferCustdyMasters/Create">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> طلب مناقلة جديد </span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/RequestTransferCustdyMasters/MyRequestItemsTransfer">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> طلباتي </span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/RequestTransferCustdyMasters/ManegarRequestItemsTransfer">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> إجراء المدير المباشر للجهة الطالبة </span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/RequestTransferCustdyMasters/ToManegarRequestItemsTransfer">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> إجراء المدير المباشر للجهة المنقول لها </span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item ">
+                                    <a class="nav-link text-dark " href="~/Stock/RequestTransferCustdyMasters/RecipientRequestItemsTransfer">
+                                        <span class="sidenav-mini-icon"> </span>
+                                        <span class="sidenav-normal  ms-2  ps-1"> إستلام الأصناف المنقولة </span>
+                                    </a>
+                                </li> 
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="nav-item">
+            @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+            {
+                <a data-bs-toggle="collapse" href="#pagesExamples15" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                        <i class="nav-icons recieve-prisoner-nav"></i>
+                    </div>
+                    <span class="nav-link-text ms-2 ps-1">  التقارير والنماذج</span>
+                </a>
+            }
+            <div class="collapse" id="pagesExamples15" style="">
+                <ul class="nav ">
+                    <li class="nav-item ">
+                        <div class="collapse" id="pagesExamples15" style="">
+                            <ul class="nav ">
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/StatisticsQuantitiesItems">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> بيان بكميات الأصناف في المستودعات </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("WarehouseKeeper"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/ItemTracking">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> تتبع الأصناف </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/StocksItems/TotalQuantitieItems">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> كميات الأصناف </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("WarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/Form7">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> نموذج رقم 7 </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/AllForms">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> جميع النماذج </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/Form4">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> بطاقة مراقبة صنف </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("WarehouseManager") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("StockController") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/CustdyEmp">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> العهد </span>
+                                        </a>
+                                    </li>
+                                }
+
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/ExpendedItems">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> الأصناف التي تم صرفها </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("StockController"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/FormAll">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> نماذج مراقبة المخزون </span>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <li class="nav-item">
+            @if (User.IsInRole("TechnicalManager"))
+            {
+                <a data-bs-toggle="collapse" href="#pagesExamples14" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
+                    <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
+                        <i class="nav-icons recieve-prisoner-nav"></i>
+                    </div>
+                    <span class="nav-link-text ms-2 ps-1">إدارة المستخدمين والصلاحيات</span>
+                </a>
+                <div class="collapse" id="pagesExamples14" style="">
+                    <ul class="nav ">
+                        <li class="nav-item ">
+                            <div class="collapse" id="pagesExamples14" style="">
+                                <ul class="nav ">
+                                    @if (User.Identity.GetUserName() == "1111111111")
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/Administration/ListRoles">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1">الصلاحيات  </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/ManageUserRoles/Index">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> المستخدمين </span>
+                                        </a>
+                                    </li>
+
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/UsersGroup/Index">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> المستخدمين و الصلاحيات </span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            }
+        </li>
+
+    </ul>
+</div>

@@ -1,0 +1,43 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ReceiptItemDone";
+    Layout = null;
+}
+
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+      
+    <div id="ReceiptItemList"></div>
+</div>
+
+<script>
+     
+     
+ 
+       $(document).ready(function () {
+           ReceiptItemList('0','0');
+    });
+
+    function ReceiptItemList(type, Barcode) {
+
+        var dataPost = { id: @Model.ID, type: type, Barcode: Barcode, InvTypeId: 3 };
+
+      	$.ajax({
+				url: "@Url.Action("ReceiptItemList", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#ReceiptItemList').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+  
+</script>

@@ -1,0 +1,48 @@
+﻿@using PgdPlatformSystems.Areas.Stock.ViewModels
+@model ManageUserRoleViewModel
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>صلاحيات المستخدم</h1>
+
+<h4>اضافة وحذف  الصلاحيات </h4>
+<hr />
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+
+    <div class="col-md-6">
+        <form action="Edit" method="post">
+             
+            <div class="form-group">
+                <input type="hidden" name="UserId" asp-for="@Model.applicationUser.Id" value="@Model.applicationUser.Id" />
+                <label asp-for="@Model.applicationUser.FullName" class="control-label">اسم المستخدم</label>
+                <input asp-for="@Model.applicationUser.FullName" value="@Model.applicationUser.FullName" class="form-control" disabled />
+            </div>
+            <div class="form-group">
+                </br>
+                <h4>قائمةالصلاحيات</h4>
+                <hr />
+                </br>
+                @foreach (var role in Model.applicationRoles)
+                {
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="@role.Value" name="SelectedRoles"
+                               value="@role.Value" @(role.Selected ? "checked" : "")>
+                        <label class="form-check-label" for="@role.Value">
+                            @role.Text
+                        </label>
+                    </div>
+                }
+            </div>
+            <div class="form-group">
+                </br>
+                &nbsp;&nbsp; <input type="submit" value="حفظ" class="btn btn-primary" />
+                <a href="~/Stock/ManageUserRoles/Index" class="btn btn-primary">عودة</a>
+            </div>
+        </form>
+  
+    </div>
+
+</div>

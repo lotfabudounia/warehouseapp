@@ -1,0 +1,39 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.SellReferenceDetailss>
+
+@{
+    ViewData["Title"] = "SellOrGiftMastersOrdersDetailsList";
+    Layout = null;
+}
+
+
+
+<thead>
+    <tr style="text-align:center">
+        <th>م</th>
+        <th>المجموعة</th>
+        <th>الصنف</th>
+        <th>الباركود الداخلي</th>
+        <th>الرقم التسلسلي</th>
+    </tr>
+</thead>
+<tbody>
+    @{ var i = 0;}
+    @foreach (var SellReferenceDetails in Model)
+    {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellReferenceDetails.Custdys.Item.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellReferenceDetails.Custdys.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellReferenceDetails.Custdys.BarCodeInternal)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => SellReferenceDetails.Custdys.SerialNumber)</td>
+        </tr>
+    }
+
+</tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

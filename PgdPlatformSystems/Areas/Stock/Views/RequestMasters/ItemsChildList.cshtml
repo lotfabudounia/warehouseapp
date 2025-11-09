@@ -1,0 +1,41 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Items>
+
+@{
+    ViewData["Title"] = "ItemsChildList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>الصنف</th>
+            <th>الكمية</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var items in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => items.Name)</td>
+            <td style="text-align:center">
+                <input class="form-control" id="Quant" name="Quant" value="0"/>
+            </td>
+            <td style="text-align:center">
+                <button onclick="AddChild(@items.ItemID,$('#Quant').val())" class="btn btn-secondary"> إضافة </button>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

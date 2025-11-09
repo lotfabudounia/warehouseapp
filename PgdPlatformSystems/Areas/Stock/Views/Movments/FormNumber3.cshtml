@@ -1,0 +1,194 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "FormNumber3";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons">
+            <div class="view-icons">
+                <button onclick='return PrintElem("contents");' class="btn bg-gradient-success">طباعة <i class="fa fa-prin"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-3 text-end fs-7">
+            <p>المملكة العربية السعودية</p>
+            <p>وزارة المالية</p>
+            <p>مستودع <span>@Model.Warehouse.WarehouseName</span></p>
+        </div>
+        <div class="col-6 text-center d-flex flex-column justify-content-end">
+            <p>محضر إستلام</p>
+
+            <p>المورد : <span>@Model.SupplierName</span></p>
+            <p>
+                مستند: <span> @Model.ID </span>رقم: <span> @Model.ConfermationNo </span> تاريخ: <span>@Model.DeliveryDateH</span>
+
+            </p>
+        </div>
+        <div class="col-3 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (3)</p>
+                    <p>الرقم التسلسلي: <span>@ViewBag.SerialNoForm3.SerialNo</span></p>
+                    <p>التاريخ: <span>@ViewBag.SerialNoForm3.CreationDate.ToString("yyyy/MM/dd")</span></p>
+                    <p>المرفقات: <span>....................</span></p>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            @{ var i = 0;}
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">الرقم</th>
+                    <th scope="col">رقم الصنف</th>
+                    <th scope="col">اسم الصنف ووصفه</th>
+                    <th scope="col">الوحدة</th>
+                    <th scope="col">الكمية</th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0 border-start-0">سعر الوحدة</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">ه</th>
+                                <th class="border-bottom-0 border-start-0">ريال</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 invoice-border-right border-start-0">مجموع القيمة</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 invoice-border-right">ه</th>
+                                <th class="border-bottom-0 border-start-0">ريال</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th scope="col">ملاحظات</th>
+
+                </tr>
+                @foreach (var item in ViewBag.MovementsItems)
+                {
+                    <tr>
+                        <td>
+                            @{i++;}
+                            @i
+                        </td>
+                        <td>@item.BarCode</td>
+                        @*@if (item.AttributeNames == "")
+                            {
+                                <td>@item.Item.Name</td>
+                                }
+                            else
+                            {*@
+                        <td>@item.Item.Name (@item.Description) </td>
+                        @*}*@
+                        <td>@item.Item.Mensuration.MensurationName</td>
+                        <td>@item.SuppliedQuantityAR</td>
+                        <td>@item.Price</td>
+                        <td>@item.TotalPrice</td>
+                        <td>@item.Note</td>
+                    </tr>
+                }
+                <tr>
+                    <td colspan="6" class="text-start ps-5 bb-1">
+                        القيمة الاجمالية
+                    </td>
+                    <td>
+                        @Model.TotalPriceForAll
+                    </td>
+                    <td>
+                    </td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td>
+                        <p>
+                            المستلم
+                        </p>
+                    </td>
+                    <td colspan="2">
+                        <p>
+                            العضو الفني
+                        </p>
+                    </td>
+                    <td colspan="4">
+                        <p>
+                            الرئيس المسؤول
+                        </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td scope="col" rowspan="4">
+                        <p>الاسم</p>
+                        <p>التوقيع</p>
+                        <p>التاريخ</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td rowspan="3">
+                        @if (ViewBag.HR_Employees3 == null)
+                        {
+                            <p></p>
+                        }
+                        else
+                        {
+                            @foreach (var item in ViewBag.HR_Employees3)
+                            {
+                                <p>@item</p>
+                                <p>تم التوقيع إلكترونيا</p>
+                                <p>@Model.ReceiptDirectMovementDate</p>
+                            }
+                        }
+
+                    </td>
+                    <td colspan="2" rowspan="3">
+                        @if (ViewBag.HR_Employees4 == null)
+                        {
+                            <p></p>
+                        }
+                        else
+                        {
+                            @foreach (var item in ViewBag.HR_Employees4)
+                            {
+                                <p>@item</p>
+                                <p>تم التوقيع إلكترونيا</p>
+                                <p>@Model.InstallationTechnicaleDate</p>
+                            }
+                        }
+                    </td>
+                    <td colspan="4" rowspan="3">
+                        @if (ViewBag.HR_Employees2 == null)
+                        {
+                            <p></p>
+                        }
+                        else
+                        {
+                            foreach (var item in ViewBag.HR_Employees2)
+                            {
+                                <p>@item</p>
+                                <p>تم التوقيع إلكترونيا</p>
+                                <p>@Model.InstallationMngDate</p>
+                            }
+                        }
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

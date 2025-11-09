@@ -1,0 +1,65 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "SerialNumberAttributesMAster";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>الإدارة المسؤولة عن التوريد</th>
+            <th>اسم المنافسة</th>
+            <th>ساحة الاستلام</th>
+            <th>المورد</th>
+            <th>موعد التوريد</th>
+            <th>حالة الطلب</th>
+            <th>إرفاق</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var i = 0;
+        }
+        @foreach (var Movment in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{
+                        i++;
+                    }
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplyDepartment.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.Warehouse.WarehouseName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+                <td style="text-align:center">
+                    @if (Movment.UploadAttach != null && Movment.UploadAttach != "")
+                    {
+                        <a href='~/Attachments/@Movment.UploadAttach' target="_blank" class="btn btn-outline-success btn-sm mr-3"> تحميل </a>
+                    }
+                    <a href="#" onclick="showFormAddAttachment(@Movment.ID)" class="btn btn-info">إرفاق المواصفات و الشروط </a>
+                </td> 
+                <td>
+                    @if (Movment.MovementStatusId == 16)
+                    {
+                        <a href="#" onclick="GetSerialNumberAttributesMAsterByID(@Movment.ID,'@Movment.IsVehicles')" class="btn btn-info">التفاصيل</a>
+                    }
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+
+

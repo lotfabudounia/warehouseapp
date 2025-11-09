@@ -1,0 +1,28 @@
+2025-09-14 14:20:18.945 +03:00 [INF] Starting Web Host
+2025-09-14 14:20:25.272 +03:00 [INF] User profile is available. Using 'C:\Users\LUTFH.SVR\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-09-14 14:20:56.201 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-09-14 14:20:56.201 +03:00 [INF] Hosting environment: Development
+2025-09-14 14:20:56.201 +03:00 [INF] Content root path: E:\New2024\PgdPlatformSystems2\PgdPlatformSystems
+2025-09-14 14:20:56.300 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/ - -
+2025-09-14 14:20:56.827 +03:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-09-14 14:20:56.856 +03:00 [INF] AuthenticationScheme: Identity.Application was challenged.
+2025-09-14 14:20:56.908 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F - -
+2025-09-14 14:20:56.945 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/ - - - 302 - - 642.9295ms
+2025-09-14 14:21:27.535 +03:00 [INF] Executing endpoint '/Account/Login'
+2025-09-14 14:21:28.093 +03:00 [INF] Route matched with {page = "/Account/Login", area = "Identity", action = "", controller = ""}. Executing page /Account/Login
+2025-09-14 14:21:28.389 +03:00 [INF] Executing handler method PgdPlatformSystems.Areas.Identity.Pages.Account.LoginModel.OnGetAsync - ModelState is "Valid"
+2025-09-14 14:21:28.411 +03:00 [INF] AuthenticationScheme: Identity.External signed out.
+2025-09-14 14:21:28.411 +03:00 [INF] Executed handler method OnGetAsync, returned result .
+2025-09-14 14:21:28.415 +03:00 [INF] Executing an implicit handler method - ModelState is "Valid"
+2025-09-14 14:21:28.416 +03:00 [INF] Executed an implicit handler method, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-09-14 14:21:28.563 +03:00 [INF] Executed page /Account/Login in 462.8198ms
+2025-09-14 14:21:28.564 +03:00 [INF] Executed endpoint '/Account/Login'
+2025-09-14 14:21:28.569 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F - - - 200 - text/html;+charset=utf-8 31659.9282ms
+2025-09-14 14:21:28.588 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/assets/css/style.css - -
+2025-09-14 14:21:28.603 +03:00 [INF] The file /assets/css/style.css was not modified
+2025-09-14 14:21:28.604 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/assets/css/style.css - - - 304 - text/css 16.6906ms
+2025-09-14 14:21:28.626 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-09-14 14:21:28.628 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-09-14 14:21:28.634 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 7.5135ms
+2025-09-14 14:21:28.729 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 100.7995ms

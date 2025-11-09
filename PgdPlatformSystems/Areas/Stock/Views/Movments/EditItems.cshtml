@@ -1,0 +1,142 @@
+﻿@model Stocks.Services.Data.Entities.MovementsItems
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="EditItems">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ID" />
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="MovementId" class="control-label"></label>
+                            <select asp-for="MovementId" disabled="disabled" class="form-control" asp-items="ViewBag.MovementId"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="BarCode" class="control-label"></label>
+                            <input asp-for="BarCode" class="form-control" />
+                            <span asp-validation-for="BarCode" class="text-danger"></span>
+                        </div>
+                    </div> 
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label"></label>
+                            <input asp-for="Description" disabled="disabled" class="form-control" />
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                        </div>
+                        <div class="col-auto">
+                            <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="ItemId" class="control-label"></label>
+                            <select asp-for="ItemId" class="form-control" asp-items="ViewBag.ItemId"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Quantity" class="control-label"></label>
+                            <input asp-for="Quantity" class="form-control" />
+                            <span asp-validation-for="Quantity" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="SuppliedQuantity" class="control-label"></label>
+                            <input asp-for="SuppliedQuantity" class="form-control" />
+                            <span asp-validation-for="SuppliedQuantity" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Price" class="control-label"></label>
+                            <input asp-for="Price" class="form-control" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Note" class="control-label"></label>
+                            <input asp-for="Note" class="form-control" />
+                            <span asp-validation-for="Note" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp; <input type="submit" value="حفظ" class="btn btn-primary" />
+                    <a asp-action="Index2" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    $('#ItemId').change(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetItemsInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#ItemId').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#Description').val(data[0].description);
+                        $('#Unit').val(data[0].mensuration.mensurationName);
+                    }
+                    else {
+                        $('#Description').val("");
+                        $('#Unit').val("");
+                    }
+
+                }
+            });
+
+    });
+
+
+    function GetItems() {
+    var id = $('#GroupId').val();
+    var url = '@Url.Action("GetItems", "Movments")';
+        $('#ItemId').empty();
+        if (id != '') {
+            $('#ItemId').append($('<option></option>').text('إختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+			$.each(response, function (index, item) {
+                $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
+        	});
+        });
+    }
+    else {
+        $('#ItemId').attr('disabled', 'disabled');
+    }
+    };
+</script>

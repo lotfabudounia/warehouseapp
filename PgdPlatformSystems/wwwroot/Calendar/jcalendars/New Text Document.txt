@@ -1,0 +1,15 @@
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+	  <link rel="stylesheet" href="JCalendars/jquery.calendars.picker.css">
+	  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+	  <script src="JCalendars/jquery.plugin.js"></script>
+	  <script src="JCalendars/jquery.calendars.js"></script>
+	  <script src="JCalendars/jquery.calendars.plus.js"></script>
+	  <script src="JCalendars/jquery.calendars.picker.js"></script>
+	  <script src="JCalendars/jquery.calendars.ummalqura.js"></script>
+	  <script src="JCalendars/jquery.calendars.ummalqura-ar.js"></script>
+	  <script>
+	  $(function() {
+	  var calendar =$.calendars.instance('UmmAlQura','ar');
+	  $('[id$=Date_G]').calendarsPicker({calendar:calendar});
+	  });
+	  </script>

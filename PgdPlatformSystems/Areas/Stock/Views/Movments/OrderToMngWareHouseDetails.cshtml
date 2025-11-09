@@ -1,0 +1,156 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "OrderToMngWareHouseDetails";
+    Layout = null;
+}
+
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إرسال الطلب  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                            <p style="direction: rtl;"><span id="approvSpan"> سيتم إرسال الطلب لمدير جهة الإستلام  </span> </p>
+                        </div>
+
+                        <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
+                        <input id="ManagerName" name="ManagerName" hidden="hidden" class="form-control" />
+                        <input id="ManagerNationalID" name="ManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <button id="btnApproval" class="btn bg-gradient-success text-white mb-0 me-3 mt-1 toast-btn" alt="الموافقة على الطلب" tabindex="0"> الموافقة على الطلب</button> &nbsp;|&nbsp;
+
+    </div>
+
+    <div id="OrderToMngWareHouseDetailsList"></div>
+
+</div>
+
+<script>
+
+
+
+    $('#btnApproval').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+            $('#comitteApprove').modal('show');
+
+             $.ajax({
+                url: '@Url.Action("GetMngEmployeeInfoByMovementID", "Movments")',
+                 type: 'Get',
+                 data: {
+                     id: $('#txtID').val(),
+                 },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        if (data.managerFlage == 0) {
+                            $('#ManagerName').val("يجب تعيين مدير مباشر للإدارة الطالبة من قبل الموارد البشرية لكي يستكمل طلب التوريد");
+                        }
+                        else {
+                            $('#ManagerName').val(data.managerName);
+                            $('#ManagerName2').val(data.managerName);
+                            $('#ManagerNationalID').val(data.managerID);
+                        }
+                    }
+                    else {
+                        $('#ManagerName').val("");
+                        $('#ManagerName2').val("");
+                        $('#ManagerNationalID').val("");
+                    }
+                }
+             });
+        }
+    });
+
+
+    $('#btnApproval1').click(function () {
+        var ManagerName = $('#ManagerName').val();
+        var ManagerNationalID = $('#ManagerNationalID').val();
+        if (ManagerName != "") {
+            $.ajax({
+                url: '@Url.Action("AcceptOrderFromTechnicale", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    ManagerNationalid: ManagerNationalID,
+                    StatusID: 24,
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 24) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم إرسال الطلب لمدير الجهة المستلمة',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                }
+            });
+        }
+        else {
+            alert('لا يمكنك إتمام الإجراء لعدم وجود مدير للجهة المستلمة');
+        }
+    });
+
+
+    $(document).ready(function () {
+        ReceiptItemList();
+    });
+
+
+    function ReceiptItemList() {
+
+        var dataPost = {id: @Model.ID};
+      	$.ajax({
+				url: "@Url.Action("OrderToMngWareHouseDetailsList", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#OrderToMngWareHouseDetailsList').html(data);
+				},
+                error: function (data) {
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>

@@ -1,0 +1,44 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Drivers>
+
+@{
+    ViewData["Title"] = "StocksDriversList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th> السائق</th>
+            <th>المنطقة</th>
+            <th>رقم اللوحة</th>
+            <th>السيارة</th>
+            <th>إسم الشركة</th>
+            <th>لون السيارة</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var Driver in Model)
+        {
+        <tr>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Driver.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Driver.AlternateDriverFullName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Driver.Region.Name)</td>
+            <td style="text-align:center"> <label class="control-label">@Driver.PlateNumber - @Driver.Letter1 @Driver.Letter2 @Driver.Letter3</label></td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Driver.Car.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Driver.Car.CarCompany.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Driver.CarColor.Name)</td>
+            <td>
+                @Html.ActionLink(" ", "Edit", new { id = Driver.ID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                @Html.ActionLink(" ", "Details", new { id = Driver.ID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

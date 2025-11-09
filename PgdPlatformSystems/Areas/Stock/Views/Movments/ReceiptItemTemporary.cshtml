@@ -1,0 +1,351 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ReceiptItemTemporary";
+    Layout = null;
+}
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="row mt-3 pb-3 bg-white border-radius-lg">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الباركود</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الباركود">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+
+            <div class="col-auto">
+                <input type="text" id="txtBarcodeNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الكمية</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الكمية">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+
+            <div class="col-auto">
+                <input type="text" id="txtQty" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control border-secondary" tabindex="0">
+            </div>
+
+            <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="BtnInvItem" alt="جرد">
+                جرد الصنف
+            </a>
+        </div>
+    </div>
+    <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> إتمام الإستلام  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    @*   <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> الموافقة على الطلب  </span></p>
+
+                        </div>
+                    </div> *@
+                    <div class="col-12 d-flex justify-content-between">
+                        <label for="exampleFormControlInput1" class="form-label"> كود التحقق</label>
+                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="كود التحقق">
+                            <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                        </a>
+                    </div>
+
+                    <div class="col-auto">
+                        <input type="text" id="txtDelegateActivateCode" autocomplete="off" onkeypress="return onlyNumberKey(event)" class="form-control border-secondary" tabindex="0">
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <div class="col-auto">
+                        <button id="BtnActionDone" type="button" class="btn bg-gradient-info" onclick="SendSMS()">إعادة إرسال الكود</button>
+                    </div>
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnApproval1" alt="موافقة">
+                        موافقة
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="comitteReject" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> رفض طلب التوريد  </h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body ">
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+
+                            <p style="direction: rtl;"><span id="approvSpan"> رفض طل التوريد  </span></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="my-3 col-12">
+                        <div id="commitepolicyp" class="col-12 d-flex justify-content-between">
+                            <input type="text" id="ResonReject" autocomplete="off" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnReject1" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <button id="btnApproval" class="btn bg-gradient-success" alt="إرسال الطلب للمستودع" tabindex="0"> تم الإستلام</button> &nbsp;|&nbsp;
+        <button id="btnReject" class="btn btn-danger" alt="إعداة الطلب لضابط الإتصال" tabindex="0"> رفض الإستلام</button>
+    </div>
+    <div id="ReceiptItemList"></div>
+</div>
+
+<script>
+    $('#btnApproval').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteApprove").modal({ backdrop: "static", keyboard: false });
+            $('#comitteApprove').modal('show');
+        }
+    });
+
+    $('#btnReject').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else {
+            $("#comitteReject").modal({ backdrop: "static", keyboard: false });
+            $('#comitteReject').modal('show');
+        }
+    });
+
+    $('#btnApproval1').click(function () {
+        if ($('#WarehouseId').val() == 0) {
+            Swal.fire("يجب إختيار مستودع للتوريد", Text, "error");
+        }else if ($('#txtDelegateActivateCode').val() == '') {
+            Swal.fire("يجب إدخال كود التحقق", Text, "error");
+        }
+        else {
+            $.ajax({
+                url: '@Url.Action("AcceptOrder", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    Type: 5,
+                    WarehouseId: $('#WarehouseId').val(), activateCode: $('#txtDelegateActivateCode').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    document.getElementById("BtnActionDone").disabled = true;
+                    // var obj = jQuery.parseJSON(data);
+                    if (data.success == 1) {
+                    if (data.movementStatusId == 25) {
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'تم قبول الأصناف بنجاح وتحويلها الى مدير مستودع ساحةالاستلام ',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                    else {
+                        Swal.fire("لم تتم مطابقة الأصناف", Text, "error");
+                        $('#comitteApprove').modal('hide');
+                    }
+                }
+                 else if (data.success == 2)
+                    {
+                         console.log(data.success);
+                        document.getElementById("BtnActionDone").disabled = false;
+                        Swal.fire("خطأ في كود التحقق", "أدخل كود التحقق الصحيح", "error");
+                    }
+                }
+            });
+        }
+    });
+
+
+    $('#btnReject1').click(function () {
+        if ($('#txtID').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else if ($('#ResonReject').val() == '')
+        {
+            Swal.fire("يجب كتابة سبب الرفض", Text, "error");
+        }
+        else {
+            $.ajax({
+                url: '@Url.Action("RejectOrder", "Movments")',
+                type: 'Get',
+                data: {
+                    id: $('#txtID').val(),
+                    ResonReject: $('#ResonReject').val(),
+                    StatusID: 12
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    console.log(data);
+                    if (data.movementStatusId == 12) {
+                        $('#comitteReject').modal('hide');
+                        swal.fire({
+                            title: 'تم رفض طلب التوريد',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                }
+            });
+        }
+    });
+
+
+    $('#BtnInvItem').click(function () {
+        if ($('#txtBarcodeNo').val() == "") {
+            Swal.fire("يجب إدخال الباركود", Text, "error");
+        }
+        else if ($('#txtQty').val() == "" || $('#txtQty').val() == "0") {
+            Swal.fire("يجب إدخال الكمية", Text, "error");
+        }
+        else {
+            ReceiptItemList('1', $('#txtBarcodeNo').val(), $('#txtQty').val());
+        }
+    });
+
+
+    function MoveStatus() {
+        $.ajax({
+            url: "@Url.Action("AllocationItemsDetailsStatus", "Movments")",
+            type: "GET",
+            dataType: "json",
+            data: { id: @Model.ID  },
+            success: function (data) {
+                if (data != false) {
+                    console.log(data);
+                    if (data.movementStatusId != 3) {
+                        document.getElementById("txtBarcodeNo").disabled = true;
+                        document.getElementById("btnApproval").disabled = true;
+                    }
+                    else {
+                        document.getElementById("txtBarcodeNo").disabled = false;
+                        document.getElementById("btnApproval").disabled = false;
+                    }
+                }
+            },
+        });
+    }
+
+    $(document).ready(function () {
+        MoveStatus();
+        ReceiptItemList('0', '0');
+    });
+
+    function ReceiptItemList(type, Barcode,Qty) {
+        var dataPost = { id: '@Model.ID', type: type, Barcode: Barcode, InvTypeId: 1, Qty: Qty };
+        $.ajax({
+                url: "@Url.Action("ReceiptItemList", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptItemList').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+    function SendSMS() {
+        $.ajax({
+            url: "@Url.Action("SendSMSByID", "DatesConfirm")",
+            type: "GET",
+            dataType: "html",
+            data: { id:'@Model.ID' },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    swal.fire({
+                        title: 'تم إعادة إرسال كود التحقق للمندوب ',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'موافق',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+
+                    });
+                }
+                // if (obj.success == 2) {
+                //     swal.fire({
+                //         title: 'لا يمكن إعادة إرسال الكود أكثر من مرة',
+                //         type: 'information',
+                //         buttonsStyling: false,
+                //         confirmButtonText: 'موافق',
+                //         confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                //     }).then((result) => {
+
+                //     });
+                // }
+                if (obj.success == 3) {
+                    swal.fire({
+                        title: 'رقم الجوال غير متاح',
+                        type: 'information',
+                        buttonsStyling: false,
+                        confirmButtonText: 'موافق',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+
+                    });
+                }
+            },
+            error: function (data) {
+                Swal.fire("خطأ", "خطأ", "error");
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+</script>

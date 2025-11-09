@@ -1,0 +1,278 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1 class="text-white text-md pb-3">تأكيد الطلبات</h1>
+<!-- /Page Header -->
+
+<script>
+    
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+   
+    });
+</script>
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+            <div class="row">
+                
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="form-group">
+                        
+                        <a asp-action="Confirm" asp-route-id="@ViewBag.MovmentID" disabled="disabled" class="btn btnConfirm  bg-success text-white mb-0 me-1 toast-btn">تأكيد الطلب</a>   <a asp-action="ConfirmItems" class="btn bg-success text-white mb-0  toast-btn">عودة </a>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+    <input type="hidden"  asp-for="ID">
+    <div class="card-body">
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="Description" class="control-label"></label>
+                    <input asp-for="Description" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="WarehouseId" class="control-label"></label>
+                    <select asp-for="WarehouseId" disabled="disabled" class="form-control" asp-items="ViewBag.WarehouseId"></select>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="ConfermationNo" class="control-label"></label>
+                    <input asp-for="ConfermationNo" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+
+                    <label asp-for="ConfermationDateH" class="control-label"></label>
+                    <input asp-for="ConfermationDateH" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="ConfermationDateG" class="control-label"></label>
+                    <input asp-for="ConfermationDateG" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+            <div class="col-md-4">
+
+                <div class="form-group">
+                    <label asp-for="TenderNo" class="control-label"></label>
+                    <input asp-for="TenderNo" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="TendersName" class="control-label"></label>
+                    <input asp-for="TendersName" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="SupplierName" class="control-label"></label>
+                    <input asp-for="SupplierName" disabled="disabled" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-4">
+
+                <div class="form-group">
+                    <label asp-for="DelegateName" class="control-label"></label>
+                    <input asp-for="DelegateName" disabled="disabled" class="form-control" />
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="DelegateMobail" class="control-label"></label>
+                    <input asp-for="DelegateMobail" disabled="disabled" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="DelegateIDNumber" class="control-label"></label>
+                    <input asp-for="DelegateIDNumber" disabled="disabled" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-4">
+
+                <div class="form-group">
+                    <label asp-for="DelegateEmail" class="control-label"></label>
+                    <input asp-for="DelegateEmail" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="DelegateNo" class="control-label"></label>
+                    <input asp-for="DelegateNo" disabled="disabled" class="form-control" />
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="CommunicationsOfficerID" class="control-label"></label>
+                    <input asp-for="CommunicationsOfficerID" disabled="disabled" class="form-control" />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="DeliveryDate" class="control-label"></label>
+                <input type="text" asp-for="DeliveryDate" class="form-control border-secondary">
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="form-group">
+                    <label asp-for="DeliveryDateH" class="control-label"></label>
+                    <input type="text" asp-for="DeliveryDateH" class="form-control border-secondary">
+                    
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+
+                </div>
+            </div>
+            <div class="col-md-4">
+
+
+            </div>
+        </div>
+        
+        <br />
+        <div id="StocksMovementsItemsList">
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/Ajax.js"></script>
+<script>
+    $(document).ready(function () {
+        GetStockMovementsItemsList(1, 10);
+          if (@ViewBag.Isconfirm==1) {
+
+            $('.btnConfirm').attr("href", "javascript:void(0);");
+        }
+
+
+       
+    });
+    function GetStockMovementsItemsList(pages, takes) {
+        var searchText = $("#searchSelected").val();
+        var searchVal = $("#txtsearch").val();
+        var MovmentID=$("#ID").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, MovmentID: MovmentID, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("ItemDetailsList", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#StocksMovementsItemsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockMovementsItemsList(1, 10);
+        else
+            GetStockMovementsItemsList(1, $("#Take").val());
+
+    });
+    function GetpagingData(pages) {
+        var takes = $("#Take").val();
+        GetStockMovementsItemsList(pages, takes)
+    };
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, MovmentID: MovmentID, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("ItemDetailsList", "Movments")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#StocksMovementsItemsList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

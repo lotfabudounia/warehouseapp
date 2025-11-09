@@ -1,0 +1,227 @@
+﻿@model Stocks.Services.Data.Entities.VehicleRequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ReceiptRequestWarehosesAction";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3"> تحديد المركبات للصرف </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+                                <input type="hidden" asp-for="Id" />
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="NationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="MJR_ST_NAME" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="MJR_ST_NAME" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label class="control-label"> أدخل كود التحقق </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ActivateCode1" onkeypress="return onlyNumberKey(event)" maxlength="4" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label class="control-label"></label>
+                                        </br>
+                                    </div>
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <button type="button" class="btn bg-gradient-success" onclick="ActionToWarehouse()">تم تسليم المركبات</button>
+                                    </div>
+                                </div>
+
+                                <div class="bs-stepper-header" role="tablist">
+
+                                    <input type="hidden" id="CarID" />
+                                    <div class="step" data-target="#test-l-2">
+                                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                                            <span class="bs-stepper-circle"></span>
+                                            <span class="bs-stepper-label">المركبات المصروفة</span>
+                                        </button>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+                                <div class="table-responsive mt-3">
+                                    <div id="ReceiptRequestWarehosesActionSelected" class="table-responsive mt-3">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+
+        $.ajax({
+            url: "@Url.Action("GetVehicleRequestMaster", "VehicleRequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#Id').val()},
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                console.log(obj.vehicleRequestMasters);
+                $('#NationalID').val(obj.vehicleRequestMasters.nationalID);
+                $('#FullName').val(obj.vehicleRequestMasters.fullName);
+                $('#MJR_ST_NAME').val(obj.vehicleRequestMasters.mjR_ST_NAME);
+                $('#LevelName').val(obj.vehicleRequestMasters.levelName);
+                $('#Mobail').val(obj.vehicleRequestMasters.mobail);
+                $('#ActivateCode').val(obj.vehicleRequestMasters.activateCode);
+            },
+            error: function (data) {
+                $('#EmployeesList').html(data);
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+
+
+        $.ajax({
+            url: "@Url.Action("ReceiptRequestWarehosesActionSelected", "VehicleRequestMastersWarehoses")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#Id').val()},
+            success: function (data) {
+                $('#ReceiptRequestWarehosesActionSelected').html(data);
+            },
+            error: function (data) {
+                $('#ReceiptRequestWarehosesActionSelected').html(data);
+            },
+            complete: function (xhr, status) {
+            }
+        });
+
+    });
+
+
+    function ActionToWarehouse() {
+        if ($('#ActivateCode1').val() == '') {
+            Swal.fire("خطأ", "يجب إدخال كود التحقق", "error");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("ReceiptVehicleDone", "VehicleRequestMastersWarehoses")",
+                type: "GET",
+                dataType: "html",
+                data: { id: $('#Id').val(), ActivateCode: $('#ActivateCode1').val() },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: 'تم تسليم المركبات و نقل عهدتها على مقدم الطلب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/VehicleRequestMastersWarehoses/ReceiptRequestWarehoses";
+                        });
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("عدم تطابق", "كود التحقق غير مطابق", "error");
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    }
+
+
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

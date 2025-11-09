@@ -1,0 +1,50 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.MovementsItems>
+
+@{
+    ViewData["Title"] = "CreateNewbatchesItems";
+    Layout = null;
+}
+
+
+
+<thead>
+    <tr style="text-align:center">
+        <th>الرقم</th>
+        <th>المورد</th>
+        <th>الصنف</th>
+        <th>وصف الصنف</th>
+        <th>إجمالي الكمية</th>
+        <th>كمية تم توريدها</th>
+        <th>كمية مراد توريدها</th>
+        <th>السعر فردي</th>
+        <th></th>
+    </tr>
+</thead>
+<tbody>
+    @{ var i = 0;}
+    @foreach (var MovementsItem in Model)
+    {
+    <tr>
+        <td style="text-align:center">
+            @{i++;}
+            @i
+        </td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Movement.SupplierName)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Item.Name)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.AttributeNames)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Quantity)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.QuantitybatchesTotal)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Quantitybatches)</td>
+        <td style="text-align:center">@Html.DisplayFor(modelItem => MovementsItem.Price)</td>
+        <td>
+            <a href="#" onclick="showData3(@MovementsItem.ID)" class="btn btn-secondary">إضافة الكمية</a>
+        </td>
+        }
+    </tr>
+    }
+
+</tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

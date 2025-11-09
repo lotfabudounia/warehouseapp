@@ -1,0 +1,44 @@
+﻿@using PgdPlatformApis.Models
+@model Stocks.Services.Data.Entities.Custdy
+@{
+    ViewData["Title"] = "AllRequestsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>رقم الطلب</th>
+            <th>هوية الطالب</th>
+            <th>إسم الطالب</th>
+            <th>المستودع</th>
+            <th>مسؤول الصرف</th>
+            <th>إدارة الصرف المسؤولة</th>
+            <th>حالة الطلب</th>
+            <th>نوع الطلب</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var AllRequests in ViewBag.AllRequestss)
+        {
+        <tr>
+            <td style="text-align:center">@AllRequests.RequestID</td>
+            <td style="text-align:center">@AllRequests.NationalId</td>
+            <td style="text-align:center">@AllRequests.Name</td>
+            <td style="text-align:center">@AllRequests.WarehouseName</td>
+            <td style="text-align:center">@AllRequests.MangWarehouseName</td>
+            <td style="text-align:center">@AllRequests.SupplyDepartmentsName</td>
+            <td style="text-align:center">@AllRequests.StatusName</td>
+            <td style="text-align:center">@AllRequests.Type</td>
+            <td style="text-align:center">
+                <a href="@AllRequests.URl" class="btn bg-gradient-success">التوجه للطلب</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+

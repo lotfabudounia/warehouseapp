@@ -1,0 +1,167 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "FormNumber2";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons">
+            <div class="view-icons">
+                <button onclick='return PrintElem("contents");' class="btn bg-gradient-success">طباعة <i class="fa fa-prin"></i></button>
+
+                @*<button onclick='SendSHAMELForm1(@Model.ID);' class="btn bg-gradient-success">إرسال شامل <i class="fa fa-prin"></i></button>*@
+            </div>
+        </div>
+    </div>
+</div>
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-3 text-end fs-7">
+            <p>المملكة العربية السعودية</p>
+            <p>الجهة <span>إدارة المستودعات</span></p>
+            <p>مستودع <span>@Model.Warehouse.WarehouseName</span></p>
+        </div>
+        <div class="col-6 text-center d-flex flex-column justify-content-end">
+            <p>إشعار استلام مؤقت لأصناف تحت الفحص</p>
+
+            <p>المورد <span>@Model.SupplierName</span></p>
+            <p>
+                مستند: <span> @Model.ConfermationNo </span>رقم: <span> @Model.TenderNo </span> تاريخ: <span>@Model.ConfermationDate</span>
+
+            </p>
+        </div>
+        <div class="col-3 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (1)</p>
+                    <p>الرقم الخاص: <span>@Model.NoForm1</span></p>
+                    <p>تاريخ الاستلام: <span>@Model.DeliveryDate</span></p>
+                    <p>عدد الصفحات:<span>.................</span></p>
+                    <p>المرفقات: <span>....................</span></p>
+
+                </div>
+            </div>
+        </div>
+        <div class="col-13">
+            @{ var i = 0;}
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">الرقم</th>
+                    <th scope="col">رقم الصنف</th>
+                    <th scope="col">اسم الصنف ووصفه</th>
+                    <th scope="col">الوحدة</th>
+                    <th scope="col">الكمية</th>
+                    <th scope="col">السعر</th>
+                    <th scope="col">مبلغ الضريبة</th>
+                    <th scope="col">ملاحظات</th>
+                </tr>
+                @foreach (var item in ViewBag.MovementsItem)
+                {
+                    <tr>
+                        <td>
+                            @{i++;}
+                            @i
+                        </td>
+                        <td>@item.BarCode</td>
+                        @*@if (item.AttributeNames == "")
+                            {
+                                <td>@item.Item.Name</td>
+                            }
+                            else
+                            {*@
+                        <td>@item.Item.Name (@item.Description) </td>
+                        @*}*@
+
+                        <td>@item.Item.Mensuration.MensurationName</td>
+                        <td>@item.SuppliedQuantityAR</td>
+                        <td>@item.Price</td>
+                        <td>@item.TaxPrice</td>
+                        <td>@item.Note</td>
+                    </tr>
+                }
+                <tr>
+                    <td></td>
+                    <td colspan="2">
+                        <p>
+                            المسلم
+                        </p>
+                    </td>
+                    <td colspan="3">
+                        <p>
+                            المستلم مأمور عهدة ساحة الاستلام أمين المستودع/ مأمور العهدة
+                        </p>
+                    </td>
+                    <td colspan="4">
+                        <p>
+                            مدير إدارة المستودعات
+                        </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td scope="col" rowspan="4">
+                        <p>الاسم</p>
+                        <p>التوقيع</p>
+                        <p>التاريخ</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td colspan="2" rowspan="3">
+                        <p>@Model.DelegateName</p>
+                        <p>تم التوقيع إلكترونيا</p>
+                        <p>@Model.ReceiptWarehouseMamourSahaDate</p>
+                    </td>
+                    <td colspan="3" rowspan="3">
+                        @if (ViewBag.HR_Employees2 == null)
+                        {
+                            <p>............</p>
+                            <p>............</p>
+                            <p>............</p>
+                        }
+                        else
+                        {
+                            @foreach (var item in ViewBag.HR_Employees2)
+                            {
+                                <p>@item</p>
+                                <p>تم التوقيع إلكترونيا</p>
+                                <p>@ViewBag.DateRecive</p>
+                            }
+                        }
+                    </td>
+                    <td colspan="4" rowspan="3">
+                        @if (ViewBag.HR_Employees == null)
+                        {
+                            <p>............</p>
+                            <p>............</p>
+                            <p>............</p>
+                        }
+                        else
+                        {
+                            foreach (var item in ViewBag.HR_Employees)
+                            {
+                                <p>@item</p>
+                                <p>تم التوقيع إلكترونيا</p>
+                                <p>
+                                    @Model.ReceiptWarehouseManagerDate
+                                </p>
+                            }
+                        }
+
+                    </td>
+
+                </tr>
+
+
+            </table>
+
+        </div>
+        <div class="row">
+            <div class="col-md-11 col-xs-12">
+                <h3 style="font-size: 12px;text-align:right;line-height: normal; margin: 0px !important; ">هذه الوثيقة موقعة ومصدقة إلكترونياً ولا تحتاج توقيع يدوي وفقاً لقرار مجلس الوزراء رقم (80) وتاريخ 7/3/1428هـ المنظم للتعاملات الإلكترونية .</h3>
+            </div>
+        </div>
+    </div>
+
+</div>

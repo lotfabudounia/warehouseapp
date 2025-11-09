@@ -1,0 +1,215 @@
+﻿@model Stocks.Services.Data.Entities.Warehouses
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="WarehouseID" />
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseName" class="control-label"></label>
+                            <input asp-for="WarehouseName" class="form-control" />
+                            <span asp-validation-for="WarehouseName" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Description" class="control-label"></label>
+                            <input asp-for="Description" class="form-control" />
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehousesCategoryID" class="control-label"></label>
+                            <select asp-for="WarehousesCategoryID" class="form-control" asp-items="ViewBag.WarehousesCategoryID"></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group form-check">
+                            <label class="form-check-label">
+                                </br>
+                                <input type="checkbox" class="form-check-input" asp-for="InMain" name="InMain" onchange="GetDropDownList()" />
+                                <label class="control-label">بقيادة القوات</label>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Stp_ST_ID" class="control-label"></label>
+                            <select asp-for="Stp_ST_ID" onchange="GetPrison()" class="form-control" asp-items="ViewBag.RegionID"></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="CityID" class="control-label"></label>
+                            <select asp-for="CityID" class="form-control" asp-items="ViewBag.CityID"></select>
+
+                        </div>
+                    </div>
+
+                   @*  <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="PRISN_ID" class="control-label"></label>
+                            <select asp-for="PRISN_ID" class="form-control" asp-items="ViewBag.PRISN_ID"></select>
+                        </div>
+                    </div> *@
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseNatureID" class="control-label"></label>
+                            <select asp-for="WarehouseNatureID" class="form-control" asp-items="ViewBag.WarehouseNatureID"></select>
+                        </div>
+                    </div>
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label" asp-for="SupplyDepartmentID"></label>
+                        </div>
+                        <div class="col-auto">
+                            <select asp-for="SupplyDepartmentID" class="form-control border-secondary" asp-items="ViewBag.SupplyDepartmentId"><option value="0" selected>اختر</option></select>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6 col-12">
+                        <div class="form-group">
+                            <label asp-for="Note" class="control-label"></label>
+                            <input asp-for="Note" class="form-control" />
+                            <span asp-validation-for="Note" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group form-check">
+                            <label class="form-check-label">
+                                <input class="form-check-input" asp-for="IsActive" /> @Html.DisplayNameFor(model => model.IsActive)
+                            </label>
+                        </div>
+                    </div>
+                  
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp; <input type="submit" value="حفظ" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+
+        var mainParty = document.getElementById("InMain").checked;
+
+        if (mainParty == true) {
+            document.getElementById("Stp_ST_ID").disabled = true;
+          //  document.getElementById("PRISN_ID").disabled = true;
+            $('#Stp_ST_ID').val('0');
+          //  $('#PRISN_ID').val('0');
+        }
+        GetPrisonByID();
+        /*GetDropDownList();*/
+    });
+
+    function GetPrisonByID() {
+        var Selectid;
+        var id = $('#WarehouseID').val();
+        var url = '@Url.Action("GetPrisonByID", "Warehouses")';
+       // $('#PRISN_ID').empty();
+        // if (id != '') {
+        //     $('#PRISN_ID').append($('<option></option>').text('اختر').val('0'));
+        //     $.getJSON(url, { Id: id }, function (response) {
+        //         $.each(response, function (index, item) {
+        //             $('#PRISN_ID').append($('<option></option>').text(item.text).val(item.id));
+        //             Selectid = item.selectid;
+        //             $('#PRISN_ID').val(Selectid);  
+        //         }); 
+        //     }); 
+        // }
+        // else {
+        //     $('#PRISN_ID').attr('disabled', 'disabled');
+        // }
+    };
+
+    function GetPrison() {
+        var id = $('#Stp_ST_ID').val();
+        var url = '@Url.Action("GetPrison", "Warehouses")';
+        // $('#PRISN_ID').empty();
+        // if (id != '') {
+        //     $('#PRISN_ID').append($('<option></option>').text('اختر').val('0'));
+        //     $.getJSON(url, { Id: id }, function (response) {
+        //         $.each(response, function (index, item) {
+        //             $('#PRISN_ID').append($('<option></option>').text(item.text).val(item.id));
+        //         });
+        //     });
+        // }
+        // else {
+        //     $('#PRISN_ID').attr('disabled', 'disabled');
+        // }
+
+        GetCity();
+    };
+
+
+    function GetCity() {
+        var id = $('#Stp_ST_ID').val();
+        var mainParty = document.getElementById("InMain").checked;
+        if (mainParty == true) {
+            id = 19;
+        }
+
+        var url = '@Url.Action("GetCity", "Warehouses")';
+        $('#CityID').empty();
+        if (id != '') {
+            $('#CityID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#CityID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#CityID').attr('disabled', 'disabled');
+        }
+    };
+
+    function GetDropDownList() {
+        GetPrison();
+        var mainParty = document.getElementById("InMain").checked;
+
+        if (mainParty == true) {
+            document.getElementById("Stp_ST_ID").disabled = true;
+        //    document.getElementById("PRISN_ID").disabled = true;
+            $('#Stp_ST_ID').val('0');
+       //     $('#PRISN_ID').val('0');
+        }
+        else {
+            document.getElementById("Stp_ST_ID").disabled = false;
+          //  document.getElementById("PRISN_ID").disabled = false;
+            $('#Stp_ST_ID').val('0');
+          //  $('#PRISN_ID').val('0');
+        }
+    };
+
+</script>

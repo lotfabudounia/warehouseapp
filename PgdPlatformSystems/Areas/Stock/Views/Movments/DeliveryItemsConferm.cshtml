@@ -1,0 +1,461 @@
+﻿@model Stocks.Services.Data.Entities.MovementAllocationItemsDelevriy
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "DeliveryItemsConferm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ConfermationDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ConfermationDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ConfermationDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ConfermationDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+</script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">تعديل على بيانات طلب توريد </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+                                <input type="hidden" asp-for="ID" />
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> إسم السائق</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input Id="Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label Id="Level" class="control-label"> الرتبة </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input Id="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label Id="Mob" class="control-label">رقم الجوال</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input Id="Mobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الباركود</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم التعميد">
+                                            <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="txtBarcodeNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                                        <span class="text-danger">ادخال الباركود </span>
+                                    </div>
+                                </div>
+
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="button" class="btn btn-outline-secondary mb-0 me-3" onclick="ActionToDelivery()">تم تسليم الأصناف</button>
+                                    </div>
+                                </div>
+
+
+                                <!-----------------Notifications--------------->
+                                <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+                                    <div id="successToast" class="toast fade" role="alert" aria-live="assertive" aria-atomic="true">
+                                        <div class="toast-header">
+
+                                            <i class="material-icons text-success ms-2">
+
+                                            </i><strong class="ms-auto">معلومات الموظف</strong>
+                                            <!-- <small>11 mins ago</small> -->
+                                            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                                        </div>
+                                        <div class="toast-body text-center">
+                                            تم الحفظ بنجاح
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="table-responsive mt-3">
+                                <table id="AllocationItemsDriversTable" class="table table-striped text-center">
+                                    <thead>
+                                        <tr>
+                                            <th>م</th>
+                                            <th>الصنف</th>
+                                            <th>الوصف</th>
+                                            <th>الوحدة</th>
+                                            <th>الكمية</th>
+                                        </tr>
+                                    </thead>
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                        <div class="bs-stepper-header" role="tablist">
+
+                            <div class="step" data-target="#test-l-2">
+                                <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                                    <span class="bs-stepper-circle"></span>
+                                    <span class="bs-stepper-label">إختر من الأصناف التالية</span>
+                                </button>
+                            </div>
+                            <div class="line"></div>
+                        </div>
+                        <div class="table-responsive mt-3">
+                            <div id="AllocationItemsDriversTableCustdy" class="table-responsive mt-3">
+                            </div>
+                        </div>
+
+                    </form>
+                </div>  
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    $("#txtBarcodeNo").keyup(function (event) {
+
+        if (event.keyCode === 13) {
+            /*ReceiptItemList($('#txtBarcodeNo').val());*/
+            GetStockMovmentsList(1, 1000);
+        }
+    });
+
+    var searchText = 1;
+    function GetStockMovmentsList(pages, takes) {
+
+        var BarcodeNo = $("#txtBarcodeNo").val();
+        var Id = $('#ID').val();
+        var dataPost2 = { barcodeno: BarcodeNo, id: Id };
+        $.ajax({
+				url: "@Url.Action("CheckBarcode", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost2,
+				success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 0) {
+                        Swal.fire("غير موجود في الطلب", "الباركود الذي تم إدخاله غير موجود في مجموعة طلب الصرف", "error");
+                    }
+                    else {
+
+                        var searchVal = $("#txtBarcodeNo").val();
+                        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal, warehouseid: obj.success };
+
+                        $.ajax({
+                            url: "@Url.Action("AllocationItemsDriversTableCustdy", "Movments")",
+                            type: "GET",
+                            dataType: "html",
+                            data: dataPost,
+                            success: function (data) {
+                                $('#AllocationItemsDriversTableCustdy').html(data);
+                            },
+                            error: function (data) {
+                                $('#AllocationItemsDriversTableCustdy').html(data);
+                            },
+                            complete: function (xhr, status) {
+                            }
+                        });
+
+                    }
+				},
+                error: function (data) {
+
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+        });
+    };
+
+
+    function selectionItem(Id) {
+        if ($('#txtBarcodeNo').val() == '') {
+            Swal.fire("يجب إدخال الباركود", Text, "error");
+        }
+        else {
+            var dataPost = { id: $('#ID').val(), Barcode: $('#txtBarcodeNo').val(), Custdyid: Id };
+            $.ajax({
+                url: "@Url.Action("selectionItemByInternalCode", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        GetStockMovmentsList(1, 1000);
+                        $.ajax({
+                            url: "@Url.Action("AllocationItemsDriversTableCheck", "Movments")",
+                            type: "GET",
+                            dataType: "html",
+                            data: { id: $('#ID').val() },
+                            success: function (data2) {
+                                $('#AllocationItemsDriversTable').html(data2);
+                            }
+                        });
+                        Swal.fire("تم إختيار", "تم إختيار الصنف", "success");
+                    }
+                    else if (obj.success == 2){
+                        Swal.fire("الصنف غير موجود", "الصنف غير موجود", "Information");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("تم الإكتمال", "تم إكتمال الكمية المطلوبة للصرف", "Information");
+                    }
+
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "تم إختيار الصنف", "success");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    }
+
+    // $("#txtBarcodeNo").keyup(function (event) {
+
+    //    if (event.keyCode === 13) {
+    //        ReceiptItemList($('#txtBarcodeNo').val());
+    //    }
+    //});
+    //$(document).ready(function () {
+    //    ReceiptItemList('0');
+    //});
+
+
+    function ReceiptItemList(Barcode) {
+
+        var dataPost = { id: $('#ID').val(), Barcode: Barcode };
+
+      	$.ajax({
+				url: "@Url.Action("CheckForDrvers", "Movments")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#AllocationItemsDriversTable').html(data);
+                    window.location.reload();
+				},
+                error: function (data) {
+				},
+                complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+            });
+    };
+
+    function ActionToDelivery() {
+
+            $.ajax({
+                url: "@Url.Action("ActionToDrvers", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: { id: $('#ID').val() },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: 'تم تسليم الأصناف للسائق',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/Movments/DeliveryItems";
+                        });
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("عدم تطابق", "الكمية غير مطابقة مع الكمية المطلوبة", "error");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("الكمية لا تكفي", "الكمية المحجوزة في المستودع لهذه الجهة غير كافية", "error");
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    }
+
+    $(document).ready(function () {
+        $.ajax({
+            url: '@Url.Action("GetEmployeeInfo2", "Movments")',
+            type: 'Get',
+            data: { id: $('#ID').val() },
+            dataType: "json",
+            success: function (data) {
+                if (data != false) {
+                    $('#Name').val(data[0].name);
+                    $('#NationalID').val(data[0].nationalid);
+                    $('#LevelName').val(data[0].hrgrdname);
+                    $('#Mobail').val(data[0].mobail);
+                }
+                else {
+                        $('#Name').val("");
+                        $('#NationalID').val("");
+                        $('#LevelName').val("");
+                        $('#Mobail').val("");
+                        alert('غير موجود');
+                    }
+                }
+        });
+
+
+        $.ajax({
+            url: "@Url.Action("AllocationItemsDriversTableCheck", "Movments")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#ID').val() },
+            success: function (data2) {
+                $('#AllocationItemsDriversTable').html(data2);
+				}
+        });
+
+    });
+
+    function showData2(Id) {
+
+        var WarehouseId = $("#WarehouseId").val();
+        if (WarehouseId != 0) {
+            $.ajax({
+                url: "@Url.Action("OpenDetailsItem", "RequestMasters")",
+                type: "GET",
+                dataType: "json",
+                data: { id: Id, warehouseid: WarehouseId },
+                success: function (data) {
+                    if (data != false) {
+                        console.log(data);
+                        $('#IdDetail').val(data.id);
+                        $("#GroupId option[value=" + data.groupID + "]").attr('selected', 'selected');
+                        $("#ItemId option[value=" + data.itemID + "]").attr('selected', 'selected');
+                        $('#Desc').val(data.description);
+                        $('#Unit').val(data.mensuration.mensurationName);
+                        $('#Qty').val(data.quantity);
+                        $('#QtyApprove').val(data.quantityApproved);
+                        $('#RequestMasterID').val(data.id);
+                        $('#ItemsQuantitiesInAllWarehouse').val(data.itemsQuantitiesInAllWarehouse);
+                        $('#ItemsQuantitiesInWarehouse').val(data.itemsQuantitiesInWarehouse);
+
+                    }
+                    else {
+
+                        $('#GroupId').val("");
+                        $('#ItemId').val("");
+                        $('#Desc').val("");
+                        $('#Unit').val("");
+                        $('#Qty').val("");
+                        $('#QtyApprove').val("");
+                        $('#RequestMasterID').val("");
+                    }
+
+                },
+            });
+        }
+        else {
+            Swal.fire("خطأ", "يجب إختيار المستودع", "error");
+        }
+
+    }
+
+
+
+
+
+
+</script>

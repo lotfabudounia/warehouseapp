@@ -1,0 +1,763 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "DeliveryItems";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">تسليم طلبات الصرف</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم الطلب</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtRequestNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> هوية صاحب الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الهوية">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtNationalID" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="المجموعة">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="GroupId" name="GroupId" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> الصنف </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الصنف">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <select class="form-control" id="ItemId" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-12 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnConfermationNo" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" alt="بحث" tabindex="0">
+                بحث
+            </a>
+        </div>
+
+    </div>
+
+    <div class="row mt-4" id="stepper_data" style="display:none">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">بيانات مقدم الطلب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الإسم</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input Id="Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="NationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="HR_JB_PSTN_ID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="HR_JB_PSTN_Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ReasonRequest" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ReasonRequest" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <fieldset class="row mx-0">
+                                    <legend>  <b>الجهة المستفيدة</b></legend>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID1" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName1" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID2" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName2" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID3" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName3" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID4" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName4" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID5" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName5" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                </fieldset>
+                                
+                                <div class="my-3 col-lg-3 col-12">
+                                </div>
+
+
+                                <div class="my-3 col-lg-12 col-12">
+
+                                    <div class="table-responsive mt-3">
+                                        <table id="MyRequestDetailsList" class="table table-striped text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>م</th>
+                                                    <th>الصنف</th>
+                                                    <th>الوصف</th>
+                                                    <th>الوحدة</th>
+                                                    <th>الكمية</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ComfirmDatemodal" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel">الموافقة على الطلب</h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="my-3 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            @*<p class="mb-0 p-0">تأكيد موعد التوريد للطلب برقم التعميد  <span id="ConfirNoSpan" style="color: #364868; " class="mb-0  p-0"></span></p>*@
+
+
+                        </div>
+
+                        @*<div class="col-auto">
+                                <input type="datetime-local"  class="form-control border-secondary" placeholder="dd/mm/yyyy">
+                            </div>*@
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="confirmDatafrommodal()" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="RejectRequsetForm" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel"> رفض الطلب</h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="my-3 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            @*<p class="mb-0 p-0">تأكيد موعد التوريد للطلب برقم التعميد  <span id="ConfirNoSpan" style="color: #364868; " class="mb-0  p-0"></span></p>*@
+                        </div>
+                        <div class="col-auto">
+                            سبب الرفض
+                            <input type="text" id="ReasonReject" class="form-control border-secondary">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="RejectDatafrommodal()" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="SendSMSModal" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel">إرسال كود التحقق</h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="my-3 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            رقم الجوال
+                            <input type="text" id="MobailSMS" class="form-control border-secondary">
+                            <input type="hidden" id="ReqID" class="form-control border-secondary">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="SendSMSToReqID()" alt="تأكيد">
+                        إرسال
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="RqeCancleModal" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel">سيتم إلغاء الطلب وإرجاع الأصناف المحجوزة</h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="my-3 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <input type="hidden" id="ReqIDCancle" class="form-control border-secondary">
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center">
+
+                    <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="ActionCancleReqID()" alt="تأكيد">
+                        تأكيد
+                    </a>
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إلغاء
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h1 class="text-secondary text-md pb-3"> طلبات بإنتظار التسليم </h1>
+        <div id="DeliveryItemsListNew" class="table-responsive mt-3">
+        </div>
+    </div>
+
+</div>
+<script>
+
+    function GetItems() {
+        var id = $('#GroupId').val();
+
+        var url = '@Url.Action("GetItems3", "Movments")';
+            $('#ItemId').empty();
+            if (id != '') {
+                $('#ItemId').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
+                    });
+                });
+            }
+            else {
+                $('#ItemId').attr('disabled', 'disabled');
+            }
+    };
+
+    var stepp_status = 0;
+    var ID_status = 0;
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+        var options = {
+            damping: '0.5'
+        }
+        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    //let stepper1 = null;
+    //document.addEventListener("DOMContentLoaded", function () {
+    //    stepper1 = new Stepper(document.querySelector("#stepper1"), {});
+    //});
+    var ComfirmMovmentID;
+    function confirmData(MovmentID, ConfermationNo)
+     {
+         ComfirmMovmentID = MovmentID
+         $('#ComfirmDatemodal').modal('show');
+        $('#ConfirNoSpan').html(ConfermationNo);
+
+    }
+
+    function showSMS(RequestID) {
+        ReqID = RequestID
+        $('#SendSMSModal').modal('show');
+        $('#ReqID').val(ReqID);
+    }
+
+    function ReqCancle(RequestID) {
+        $('#RqeCancleModal').modal('show');
+        $('#ReqIDCancle').val(RequestID);
+
+    }
+     
+    function ActionCancleReqID()
+    {
+            $.ajax({
+            url: "@Url.Action("ActionCancleReq", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+                data: { ReqID: $('#ReqIDCancle').val() },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    swal.fire({
+                        title: 'تم إلغاء الطلب و إلغاء حجز الأصناف التي تم حجزها للطلب',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'موافق',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        window.location = "/DeliveryItems";
+                    });
+                }
+                else {
+                    Swal.fire("خطأ", "لم يتم الإلغاء بشكل صحيح", "error");
+                }
+            },
+            error: function (data) {
+                Swal.fire("خطأ", "خطأ", "error");
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+                }
+            });
+    }
+
+    function SendSMSToReqID()
+    {
+        // var MobailSMS = '0508164379';
+         
+        var MobailSMS = $("#MobailSMS").val();
+       if (MobailSMS.length == 10) {
+            $.ajax({
+            url: "@Url.Action("SendSMS", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { Mobail: MobailSMS ,ReqID: $('#ReqID').val() },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    swal.fire({
+                        title: 'تم إرسال كود التحقق للجهة الطالب و الطلب جاهز للإستلام',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'موافق',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        window.location = "/DeliveryItems";
+                    });
+                }
+            },
+            error: function (data) {
+                Swal.fire("خطأ", "خطأ", "error");
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+                }
+            });
+        //}
+        //else {
+        //    Swal.fire("خطأفي رقم الجوال", "يجب أن يكون رقم الجوال مكون من 10 أرقام", "error");
+        //}
+    }
+
+    function showData(RequestID) {
+        $.ajax({
+
+            url: "@Url.Action("RequestDetails", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+                     data: { id:RequestID},
+                     success: function (data) {
+                         var obj = jQuery.parseJSON(data);
+                         $('#Name').val(obj.comsOfficer[0].name);
+                         $('#NationalID').val(obj.comsOfficer[0].nationalid);
+                         $('#ReasonRequest').val(obj.requestmaster.reasonRequest);
+                         $('#DepartmentName1').val(obj.requestmaster.departmentName1);
+                         $('#DepartmentName2').val(obj.requestmaster.departmentName2);
+                         $('#DepartmentName3').val(obj.requestmaster.departmentName3);
+                         $('#DepartmentName4').val(obj.requestmaster.departmentName4);
+                         $('#DepartmentName5').val(obj.requestmaster.departmentName5);
+                         $('#DepartmentName').val(obj.comsOfficer[0].stpstname);
+                         $('#LevelName').val(obj.comsOfficer[0].hrgrdname);
+                         $('#HR_JB_PSTN_Name').val(obj.comsOfficer[0].hrjbpstnname);
+                         $('#Mobail').val(obj.requestmaster.mobail);
+                         $.ajax({
+
+            url: "@Url.Action("MyRequestDetailsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+                             data: { id: RequestID },
+                 success: function (data) {
+
+                     $('#MyRequestDetailsList').html(data);
+
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+				}
+			});
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+				}
+			});
+
+        var x = document.getElementById("stepper_data");
+        if (stepp_status == 1 && ID_status == MovmentID) {
+            x.style.display = "none";
+            stepp_status = 0;
+        } else {
+            x.style.display = "block";
+            stepp_status = 1;
+
+        }
+
+    }
+
+    function confirmData(ID) {
+        $("#ComfirmDatemodal").modal({ backdrop: "static", keyboard: false });
+        requestID = ID
+        $('#ComfirmDatemodal').modal('show');
+        /*$('#ConfirNoSpan').html(requestID);*/
+
+        //$("#ComfirmDatemodal").modal({ backdrop: "static ", keyboard: false });
+
+    }
+
+    function confirmDatafrommodal()
+     {
+
+         $.ajax({
+
+            url: "@Url.Action("Confirm", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+             data: { id: requestID, Type: 3, Reason: "" },
+             success: function (data) {
+                // console.log(data)
+                 var obj = jQuery.parseJSON(data);
+                 if (obj.success == 1) {
+                     $('#ComfirmDatemodal').modal('hide');
+                     GetStockMovmentsList(1, 10);
+                     $('#RequestsListDepartment').toast('show');
+                     Swal.fire("تم", "تم قبول الطلب", "success");
+                }
+
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});;
+
+
+    }
+
+    function RejectData(ID) {
+        $("#RejectRequsetForm").modal({ backdrop: "static", keyboard: false });
+        requestID = ID
+        $('#RejectRequsetForm').modal('show');
+    }
+
+    function RejectDatafrommodal()
+    {
+        var ReasonReject = $("#ReasonReject").val();
+
+        var Text = "";
+
+        if (ReasonReject == "") {
+            Text = 'فضلاً أذكر سبب الرفض';
+        }
+
+        if (Text == '') {
+            $.ajax({
+            url: "@Url.Action("Confirm", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+             data: { id: requestID, Type: 5, Reason: ReasonReject },
+             success: function (data) {
+                // console.log(data)
+                 var obj = jQuery.parseJSON(data);
+                 if (obj.success == 1) {
+                     $('#RejectRequsetForm').modal('hide');
+                    GetStockMovmentsList(1, 10);
+                     $('#RequestsListDepartment').toast('show');
+                     Swal.fire("تم الرفض", "تم رفض الطلب بسبب :" + ReasonReject, "success");
+                }
+
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});;
+        }
+        else {
+            Swal.fire("خطأ", Text, "error");
+            return;
+        }
+
+
+
+
+    }
+
+
+</script>
+
+<script>
+    $(document).ready(function () {
+        var searchText = 0;
+        $("#txtRequestNo").keyup(function () {
+            if ($("#txtRequestNo").val() != '') {
+                searchText = 1;
+                GetStockMovmentsList(1, 10);
+            }
+            else {
+                searchText = 0;
+                GetStockMovmentsList(1, 10);
+            }
+        })
+        $("#btnConfermationNo").click(function () {
+
+                GetStockMovmentsList(1, 10);
+        });
+        $("#btnClose").click(function () {
+            $("#stepper_data").hide();
+
+        })
+
+
+
+
+        GetStockMovmentsList(1, 10);
+
+    });
+
+    function GetStockMovmentsList(pages, takes) {
+        var searchText = 0;
+        var NationalID = $("#txtNationalID").val();
+        var ItemId = $("#ItemId").val();
+        var GroupId = $("#GroupId").val();
+        var searchVal = $("#txtRequestNo").val();
+
+        if ($("#txtNationalID").val() != '') {
+            searchText = 2;
+        }
+        if ($("#ItemId").val() != '0') {
+            searchText = 2;
+        }
+        if ($("#GroupId").val() != '0') {
+            searchText = 2;
+        }
+        if ($("#txtRequestNo").val() != '') {
+            searchText = 1;
+        }
+
+
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal, NationalID: NationalID, ItemId: ItemId, GroupId: GroupId };
+      	$.ajax({
+				url: "@Url.Action("DeliveryList", "RequestMasters")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#DeliveryItemsListNew').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockMovmentsList(1, 10);
+        else
+            GetStockMovmentsList(1, $("#Take").val());
+    });
+
+    function GetpagingData(pages) {
+        GetStockMovmentsList(pages, 10)
+    };
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("MyRequestDetailsList", "RequestMasters")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#MyRequestDetailsList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+
+    function GetItemDetailsList(pages, takes) {
+
+        $.ajax({
+            url: "@Url.Action("MyRequestDetailsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { MovmentID},
+				success: function (data) {
+                    $('#MyRequestDetailsList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+
+
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

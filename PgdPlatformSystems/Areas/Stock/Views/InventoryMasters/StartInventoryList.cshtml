@@ -1,0 +1,55 @@
+﻿
+@model IEnumerable<Stocks.Services.Data.Entities.InventoryMaster> 
+@{
+    ViewData["Title"] = "StartInventoryList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>حالة الطلب</th>
+            <th>إسم المستودع</th>
+            <th> نوع الجرد</th>
+            <th> تاريخ الجرد</th> 
+            <th> </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var InventoryMasters in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterStatus.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.Warehouses.WarehouseName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterType.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryDateH)</td> 
+            <td>
+                <a href="#" onclick="showData(@InventoryMasters.ID)" class="btn btn-secondary">التفاصيل</a>
+            </td>
+            <td>
+                @*@if (InventoryMasters.InventoryTypeId == 2)
+            {*@
+                @Html.ActionLink("بداية الجرد", "Conferm", new { id = InventoryMasters.ID }, new { @class = "btn btn-info", title = "تعديل" })
+                @*}
+            else
+            {
+                @Html.ActionLink("بداية الجرد", "ConfermALL", new { id = InventoryMasters.ID }, new { @class = "btn btn-info", title = "تعديل" })
+            }*@
+
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

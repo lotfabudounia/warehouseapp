@@ -1,0 +1,127 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.RequestMaster>
+
+@{
+    ViewData["Title"] = "RequestsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>حالة الطلب</th>
+            <th>هوية مقدم الطلب</th>
+            <th>المستفيد من الطلب</th>
+            <th>الملف</th>
+            <th>كود التحقق</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            var i = 0;
+        }
+        @foreach (var RequestMasters in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{
+                        i++;
+                    }
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.Id)</td>
+                <td style="text-align:center">
+                    @if (RequestMasters.StatusID == 7 || RequestMasters.StatusID == 5 || RequestMasters.StatusID == 10)
+                    {
+                        @Html.DisplayFor(modelItem => RequestMasters.RequestStatuss.StatusName)
+                        <span class="text-danger">
+                            (  @Html.DisplayFor(modelItem => RequestMasters.ReasonRefuse) )
+                        </span>
+                    }
+                    else
+                    {
+                        @Html.DisplayFor(modelItem => RequestMasters.RequestStatuss.StatusName)
+                    }
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => RequestMasters.NationalID)
+                    @if (RequestMasters.NationalIDRecipient != null)
+                    {
+                        <br />
+                        <span class="text-danger"> المستلم : @Html.DisplayFor(modelItem => RequestMasters.NameRecipient) </span>
+                    }
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => RequestMasters.RequestBeneficiarys.BeneficiaryName)
+                    @if (RequestMasters.RequestBeneficiaryID == 3)
+                    {
+                        <span> @Html.DisplayFor(modelItem => RequestMasters.ToWarehouseName) </span>
+                    }
+                </td>
+                <td style="text-align:center">
+                    @if (RequestMasters.UploadAttach != null && RequestMasters.UploadAttach != "")
+                    {
+                        <a href='~/Attachments/@RequestMasters.UploadAttach' target="_blank" class="btn btn-outline-success btn-sm mr-3"> تحميل </a>
+                    } 
+                </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => RequestMasters.ActivateCode)
+                    @if (RequestMasters.StatusID == 8)
+                    {
+
+                        @if ((RequestMasters.ProcessingDate.AddDays(90) - DateTime.Now).Days > 0)
+                        {
+                            <span class="text-danger">
+
+                                (سيلغى الطلب بعد  @Html.DisplayFor(modelItem => ((RequestMasters.ProcessingDate.AddDays(90) - DateTime.Now).Days)) يوم)
+                            </span>
+                        }
+                        else if ((RequestMasters.ProcessingDate.AddDays(90) - DateTime.Now).Days == 0)
+                        {
+                            <span class="text-danger">
+
+                                (سيلغى الطلب بنهاية هذا اليوم)
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">
+
+                                (تم إلغاء الطلب قبل  @Html.DisplayFor(modelItem => ((DateTime.Now - RequestMasters.ProcessingDate.AddDays(90)).Days)) يوم)
+                            </span>
+                        }
+
+                    }
+                </td>
+
+                <td>
+                    <a href="#" onclick="showData(@RequestMasters.Id)" class="btn btn-secondary">التفاصيل</a>  &nbsp;|&nbsp;
+
+                    @if (RequestMasters.StatusID == 8)
+                    {
+                        @if (RequestMasters.NationalIDRecipient == null)
+                        {
+                            <a href="#" onclick="AddRecipient(@RequestMasters.Id,@RequestMasters.NationalID)" class="btn btn-secondary">إضافة مستلم</a>
+                        }
+                        else
+                        {
+                            <a href="#" onclick="AddRecipient(@RequestMasters.Id,@RequestMasters.NationalID)" class="btn btn-secondary">تغيير مستلم</a>
+                        }
+                    }
+
+                    @if (RequestMasters.StatusID == 6)
+                    {
+                        <a href="#" onclick="showDataForm7(@RequestMasters.Id)" class="btn btn-info">طباعة</a>
+                    }
+                    @*<a href="#" onclick="SendSHAMELForm7(@RequestMasters.Id)" class="btn btn-info">إرسال شامل</a>*@
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

@@ -1,0 +1,56 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Movments>
+
+@{
+    ViewData["Title"] = "OrderToMngRecipientList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th>
+            <th>رقم التعميد</th>
+            <th>الإدارة المسؤولة عن التوريد</th>
+            <th>إسم المنافسة</th>
+            <th>المورد</th>
+            <th>موعد التوريد</th>
+            <th>حالة الطلب</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{var i = 0;}
+        @foreach (var Movment in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.ConfermationNo)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplyDepartment.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.TendersName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.SupplierName)</td>
+                @if (Movment.MovementStatusId == 7 || Movment.MovementStatusId == 8 || Movment.MovementStatusId == 17)
+                {
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH)</td>
+                }
+                else
+                {
+                    <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.DeliveryDateH) </td>
+                }
+
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Movment.MovementStatus.Name)</td>
+                <td>
+                    <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 1</a>
+                    <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                    <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> بدء الإجراء </a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

@@ -1,0 +1,42 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.Vehicles>
+
+@{
+    ViewData["Title"] = "Vehicles";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الإدخال</th>
+            <th>نوع المركبة</th>
+            <th>الصنف</th>
+            <th>الشركة</th> 
+            <th>رقم السيارة</th> 
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var Vehicle in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.ID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.VehicleUseTypes.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.Car.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.Car.CarCompany.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.PlateNumber)  @Html.DisplayFor(modelItem => Vehicle.Letter1)  @Html.DisplayFor(modelItem => Vehicle.Letter2)  @Html.DisplayFor(modelItem => Vehicle.Letter3)</td>
+                 
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

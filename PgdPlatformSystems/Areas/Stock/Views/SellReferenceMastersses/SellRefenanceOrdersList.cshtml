@@ -1,0 +1,39 @@
+﻿
+@model IEnumerable<Stocks.Services.Data.Entities.SellReferenceMasterss>
+
+@{
+    ViewData["Title"] = "SellRefenanceOrdersList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>من المستودع</th>
+            <th>إلى المستودع</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var SellReferenceMasters in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => SellReferenceMasters.ID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => SellReferenceMasters.Warehouses.WarehouseName)</td> 
+                <td>
+                    <a href="#" onclick="showData(@SellReferenceMasters.ID)" class="btn btn-secondary">التفاصيل</a>
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

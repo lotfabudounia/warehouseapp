@@ -1,0 +1,39 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestDetail>
+
+@{
+    ViewData["Title"] = "ShowRequestsAccepted";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th> 
+            <th>الصنف</th>
+            <th>السمات</th>
+            <th>االكمية المقبولة</th>
+            <th>تاريخ الصرف</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td> 
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.AttributeApprNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.QuantityApproved)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.ModifiedDate)</td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

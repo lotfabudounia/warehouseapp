@@ -1,0 +1,34 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.CarsColor>
+
+@{
+    ViewData["Title"] = "StocksCarsColorsList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>الرقم</th> 
+            <th>اللون</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var CarsColor in Model)
+        {
+            <tr>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => CarsColor.ID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => CarsColor.Name)</td> 
+                <td>
+                    @Html.ActionLink(" ", "Edit", new { id = CarsColor.ID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
+                    @Html.ActionLink(" ", "Details", new { id = CarsColor.ID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })  
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

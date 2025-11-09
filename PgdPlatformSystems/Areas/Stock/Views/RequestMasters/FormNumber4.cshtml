@@ -1,0 +1,80 @@
+﻿@model Stocks.Services.Data.Entities.ItemQuantities
+@{
+    ViewData["Title"] = "FormNumber4";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons" style="align-content:center">
+            <button onclick='return PrintElem("contents");' class=" btn btn-outline-secondary mb-0 me-3"><i class="fa fa-print">طباعة</i></button>
+        </div>
+    </div>
+</div>
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-3 text-end fs-7">
+            <p>المملكة العربية السعودية</p>
+            <p>وزارة الداخلية</p>
+            <p>قوات أمن   <span> المنشآت </span></p>
+            <p> <span>@Model.Warehouse.WarehouseName</span></p>
+            <p>موقع الصنف : <span>@Model.LocationName</span></p>
+        </div>
+        <div class="col-6 text-center d-flex flex-column justify-content-end">
+            <p>بطاقة صنف</p>
+        </div>
+        <div class="col-3 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (4)</p>
+                    <p>الحد الأعلى: <span>@Model.Item.MaximumOneWarehouse</span></p>
+                    <p>حد الطلب:<span> @Model.Item.MinimumOneWarehouseSupply </span></p>
+                    <p>الحد الأدنى : <span> @Model.Item.MinimumOneWarehouse</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">رقم الصنف</th>
+                    <th scope="col">رقم القطعة</th>
+                    <th scope="col">إسم الصنف و وصفه</th>
+                    <th scope="col">الوحدة</th>
+                </tr>
+                <tr>
+                    <td>@Model.ItemId</td>
+                    <td>@Model.Item.Code</td>
+                    <td>@Model.Item.Name ( @Model.AttributeNames )</td>
+                    <td>@Model.Item.Mensuration.MensurationName</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="col-12">
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">رقم الطلب</th>
+                    <th scope="col">التاريخ</th>
+                    <th scope="col">رقم المستند</th>
+                    <th scope="col">المصدر</th>
+                    <th scope="col">الوارد</th>
+                    <th scope="col">المنصرف</th>
+                    <th scope="col">الرصيد</th>
+                    <th scope="col">الجهة المنصرف لها</th>
+                </tr>
+                @foreach (var item in ViewBag.ItemsQuantitie)
+                {
+                    <tr>
+                        <td>@item.TransactionID</td>
+                        <td>@item.CreationDate.ToString("yyyy/MM/dd")</td>
+                        <td>@item.NoForm</td>
+                        <td></td>
+                        <td>@item.InsideQuantity</td>
+                        <td>@item.OutsideQuantity</td>
+                        <td>@item.Balance</td>
+                        <td>@item.ForWhom (@item.MovementType.Name)</td>
+                    </tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.OpeningBalance>
+
+@{
+    ViewData["Title"] = "OpeningBalancesList";
+    Layout = null;
+}
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            @* <th>المستودع</th> *@
+            <th>المجموعة</th>
+            <th>الصنف</th>
+            <th>الوحدة</th>
+            <th>الكمية</th>
+            <th>الكمية المتاحة و المرتبطة بالإدخال</th>
+            <th>الكمية المرتبطة بالإدخال وتم صرفها</th>
+            <th>الكمية الإجماليه في المستودع حاليا</th>
+            <th>الكمية المحجوزة لطلبات صرف</th>
+            <th>أدخل عن طريق</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var openingBalance in Model)
+        {
+            <tr>
+                @* <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.Warehouse.WarehouseName)</td> *@
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.Item.ItemsGroup.ItemsGroupName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.Item.Name) (@Html.DisplayFor(modelItem => openingBalance.AttributeValueName))</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.Mensuration.MensurationName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.Quantity)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.QuanCustdyByOpemID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.QuanNotActiveCustdyByOpemID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.QuanCustdy)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.QuanBookFromCustdyByOpemID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => openingBalance.EmpName)</td>
+                <td style="text-align:center">
+                    <a href="#" onclick="showData3(@openingBalance.ID)" class="btn btn-info">إدخال الأرقام التسلسلية</a>
+                    <a href="#" onclick="showDataToDelete(@openingBalance.ID,@openingBalance.WarehouseId)" class="btn btn-info">حذف</a>
+                </td>
+                @*<td style="text-align:center">
+                        <a href="#" onclick="showDataToEdit(@openingBalance.ID,@openingBalance.ItemId,@openingBalance.WarehouseId,'@openingBalance.Item.Name')" class="btn btn-info">تعديل</a>
+                    </td>*@
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

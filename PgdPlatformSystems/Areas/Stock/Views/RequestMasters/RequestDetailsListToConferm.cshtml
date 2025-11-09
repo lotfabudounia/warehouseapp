@@ -1,0 +1,73 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestDetail>
+
+@{
+    ViewData["Title"] = "RequestDetailsListToConferm";
+    Layout = null;
+}
+
+
+
+<thead>
+    <tr style="text-align:center">
+        <th>م</th>
+        <th>المجموعة</th>
+        <th>الصنف</th>
+        <th>الوصف</th>
+        <th>الوصف الموافق عليه</th>
+        <th>الوحدة</th>
+        <th>الحالة</th>
+        <th>الكمية</th>
+        <th>الكمية المقبولة</th>
+        <th>الكمية المصروفة سابقا</th>
+        <th>إجراءات الصرف</th>
+    </tr>
+</thead>
+<tbody>
+    @{ var i = 0;}
+    @foreach (var RequestDetails in Model)
+    {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.AttributeApprNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Mensuration.MensurationName)</td>
+            <td style="text-align:center">
+                @Html.DisplayFor(modelItem => RequestDetails.RequestStatusDetails.StatusName) @if (RequestDetails.StatusID == 4)
+                {
+                    @RequestDetails.ReasonsRefuse.Name
+                }
+            </td>
+            <td style="text-align:center">
+                @Html.DisplayFor(modelItem => RequestDetails.Quantity)
+                @if (RequestDetails.RequestMasters.RequestBeneficiaryID == 3)
+                {
+                <label for="exampleFormControlInput1" style="color:forestgreen" class="form-label">(الكمية لدى المستودع الطالب @RequestDetails.QuantitieInReqWarehouse )</label> 
+                }
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.QuantityApproved)</td>
+            <td style="text-align:center">
+                <button onclick="showData3(@RequestDetails.Id)" class="link-info">@RequestDetails.ItemsQuantitiesByYear.ToString()</button> 
+            </td>
+            <td>
+                @if (RequestDetails.HeveParent > 0)
+                {
+                    <button onclick="showChild(@RequestDetails.Id,@RequestDetails.RequestID)" class="btn btn-info"> أصناف مرتبطة بالصنف المطلوب </button>
+                }
+
+                <button onclick="showData(@RequestDetails.Id)" class="btn btn-secondary">عرض حركة الصنف في المستودعات </button>  &nbsp;|&nbsp;
+
+                <button onclick="showData2(@RequestDetails.Id)" class="btn btn-info">إجراء</button>
+            </td>
+        </tr>
+    }
+
+</tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

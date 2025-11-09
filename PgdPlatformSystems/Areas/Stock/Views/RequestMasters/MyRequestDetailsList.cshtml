@@ -1,0 +1,74 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.RequestDetail>
+
+@{
+    ViewData["Title"] = "MyRequestDetailsList";
+    Layout = null;
+}
+
+
+
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>المجموعة</th>
+            <th>الصنف</th>
+            <th>الوحدة</th>
+            <th>الإجراء</th>
+            <th>الكمية</th>
+            <th>الكمية المقبولة</th>
+        <th>   </th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestDetails in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.ItemsGroup.ItemsGroupName)</td>
+            <td style="text-align:center">
+                @Html.DisplayFor(modelItem => RequestDetails.Item.Name) (
+                        @if (RequestDetails.StatusID == 1 || RequestDetails.StatusID == 4)
+                        {
+                            @Html.DisplayFor(modelItem => RequestDetails.AttributeNames)
+                        }
+                        else
+                        {
+                            @Html.DisplayFor(modelItem => RequestDetails.AttributeApprNames)
+                        } 
+                )
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Mensuration.MensurationName)</td>
+            <td style="text-align:center">
+                @if (RequestDetails.StatusID == 4)
+                {
+                    @Html.DisplayFor(modelItem => RequestDetails.RequestStatusDetails.StatusName)
+                    <span class="text-danger">
+                        (  @Html.DisplayFor(modelItem => RequestDetails.ReasonsRefuse.Name) - @Html.DisplayFor(modelItem => RequestDetails.Description) )
+                    </span>
+                }
+                else
+                {
+                    @Html.DisplayFor(modelItem => RequestDetails.RequestStatusDetails.StatusName)
+                }
+            </td>
+
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.Quantity)</td> 
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetails.QuantityApproved)</td>
+            <td>
+                @if (RequestDetails.StatusID == 1)
+                {
+                    <button type="button" class="btn bg-success text-white mb-0 me-3 toast-btn" onclick="confirmWithChangeQutData(@RequestDetails.Id,@RequestDetails.Quantity,@RequestDetails.RequestID)">تعديل الكمية</button>
+                }
+            </td>
+        </tr>
+        }
+
+    </tbody>
+
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+

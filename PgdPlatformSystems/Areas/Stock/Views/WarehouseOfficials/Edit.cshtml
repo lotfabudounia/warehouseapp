@@ -1,0 +1,207 @@
+﻿@model Stocks.Services.Data.Entities.WarehouseOfficials
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="WarehouseOfficialID" />
+                <div class="row">
+
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label"> المنطقة</label>
+                            <div class="col-auto">
+                                <select id="HR_MJR_STSID" name="HR_MJR_STSID" onchange="GetWarehouseID()" class="form-control" asp-items="ViewBag.HR_MJR_STSID"><option value="0" selected>اختر</option></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseID" class="control-label"></label>
+                            <select asp-for="WarehouseID" class="form-control" asp-items="ViewBag.WarehouseID"></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label asp-for="HR_EMP_ID" class="control-label"></label>
+                            <input asp-for="HR_EMP_ID" onkeypress="return onlyNumberKey(event)" class="form-control" />
+                            <span asp-validation-for="HR_EMP_ID" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            </br>
+                            <input type="button" value="بحث" class="btn btn-primary" id="btngetEmployeeInfo">
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> الإسم </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" asp-for="EmployeeName" disabled="disabled" name="EmployeeName" class="form-control border-secondary" placeholder="الاسم">
+                        </div>
+                    </div>
+
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="col-12 d-flex justify-content-between">
+                            <label for="exampleFormControlInput1" class="form-label"> الرتبة </label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" asp-for="LevelName" disabled="disabled" name="LevelName" class="form-control border-secondary" placeholder="الرتبة">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="WarehouseOfficialTypeID" class="control-label"></label>
+                            <select asp-for="WarehouseOfficialTypeID" class="form-control" asp-items="ViewBag.WarehouseOfficialTypeID"></select>
+                        </div>
+                    </div> 
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="StartDateG" class="control-label"></label>
+                            <input asp-for="StartDateG" class="form-control" />
+                            <span asp-validation-for="StartDateG" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="EndDateG" class="control-label"></label>
+                            <input asp-for="EndDateG" class="form-control" />
+                            <span asp-validation-for="EndDateG" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="StartDateH" class="control-label"></label>
+                            <input asp-for="StartDateH" class="form-control" />
+                            <span asp-validation-for="StartDateH" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="EndDateH" class="control-label"></label>
+                            <input asp-for="EndDateH" class="form-control" />
+                            <span asp-validation-for="EndDateH" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group form-check">
+                            <label class="form-check-label">
+                                <input class="form-check-input" asp-for="Active" /> @Html.DisplayNameFor(model => model.Active)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    </br>
+                    &nbsp;&nbsp; <input type="submit" value="حفظ" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-primary">عودة</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        GetMJR_STID();
+    });
+
+    function GetMJR_STID() {
+        var id = 1;
+        var url = '@Url.Action("GetMJR_STID", "WarehouseOfficials")';
+        $('#HR_MJR_STSID').empty();
+        if (id != '') {
+            $('#HR_MJR_STSID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#HR_MJR_STSID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#HR_MJR_STSID').attr('disabled', 'disabled');
+        }
+    };
+
+    function GetWarehouseID() {
+        var id = $('#HR_MJR_STSID').val();
+        var url = '@Url.Action("GetWarehouse", "WarehouseOfficials")';
+        $('#WarehouseID').empty();
+        if (id != '') {
+            $('#WarehouseID').append($('<option></option>').text('اختر').val('0'));
+            $.getJSON(url, { Id: id }, function (response) {
+                $.each(response, function (index, item) {
+                    $('#WarehouseID').append($('<option></option>').text(item.text).val(item.id));
+            });
+            });
+        }
+        else {
+            $('#WarehouseID').attr('disabled', 'disabled');
+        }
+    };
+
+    $('#btngetEmployeeInfo').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "WarehouseOfficials")',
+                type: 'Get',
+                data: {
+                    ID: $('#HR_EMP_ID').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#HR_EMP_ID').val(data[0].nationalid);
+                        $('#LevelName').val(data[0].hrgrdname);
+                        $('#EmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#HR_EMP_ID').val("");
+                        $('#LevelName').val("");
+                        $('#EmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
+
+</script>

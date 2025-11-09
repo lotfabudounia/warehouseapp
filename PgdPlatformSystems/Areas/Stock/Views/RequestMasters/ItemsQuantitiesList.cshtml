@@ -1,0 +1,40 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.TotalQuantities>
+
+@{
+    ViewData["Title"] = "ItemsQuantitiesList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>الصنف</th>
+            <th>السمات</th>
+            <th>إسم المستودع</th>
+            <th>الكمية</th> 
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var TotalQuantitie in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.Item.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.AttributeNames)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.Warehouse.WarehouseName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantitie.Quantitie)</td> 
+        </tr>
+        }
+
+    </tbody>
+</table>
+@*<div> @Html.Raw(ViewBag.Paging)</div>*@
+
+

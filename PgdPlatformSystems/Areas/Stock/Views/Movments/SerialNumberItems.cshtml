@@ -1,0 +1,382 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "SerialNumberItems";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<link href="~/bootstrap-fileinput/css/fileinput.css" rel="stylesheet" />
+<link href="~/bootstrap-fileinput/css/fileinput-rtl.css" rel="stylesheet" />
+
+<script src="~/bootstrap-fileinput/js/fileinput.js"></script>
+<script src="~/bootstrap-fileinput/js/locales/ar.js"></script>
+<script src="~/bootstrap-fileinput/themes/fa/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">شاشة إدخال السمات و الأرقام التسلسلية</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم التعميد</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم التعميد</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم التعميد">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtConfermationNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                <input type="hidden" id="txtID" />
+            </div>
+        </div>
+
+
+        <div class="col-lg-6 col-12 my-4 pt-4">
+
+            <a href="#" id="btnConfermationNo" onclick="return GetSerialNumberAttributesMAsterByID2();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="جرد الاصناف" tabindex="0">
+                بحث
+            </a>
+
+            <a href="#" id="btnConfermationNo" onclick="return GetSerialNumberAttributesMAsterOld();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="أرشيف طلبات التوريد" tabindex="0">
+                أرشيف طلبات التوريد
+            </a>
+
+            <a href="#" id="btnConfermationNo" onclick="return ReloadPage();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="جرد الاصناف" tabindex="0">
+                تحديث
+            </a>
+
+        </div>
+
+        <div class="modal fade" style="bottom: 200%;height:150%" id="FormAddAttachment" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="changeDateLabel"> إضافة الشروط و المواصفات  </h5>
+                        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body ">
+                        <div class="my-3 col-lg-6 col-12">
+                            <div class="col-12 d-flex justify-content-between">
+                                <label for="exampleFormControlInput1" class="form-label">إرفاق المواصفات و الشروط</label>
+                            </div>
+                            <div class="col-auto" style="align-content:center">
+                                <input type="hidden" id="MovementID" />
+                                <div class="col-auto">
+                                    <input type="file" id="UploadAttach" name="UploadAttach" />
+                                </div>
+                                <button id="AddAttachments" type="button" class="btn bg-gradient-success" onclick="AddAttachment()">حفظ</button>
+                            </div>
+                        </div>
+                        <div class="modal-footer justify-content-center">
+                            <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="اغلاق">
+                                اغلاق
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="SerialNumberAttributesMAster"></div>
+
+        <div id="SerialNumberDetails"></div>
+        <div id="VehiclesDetails"></div>
+    </div>
+</div>
+<script>
+
+
+        function AddAttachment() {
+
+             var ImageItems;
+             var fileUpload = $("#UploadAttach").get(0);
+             var files = fileUpload.files;
+             var fileData = new FormData();
+             fileData.append(files[0].name, files[0]);
+
+             if (document.getElementById("UploadAttach").files.length == 0) {
+                 Swal.fire("خطأ", "يجب إرفاق ملف يحتوي على الأرقام التسلسلية", "error");
+             }
+             else
+             {
+                 var fileUpload = $("#UploadAttach").get(0);
+                 var files = fileUpload.files;
+                 var fileData = new FormData();
+
+                 fileData.append(files[0].name, files[0]);
+                 $.ajax({
+                     url: '@Url.Action("UploadFile", "Movments")',
+                     type: 'post',
+                     contentType: false,
+                     processData: false,
+                     async: false,
+                     data: fileData,
+                     success: function (response) {
+                         ImageItems = String(response);
+                     }
+                 });
+
+                 $.ajax({
+                     url: "@Url.Action("AddAttachment", "Movments")",
+                     type: "GET",
+                     dataType: "html",
+                     data: { ID: MovementID,ImageItem: ImageItems},
+                     success: function (data) {
+                         var obj = jQuery.parseJSON(data);
+                         if (obj.success == 1) {
+                             swal.fire({
+                                 title: 'تم الحفظ بنجاح',
+                                 type: 'success',
+                                 buttonsStyling: false,
+                                 confirmButtonText: 'موافق',
+                                 confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                             }).then((result) => {
+                                 window.location.reload();
+                             });
+                         }
+                     },
+                     error: function (data) {
+                         Swal.fire("خطأ", "خطأ", "error");
+                     },
+                     complete: function (xhr, status) {
+                         //$('#showresults').slideDown('slow')
+
+                     }
+                  });
+
+             }
+        }
+
+    var MovementID = 0;
+    function showFormAddAttachment(Id) {
+        $("#FormAddAttachment").modal({ backdrop: "static", keyboard: false });
+        $('#FormAddAttachment').modal('show');
+        MovementID = Id;
+    }
+
+    $(document).ready(function () {
+        GetSerialNumberAttributesMAster();
+
+        //  $("#UploadAttach").fileinput({
+        //     language: "ar",
+        //     rtl: false,
+        //     showCaption: false,
+        //     dropZoneEnabled: false,
+        //     uploadUrl: null,
+        //     initialPreviewAsData: false,
+        //     theme: 'fa',
+        //     fileActionSettings: {
+        //         showZoom: function (config) {
+        //             if (config.type === 'pdf' || config.type === 'image') {
+        //                 return true;
+        //             }
+        //             return false;
+        //         }
+        //     }
+        // });
+            $("#UploadAttach").fileinput({
+        language: "ar",
+        rtl: true,
+        showCaption: false,
+        dropZoneEnabled: false,
+        uploadUrl: null,   //"/Upload/Files" 🔹 عدّل المسار حسب التطبيق
+        initialPreviewAsData: false,
+        theme: 'fa',
+
+        // 🔸 التقييد بالحجم والنوع
+        maxFileSize: 5120,  // 50 ميجابايت (القيمة بالكيلوبايت)51200
+        allowedFileExtensions: ['jpg', 'jpeg', 'png', 'pdf'],
+
+        // 🔸 تخصيص الرسائل
+        msgSizeTooLarge: "الملف '{name}' ({size} KB) يتجاوز الحد الأقصى المسموح به وهو {maxSize} KB.",
+        msgInvalidFileExtension: "نوع الملف '{name}' غير مسموح. الأنواع المسموحة: {extensions}",
+
+        // 🔸 إعدادات عرض الأزرار
+        fileActionSettings: {
+            showZoom: function (config) {
+                return (config.type === 'pdf' || config.type === 'image');
+            }
+        }
+    })
+    .on('fileerror', function(event, data, msg) {
+        // 🔹 رسالة تنبيه مخصصة عند الخطأ
+        Swal.fire({
+            icon: 'error',
+            title: 'خطأ في رفع الملف',
+            text: 'الرجاء التأكد أن حجم الملف لا يتجاوز 5 ميجابايت.',
+            confirmButtonText: 'حسنًا'
+        });
+    });
+
+
+    });
+
+    $("#txtConfermationNo").keyup(function (event) {
+        if (event.keyCode === 13) {
+            $("#btnConfermationNo").click();
+        }
+    });
+
+    function ReloadPage()
+    {
+        window.location.reload();
+    }
+
+    function GetSerialNumberAttributesMAsterOld() {
+        var dataPost = { id: 0, ConfermationNo: '', StatusId: 0 };
+
+            $.ajax({
+                url: "@Url.Action("SerialNumberAttributesMAster", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#SerialNumberAttributesMAster').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetSerialNumberAttributesMAster() {
+        var dataPost = { id: 0, ConfermationNo: '', StatusId: 16 };
+
+            $.ajax({
+                url: "@Url.Action("SerialNumberAttributesMAster", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#SerialNumberAttributesMAster').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetSerialNumberAttributesMAsterByID(ID, IsVehicles) {
+
+        $('#txtID').val(ID);
+        var dataPost = { id: ID, ConfermationNo: '', StatusId: 16 };
+
+            $.ajax({
+                url: "@Url.Action("SerialNumberAttributesMAster", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#SerialNumberAttributesMAster').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+        if (IsVehicles == "False") {
+            $.ajax({
+                url: "@Url.Action("SerialNumberDetails", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data2) {
+                    $('#SerialNumberDetails').html(data2);
+                    $('#VehiclesDetails').html('');
+                },
+                error: function (data2) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("VehiclesDetails", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data2) {
+                    $('#VehiclesDetails').html(data2);
+                    $('#SerialNumberDetails').html('');
+                },
+                error: function (data2) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+
+        /*}*/
+    };
+
+
+    function GetSerialNumberAttributesMAsterByID2() {
+        if ($('#txtConfermationNo').val() == '') {
+            Swal.fire("يجب ادخال رقم التعميد", Text, "error");
+        }
+        else {
+            var dataPost = { id: 0, ConfermationNo: $('#txtConfermationNo').val(), StatusId: 16 };
+
+            $.ajax({
+                url: "@Url.Action("SerialNumberAttributesMAster", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#SerialNumberAttributesMAster').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    };
+
+</script>
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.ReturnRequestMaster>
+
+@{
+    ViewData["Title"] = "SelectionExaminationCommitteeList";
+    Layout = null;
+}
+ 
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th>م</th>
+            <th>رقم الطلب</th>
+            <th>مقدم الطلب</th>
+            <th>المستفيد من الطلب</th>
+            <th>طريقة الإرجاع</th>
+            <th>تاريخ الإرجاع</th>
+            <th>وقت الإرجاع</th> 
+            <th>مسؤول لجنة الفحص</th>
+            <th>الإجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnRequestMasters in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.FullName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.RequestBeneficiarys.BeneficiaryName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.HowReturn.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.ReturnDateG)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.HoursTable.Name) - @Html.DisplayFor(modelItem => ReturnRequestMasters.HoursTable2.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.NameCommittee)</td>
+             
+            <td>
+                <a href="#" onclick="showData(@ReturnRequestMasters.ID)" class="btn btn-secondary">التفاصيل</a>
+                <a href="#" onclick="ManagerApproval(@ReturnRequestMasters.ID)" class="btn btn-outline-dark">إختيار مسؤول لجنة الفحص</a>
+                <a href="#" onclick="ManagerApprovalList(@ReturnRequestMasters.ID)" class="btn btn-outline-dark">إختيار لجنة الفحص</a>
+                <a href="#" onclick="ApprovalRequestToCommittee(@ReturnRequestMasters.ID)" class="btn btn-success">إرسال الطلب</a>
+                <a href="#" onclick="ManagerReject(@ReturnRequestMasters.ID)" class="btn btn-danger">رفض الطلب</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+
+

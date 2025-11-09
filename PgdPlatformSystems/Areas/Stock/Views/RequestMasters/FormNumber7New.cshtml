@@ -1,0 +1,289 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+
+@{
+    ViewData["Title"] = "FormNumber7New";
+    Layout = null;
+}
+<div class="row">
+    <div class="col-auto float-end ms-auto">
+        <div class="view-icons">
+            <button onclick='return PrintElem("contents");' class="btn bg-gradient-success">طباعة <i class="fa fa-prin"></i></button>
+        </div>
+    </div>
+</div>
+<div id="contents">
+    <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
+        <div class="col-4 text-end fs-7">
+            <p>المملكة العربية السعودية</p>
+            <p>وزارة الداخلية</p>
+            <p>إدارة المستودعات </p>
+            @*<p>إدارة المستودعات <span>@ViewBag.MJR_ST</span></p>*@
+            <p>
+                الجهة الطالبة : <span>
+                    @Model.NameOfOwner
+                </span>
+            </p>
+            <p>مستودع :<span>@ViewBag.warehouse.WarehouseName</span></p>
+        </div>
+        <div class="col-6 text-center d-flex flex-column justify-content-end">
+            <p>طلب صرف مواد</p>
+        </div>
+        <div class="col-2 text-start fs-6 d-flex flex-column align-items-end">
+            <div class="row">
+                <div class="col-12 text-end">
+                    <p class="text-danger">نموذج (7)</p>
+                    <p>رقم التسلسل: <span>@Model.NoForm7</span></p>
+                    <p>عدد الصفحات:<span>.................</span></p>
+                    <p>التاريخ : <span>@Model.DateForm7.ToString("yyyy/MM/dd")</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <table class="table table-bordered text-center">
+                <tr class="bg-table-header">
+                    <th scope="col">الرقم</th>
+                    <th scope="col">رقم الصنف</th>
+                    <th scope="col">اسم الصنف ووصفه</th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0 border-start-0">نوع الصنف</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">مستديم</th>
+                                <th class="border-bottom-0 border-start-0">مستهلك</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th scope="col">الوحدة</th>
+                    <th scope="col">الكمية المطلوبة</th>
+                    <th scope="col">الكمية المصروفة</th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 border-end-0 border-start-0">سعر الوحدة</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 border-end-0">ه</th>
+                                <th class="border-bottom-0 border-start-0">ريال</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th class="p-0 border-0">
+                        <table class="table mb-0">
+                            <tr>
+                                <th colspan="2" class="border-top-0 invoice-border-right border-start-0">القيمة الكلية</th>
+                            </tr>
+                            <tr>
+                                <th class="border-bottom-0 invoice-border-right">ه</th>
+                                <th class="border-bottom-0 border-start-0">ريال</th>
+                            </tr>
+                        </table>
+                    </th>
+                    <th scope="col">ملاحظات</th>
+
+                </tr>
+                @{ var i = 0;}
+                @foreach (var item in ViewBag.RequestDetails)
+                {
+                    <tr>
+
+                        <td style="text-align:center">
+                            @{i++;}
+                            @i
+                        </td>
+                        <td>@item.BarCode</td>
+                        <td>@item.Item.Name ( @item.AttributeApprNames )</td>
+                        <td>@item.Item.ItemsType.Name</td>
+                        <td>@item.Item.Mensuration.MensurationName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.QuantityApproved</td>
+                        <td></td>
+                        <td></td>
+                        <td>@item.Notes</td>
+                    </tr>
+                }
+                <tr>
+                    <table class="table mb-0">
+                        <tr>
+                            <td rowspan="5" class="pt-5 text-start">
+                                <p class="mb-1 mb-3">الأسم</p>
+                                <p class="mb-1 mb-3">التوقيع</p>
+                                <p class="mt-2">التاريخ</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">
+                                <p>
+                                    رئيس الجهة الطالبة
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    إدارةالمستودعات
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    أمين / مأمور المستودع
+                                </p>
+                            </td>
+                            <td class="text-center">
+                                <p>
+                                    المستلم
+                                </p>
+                            </td>
+                        </tr>
+                        <tr>
+
+                            @if (ViewBag.HR_Employees4 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.HR_Employees4)
+                                {
+                                    <td align="center">@item</td>
+                                }
+                            }
+
+                            @if (ViewBag.HR_Employees1 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.HR_Employees1)
+                                {
+                                    <td align="center">@item</td>
+                                }
+                            }
+
+                            @if (ViewBag.HR_Employees2 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.HR_Employees2)
+                                {
+                                    <td align="center">@item</td>
+                                }
+                            }
+
+                            @if (ViewBag.HR_Employees3 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.HR_Employees3)
+                                {
+                                    <td align="center">@item</td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            @if (ViewBag.HR_Employees4 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">تم التوقيع إلكترونيا</td>
+
+                            }
+                            @if (ViewBag.HR_Employees1 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">تم التوقيع إلكترونيا</td>
+
+                            }
+                            @if (ViewBag.HR_Employees2 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">تم التوقيع إلكترونيا</td>
+
+                            }
+                            @if (ViewBag.HR_Employees3 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">تم التوقيع إلكترونيا</td>
+
+                            }
+                        </tr>
+                        <tr>
+                            @if (ViewBag.HR_Employees4 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">@Model.SinMng</td>
+
+                            }
+                            @if (ViewBag.HR_Employees1 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">@Model.SinMngWarehouse</td>
+
+                            }
+
+                            @if (ViewBag.HR_Employees2 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">@Model.SinAmeenWarehouse</td>
+
+                            }
+                            @if (ViewBag.HR_Employees2 == null)
+                            {
+                                <td>..............................</td>
+                            }
+                            else
+                            {
+                                <td align="center">@Model.SinAmeenWarehouse</td>
+
+                            }
+                        </tr>
+                        <tr>
+                            <th colspan="5" class="border-top-1 border-end-1 border-start-1 text-start">
+                                صاحب الصلاحية :
+
+                                @if (ViewBag.HR_Employees5 != null)
+                                {
+                                    @foreach (var item in ViewBag.HR_Employees5)
+                                    {
+                                        @item
+                                    }
+                                }
+                            </th>
+                        </tr>
+                    </table>
+                </tr>
+            </table>
+
+        </div>
+        <div class="row">
+            <div class="col-md-11 col-xs-12">
+                <h3 style="font-size: 12px;text-align:right;line-height: normal; margin: 0px !important; ">هذه الوثيقة موقعة ومصدقة إلكترونياً ولا تحتاج توقيع يدوي وفقاً لقرار مجلس الوزراء رقم (80) وتاريخ 7/3/1428هـ المنظم للتعاملات الإلكترونية .</h3>
+            </div>
+        </div>
+    </div>
+
+</div>

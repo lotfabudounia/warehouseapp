@@ -1,0 +1,138 @@
+﻿@model IEnumerable<Stocks.Services.Data.Entities.WarehouseExchangeOfficer>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1 class="text-white text-md pb-3">مسؤولين الصرف للمستودعات</h1>
+
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-5">
+                <select id="Take" class="form-control" style="width: 80px;" onchange="return GetStockWarehouseExchangeOfficersList(@ViewBag.Page, this.value);">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+            </div>
+            <div class="col-md-7">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="">
+                            @*<label asp-for="FullName" class="focus-label"></label>*@
+                            <select class="form-control" id="searchSelected">
+                                <option value="0" selected>نوع البحث</option>
+                                <option value="1">إسم المستودع</option>
+                                <option value="2">إسم الإدارة</option>
+                                <option value="3">هوية المسؤول</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="">
+                            <input class="form-control" id="txtsearch" placeholder="البحث">
+                        </div>
+                    </div>
+                    <div class="col-sm-5">
+                        <div class="text-end">
+                            <button type="button" id="getList" class="btn bg-success text-white mb-0 me-3 toast-btn">بحث</button>
+                            <button type="button" id="resetList" class="btn bg-secondary text-white mb-0">تحديث</button>
+                            <a asp-action="Create" class="btn bg-success text-white mb-0 me-3 toast-btn">اضافة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div id="StocksWarehouseExchangeOfficersList">
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/Ajax.js"></script>
+<script>
+    $(document).ready(function () {
+        GetStockWarehouseExchangeOfficersList(1,10); 
+    });
+    function GetStockWarehouseExchangeOfficersList(pages, takes) {
+        var searchText = $("#searchSelected").val();
+        var searchVal = $("#txtsearch").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+      	$.ajax({
+				url: "@Url.Action("StocksWarehouseExchangeOfficersList", "WarehouseExchangeOfficers")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#StocksWarehouseExchangeOfficersList').html(data);
+				},
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+				},
+				complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+			});
+    };
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockWarehouseExchangeOfficersList(1, 10);
+        else
+            GetStockWarehouseExchangeOfficersList(1, $("#Take").val());
+
+    });
+    function GetpagingData(pages) {
+        var takes = $("#Take").val();
+        GetStockWarehouseExchangeOfficersList(pages, takes);
+    };
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("StocksWarehouseExchangeOfficersList", "WarehouseExchangeOfficers")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#StocksWarehouseExchangeOfficersList').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

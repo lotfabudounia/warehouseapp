@@ -1,0 +1,528 @@
+﻿@model Stocks.Services.Data.Entities.VehicleRequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "QuarterMasterCivilianAction";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+<script>
+    function onlyNumberKey(evt) {
+
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3"> تحديد المركبات للصرف </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+                                <input type="hidden" asp-for="Id" />
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="NationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FullName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="FullName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="MJR_ST_NAME" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="MJR_ST_NAME" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FromWarehouseID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" asp-for="FromWarehouseID" name="FromWarehouseID" asp-items="ViewBag.FromWarehouseID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label class="control-label"></label>
+                                        </br>
+                                    </div>
+                                    <div class="col-12 d-flex justify-content-between"> 
+                                        <button type="button" class="btn bg-gradient-success" onclick="ActionToWarehouse()">توجيه الطلب لصاحب الطلب</button>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-12 col-12">
+                                    <div class="table-responsive mt-3">
+                                        <input type="hidden" id="DetailsID" />
+                                        <table id="QuarterMasterActionList" class="table table-striped text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>م</th>
+                                                    <th>الصنف</th>
+                                                    <th>الوصف</th>
+                                                    <th>الوحدة</th>
+                                                    <th>الكمية</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+
+
+                                <div class="modal fade" id="ApproveByID" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="changeDateLabel"> تأكيد إختيار المركبة  </h5>
+                                                <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-footer justify-content-center">
+                                                <br />
+                                                <input type="hidden" id="CustdyID" />
+
+                                                <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnDone" alt="تأكيد">
+                                                    تأكيد
+                                                </a>
+                                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                                                    إلغاء
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="modal fade" id="ApproveCarIDModal" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="changeDateLabel">الموافقة على المركبة</h5>
+                                                <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="my-3 col-12">
+                                                    <div class="col-12 d-flex justify-content-between">
+                                                        <input type="text" id="RequestDetailsID" hidden="hidden" class="form-control border-secondary">
+                                                        <input type="text" id="Quantity" hidden="hidden" class="form-control border-secondary">
+                                                        <label for="exampleFormControlInput1" class="form-label"> أدخل كمية الصرف </label>
+                                                        <input type="text" id="QuantityApproved" onkeypress="return onlyNumberKey(event)" class="form-control border-secondary">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer justify-content-center">
+
+                                                <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="ApproveCarIDQuantity()" alt="تأكيد">
+                                                    تأكيد
+                                                </a>
+                                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="الغاء">
+                                                    الغاء
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="modal fade" id="RejectCarIDModal" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="changeDateLabel">رفض طلب المركبة</h5>
+                                                <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="my-3 col-12">
+                                                    <div class="col-12 d-flex justify-content-between">
+                                                        <input type="text" id="RequestDetailsIDReject" hidden="hidden" class="form-control border-secondary">
+                                                        <label for="exampleFormControlInput1" class="form-label"> أدخل سبب الرفض </label>
+                                                        <input type="text" id="ResonReject" class="form-control border-secondary">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer justify-content-center">
+
+                                                <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" onclick="RejectCarIDAction()" alt="تأكيد">
+                                                    تأكيد الرفض
+                                                </a>
+                                                <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="الغاء">
+                                                    الغاء
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                 
+                                <div class="bs-stepper-header" role="tablist">
+
+                                    <input type="hidden" id="CarID" />
+                                    <div class="step" data-target="#test-l-2">
+                                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                                            <span class="bs-stepper-circle"></span>
+                                            <span class="bs-stepper-label">إختر من المركبات التالية</span>
+                                        </button>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+                                <div class="table-responsive mt-3">
+                                    <div id="QuarterMasterCivilianActionCustdyList" class="table-responsive mt-3">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    //الموافقة على المركبة
+    function ApproveCarID(ID, Quantity) {
+        $("#ApproveCarIDModal").modal({ backdrop: "static", keyboard: false });
+        $("#RequestDetailsID").val(ID);
+        $("#Quantity").val(Quantity);
+        $('#ApproveCarIDModal').modal('show');
+    }
+
+
+    function ApproveCarIDQuantity()
+    {
+        var QuantityApproved = $("#QuantityApproved").val();
+        var Quantity = $("#Quantity").val();
+
+        if (Number(QuantityApproved) > Number(Quantity)) {
+            Swal.fire("خطأ", "الكمية الموافق عليها أكبر من الكمية المطلوبة", "error");
+        }
+        else if ($("#QuantityApproved").val() == '' || QuantityApproved < '1') {
+            Swal.fire("خطأ", "يجب إدخال كمية صحيحة", "error");
+        }
+        else {
+            $.ajax({
+
+                url: "@Url.Action("ApproveCarIDQuantity", "VehicleRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { id: $("#RequestDetailsID").val(), Quantity: $("#QuantityApproved").val() },
+                success: function (data) {
+                    // console.log(data)
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 2) {
+                        $('#ApproveCarIDModal').modal('hide');
+                        $("#RequestDetailsID").val('');
+                        $("#Quantity").val('');
+                        $("#QuantityApproved").val('');
+                        swal.fire({
+                            title: 'تم قبول الطلب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                    else if (obj.success == 3) {
+                        $('#ApproveCarIDModal').modal('hide');
+                        $("#RequestDetailsID").val('');
+                        $("#Quantity").val('');
+                        $("#QuantityApproved").val('');
+                        swal.fire({
+                            title: 'تم قبول الطلب مع تغيير الكمية',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });;
+        }
+    }
+
+    function RejectCarID(ID) {
+        $("#RejectCarIDModal").modal({ backdrop: "static", keyboard: false });
+        $("#RequestDetailsIDReject").val(ID);
+        $('#RejectCarIDModal').modal('show');
+    }
+
+
+    function RejectCarIDAction()
+    {
+        if ($("#ResonReject").val() == '') {
+            Swal.fire("خطأ", "يجب كتابة سبب الرفض", "error");
+        }
+        else {
+            $.ajax({
+
+                url: "@Url.Action("RejectCarID", "VehicleRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { id: $("#RequestDetailsIDReject").val(), ResonReject: $("#ResonReject").val() },
+                success: function (data) {
+                    // console.log(data)
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        $('#RejectCarIDModal').modal('hide');
+                        $("#ResonReject").val('');
+                        swal.fire({
+                            title: 'تم رفض الطلب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location.reload();
+                        });
+                    }
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });;
+        }
+    }
+
+
+    function ApproveManager(Id) {
+        $('#CustdyID').val(Id);
+        $("#ApproveByID").modal({ backdrop: "static", keyboard: false });
+        $('#ApproveByID').modal('show');
+    }
+
+    $('#btnDone').click(function () {
+        if ($('#FromWarehouseID').val() == 0) {
+            Swal.fire("خطأ", "يجب إختيار المستودع", "error");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("BookCustdyCarByID", "VehicleRequestMasters")",
+                type: 'Get',
+                dataType: "html",
+                data: { DetailsID: $('#DetailsID').val(), CustdyID: $('#CustdyID').val(), FromWarehouseID: $('#FromWarehouseID').val() },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        $('#CustdyCarID').val("");
+                        $('#ApproveByID').modal('hide');
+                        swal.fire({
+                            title: 'تم حجز المركبة',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'تم ',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            showCustdy($('#DetailsID').val(),$('#CarID').val());
+                        });
+                    }
+                    else if (obj.success == 2) {
+                        $('#CustdyCarID').val("");
+                        $('#ApproveByID').modal('hide');
+                        Swal.fire("تم", "تم إكتمال حجز الكمية الموافق عليها", "success");
+                        showCustdy($('#DetailsID').val(), $('#CarID').val());
+                    }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+
+    function showCustdy(ID, CarID) {
+        if ($('#FromWarehouseID').val() == 0) {
+            Swal.fire("خطأ", "يجب إختيار المستودع", "error");
+        }
+        else {
+            $('#DetailsID').val(ID);
+            $('#CarID').val(CarID);
+
+            $.ajax({
+                url: "@Url.Action("QuarterMasterCivilianActionCustdyList", "VehicleRequestMastersCivilian")",
+                type: "GET",
+                dataType: "html",
+                data: { Carid: CarID, WarehouseID: $('#FromWarehouseID').val(), DetailsID: ID},
+                success: function (data) {
+                    $('#QuarterMasterCivilianActionCustdyList').html(data);
+                },
+                error: function (data) {
+                    $('#QuarterMasterCivilianActionCustdyList').html(data);
+                },
+                complete: function (xhr, status) {
+
+                }
+            });
+
+            document.getElementById("FromWarehouseID").disabled = true;
+        }
+    }
+
+
+
+    $(document).ready(function () {
+
+        $.ajax({
+
+            url: "@Url.Action("GetVehicleRequestMaster", "VehicleRequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#Id').val()},
+                     success: function (data) {
+                         var obj = jQuery.parseJSON(data);
+                         console.log(obj.vehicleRequestMasters);
+                         $('#NationalID').val(obj.vehicleRequestMasters.nationalID);
+                         $('#FullName').val(obj.vehicleRequestMasters.fullName);
+                         $('#MJR_ST_NAME').val(obj.vehicleRequestMasters.mjR_ST_NAME);
+                         $('#LevelName').val(obj.vehicleRequestMasters.levelName);
+                         $('#Mobail').val(obj.vehicleRequestMasters.mobail);
+                         if (obj.vehicleRequestMasters.fromWarehouseID != 0) {
+                             $('#FromWarehouseID').val(obj.vehicleRequestMasters.fromWarehouseID);
+                             document.getElementById("FromWarehouseID").disabled = true;
+                         }
+
+                         $.ajax({
+
+                             url: "@Url.Action("QuarterMasterActionList", "VehicleRequestMasters")",
+                             type: "GET",
+                             dataType: "html",
+                             data: { id: $('#Id').val()},
+                             success: function (data) {
+                                 $('#QuarterMasterActionList').html(data);
+
+                             },
+                             error: function (data) {
+                                 $('#EmployeesList').html(data);
+                             },
+                             complete: function (xhr, status) {
+                                 //$('#showresults').slideDown('slow')
+                             }
+                         });
+            },
+            error: function (data) {
+                $('#EmployeesList').html(data);
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+
+    });
+
+     
+     
+
+    function ActionToWarehouse() {
+
+            $.ajax({
+                url: "@Url.Action("ActionToWarehouse", "VehicleRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { id: $('#Id').val(), StatusID: 8 },
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        swal.fire({
+                            title: 'تم إرسال الطلب لصاحب الطالب',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            window.location = "/Stock/VehicleRequestMastersCivilian/QuarterMasterCivilian";
+                        });
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("عدم تطابق", "لم يتم تحديد كامل المركبات التي تم قبولها", "error");
+                    }
+                },
+                error: function (data) {
+                    Swal.fire("خطأ", "خطأ", "error");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    }
+
+
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

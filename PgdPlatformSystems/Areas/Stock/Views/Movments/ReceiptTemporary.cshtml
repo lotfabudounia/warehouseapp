@@ -1,0 +1,239 @@
+﻿@model Stocks.Services.Data.Entities.Movments
+
+@{
+    ViewData["Title"] = "ReceiptTemporary";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">استلام مؤقت تحت الفحص</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم التعميد</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم التعميد</label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم التعميد">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtConfermationNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                <input type="hidden" id="txtID" />
+            </div>
+        </div>
+
+
+        <div class="col-lg-6 col-12 my-4 pt-4"> 
+            <a href="#" id="btnConfermationNo" onclick="return GetReceiptOrder();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="بحث  " tabindex="0">
+                بحث
+            </a>
+             
+
+            <a href="#" id="btnConfermationNo" onclick="return GetReceiptOrderOld();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="أرشيف طلبات التوريد" tabindex="0">
+                جميع طلبات التوريد
+            </a>
+
+            <a href="#" id="btnConfermationNo" onclick="return ReloadPage();" class="btn bg-primary text-white mb-0 me-3 mt-1 toast-btn" alt="تحديث" tabindex="0">
+                تحديث
+            </a>
+
+        </div>
+
+        <div id="ReceiptOrder"></div>
+
+        <div id="ReceiptItemTemporary"></div>
+    </div>
+        <div id="FormNumber2"></div>
+    </div>
+<script>
+    $(document).ready(function () {
+        GetReceiptOrderAll();
+    });
+
+    function ReloadPage() {
+        $('#txtConfermationNo').val('');
+        $('#txtID').val('');
+        window.location.reload();
+    }
+
+    $("#txtConfermationNo").keyup(function (event) {
+        if (event.keyCode === 13) {
+            $("#btnConfermationNo").click();
+        }
+    });
+    function GetFormNumber2(ID) { 
+        var dataPost = { ConfermationNo: '', StatusID: 3, id: ID}; 
+            document.getElementById("ReceiptItemTemporary").style.visibility = 'hidden'
+            $.ajax({
+                url: "@Url.Action("ReceiptOrder", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+            $.ajax({
+                url: "@Url.Action("FormNumber2", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#FormNumber2').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        /*}*/
+    };
+
+    function GetReceiptOrderOld() {
+        $('#txtConfermationNo').val('');
+        $('#txtID').val('');
+        var dataPost = { ConfermationNo: '', StatusId: 0 };
+
+            $.ajax({
+                url: "@Url.Action("ReceiptOrder", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                    document.getElementById("ReceiptItemTemporary").style.visibility = 'hidden'
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetReceiptOrderAll() {
+        $('#txtConfermationNo').val('');
+        $('#txtID').val('');
+            var dataPost = { ConfermationNo: '',StatusID: 3};
+
+            $.ajax({
+                url: "@Url.Action("ReceiptOrder", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetReceiptOrder() {
+        if ($('#txtConfermationNo').val() == '') {
+            Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        }
+        else { 
+            var dataPost = { ConfermationNo: $('#txtConfermationNo').val(),StatusID: 3,id: 0};
+
+            document.getElementById("ReceiptItemTemporary").style.visibility = 'hidden'
+            $.ajax({
+                url: "@Url.Action("ReceiptOrder", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    };
+    function GetReceiptItem(ID) {
+        //if ($('#txtConfermationNo').val() == '') {
+        //    Swal.fire("يجب إدخال رقم التعميد", Text, "error");
+        //}
+        //else {
+        var dataPost = { ConfermationNo: '', StatusId: 3,id: ID };
+        $('#txtID').val(ID);
+        document.getElementById("ReceiptItemTemporary").style.visibility = 'hidden'
+            $.ajax({
+                url: "@Url.Action("ReceiptOrder", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptOrder').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+            document.getElementById("ReceiptItemTemporary").style.visibility = 'visible'
+            $.ajax({
+                url: "@Url.Action("ReceiptItemTemporary", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#ReceiptItemTemporary').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        //}
+    };
+</script>
+
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
