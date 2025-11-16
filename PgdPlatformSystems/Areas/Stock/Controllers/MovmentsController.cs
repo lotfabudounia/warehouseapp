@@ -2343,7 +2343,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                             parameters.Add("@UserName", User.Identity.GetUserName());
                                             parameters.Add("@ID", item.ID);
                                             if (con.State == ConnectionState.Closed) con.Open();
-                                            var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure).ToList();
+                                            var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure,commandTimeout:3000).ToList();
                                             if (oRequests != null && oRequests.Count() > 0)
                                             {
                                                 StartInsertMovements = oRequests.ToList();
@@ -2380,7 +2380,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                 MovementLog.CreateDate = DateTime.Now;
                                 MovementLog.NationalID = User.Identity.GetUserName();
                                 _context.Add(MovementLog);
-                                _context.SaveChanges();
+                                _context.SaveChanges();                            
                                 return Json(new
                                 {
                                     success = 1,
@@ -2404,7 +2404,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                         parameters.Add("@UserName", User.Identity.GetUserName());
                                         parameters.Add("@ID", item.ID);
                                         if (con.State == ConnectionState.Closed) con.Open();
-                                        var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure).ToList();
+                                        var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure,commandTimeout:3000).ToList();
                                         if (oRequests != null && oRequests.Count() > 0)
                                         {
                                             StartInsertMovements = oRequests.ToList();
@@ -2442,6 +2442,13 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                             MovementLog.NationalID = User.Identity.GetUserName();
                             _context.Add(MovementLog);
                             _context.SaveChanges();
+                            var PresidentNationalID = _context.Committee.Where(a => a.IsActive == true && a.CommitteeResponsibilitieId == 1).Select(a => a.HR_EMP_NO).FirstOrDefault();
+                            var DataPresident = _context.HR_Employees.Where(a => a.nationalid == PresidentNationalID).FirstOrDefault();
+                            if (DataPresident.mobail is not null && DataPresident.mobail.Length == 10)
+                            {
+                                SendMessage(" تم إدراج طلب توريد جديد تحت مسمى : " + Movments.TendersName, DataPresident.mobail);
+
+                            }
                             return Json(new
                             {
                                 success = 1,
