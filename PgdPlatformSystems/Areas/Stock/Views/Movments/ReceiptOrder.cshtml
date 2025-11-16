@@ -108,9 +108,13 @@
                         <a href="#" onclick="GetFormNumber1(@Movment.ID)" class="btn btn-info">نموذج 1</a>
                         <a href="#" onclick="GetFormNumber2(@Movment.ID)" class="btn btn-info">نموذج 2</a>
                         <a href="#" onclick="GetFormNumber6(@Movment.ID)" class="btn btn-info">نموذج 6</a>
+                        @if (Movment.MovementSupplyTypeId == 2)
+                        {
+                            <a href="#" onclick="GetFormNumber3(@Movment.ID)" class="btn btn-info">نموذج 3</a>
+                        }
                         <a href="#" onclick="GetReceiptItem(@Movment.ID)" class="btn btn-info"> عرض الاصناف</a>
-                    </td>
-                }
+                        </td>
+                        }
                 @if (Movment.MovementStatusId == 23)
                 {
                     <td>

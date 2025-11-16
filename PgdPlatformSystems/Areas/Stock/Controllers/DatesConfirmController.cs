@@ -62,7 +62,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             long[] WarehouseID = null;
             var data1 = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() || User.Identity.GetUserName() == "1111111111").Select(a => a.WarehouseID).ToList();
             WarehouseID = data1.ToArray();
-
+            bool ReceivingYardOfficer = User.IsInRole("ReceivingYardOfficer");
+            bool ReceiveRoleAssignDateByIdentity = User.IsInRole("ReceiveRoleAssignDateByIdentity");
             Paging pg = new Paging(_httpContextAccessor);
             int skip = 0;
             int total = 0;
@@ -80,8 +81,18 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 //    where warehouseOfficial.HR_EMP_ID == User.Identity.GetUserName()
                 //    select new { Movment = movment }).ToList();
 
-                total = _context.Movment.Where(x => x.ConfermationNo.Contains(searchval.Trim()) && x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId))).Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Count();
-                var data = await _context.Movment.Where(x => x.ConfermationNo.Contains(searchval.Trim()) && x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId))).Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                total = _context.Movment.Where(x => x.ConfermationNo.Contains(searchval.Trim()) 
+                && x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation 
+                && (ReceivingYardOfficer ?
+                    ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName())|| x.MovementSupplyTypeId != 2 : x.MovementSupplyTypeId != 2
+                 : ReceiveRoleAssignDateByIdentity ? ( x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName()) :1!=1)
+                && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId)))
+                .Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Count();
+                var data = await _context.Movment.Where(x => x.ConfermationNo.Contains(searchval.Trim()) && x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation
+                 && (ReceivingYardOfficer ?
+                    ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName()) || x.MovementSupplyTypeId != 2 : x.MovementSupplyTypeId != 2
+                 : ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName()) : 1 != 1)
+                && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId))).Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
                 return View(data);
             }
             else
@@ -91,8 +102,17 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else
                     skip = ((Pages - 1) * Takes);
 
-                total = _context.Movment.Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId))).Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Count();
-                var data = await _context.Movment.Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId))).Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                total = _context.Movment.Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation
+                 && (ReceivingYardOfficer ?
+                    ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName()) || x.MovementSupplyTypeId != 2 : x.MovementSupplyTypeId != 2
+                 : ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName()) : 1 != 1 )
+                 && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId))).Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Count();
+                
+                var data = await _context.Movment.Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation
+                 && (ReceivingYardOfficer ?
+                    ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName()) || x.MovementSupplyTypeId != 2 : x.MovementSupplyTypeId != 2
+                 : ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationRecipientNationalID == User.Identity.GetUserName()) : 1 != 1 )
+                 && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId))).Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
 
                 return View(data);
             }

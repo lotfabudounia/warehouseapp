@@ -48,6 +48,8 @@
     </div>
     <div id="FormNumber6Show"></div>
     <div id="FormNumber2"></div>
+    <div id="FormNumber3"></div>
+
 </div>
 <script>
     $(document).ready(function () {
@@ -57,7 +59,26 @@
     function ReloadPage() {
         window.location.reload();
     }
-
+      function GetFormNumber3(ID) {
+            var dataPost = { id: ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber3", "Movments")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    console.log(data);
+                    $('#FormNumber22').html('');
+                    $('#FormNumber6Show').html('');
+                    $('#FormNumber3').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
     function GetFormNumber6(ID) {
         var dataPost = { ConfermationNo: '', StatusID: 6, id: ID };
         $.ajax({
