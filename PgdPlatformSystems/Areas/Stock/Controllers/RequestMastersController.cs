@@ -3230,20 +3230,22 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
 
 
-        public string GetManeger(long STP_ST_ID)
+        public int GetManeger(long STP_ST_ID)
         {
-            string NationalIdMNG = _context.HR_Employees.Where(a => a.stpstid == STP_ST_ID && a.ismanager == true).Select(a => a.nationalid).FirstOrDefault();
+            int? hrempid = _context.STP_STVW.Where(a => a.STP_ST_ID == STP_ST_ID).Select(a => a.managerId).FirstOrDefault();
 
-            if (NationalIdMNG is null || NationalIdMNG == User.Identity.GetUserName())
+            //string NationalIdMNG = _context.HR_Employees.Where(a => a.stpstid == STP_ST_ID && a.ismanager == true).Select(a => a.nationalid).FirstOrDefault();
+         
+            if (hrempid ==-1)
             {
                 for (int i = 0; i < 10; i++)
                 {
                     int? PRNT_ST_ID = _context.STP_STVW.Where(a => a.STP_ST_ID == STP_ST_ID).Select(a => a.PRNT_ST_ID).FirstOrDefault();
-                    string NationalIdMNGPrnt = _context.HR_Employees.Where(a => a.stpstid == PRNT_ST_ID && a.ismanager == true).Select(a => a.nationalid).FirstOrDefault();
+                    int? NationalIdMNGPrnt = _context.STP_STVW.Where(a => a.STP_ST_ID == PRNT_ST_ID).Select(a => a.managerId).FirstOrDefault();
 
                     if (NationalIdMNGPrnt is not null)
                     {
-                        NationalIdMNG = NationalIdMNGPrnt;
+                        hrempid = NationalIdMNGPrnt;
                         i = 10;
                     }
                     else
@@ -3251,8 +3253,9 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         STP_ST_ID = Convert.ToInt64(PRNT_ST_ID);
                     }
                 }
-            }
-            return NationalIdMNG;
+            }            
+
+            return (int)hrempid;
         }
 
 
@@ -3268,10 +3271,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             {
                 Data.CountOfRequest = _context.RequestMasters.Where(a => a.NationalID == UserName && a.RequestBeneficiaryID != 3 && a.StatusID != 4 && a.StatusID != 5 && a.StatusID != 6 && a.StatusID != 7 && a.StatusID != 8).Count();
                 // string NationalIdMNG = GetManeger(Data.stpstid);
-                string NationalIdMNG = GetManeger(currentDepartment2);
-                if (NationalIdMNG is not null)
+                int NationalIdMNG = GetManeger(currentDepartment2);
+                if (NationalIdMNG > 0)
                 {
-                    var HR_EmployeesMng = _context.HR_Employees.Where(a => a.nationalid == NationalIdMNG).FirstOrDefault();
+                    var HR_EmployeesMng = _context.HR_Employees.Where(a => a.hrempid == NationalIdMNG).FirstOrDefault();
                     if (HR_EmployeesMng is not null)
                     {
                         Data.ManagerName = HR_EmployeesMng.hrgrdname + " / " + HR_EmployeesMng.name;
@@ -3618,6 +3621,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             RequestMasters.CreatedBy = User.Identity.GetUserName();
             RequestMasters.StatusID = 1;
             RequestMasters.RequestType = 1;
+            RequestMasters.GroupID = 2; // default value
             _context.Add(RequestMasters);
 
             await _context.SaveChangesAsync();
