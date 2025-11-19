@@ -395,7 +395,7 @@
 
             '<td onclick="RemoveRow(\'' + $("#ItemId option:selected").val() + 'R' + $('#AttrebutesValuesID').val() + '\')"><a   href="javascript::" class="delete" >حذف<i class="glyphicon glyphicon-remove"  title="حذف"></i></a></td></tr></tbody>')
 
-        $("#GroupId").val('0');
+        // $("#GroupId").val('0');
         $("#ItemId").val('0');
         /*$("#ItemDescriptionId").val('0');*/
         $("#Unit").val('');
@@ -405,6 +405,8 @@
         $("#Qty").val('');
         $("#Notes").val('');
         document.getElementById("submitButn").disabled = false;
+        GetItems();
+
     };
 
 
@@ -528,7 +530,7 @@
         else {
             Text = Text + ' -- ' + 'يجب أن يدخل وحدة للصنف';
         }
-
+         document.getElementById("GroupId").disabled = true;
         if (Text == '') {
             $.ajax({
                 url: "@Url.Action("GetDepartment", "RequestMasters")",
@@ -566,6 +568,7 @@
             var rowCount = $('#tblitems tr').length;
             if (rowCount == 1) {
                 document.getElementById("submitButn").disabled = true;
+                  document.getElementById("GroupId").disabled = false;
             }
         } catch (e) {
             alert(e);
