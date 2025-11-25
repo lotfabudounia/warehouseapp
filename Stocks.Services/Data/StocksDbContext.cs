@@ -13,6 +13,7 @@ namespace Stocks.Services.Data
         public StocksDbContext(DbContextOptions<StocksDbContext> options)
             : base(options)
         {
+            this.Database.SetCommandTimeout(180); // 180 ثانية
         }
         public DbSet<Items> Item { get; set; }
         public DbSet<ItemsGroups> ItemsGroup { get; set; }

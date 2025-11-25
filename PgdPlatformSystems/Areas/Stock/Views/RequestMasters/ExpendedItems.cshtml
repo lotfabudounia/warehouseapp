@@ -65,6 +65,21 @@
 
 </script>
 
+<script src="~/assets/js/jquery-2.1.1.min.js" type="text/javascript"></script>
+<link href="~/assets/css/select2.css" rel="stylesheet" />
+<script src="~/assets/js/select2.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var ItemIDs = [];
+        $('#ItemId').each(function () {
+            ItemIDs.push($(this).attr('value'));
+        });
+        $("#ItemId").select2({
+            data: ItemIDs
+        });
+    });
+</script>
+
 <div class="container-fluid pt-3 pb-5 px-5 bg-main">
     <h1 class="text-white text-md pb-3">الأصناف التي تم صرفها</h1>
 

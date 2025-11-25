@@ -310,20 +310,20 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public IActionResult StatisticsQuantitiesItems()
         {
-            long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehouseID).ToArray();
+            long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Active == true ).Select(a => a.WarehouseID).ToArray();
 
 
             if (User.Identity.GetUserName() == "1111111111")
             {
-                ViewData["WarehouseId"] = new SelectList(_context.Warehouse.Where(a => a.IsActive == true), "WarehouseID", "WarehouseName");
+                ViewData["WarehouseId"] = new SelectList(_context.Warehouse.Where(a => a.IsActive == true && a.WarehouseNatureID== 2), "WarehouseID", "WarehouseName");
             }
             else
             {
-                ViewData["WarehouseId"] = new SelectList(_context.Warehouse.Where(a => WarehouseIDs.Contains(a.WarehouseID) && a.IsActive == true), "WarehouseID", "WarehouseName");
+                ViewData["WarehouseId"] = new SelectList(_context.Warehouse.Where(a => WarehouseIDs.Contains(a.WarehouseID) && a.IsActive == true && a.WarehouseNatureID == 2), "WarehouseID", "WarehouseName");
             }
 
-            ViewData["GroupId"] = new SelectList(_context.ItemsGroup, "Id", "ItemsGroupName");
-            ViewData["ItemId"] = new SelectList(_context.Item, "ItemID", "Name");
+            //ViewData["GroupId"] = new SelectList(_context.ItemsGroup, "Id", "ItemsGroupName");
+            //ViewData["ItemId"] = new SelectList(_context.Item, "ItemID", "Name");
 
             int Page = 1;
             ViewBag.Page = Page;
@@ -396,7 +396,16 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public IActionResult Form4()
         {
-            ViewData["WarehouseID"] = new SelectList(_context.Warehouse.Where(x => x.IsActive == true && x.Mechanisms == false && x.WarehouseNatureID == 2), "WarehouseID", "WarehouseName");
+            int hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            if (User.Identity.GetUserName() == "1111111111" || hrmjrstid==25)
+            {
+                ViewData["WarehouseID"] = new SelectList(_context.Warehouse.Where(x => x.IsActive == true && x.Mechanisms == false && x.WarehouseNatureID == 2), "WarehouseID", "WarehouseName");
+            }
+            else
+            {
+                ViewData["WarehouseID"] = new SelectList(_context.Warehouse.Where(x => x.IsActive == true && x.Mechanisms == false && x.WarehouseNatureID == 2 && x.HR_MJR_ST_ID== hrmjrstid), "WarehouseID", "WarehouseName");
+            }
+            
             ViewData["GroupId"] = new SelectList(_context.ItemsGroup.Where(x => x.IsActive == true && x.Mechanisms == false && x.SpareParts == false), "Id", "ItemsGroupName");
 
             int Page = 1;
