@@ -32,7 +32,10 @@ namespace PgdPlatformSystems.Controllers
         {
             return View();
         }
-
+        public IActionResult UserGuide()
+        {
+            return View();  
+        }
         public IActionResult Privacy()
         {
             return View();

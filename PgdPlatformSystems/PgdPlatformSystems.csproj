@@ -48,6 +48,7 @@
     <Content Remove="Areas\Stock\Views\RequestMasters\StocksRequestsList.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\UnderPreparingListNew.cshtml" />
     <Content Remove="Areas\Stock\Views\StocksItems\Dashboard.cshtml" />
+    <Content Remove="Views\Home\UserGuide.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -186,6 +187,7 @@
     <None Include="Areas\Stock\Views\Warehouses\Index.cshtml" />
     <None Include="Areas\Stock\Views\Warehouses\StocksWarehousesList.cshtml" />
     <None Include="Views\Home\Index.cshtml" />
+    <None Include="Views\Home\UserGuide.cshtml" />
     <None Include="Views\Home\Main.cshtml" />
     <None Include="Views\Home\Privacy.cshtml" />
     <None Include="Views\Shared\Error.cshtml" />
