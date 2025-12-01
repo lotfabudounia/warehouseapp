@@ -1,0 +1,678 @@
+﻿@model Stocks.Services.Data.Entities.RequestMaster
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "RequestsALL";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+<style>
+    .modal-content {
+        width: 1200px;
+        align-content: center;
+        align-items: center;
+        vertical-align: central;
+    }
+</style>
+<script>
+    var calGer = $.calendars.instance();
+    var calHj = $.calendars.instance('ummalqura', 'ar');
+    $(function ($) {
+        $('#DeliveryDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'DeliveryDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#DeliveryDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'DeliveryDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+
+    $(function ($) {
+        $('#ConfermationDateH').calendarsPicker($.extend({
+            calendar: calHj,
+            onSelect: function (date) {
+                convertDtFromHijriToGer(date, 'ConfermationDate');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        },
+            $.calendarsPicker.regionalOptions['ar'])
+        );
+        $('#ConfermationDate').calendarsPicker($.extend({
+            calendar: calGer,
+            onSelect: function (date) {
+                convertDtFromGerToHijri(date, 'ConfermationDateH');
+            },
+            showTrigger: '#calImg',
+            dateFormat: 'yyyy/mm/dd',
+        }));
+    });
+</script>
+
+<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+    <h1 class="text-white text-md pb-3">متابعة طلبات الصرف</h1>
+
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+        <h3 class="text-secondary text-md">أدخل رقم الطلب</h3>
+
+        <div class="my-3 col-lg-3 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الطلب </label>
+                <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="رقم الطلب">
+                    <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                </a>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="txtRequestNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-12 my-4 pt-3">
+            <a href="javascript:void(0);" id="btnConfermationNo" class="btn bg-secondary text-white mb-0 me-3 mt-1 toast-btn" alt="بحث" tabindex="0">
+                بحث
+            </a>
+        </div>
+
+    </div>
+
+    <div class="row mt-4" id="stepper_data" style="display:none">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle">1</span>
+                            <span class="bs-stepper-label">بيانات مقدم الطلب</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> الإسم</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input Id="Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="NationalID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="NationalID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="LevelName" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="LevelName" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="HR_JB_PSTN_ID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="HR_JB_PSTN_Name" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="Mobail" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="Mobail" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ReasonRequest" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ReasonRequest" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <fieldset class="row mx-0">
+                                    <legend>  <b>الجهة المستفيدة</b></legend>
+
+                                
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID1" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName1" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID2" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName2" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID3" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName3" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID4" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName4" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="DepartmentID5" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="DepartmentName5" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+                                </fieldset>
+                                
+                                <div class="my-3 col-lg-3 col-12">
+                                </div>
+
+
+                                <div class="my-3 col-lg-12 col-12">
+
+                                    <div class="table-responsive mt-3">
+                                        <table id="RequestDetailsListALL" class="table table-striped text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>م</th>
+                                                    <th>الصنف</th>
+                                                    <th>الوصف</th>
+                                                    <th>الوحدة</th>
+                                                    <th>الكمية</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+        <h1 class="text-secondary text-md pb-3">طلبات الصرف </h1>
+
+        <div id="RequestsListALL" class="table-responsive mt-3">
+        </div>
+
+        
+    </div>
+
+   
+
+</div>
+<script>
+
+    var ID;
+    var NationalId;
+    function AddRecipient(Id,NationalID) {
+        ID = Id;
+        NationalId = NationalID;
+        $("#FormRecipient").modal({ backdrop: "static", keyboard: false });
+        $('#FormRecipient').modal('show'); 
+    }
+
+    
+    function confirmDatafrommodal()
+     {
+         if ($('#NationalIDRecipient').val().length == 10) {
+
+            $.ajax({
+                url: "@Url.Action("AddRecipient", "RequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: { id: ID, NationalIDRecipient: $('#NationalIDRecipient').val(), NameRecipient: $('#NameRecipient').val() },
+                success: function (data) {
+                    // console.log(data)
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        ID = 0; 
+                        $('#FormRecipient').modal('hide');  
+                        swal.fire({
+                        title: 'تم إضافة المستلم بنجاح',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'تم',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        window.location.reload();
+                    });
+
+                    }
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+        else {
+            $('#NationalIDRecipient').css("display", "block")
+        } 
+    }
+     
+
+    $('#btngetEmployeeInfo').click(function () {
+        if ($('#NationalIDRecipient').val().length == 10) { 
+
+                $.ajax({
+                    url: '@Url.Action("GetEmployeeInfo", "Committees")',
+                    type: 'Get',
+                    data: {
+                        ID: $('#NationalIDRecipient').val(),
+                    },
+                    dataType: "json",
+                    success: function (data) {
+                        if (data != false) { 
+                            $('#NameRecipient').val(data.name);  
+                        }
+                        else {
+                            $('#NationalIDRecipient').val("");
+                            $('#FullNameTo').val(""); 
+                            alert('هوية غير صحيحة');
+                        }
+                    }
+                });
+        }
+        else {
+            $('#NationalIDRecipient').css("display", "block") 
+              alert('رقم الهوية يتكون من 10 خانات');
+        }
+    });
+
+
+    var DetailsID;
+    var RequestId;
+    function confirmWithChangeQutData(Id, Quantity, RequestID) {
+        DetailsID = Id;
+        RequestId = RequestID;
+        $("#Quant").val(Quantity);
+        $('#ComfirmWithChangeQutDatemodal').modal('show');
+    }
+
+
+
+    function confirmWithChangeQutDatafrommodal() {
+
+        $.ajax({
+
+            url: "@Url.Action("ChangeQuantity", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: DetailsID, Quantity: $("#Quant").val() },
+            success: function (data) {
+                // console.log(data)
+                var obj = jQuery.parseJSON(data);
+                if (obj.success == 1) {
+                    $('#ComfirmWithChangeQutDatemodal').modal('hide');
+                    RefreshMyRequestDetailsList(RequestId);
+                    Swal.fire("تم", "تم تغيير الكمية بنجاح", "success");
+                }
+
+            },
+            error: function (data) {
+                $('#EmployeesList').html(data);
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });;
+    }
+
+    function RefreshMyRequestDetailsList(RequestID) {
+        $.ajax({
+
+            url: "@Url.Action("RequestDetailsListALL", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: RequestID },
+            success: function (data) {
+
+                $('#RequestDetailsListALL').html(data);
+
+            },
+            error: function (data) {
+                $('#EmployeesList').html(data);
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+    function showDataForm7(Id) {
+        $("#FormNumber7ID").modal({ backdrop: "static", keyboard: false });
+        $('#FormNumber7ID').modal('show');
+
+        $.ajax({
+            url: "@Url.Action("FormNumber7New", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#FormNumber7New').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+
+    var stepp_status = 0;
+    var ID_status = 0;
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+        var options = {
+            damping: '0.5'
+        }
+        Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+
+    //let stepper1 = null;
+    //document.addEventListener("DOMContentLoaded", function () {
+    //    stepper1 = new Stepper(document.querySelector("#stepper1"), {});
+    //});
+    var ComfirmMovmentID;
+
+
+
+    function showData(RequestID) {
+        $.ajax({
+
+            url: "@Url.Action("RequestDetails", "RequestMasters")",
+            type: "GET",
+            dataType: "json",
+                     data: { id:RequestID},
+                     success: function (data) {
+                        // var obj = jQuery.parseJSON(data);
+                         /*console.log(obj.requestmaster.warehouseId);*/
+                         $('#Name').val(data.comsOfficer[0].name);
+                         $('#NationalID').val(data.comsOfficer[0].nationalid);
+                         $('#ReasonRequest').val(data.requestmaster.reasonRequest);
+                         $('#DepartmentName1').val(data.requestmaster.departmentName1);
+                         $('#DepartmentName2').val(data.requestmaster.departmentName2);
+                         $('#DepartmentName3').val(data.requestmaster.departmentName3);
+                         $('#DepartmentName4').val(data.requestmaster.departmentName4);
+                         $('#DepartmentName5').val(data.requestmaster.departmentName5);
+                         $('#LevelName').val(data.comsOfficer[0].hrgrdname);
+                         $('#HR_JB_PSTN_Name').val(data.comsOfficer[0].hrjbpstnname);
+                         $('#Mobail').val(data.requestmaster.mobail);
+                         /*$('#Warehouse_WarehouseID option:selected').val(obj.warehouse.warehouseID);*/
+                         $.ajax({
+
+            url: "@Url.Action("RequestDetailsListALL", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+                             data: { id: RequestID },
+                 success: function (data) {
+
+                     $('#RequestDetailsListALL').html(data);
+
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+
+        // alert();
+        var x = document.getElementById("stepper_data");
+        // GetItemDetailsList();
+        if (stepp_status == 1 && ID_status == MovmentID) {
+            x.style.display = "none";
+            stepp_status = 0;
+        } else {
+            x.style.display = "block";
+            stepp_status = 1;
+            //$("test-l-1").addClass("active");
+            //$("#test-l-5").removeClass("active");
+            //$("#test-l-4").removeClass("active");
+            //$("#test-l-3").removeClass("active");
+            //$("#test-l-2").removeClass("active");
+
+        }
+
+    }
+
+</script>
+
+<script>
+
+    
+
+
+    var searchText= 0;
+    $(document).ready(function () {
+
+        // $("#txtRequestNo").keyup(function () {
+        //     if ($("#txtRequestNo").val() != '') {
+        //         GetStockMovmentsList(1, 10);
+        //         searchText = 1;
+        //     }
+        //     else {
+        //         searchText = 0;
+        //         GetStockMovmentsList(1, 10);
+        //     }
+        // })
+
+        $("#btnConfermationNo").click(function () {
+           /* SendSMS();*/
+
+            if ($("#txtRequestNo").val() != '') {
+                searchText = 1;
+                GetStockMovmentsList(1, 10);
+            }
+              else {
+                searchText = 0;
+                GetStockMovmentsList(1, 10);
+            }
+        });
+
+
+        $("#btnClose").click(function () {
+            $("#stepper_data").hide();
+
+        })
+
+
+
+
+        GetStockMovmentsList(1, 10);
+
+    });
+
+
+   
+
+    function GetStockMovmentsList(pages, takes) {
+
+
+        var searchVal = $("#txtRequestNo").val();
+        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+        $.ajax({
+                url: "@Url.Action("RequestsListALL", "RequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#RequestsListALL').html(data);
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    $('#resetList').click(function () {
+        $("#searchSelected").val("0"); $("#txtsearch").val("");
+        if ($("#Take").val() == 10)
+            GetStockMovmentsList(1, 10);
+        else
+            GetStockMovmentsList(1, $("#Take").val());
+
+    });
+    function GetpagingData(pages) {
+        GetStockMovmentsList(pages, 10)
+    };
+        $('#getList').click(function () {
+        if ($("#searchSelected").val() == "0" || $("#txtsearch").val() == "") {
+            Swal.fire({
+                type: 'error',
+                title: 'خطأ',
+                text: 'الرجاء ادخال نص للبحث',
+            });
+        }
+        else {
+            var pages = @ViewBag.Page;
+            var takes = $("#Take").val();
+            var searchText=$("#searchSelected").val();
+            var searchVal = $("#txtsearch").val();
+            var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal};
+            $.ajax({
+                url: '@Url.Action("RequestDetailsListALL", "RequestMasters")',
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#RequestDetailsListALL').html(data);
+                },
+                error: function (xhr, status) {
+                    alert("Sorry, there was a problem!");
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    });
+</script>
+<script>
+
+
+    function GetItemDetailsList(pages, takes) {
+
+        $.ajax({
+            url: "@Url.Action("MyRequestDetailsList", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { MovmentID},
+                success: function (data) {
+                    $('#MyRequestDetailsList').html(data);
+                },
+                error: function (data) {
+                    $('#EmployeesList').html(data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+
+</script>
+<script>
+    function PrintElem(elem) {
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="../../assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        return true;
+    }
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

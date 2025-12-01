@@ -439,8 +439,15 @@
                                         </a>
                                     </li>
                                 }
-                                @if (User.Identity.GetUserName() == "1111111111" || User.Identity.GetUserName() == "1044780490")
+                                @if (User.IsInRole("SupplyandDispensing") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("TechnicalManager"))
                                 {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/RequestsALL">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> متابعة طلبات الصرف </span>
+                                        </a>
+                                    </li>
+                               
                                     <li class="nav-item ">
                                         <a class="nav-link text-dark " href="~/Stock/RequestMasters/RquestRejected">
                                             <span class="sidenav-mini-icon"> </span>
@@ -948,7 +955,7 @@
                                         </a>
                                     </li>
                                 }
-                                @if (User.IsInRole("WarehouseManager") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("StockController") || User.IsInRole("SupplyandDispensing"))
+                               @*  @if (User.IsInRole("WarehouseManager") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("StockController") || User.IsInRole("SupplyandDispensing"))
                                 {
                                     <li class="nav-item ">
                                         <a class="nav-link text-dark " href="~/Stock/RequestMasters/CustdyEmp">
@@ -956,7 +963,7 @@
                                             <span class="sidenav-normal  ms-2  ps-1"> العهد </span>
                                         </a>
                                     </li>
-                                }
+                                } *@
 
                                 @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
                                 {
@@ -1027,7 +1034,7 @@
 
             }
         </li>
-        <li class="nav-item">
+        @* <li class="nav-item">
            
                 <a data-bs-toggle="collapse" href="#pagesExamples16" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
                     <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
@@ -1054,6 +1061,6 @@
                     </ul>
                 </div>
             
-        </li>
+        </li> *@
     </ul>
 </div>

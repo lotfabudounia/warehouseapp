@@ -42,6 +42,7 @@
     <Content Remove="Areas\Stock\Views\RequestMasters\DeliveryItemsListNew.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\Form7ListNew.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\MyRequestsList.cshtml" />
+    <Content Remove="Areas\Stock\Views\RequestMasters\RequestsListALL.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\RequestsListDepartmentt.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\RequestsListInventory.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\StocksMovmentsList.cshtml" />
@@ -138,6 +139,7 @@
     <None Include="Areas\Stock\Views\RequestMasters\Create.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\DeliveryItemsListNew.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\Form7ListNew.cshtml" />
+    <None Include="Areas\Stock\Views\RequestMasters\RequestsListALL.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\StocksMovmentsList.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\UnderPreparingListNew.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\RequestsListInventory.cshtml" />

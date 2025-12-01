@@ -6053,3 +6053,28 @@ DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
 2025-11-25 15:04:24.739 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
 2025-11-25 15:04:24.742 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 1.8598ms
 2025-11-25 15:04:24.755 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 21.8312ms
+2025-11-25 15:33:46.739 +03:00 [INF] Starting Web Host
+2025-11-25 15:33:49.700 +03:00 [INF] User profile is available. Using 'C:\Users\LUTFH.SVR\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-25 15:33:52.942 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-25 15:33:52.943 +03:00 [INF] Hosting environment: Development
+2025-11-25 15:33:52.943 +03:00 [INF] Content root path: E:\warehouseapp\PgdPlatformSystems
+2025-11-25 15:33:53.036 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/ - -
+2025-11-25 15:33:53.540 +03:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-11-25 15:33:53.573 +03:00 [INF] AuthenticationScheme: Identity.Application was challenged.
+2025-11-25 15:33:53.594 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F - -
+2025-11-25 15:33:53.643 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/ - - - 302 - - 605.2786ms
+2025-11-25 15:33:58.803 +03:00 [INF] Executing endpoint '/Account/Login'
+2025-11-25 15:33:59.303 +03:00 [INF] Route matched with {page = "/Account/Login", area = "Identity", action = "", controller = ""}. Executing page /Account/Login
+2025-11-25 15:33:59.619 +03:00 [INF] Executing handler method PgdPlatformSystems.Areas.Identity.Pages.Account.LoginModel.OnGetAsync - ModelState is "Valid"
+2025-11-25 15:33:59.636 +03:00 [INF] AuthenticationScheme: Identity.External signed out.
+2025-11-25 15:33:59.637 +03:00 [INF] Executed handler method OnGetAsync, returned result .
+2025-11-25 15:33:59.640 +03:00 [INF] Executing an implicit handler method - ModelState is "Valid"
+2025-11-25 15:33:59.641 +03:00 [INF] Executed an implicit handler method, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-11-25 15:33:59.821 +03:00 [INF] Executed page /Account/Login in 512.8427ms
+2025-11-25 15:33:59.821 +03:00 [INF] Executed endpoint '/Account/Login'
+2025-11-25 15:33:59.825 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F - - - 200 - text/html;+charset=utf-8 6231.2592ms
+2025-11-25 15:33:59.867 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-25 15:33:59.868 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-25 15:33:59.871 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 3.8056ms
+2025-11-25 15:33:59.920 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 52.1478ms

@@ -280,6 +280,16 @@
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
                                     <h5>طلبات الصرف</h5>
+                                    <h6> متابعة طلباتي </h6>
+                                </div>
+                            </a>
+                        }
+                        @if (User.IsInRole("SupplyandDispensing") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("TechnicalManager"))
+                        {
+                            <a href="~/Stock/RequestMasters/RequestsALL">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                    <h5>طلبات الصرف</h5>
                                     <h6> متابعة الطلبات </h6>
                                 </div>
                             </a>
