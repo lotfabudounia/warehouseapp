@@ -14,6 +14,10 @@
 <script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
 <script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
 
+<script src="~/bootstrap-fileinput/js/fileinput.js"></script>
+<script src="~/bootstrap-fileinput/js/locales/ar.js"></script>
+<script src="~/bootstrap-fileinput/themes/fa/theme.js"></script>
+
 <script src="~/assets/js/jquery-2.1.1.min.js" type="text/javascript"></script>
 <link href="~/assets/css/select2.css" rel="stylesheet" />
 <script src="~/assets/js/select2.min.js"></script>
@@ -76,7 +80,7 @@
     }
 </script>
 
-<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+<div class="container-fluid pt-2 pb-2 px-3 bg-main">
     <h1 class="text-white text-md pb-3">طلب صرف جديد</h1>
     <div class="row">
         <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
@@ -129,7 +133,25 @@
                                         <select asp-for="WarehouseID"   class="form-control border-secondary" asp-items="ViewBag.WarehouseID"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div>
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ReasonRequest" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="ReasonRequest" class="form-control" />
+                                    </div>
+                                </div>
 
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="form-group">
+                                        <label asp-for="UploadAttach" class="control-label"></label>
+
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="file" class="form-control" name="UploadAttach" asp-for="UploadAttach" />
+                                    </div>
+                                </div>
                               
 
                                 <div class="my-3 col-lg-6 col-12">
@@ -420,6 +442,7 @@
         var Mobail = $("#Mobail").val();
         var ManagerFlag = $("#ManagerFlag").val();
         var RequestBeneficiaryID = $("#RequestBeneficiaryID").val();
+        var ReasonRequest = $("#ReasonRequest").val();
         var Text = "";
 
         if (NationalID != '') {
@@ -429,6 +452,9 @@
             Text = 'رقم الهوية غير موجود';
         }
 
+          if (ReasonRequest == '') {
+                Text = Text + ' -- ' + 'يجب كتابة المبررات للطلب ';
+            }
 
         if (WarehouseID == '0') {
             Text = Text + ' -- ' + 'من المستودع ';
@@ -684,6 +710,24 @@
               }
           }
       });
+
+        $("#input-res-1").fileinput({
+            language: "ar",
+            rtl: false,
+            showCaption: false,
+            dropZoneEnabled: false,
+            uploadUrl: null,
+            initialPreviewAsData: false,
+            theme: 'fa',
+            fileActionSettings: {
+                showZoom: function (config) {
+                    if (config.type === 'pdf' || config.type === 'image') {
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        });
     });
 
 

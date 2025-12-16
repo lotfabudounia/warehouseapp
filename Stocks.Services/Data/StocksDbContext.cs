@@ -140,6 +140,11 @@ namespace Stocks.Services.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            builder.Entity<STP_ST>(entity =>
+            {
+                entity.HasNoKey();
+                entity.ToView("STP_ST_VW");
+            });
             this.SeedLookups(builder);
         }
 

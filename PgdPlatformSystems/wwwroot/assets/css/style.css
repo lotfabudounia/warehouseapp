@@ -62,7 +62,7 @@ a {
 
 .nav-item {
     background-color: #fff !important;
-    padding: 10px;
+    padding: 7px 5px;
 
 }
 
@@ -748,10 +748,10 @@ input[type="file"] {
 
 
     .navbar-vertical.navbar-expand-xs {
-        max-width: 21.063rem !important;
+        max-width: 18.063rem !important;
     }
 
     .sidenav.fixed-end+.main-content {
-        margin-right: 21.063rem;
+        margin-right: 18.063rem;
     }
 }

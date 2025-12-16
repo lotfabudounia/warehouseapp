@@ -1,4 +1,8 @@
 ﻿
+using Dapper;
+using Grpc.Core;
+using Hangfire.States;
+using Main.Services.Common;
 using Main.Services.Models;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNetCore.Authorization;
@@ -6,37 +10,34 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using OfficeOpenXml;
+using PgdPlatformSystems.Areas.Stock.Models;
 using PgdPlatformSystems.Data;
 using PgdPlatformSystems.Models;
+using PgdPlatformSystems.Services;
+using QRCoder;
+using Stocks.Services.Commn;
 using Stocks.Services.Data;
 using Stocks.Services.Data.Entities;
 using Stocks.Services.IServices;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
-using QRCoder;
-using System.Drawing;
-using System.IO;
-using Grpc.Core;
-using System.Drawing.Imaging;
-using System.Data;
-using System.Data.SqlClient;
-using Main.Services.Common;
-using Dapper;
-using PgdPlatformSystems.Areas.Stock.Models;
-using Stocks.Services.Commn;
-using PgdPlatformSystems.Services;
-using Microsoft.Extensions.Hosting;
 using System.Text.RegularExpressions;
-using Hangfire.States;
+using System.Threading.Tasks;
 
 namespace PgdPlatformSystems.Areas.Stock.Controllers
 {
@@ -2666,6 +2667,117 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View(data);
 
         }
+        public IActionResult ExportExpendedItemsList(    string toDeliveryDateH, string deliveryDateH, string NationalID,
+                                                         int ItemId, int GroupId, int ToWarehouseId, int FromWarehouseId,     int FromRegionId, int ToRegionId)
+        {
+            ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+
+            // تحويل التاريخ الهجري
+            DateTime toDeliveryDateG = new DateTime(2050, 05, 09);
+            DateTime deliveryDateG = new DateTime(2019, 05, 09);
+
+            if (!string.IsNullOrEmpty(toDeliveryDateH))
+                toDeliveryDateG = Convert.ToDateTime(AppHelper.GetGregorianDateString(toDeliveryDateH));
+
+            if (!string.IsNullOrEmpty(deliveryDateH))
+                deliveryDateG = Convert.ToDateTime(AppHelper.GetGregorianDateString(deliveryDateH));
+
+
+            // ***** جلب البيانات بدون صفحات *****
+            var data = _context.RequestDetail
+                .Include(t => t.RequestMasters)
+                .Include(t => t.RequestMasters.FromWarehouse)
+                .Include(t => t.RequestMasters.RequestBeneficiarys)
+                .Include(t => t.Item)
+                .Include(t => t.Item.ItemsGroup)
+                .Where(x =>
+                   (x.StatusID == 2 || x.StatusID == 3)
+                   && x.RequestMasters.StatusID == 6
+                   && x.RequestMasters.DateForm7 >= deliveryDateG
+                   && x.RequestMasters.DateForm7 <= toDeliveryDateG
+                   && (x.RequestMasters.NationalID == NationalID || NationalID == null)
+                   && (x.RequestMasters.FromWarehouse.HR_MJR_ST_ID == FromRegionId || FromRegionId == 0)
+                   && (x.Item.GroupId == GroupId || GroupId == 0)
+                   && (x.ItemID == ItemId || ItemId == 0)
+                   && (x.RequestMasters.WarehouseID == FromWarehouseId || FromWarehouseId == 0)
+                   && (x.RequestMasters.ToWarehouseID == ToWarehouseId || ToWarehouseId == 0)
+                )
+                .OrderByDescending(x => x.Id)
+                .ToList();
+
+            // إذا حددت منطقة "إلى"
+            if (ToRegionId != 0)
+            {
+                long[] warehouses = _context.Warehouse
+                    .Where(a => a.HR_MJR_ST_ID == ToRegionId)
+                    .Select(a => a.WarehouseID)
+                    .ToArray();
+
+                data = data
+                    .Where(x => warehouses.Contains(x.RequestMasters.ToWarehouseID))
+                    .ToList();
+            }
+
+            // تعبئة أسماء المستودعات والاسم
+            foreach (var item in data)
+            {
+                item.RequestMasters.ToWarehouseName = _context.Warehouse
+                    .Where(a => a.WarehouseID == item.RequestMasters.ToWarehouseID)
+                    .Select(i => i.WarehouseName)
+                    .FirstOrDefault();
+
+                item.RequestMasters.WarehouseName = _context.Warehouse
+                    .Where(a => a.WarehouseID == item.RequestMasters.WarehouseID)
+                    .Select(i => i.WarehouseName)
+                    .FirstOrDefault();
+
+                item.RequestMasters.FullName = _context.HR_Employees
+                    .Where(a => a.nationalid == item.RequestMasters.NationalID)
+                    .Select(i => i.name)
+                    .FirstOrDefault();
+            }
+
+
+            // ***** إنشاء ملف إكسل *****
+            using var package = new ExcelPackage();
+            var ws = package.Workbook.Worksheets.Add("ExpendedItems");
+
+            // العناوين
+            ws.Cells[1, 1].Value = "م";
+            ws.Cells[1, 2].Value = "رقم الطلب";
+            ws.Cells[1, 3].Value = "الصنف";
+            ws.Cells[1, 4].Value = "السمات";
+            ws.Cells[1, 5].Value = "الكمية";
+            ws.Cells[1, 6].Value = "اسم الطالب";
+            ws.Cells[1, 7].Value = "من مستودع";
+            ws.Cells[1, 8].Value = "إلى مستودع";
+            ws.Cells[1, 9].Value = "المستفيد";
+
+            int row = 2;
+
+            foreach (var x in data)
+            {
+                ws.Cells[row, 1].Value = x.Id;
+                ws.Cells[row, 2].Value = x.RequestMasters?.Id;
+                ws.Cells[row, 3].Value = x.Item?.Name;
+                ws.Cells[row, 4].Value = x.AttributeApprNames;
+                ws.Cells[row, 5].Value = x.QuantityApproved;
+                ws.Cells[row, 6].Value = x.RequestMasters?.FullName;
+                ws.Cells[row, 7].Value = x.RequestMasters?.WarehouseName;
+                ws.Cells[row, 8].Value = x.RequestMasters?.ToWarehouseName;
+                ws.Cells[row, 9].Value = x.RequestMasters?.RequestBeneficiarys?.BeneficiaryName;
+
+                row++;
+            }
+
+            ws.Cells.AutoFitColumns();
+
+            var bytes = package.GetAsByteArray();
+
+            return File(bytes,
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                "ExpendedItems.xlsx");
+        }
 
         public IActionResult RequestsList(int Pages, int Takes, int searchText, string searchval)
         {
@@ -3797,6 +3909,21 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddNewToWarehouse(RequestMaster RequestMasters)
         {
+
+            var nvcFile = HttpContext.Request.Form.Files;
+            string ImageItems = "";
+
+            foreach (var item in nvcFile)
+            {
+                ImageItems = DateTime.Now.ToString("MMddHHmmffff") + item.FileName;
+                var path = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "Attachments\\" + ImageItems);
+
+                using (System.IO.Stream stream = new FileStream(path, FileMode.Create))
+                {
+                    item.CopyTo(stream);
+                }
+            }
+            RequestMasters.UploadAttach = ImageItems;
             RequestMasters.NationalID = User.Identity.GetUserName();
             var Data = _context.HR_Employees.Where(a => a.nationalid == RequestMasters.NationalID).FirstOrDefault();
             RequestMasters.DepartmentIDLVL1 = Data.stpstidlvl1;

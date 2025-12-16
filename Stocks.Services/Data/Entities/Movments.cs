@@ -95,9 +95,8 @@ namespace Stocks.Services.Data.Entities
         [Display(Name = "نسبة الضريبة")]
         public int TaxValue { get; set; }
 
-        [Required]
         [Display(Name = "المدة بالشهر")]
-        public int Duration { get; set; }
+        public int?  Duration { get; set; }
 
         [Required]
         [Display(Name = "موعد التوريد ميلادي")]

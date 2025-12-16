@@ -42,14 +42,12 @@
     <Content Remove="Areas\Stock\Views\RequestMasters\DeliveryItemsListNew.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\Form7ListNew.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\MyRequestsList.cshtml" />
-    <Content Remove="Areas\Stock\Views\RequestMasters\RequestsListALL.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\RequestsListDepartmentt.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\RequestsListInventory.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\StocksMovmentsList.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\StocksRequestsList.cshtml" />
     <Content Remove="Areas\Stock\Views\RequestMasters\UnderPreparingListNew.cshtml" />
     <Content Remove="Areas\Stock\Views\StocksItems\Dashboard.cshtml" />
-    <Content Remove="Views\Home\UserGuide.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -2359,6 +2357,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="EPPlus" Version="6.2.0" />
     <PackageReference Include="Grpc.Core" Version="2.46.6" />
     <PackageReference Include="IronXL.Excel" Version="2023.8.19" />
     <PackageReference Include="MaxMind.Db" Version="4.0.0" />

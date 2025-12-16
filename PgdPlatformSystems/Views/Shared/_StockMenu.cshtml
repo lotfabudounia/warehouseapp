@@ -901,7 +901,7 @@
                     <li class="nav-item ">
                         <div class="collapse" id="pagesExamples15" style="">
                             <ul class="nav ">
-                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                              @*   @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
                                 {
                                     <li class="nav-item ">
                                         <a class="nav-link text-dark " href="~/Stock/RequestMasters/StatisticsQuantitiesItems">
@@ -909,40 +909,13 @@
                                             <span class="sidenav-normal  ms-2  ps-1"> بيان بكميات الأصناف في المستودعات </span>
                                         </a>
                                     </li>
-                                }
-                                @if (User.IsInRole("WarehouseKeeper"))
-                                {
-                                    <li class="nav-item ">
-                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/ItemTracking">
-                                            <span class="sidenav-mini-icon"> </span>
-                                            <span class="sidenav-normal  ms-2  ps-1"> تتبع الأصناف </span>
-                                        </a>
-                                    </li>
-                                }
+                                } *@
                                 @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
                                 {
                                     <li class="nav-item ">
                                         <a class="nav-link text-dark " href="~/Stock/StocksItems/TotalQuantitieItems">
-                                            <span class="sidenav-mini-icon"> </span>
-                                            <span class="sidenav-normal  ms-2  ps-1"> كميات الأصناف </span>
-                                        </a>
-                                    </li>
-                                }
-                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("WarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
-                                {
-                                    <li class="nav-item ">
-                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/Form7">
-                                            <span class="sidenav-mini-icon"> </span>
-                                            <span class="sidenav-normal  ms-2  ps-1"> نموذج رقم 7 </span>
-                                        </a>
-                                    </li>
-                                }
-                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
-                                {
-                                    <li class="nav-item ">
-                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/AllForms">
-                                            <span class="sidenav-mini-icon"> </span>
-                                            <span class="sidenav-normal  ms-2  ps-1"> جميع النماذج </span>
+                                            <span class="sidenav-mini-icon arrow"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> كميات الأصناف في المستودعات </span>
                                         </a>
                                     </li>
                                 }
@@ -955,6 +928,57 @@
                                         </a>
                                     </li>
                                 }
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/ExpendedItems">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> الأصناف التي تم صرفها </span>
+                                        </a>
+                                    </li>
+                                }
+                              
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("WarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/Form7">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> نموذج رقم 7 </span>
+                                        </a>
+                                    </li>
+                                }
+                              
+                                @if (User.IsInRole("StockController"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/FormAll">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> نماذج مراقبة المخزون </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/AllForms">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> جميع النماذج </span>
+                                        </a>
+                                    </li>
+                                }
+                                @if (User.IsInRole("WarehouseKeeper"))
+                                {
+                                    <li class="nav-item ">
+                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/ItemTracking">
+                                            <span class="sidenav-mini-icon"> </span>
+                                            <span class="sidenav-normal  ms-2  ps-1"> تتبع الأصناف </span>
+                                        </a>
+                                    </li>
+                                }
+                               
+                              
+                               
+                            
                                @*  @if (User.IsInRole("WarehouseManager") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseKeeper") || User.IsInRole("StockController") || User.IsInRole("SupplyandDispensing"))
                                 {
                                     <li class="nav-item ">
@@ -965,24 +989,7 @@
                                     </li>
                                 } *@
 
-                                @if (User.IsInRole("RequestsAuthorizedPerson") || User.IsInRole("ProcurementAuthorizedPerson") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("StockController") || User.IsInRole("WarehouseKeeper") || User.IsInRole("SupplyandDispensing"))
-                                {
-                                    <li class="nav-item ">
-                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/ExpendedItems">
-                                            <span class="sidenav-mini-icon"> </span>
-                                            <span class="sidenav-normal  ms-2  ps-1"> الأصناف التي تم صرفها </span>
-                                        </a>
-                                    </li>
-                                }
-                                @if (User.IsInRole("StockController"))
-                                {
-                                    <li class="nav-item ">
-                                        <a class="nav-link text-dark " href="~/Stock/RequestMasters/FormAll">
-                                            <span class="sidenav-mini-icon"> </span>
-                                            <span class="sidenav-normal  ms-2  ps-1"> نماذج مراقبة المخزون </span>
-                                        </a>
-                                    </li>
-                                }
+                             
                             </ul>
                         </div>
                     </li>
@@ -1034,7 +1041,7 @@
 
             }
         </li>
-        @* <li class="nav-item">
+        <li class="nav-item">
            
                 <a data-bs-toggle="collapse" href="#pagesExamples16" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
                     <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
@@ -1061,6 +1068,6 @@
                     </ul>
                 </div>
             
-        </li> *@
+        </li>
     </ul>
 </div>

@@ -40,7 +40,7 @@
                     <label for="exampleFormControlInput1" class="form-label"> المستودع </label>
                 </div>
                 <div class="col-auto">
-                    <select class="form-control" id="WarehouseID" name="WarehouseID" asp-items="ViewBag.WarehouseID"><option value="0" selected>اختر</option></select>
+                    <select class="form-control" id="WarehouseID" name="WarehouseID" onchange="GetGroupsByWarehouseID()" asp-items="ViewBag.WarehouseID"><option value="0" selected>اختر</option></select>
                 </div>
             </div>
 
@@ -202,6 +202,22 @@
                 return;
         }
     }
+        function GetGroupsByWarehouseID() {
+            var id = $('#WarehouseID').val();
+            var url = '@Url.Action("GetGroupsByWarehouseID", "OpeningBalances")';
+            $('#GroupId').empty();
+            if (id != '') {
+                $('#GroupId').append($('<option></option>').text('اختر').val('0'));
+                $.getJSON(url, { Id: id }, function (response) {
+                    $.each(response, function (index, item) {
+                        $('#GroupId').append($('<option></option>').text(item.text).val(item.id));
+                });
+                });
+            }
+            else {
+                $('#GroupId').attr('disabled', 'disabled');
+            }
+        };
 
     function GetItems() {
         var id = $('#GroupId').val();

@@ -9,10 +9,9 @@ using System.Threading.Tasks;
 
 namespace Stocks.Services.Data.Entities
 {
-    [Table("STP_ST_VW")]
-    public class STP_ST
+   public class STP_ST
     { 
-        [Key]
+       
         public int STP_ST_ID { get; set; }   
         public int? PRNT_ST_ID { get; set; }
         public int? STP_PRISN_ID { get; set; }
