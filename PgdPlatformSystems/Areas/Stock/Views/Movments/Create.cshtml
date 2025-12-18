@@ -75,7 +75,7 @@
     }
 </script>
 
-<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+<div class="container-fluid pt-2 pb-2 px-3 bg-main">
     <h1 class="text-white text-md pb-3">حجز موعد توريد</h1>
     <div class="row">
         <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
@@ -721,8 +721,10 @@
 
                                 <div class="my-3 col-lg-3 col-12">
                                     <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">مقدار النسبة الضريبية</label>
                                     </div>
                                     <div class="col-auto">
+                                        <select class="form-control" id="TaxValue" name="TaxValue" asp-items="ViewBag.TaxValue"></select>
                                     </div>
                                 </div>
 
@@ -851,6 +853,7 @@
                                             <th>الكمية</th>
                                             <th>الكمية الموردة</th>
                                             <th>السعر الافرادي رقماً</th>
+                                            <th>النسبة الضريبية</th>
                                             <th style="display:none">وجود رقم تسلسلي</th>
                                             <th style="display:none"></th>
                                             <th style="display:none"></th>
@@ -885,7 +888,7 @@
     function AddItems() {
 
         $('#tblitems').append('<tbody><tr id="' + $("#barcode").val() + 'R' + $("#barcode").val() + '"><td>  <input class="PerosnDeptMaped" type="hidden" value="' + 'A' +
-            $("#barcode").val() + 'Z' + $("#ItemId option:selected").text() + 'X' + $('#Unit').val() + 'X' + $('#ItemId').val() + 'X' + $('#Unit').val() + 'X' + $('#Qty').val() + $('#SuppQuantity').val() + 'X' + $('#Price').val() + 'X' + $('#Note').val() + 'X' + $('#WarrantyName').val() + 'X' + $('#ImageItems').val()
+            $("#barcode").val() + 'Z' + $("#ItemId option:selected").text() + 'X' + $('#Unit').val() + 'X' + $('#ItemId').val() + 'X' + $('#Unit').val() + 'X' + $('#Qty').val() + $('#SuppQuantity').val() + 'X' + $('#Price').val()+ 'X' + $('#TaxValue  option:selected').text() + 'X' + $('#Note').val() + 'X' + $('#WarrantyName').val() + 'X' + $('#ImageItems').val()
             + '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $("#barcode").val() + '"/></td>' +
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $("#ItemId option:selected").val() + '"/></td>' +
             '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $("#ItemId option:selected").text() + '"/></td>' +
@@ -897,6 +900,7 @@
             '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Qty').val() + '"/></td>' +
             '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#SuppQuantity').val() + '"/></td>' +
             '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#Price').val() + '"/></td>' +
+             '<td><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + $('#TaxValue option:selected').text() + '"/></td>' +
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + document.getElementById("IsSerialNumber").checked + '"/></td>' +
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + document.getElementById("HaveReleaseAndExpiryDate").checked + '"/></td>' +
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#barcode").val() + '" name ="tblValue ' + $("#barcode").val() + '" value="' + document.getElementById("HaveReleaseAndExpiryDate2").checked + '"/></td>' +
@@ -925,6 +929,7 @@
         $("#WarrantyDate").val('');
         $("#WarrantyName").val('');
         $("#Price").val('');
+        $("#TaxValue").val('2');
         $("#Note").val('');
         $("#input-res-1").val('');
         $("#ImageItems").val('');
@@ -975,9 +980,9 @@
             Text = 'تاريخ التعميد لا يمكن أن يكون مستقبلي' + ' تاريخ اليوم هو : ' + today;
         }
 
-        if (today > DeliveryDate) {
-            Text = 'تاريخ التوريد لا يمكن أن يكون تاريخ سابق' + ' تاريخ اليوم هو : ' + today;
-        }
+        // if (today > DeliveryDate) {
+        //     Text = 'تاريخ التوريد لا يمكن أن يكون تاريخ سابق' + ' تاريخ اليوم هو : ' + today;
+        // }
 
         if (ConfermationNo != '') {
 
@@ -1017,9 +1022,9 @@
             Text = Text + ' -- ' + 'فضلاً إإختر تاريخ التوريد الميلادي';
         }
 
-        if (Duration == '' || Duration == '0') {
-            Text = Text + ' -- ' + 'فضلاً أدخل مدة التوريد';
-        }
+        // if (Duration == '' || Duration == '0') {
+        //     Text = Text + ' -- ' + 'فضلاً أدخل مدة التوريد';
+        // }
 
 
         if (WarehouseId != '0') {
@@ -1247,7 +1252,7 @@
         var SuppQuantity = $("#SuppQuantity").val();
         var Price = $("#Price").val();
         var Description = $("#Description").val();
-
+        var TaxValue = $("#TaxValue").val();
         var Text = "";
 
 

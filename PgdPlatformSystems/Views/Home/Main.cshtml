@@ -5,7 +5,7 @@
 }
 <link href="~/css/Portifilio.css" rel="stylesheet" />
 
-<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+<div class="container-fluid pt-2 pb-2 px-3 bg-main">
     <!--begin::Row-->
     <br />
     <div class="account-logo" style="text-align:center">
@@ -126,8 +126,8 @@
                             <a href="~/Stock/Movments/ReceiptConfirmTemporary">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                    <h5>موافقة مدير ساحة الاستلام</h5>
-                                    <h6>شاشة موافقة مدير ساحةالإستلام </h6>
+                                    <h5>موافقة مدير المستودعات نموذج (1) </h5>
+                                    <h6>شاشة إجراء مدير المستودعات </h6>
                                 </div>
                             </a>
                         }
@@ -221,8 +221,8 @@
                             <a href="~/Stock/Movments/ReceiptConfirm">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                    <h5> مدير المستودع</h5>
-                                    <h6>شاشة إجراء مدير المستودع </h6>
+                                    <h5> موافقة مدير المستودعات نموذج (2)</h5>
+                                    <h6>شاشة إجراء مدير المستودعات </h6>
                                 </div>
                             </a>
                         }
@@ -277,6 +277,16 @@
                         @if (User.IsInRole("Requests") || User.IsInRole("RequestStorekeeperOrder") || User.IsInRole("DepartmentManager"))
                         {
                             <a href="~/Stock/RequestMasters/MyRequests">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                    <h5>طلبات الصرف</h5>
+                                    <h6> متابعة طلباتي </h6>
+                                </div>
+                            </a>
+                        }
+                        @if (User.IsInRole("SupplyandDispensing") || User.IsInRole("SupplyandWarehouseManager") || User.IsInRole("WarehouseManager") || User.IsInRole("TechnicalManager"))
+                        {
+                            <a href="~/Stock/RequestMasters/RequestsALL">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
                                     <h5>طلبات الصرف</h5>

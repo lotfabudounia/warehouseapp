@@ -13,6 +13,7 @@ namespace Stocks.Services.Data
         public StocksDbContext(DbContextOptions<StocksDbContext> options)
             : base(options)
         {
+            this.Database.SetCommandTimeout(180); // 180 ثانية
         }
         public DbSet<Items> Item { get; set; }
         public DbSet<ItemsGroups> ItemsGroup { get; set; }
@@ -139,6 +140,11 @@ namespace Stocks.Services.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            builder.Entity<STP_ST>(entity =>
+            {
+                entity.HasNoKey();
+                entity.ToView("STP_ST_VW");
+            });
             this.SeedLookups(builder);
         }
 

@@ -128,39 +128,77 @@
         </div>
 
         <div class="row p-0 m-0">
-            <div class="col-4 my-0">
-
+            <div class="col-2 my-0">
                 <p>عضو اللجنة : الإسم : <span id="commitID0">.......................</span> <span id="commitID000"></span></p>
             </div>
 
-            <div class="col-6 my-0">
+            <div class="col-2 my-0">
 
                 <p>التوقيع : <span id="commitID00">.......................</span></p>
             </div>
-        </div>
-        <div class="row p-0 m-0">
-            <div class="col-4 my-0">
+            <div class="col-2 my-0">
 
-                <p>عضو اللجنة : الإسم : <span id="commitID1">.......................</span><span id="commitID111"></span></p>
+                <p>عضو اللجنة : الإسم : <span id="commitID1">.......................</span> <span id="commitID111"></span></p>
             </div>
 
-            <div class="col-6 my-0">
+            <div class="col-2 my-0">
 
                 <p>التوقيع : <span id="commitID11">.......................</span></p>
             </div>
         </div>
         <div class="row p-0 m-0">
-            <div class="col-4 my-0">
+            <div class="col-2 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID2">.......................</span><span id="commitID222"></span></p>
             </div>
 
-            <div class="col-6 my-0">
+            <div class="col-2 my-0">
 
                 <p>التوقيع : <span id="commitID22">.......................</span></p>
             </div>
+            <div class="col-2 my-0">
+
+                <p>عضو اللجنة : الإسم : <span id="commitID3">.......................</span><span id="commitID333"></span></p>
+            </div>
+
+            <div class="col-2 my-0">
+
+                <p>التوقيع : <span id="commitID33">.......................</span></p>
+            </div>
         </div>
         <div class="row p-0 m-0">
+            <div class="col-2 my-0">
+
+                <p>عضو اللجنة : الإسم : <span id="commitID4">.......................</span><span id="commitID444"></span></p>
+            </div>
+
+            <div class="col-2 my-0">
+
+                <p>التوقيع : <span id="commitID44">.......................</span></p>
+            </div>
+            <div class="col-2 my-0">
+
+                <p>عضو اللجنة : الإسم : <span id="commitID5">.......................</span><span id="commitID555"></span></p>
+            </div>
+
+            <div class="col-2 my-0">
+
+                <p>التوقيع : <span id="commitID55">.......................</span></p>
+            </div>
+        </div>
+        <div class="row p-0 m-0">
+            <div class="col-2 my-0">
+
+                <p>عضو اللجنة : الإسم : <span id="commitID6">.......................</span><span id="commitID666"></span></p>
+            </div>
+
+            <div class="col-2 my-0">
+
+                <p>التوقيع : <span id="commitID66">.......................</span></p>
+            </div>
+         
+        </div>
+        <div class="row p-0 mx-0 mt-15">
             <div class="col-4 ms-0 ps-0 my-0">
 
                 <p>مأمور عهدة ساحة الاستلام: الاسم : <span>@ViewBag.EmployeeName</span></p>
@@ -193,7 +231,7 @@
                 موافقة
             </a>
             <a href="javascript:void(0);" id="btnReservation" class="btn bg-gradient-success text-white mb-0 me-3 mt-1 float-lg-start toast-btn" data-bs-toggle="modal" alt="تحفظ">
-                تحفظ
+                ملاحظة
             </a>
             <a href="javascript:void(0);" id="btndeny" class="btn btn-danger float-lg-start text-white mb-0 me-3 mt-1 toast-btn" alt="رفض">
                 رفض
@@ -252,7 +290,7 @@
                     for (var i = 0; i < obj.list.length; i++) {
                         $('#commitID' + i).html(obj.list[i].name)
                         if (obj.list[i].isReservation != null) {
-                            $('#commitID' + i + i + i).html(" تم التحفظ على التوريد بسبب ( " + obj.list[i].resonReject + " )")
+                            $('#commitID' + i + i + i).html(" ملاحظة على التوريد ( " + obj.list[i].resonReject + " )")
                         }
                         else if (obj.list[i].resonReject != null) {
                             $('#commitID' + i + i + i).html(" تم رفض التوريد بسبب ( " + obj.list[i].resonReject + " )")
@@ -283,7 +321,7 @@
                     for (var i = 0; i < obj.list.length; i++) {
                         $('#commitID' + i).html(obj.list[i].name)
                         if (obj.list[i].reservationReject != null) {
-                            $('#commitID' + i + i + i).html(" تم التحفظ على التوريد بسبب ( " + obj.list[i].reservationReject + " )")
+                            $('#commitID' + i + i + i).html(" ملاحظة على التوريد ( " + obj.list[i].reservationReject + " )")
                         }
                         else if (obj.list[i].resonReject != null) {
                             $('#commitID' + i + i + i).html(" تم رفض التوريد بسبب ( " + obj.list[i].resonReject + " )")
@@ -294,7 +332,7 @@
                     for (var i = 0; i < obj.head.length; i++) {
                         $('#commitIDhead').html(obj.head[i].name)
                         if (obj.list[i].reservationReject != null) {
-                            $('#commitID' + i + i + i).html(" تم التحفظ على التوريد بسبب ( " + obj.list[i].reservationReject + " )")
+                            $('#commitID' + i + i + i).html(" ملاحظة على التوريد ( " + obj.list[i].reservationReject + " )")
                         }
                         else if (obj.head[i].resonReject != null) {
                             $('#commitIDhead22').html(" تم رفض التوريد بسبب ( " + obj.head[i].resonReject + " )")
@@ -356,7 +394,7 @@
                         $('#comitteApprove').modal('hide');
 
                         swal.fire({
-                            title: 'تم قبول الطلب',
+                            title: 'تم قبول التوريد',
                             type: 'success',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -370,7 +408,7 @@
                         /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'يجب إصدار قرار قبول من قبل 3 أعضاء اللجنة أولا',
+                            title: 'يجب إصدار قرار  من قبل كافة أعضاء اللجنة أولا',
                             type: 'success',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -382,7 +420,7 @@
                     else if (obj.success == 4) {
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'تم فحص الأصناف وفي إنتظار قبول رئيس اللجنة',
+                            title: 'تم فحص الأصناف وفي إنتظار قرار رئيس اللجنة',
                             type: 'success',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -411,7 +449,7 @@
                     else if (obj.success == 0) {
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'يوجد موافقة او رفض مسبق  على الطلب',
+                            title: 'يوجد أجراء مسبق  على التوريد من قبلكم',
                             type: 'information',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -448,7 +486,7 @@
         $('#btndReservation').click(function () {
 
             if ($('#ReservationReject').val() == '') {
-                Swal.fire("يجب شرح التحفظ", Text, "error");
+                Swal.fire("يجب أضافة الملاحظة", Text, "error");
             }
             else {
 
@@ -467,10 +505,10 @@
                             $('#commiteedenyToast').toast('show');
 
                             swal.fire({
-                                title: 'تم التحفظ الطلب',
+                                title: 'تم أضافة الملاحظة على التوريد',
                                 type: 'success',
                                 buttonsStyling: false,
-                                confirmButtonText: 'تم الرفض',
+                                confirmButtonText: 'تم أضافة الملاحظة',
                                 confirmButtonClass: 'btn btn-secondary font-weight-bold'
                             }).then((result) => {
                                 $('#comittedeny').modal('hide');
@@ -479,7 +517,7 @@
                         }
                         else if (obj.success == 0) {
                             swal.fire({
-                                title: 'توجد موافقة او رفض مسبق علي الطلب',
+                                title: 'يوجد أجراء مسبق  على التوريد من قبلكم',
                                 type: 'success',
                                 buttonsStyling: false,
                                 confirmButtonText: 'بوجد قرار سابق',
@@ -492,7 +530,7 @@
                             /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
                             $('#comittedeny').modal('hide');
                             swal.fire({
-                                title: 'يجب إصدار قرار رفض من قبل 3 أعضاء اللجنة أولا',
+                                title: 'يجب إصدار قرار رفض من قبل كافة أعضاء اللجنة أولا',
                                 type: 'success',
                                 buttonsStyling: false,
                                 confirmButtonText: 'موافق',
@@ -569,7 +607,7 @@
                             $('#commiteedenyToast').toast('show');
 
                             swal.fire({
-                                title: 'تم رفض الطلب',
+                                title: 'تم رفض التوريد',
                                 type: 'success',
                                 buttonsStyling: false,
                                 confirmButtonText: 'تم الرفض',
@@ -581,7 +619,7 @@
                         }
                         else if (obj.success == 0) {
                             swal.fire({
-                                title: 'توجد مواقفة او رفض مسبق علي الطلب',
+                                title: 'يوجد أجراء مسبق  على التوريد من قبلكم',
                                 type: 'success',
                                 buttonsStyling: false,
                                 confirmButtonText: 'بوجد قرار سابق',
@@ -594,7 +632,7 @@
                             /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
                             $('#comittedeny').modal('hide');
                             swal.fire({
-                                title: 'يجب إصدار قرار رفض من قبل 3 أعضاء اللجنة أولا',
+                                title: 'يجب إصدار قرار رفض من قبل كافة أعضاء اللجنة أولا',
                                 type: 'success',
                                 buttonsStyling: false,
                                 confirmButtonText: 'موافق',
@@ -628,7 +666,7 @@
                             });
                         }
                         else if (obj.success == 6) {
-                            $('#denySpan').html('تم رفض طلب التوريد من قبل 3 أعضاء من لجنة الفحص و المعاينة');
+                            $('#denySpan').html('تم رفض طلب التوريد من قبل كافة أعضاء من لجنة الفحص و المعاينة');
                         }
                         else {
                             $('#denySpan').html('المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط');

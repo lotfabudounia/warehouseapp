@@ -1,25 +1,27 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using EmployeeInfo.Models;
 using Microsoft.AspNet.Identity;
-using System.Text.Json;
-using Stocks.Services.Data.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Threading.Tasks;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 using PgdPlatformApis.Models;
-using EmployeeInfo.Models;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Stocks.Services.Data;
-using System.IO;
 using PgdPlatformSystems.Areas.Stock.Models;
-using Stocks.Services.Models;
-using Stocks.Services.IServices;
 using PgdPlatformSystems.Services;
+using Stocks.Services.Data;
+using Stocks.Services.Data.Entities;
+using Stocks.Services.IServices;
+using Stocks.Services.Models;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Text.Json;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using OfficeOpenXml;
 
 namespace PgdPlatformSystems.Areas.Stock.Controllers
 {
@@ -1191,7 +1193,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehouseID).ToArray();
             int MJR_ST = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
         
-            if (MJR_ST == 1)
+            if (MJR_ST == 25)
             {
                 ViewData["WarehouseId"] = new SelectList(_context.Warehouse, "WarehouseID", "WarehouseName");
             }
@@ -1241,7 +1243,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public IActionResult TotalQuantitieItemsList(long WarehouseID, long itemID, long groupId, string attributesValueID)
         {
-            if (attributesValueID != "")
+           if (attributesValueID != "")
             {
                 Regex nymber = new Regex(@"^\d+");
                 var sp = attributesValueID.Split('-').OrderBy(x => Convert.ToInt32(nymber.Match(x).Value)).ThenBy(x => nymber.Replace(x, ""));
@@ -1318,10 +1320,74 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 var CountBook = _context.Custdys.Where(x => x.WarehouseID == Item.WarehouseId && x.ItemID == Item.ItemID && x.AttributeIds == Item.AttributeIds && x.Active == true && x.ReservedForExchange == true).Count();
                 Item.QuantitieIsBook = CountBook;
             }
-            
+         
+
             return View(data);
         }
 
+        [HttpGet]
+        public IActionResult ExportTotalQuantitieItemsListAjax(long WarehouseID, long itemID, long groupId, string attributesValueID)
+        {
+            ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
+
+            var data = _context.TotalQuantitie
+                .Include(t => t.Item.ItemsGroup)
+                .Include(t => t.Item)
+                .Include(t => t.Item.ItemsType)
+                .Include(t => t.ItemsStatuss)
+                .Include(t => t.Warehouse)
+                .Where(x => x.Quantitie != 0)
+                .ToList();
+
+            if (WarehouseID != 0) data = data.Where(x => x.WarehouseId == WarehouseID).ToList();
+            if (groupId != 0) data = data.Where(x => x.Item.GroupId == groupId).ToList();
+            if (itemID != 0) data = data.Where(x => x.ItemID == itemID).ToList();
+            if (!string.IsNullOrEmpty(attributesValueID) && attributesValueID != "0")
+                data = data.Where(x => x.AttributeIds == attributesValueID).ToList();
+
+            foreach (var Item in data)
+            {
+                var CountBook = _context.Custdys
+                    .Where(x => x.WarehouseID == Item.WarehouseId
+                                && x.ItemID == Item.ItemID
+                                && x.AttributeIds == Item.AttributeIds
+                                && x.Active
+                                && x.ReservedForExchange)
+                    .Count();
+                Item.QuantitieIsBook = CountBook;
+            }
+
+            using var package = new ExcelPackage();
+            var ws = package.Workbook.Worksheets.Add("TotalQuantities");
+
+            ws.Cells[1, 1].Value = "المستودع";
+            ws.Cells[1, 2].Value = "المجموعة";
+            ws.Cells[1, 3].Value = "الصنف";
+            ws.Cells[1, 4].Value = "النوع";
+            ws.Cells[1, 5].Value = "الحالة";
+            ws.Cells[1, 6].Value = "الكمية المتوفرة";
+            ws.Cells[1, 7].Value = "محجوز للصرف";
+
+            int row = 2;
+            foreach (var item in data)
+            {
+                ws.Cells[row, 1].Value = item.Warehouse?.WarehouseName;
+                ws.Cells[row, 2].Value = item.Item?.ItemsGroup?.ItemsGroupName;
+                ws.Cells[row, 3].Value = item.Item?.Name;
+                ws.Cells[row, 4].Value = item.Item?.ItemsType?.Name;
+                ws.Cells[row, 5].Value = item.ItemsStatuss?.Name;
+                ws.Cells[row, 6].Value = item.Quantitie;
+                ws.Cells[row, 7].Value = item.QuantitieIsBook;
+                row++;
+            }
+
+            ws.Cells.AutoFitColumns();
+            var fileBytes = package.GetAsByteArray();
+
+            return File(fileBytes,
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        "TotalQuantities.xlsx");
+        }
 
         public async Task<IActionResult> ActiveChange(int id, int flage,int type)
         { 

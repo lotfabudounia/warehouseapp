@@ -3616,7 +3616,7 @@ textarea.form-control.is-invalid {
   --bs-btn-padding-x: 1.5rem;
   --bs-btn-padding-y: 0.625rem;
   --bs-btn-font-family: ;
-  --bs-btn-font-size: 0.75rem;
+  --bs-btn-font-size: 0.938rem;
   --bs-btn-font-weight: 700;
   --bs-btn-line-height: 1.667;
   --bs-btn-color: #7b809a;
@@ -23540,7 +23540,7 @@ hr.horizontal.gray-light {
 .navbar-vertical.navbar-expand-xs .navbar-nav .nav .nav-link {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
-  padding-left: 15px;
+  padding-right: 15px;
 }
 
 .navbar-vertical.navbar-expand-xs .navbar-nav .nav .nav-link>span.sidenav-normal {

@@ -3704,11 +3704,6 @@ namespace Stocks.Services.Migrations
 
             modelBuilder.Entity("Stocks.Services.Data.Entities.STP_ST", b =>
                 {
-                    b.Property<int>("STP_ST_ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
                     b.Property<string>("CD")
                         .HasColumnType("nvarchar(max)");
 
@@ -3730,15 +3725,19 @@ namespace Stocks.Services.Migrations
                     b.Property<int?>("STP_PRISN_ID")
                         .HasColumnType("int");
 
+                    b.Property<int>("STP_ST_ID")
+                        .HasColumnType("int");
+
                     b.Property<string>("TYP")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("VSBL")
                         .HasColumnType("bit");
 
-                    b.HasKey("STP_ST_ID");
+                    b.Property<int?>("managerId")
+                        .HasColumnType("int");
 
-                    b.ToTable("STP_ST_VW");
+                    b.ToView("STP_ST_VW");
                 });
 
             modelBuilder.Entity("Stocks.Services.Data.Entities.SellOrGiftMasterStatuss", b =>

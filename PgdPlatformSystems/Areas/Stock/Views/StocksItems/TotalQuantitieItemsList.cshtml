@@ -5,7 +5,15 @@
     ViewData["Title"] = "TotalQuantitieItemsList";
     Layout = null;
 }
-
+<div class="row">
+    <div class="col-12 text-start">
+        <div class="view-icons">
+           @*  <button onclick='return PrintElem("contents");' class="btn bg-gradient-success">طباعة <i class="fa fa-prin"></i></button> *@
+            <button id="btnExportExcel" onclick='exportExcel()' class="btn bg-gradient-success uppy-size--md">تصدير الى إكسل <i class="fa fa-file-excel"></i></button>
+        </div>
+    </div>
+</div>
+<div id="contents">
 
 <table class="table table-striped text-center">
     <thead>
@@ -17,9 +25,9 @@
             <th>النوع</th>
             <th>حالة الصنف</th>
             <th>الرقم التسلسلي</th>
-            <th>الكمية</th>
+            <th>الكميةالمتوفرة</th>
             <th>الكمية المحجوزة للصرف</th>
-            <th></th>
+                <th class="d-print-none"></th>
         </tr>
     </thead>
     <tbody>
@@ -39,7 +47,7 @@
             <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantities.BarCode)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantities.Quantitie)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => TotalQuantities.QuantitieIsBook)</td>
-            <td>
+                    <td class="d-print-none">
                 <a href="#" onclick="showData3(@TotalQuantities.WarehouseId,@TotalQuantities.ItemID,'@TotalQuantities.AttributeIds')" class="btn btn-info">تفاصيل</a>
             </td>
         </tr>
@@ -47,5 +55,6 @@
 
     </tbody>
 </table>
+</div>
 <div> @Html.Raw(ViewBag.Paging)</div>
 
