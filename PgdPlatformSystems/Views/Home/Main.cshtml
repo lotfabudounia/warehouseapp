@@ -101,7 +101,7 @@
                             </div>
                         </a>
                         }*@
-                        @if (User.IsInRole("ReceivingYardOfficer"))
+                        @if (User.IsInRole("ReceivingYardOfficer") || User.IsInRole("ReceiveRoleAssignDateByIdentity"))
                         {
                             <a href="~/Stock/DatesConfirm/Index">
                                 <div class="Portfolio">
@@ -111,7 +111,7 @@
                                 </div>
                             </a>
                         }
-                        @if (User.IsInRole("ReceivingYardOfficer"))
+                        @if (User.IsInRole("ReceivingYardOfficer") || User.IsInRole("TechnicalRoleAssignDateByIdentity"))
                         {
                             <a href="~/Stock/Movments/ReceiptTemporary">
                                 <div class="Portfolio">

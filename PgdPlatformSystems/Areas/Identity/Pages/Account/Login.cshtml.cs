@@ -114,6 +114,11 @@ namespace PgdPlatformSystems.Areas.Identity.Pages.Account
                 {
 
                     var users = await _userManager.FindByNameAsync(Input.UserName);
+                    if (users == null)
+                    {
+                        ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                        return Page();
+                    }
                     await _signInManager.SignInAsync(users, isPersistent: true);
                     ViewData.Add("FullName", users.FullName);
                     _logger.LogInformation("User logged in.");

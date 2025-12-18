@@ -16,8 +16,8 @@
 </script>
 
 <div class="row mt-3 pb-3 bg-white border-radius-lg">
-    <div class="row mt-3 pb-3 bg-white border-radius-lg">
-        <div class="my-3 col-lg-3 col-12">
+    <div class="my-3  col-6">
+        <div class="my-3 col-lg-3 col-6">
             <div class="col-12 d-flex justify-content-between">
                 <label for="exampleFormControlInput1" class="form-label"> الباركود</label>
                 <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title="الباركود">
@@ -45,6 +45,55 @@
             </a>
         </div>
     </div>
+    <div class="my-3  col-6">
+        <div class="my-3 col-lg-3 col-6">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">  مدير الجهة المستلمة </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="InstallationRecipientMnglID" name="InstallationRecipientMnglID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="مدير الجهة المستلمة">
+                <input type="hidden" asp-for="InstallationRecipientMnglID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="مدير الجهة المستلمة">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-9 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+            </div>
+            <div class="col-auto">
+                <input type="button" value="بحث" class="btn btn-primary" id="btngetInstallationRecipientMnglID">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-6 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> إسم مدير الجهة المستلمة </label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="TechnicaleEmployeeName" disabled="disabled" name="TechnicaleEmployeeName" class="form-control border-secondary" placeholder="2488543733">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-6 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رتبة مدير الجهة المستلمة</label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="TechnicaleLevelName" name="TechnicaleLevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+            </div>
+        </div>
+
+        <div class="my-3 col-lg-6 col-12">
+            <div class="col-12 d-flex justify-content-between">
+                <label for="exampleFormControlInput1" class="form-label"> رقم الجوال مدير الجهة المستلمة</label>
+            </div>
+            <div class="col-auto">
+                <input type="text" id="TechnicaleMobail" name="TechnicaleMobail" disabled="disabled" class="form-control border-secondary" placeholder="0500157230">
+            </div>
+        </div>
+    </div>
+
+
     <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -130,6 +179,35 @@
 </div>
 
 <script>
+        $('#btngetInstallationRecipientMnglID').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#InstallationRecipientMnglID').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#InstallationRecipientMnglID').val(data[0].nationalid);
+                        $('#TechnicaleLevelName').val(data[0].hrgrdname);
+                        $('#TechnicaleMobail').val(data[0].mobail);
+                        $('#TechnicaleEmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#InstallationRecipientMnglID').val("");
+                        $('#TechnicaleLevelName').val("");
+                        $('#TechnicaleMobail').val("");
+                        $('#TechnicaleEmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
     $('#btnApproval').click(function () {
         if ($('#txtID').val() == '') {
             Swal.fire("يجب إدخال رقم التعميد", Text, "error");
@@ -164,6 +242,7 @@
                     id: $('#txtID').val(),
                     Type: 5,
                     WarehouseId: $('#WarehouseId').val(), activateCode: $('#txtDelegateActivateCode').val(),
+                    installationRecipientMnglID:$('#InstallationRecipientMnglID').val()
                 },
                 /*cache: false,*/
                 dataType: "json",
