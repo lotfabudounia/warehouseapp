@@ -137,6 +137,7 @@
     <None Include="Areas\Stock\Views\RequestMasters\Create.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\DeliveryItemsListNew.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\Form7ListNew.cshtml" />
+    <None Include="Areas\Stock\Views\RequestMasters\RequestsListALL.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\StocksMovmentsList.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\UnderPreparingListNew.cshtml" />
     <None Include="Areas\Stock\Views\RequestMasters\RequestsListInventory.cshtml" />
@@ -186,6 +187,7 @@
     <None Include="Areas\Stock\Views\Warehouses\Index.cshtml" />
     <None Include="Areas\Stock\Views\Warehouses\StocksWarehousesList.cshtml" />
     <None Include="Views\Home\Index.cshtml" />
+    <None Include="Views\Home\UserGuide.cshtml" />
     <None Include="Views\Home\Main.cshtml" />
     <None Include="Views\Home\Privacy.cshtml" />
     <None Include="Views\Shared\Error.cshtml" />
@@ -2355,6 +2357,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="EPPlus" Version="6.2.0" />
     <PackageReference Include="Grpc.Core" Version="2.46.6" />
     <PackageReference Include="IronXL.Excel" Version="2023.8.19" />
     <PackageReference Include="MaxMind.Db" Version="4.0.0" />
@@ -2480,6 +2483,12 @@
     <Reference Include="Security">
       <HintPath>..\..\..\..\..\Downloads\Security.dll</HintPath>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="wwwroot\Attachments\user-guide1.pdf">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

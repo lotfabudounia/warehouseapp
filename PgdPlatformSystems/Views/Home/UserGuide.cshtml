@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "دليل المستخدم طلبات الصرف";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+ 
+
+ 
+<h1 class="text-white text-md pb-3">@ViewData["Title"]</h1>
+<div class="card card-custom">
+    <div class="card-header">
+        <div class="card-title">
+            <span class="card-icon">
+                <i class="flaticon2-list text-primary"></i>
+            </span>
+        </div>
+    </div>
+    <br />
+    <div class="card-body">
+<!-- عرض ملف PDF -->
+        <iframe src="@Url.Content("~/Attachments/user-guide1.pdf")" width="100%" height="800" style="border:1px solid #ccc;"></iframe>
+ 
+</div></div>

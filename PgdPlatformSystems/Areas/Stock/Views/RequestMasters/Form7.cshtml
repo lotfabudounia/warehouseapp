@@ -72,7 +72,7 @@
         vertical-align: central;
     }
 </style>
-<div class="container-fluid pt-3 pb-5 px-5 bg-main">
+<div class="container-fluid pt-2 pb-2 px-3 bg-main">
     <h1 class="text-white text-md pb-3">طلبات الصرف</h1>
 
     <div class="row mt-3 pb-3 bg-white border-radius-lg">
@@ -197,7 +197,26 @@
             </div>
         </div>
     </div>
+ <div class="modal fade" id="PrintRequestCustdyID" style="align-content:center" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changeDateLabel">الأصناف المصروفة</h5>
+                    <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
 
+                <div class="table-responsive mt-3">
+                    <div id="PrintRequestCustdy"></div>
+                </div>
+
+                <div class="modal-footer justify-content-center">
+                    <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
+                        إغلاق
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 <script>
 
@@ -279,7 +298,24 @@
             }
         });
     }
-
+ function showDataCustdy(Id) {
+        $("#PrintRequestCustdyID").modal({ backdrop: "static", keyboard: false });
+        $('#PrintRequestCustdyID').modal('show');
+        $.ajax({
+            url: "@Url.Action("PrintRequestCustdy", "RequestMasters")",
+            type: "GET",
+            dataType: "html",
+            data: { id: Id },
+            success: function (data) {
+                $('#PrintRequestCustdy').html(data);
+            },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
     @*function showData(RequestID) {
         $.ajax({
             url: "@Url.Action("FormNumber7New", "RequestMasters")",

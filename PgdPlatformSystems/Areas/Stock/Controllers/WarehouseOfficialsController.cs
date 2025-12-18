@@ -233,7 +233,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 return Json(false);
 
              
-            var ranks = _context.Warehouse.Where(y => y.HR_MJR_ST_ID == Id && y.IsActive == true).Select(c => new
+            var ranks = _context.Warehouse.Where(y => y.HR_MJR_ST_ID == Id && y.IsActive == true && y.WarehouseNatureID == 2).Select(c => new
             {
                 ID = c.WarehouseID,
                 Text = c.WarehouseName
@@ -245,23 +245,28 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public JsonResult GetMJR_STID()
         {
-
-            //int hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
-            var ranks = _context.HR_MJR_STS.Where(y => y.IsVisible == true && y.HR_MJR_ST_ID != 22).Select(c => new
+            var ranks = _context.HR_MJR_STS.Where(y => y.IsVisible == true).Select(c => new
             {
                 ID = c.HR_MJR_ST_ID,
                 Text = c.Sec_unt_Nm
             });
-
-            //if (hrmjrstid != 1)
-            //{
-            //    ranks = _context.HR_MJR_STS.Where(y => y.IsVisible == true && y.HR_MJR_ST_ID != 22 && y.HR_MJR_ST_ID == hrmjrstid).Select(c => new
-            //    {
-            //        ID = c.HR_MJR_ST_ID,
-            //        Text = c.Sec_unt_Nm
-            //    });
-            //}
-            
+            int hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            if (User.Identity.GetUserName() == "1111111111" || hrmjrstid == 25)
+            {
+                  ranks = _context.HR_MJR_STS.Where(y => y.IsVisible == true ).Select(c => new
+                {
+                    ID = c.HR_MJR_ST_ID,
+                    Text = c.Sec_unt_Nm
+                });
+            }
+            else
+            {
+                ranks = _context.HR_MJR_STS.Where(y => y.IsVisible == true && y.HR_MJR_ST_ID == hrmjrstid).Select(c => new
+                {
+                    ID = c.HR_MJR_ST_ID,
+                    Text = c.Sec_unt_Nm
+                });
+            }          
 
             return Json(ranks);
         }

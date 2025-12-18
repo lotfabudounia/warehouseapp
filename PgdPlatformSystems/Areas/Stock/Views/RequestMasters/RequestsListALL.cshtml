@@ -1,0 +1,86 @@
+﻿
+@model IEnumerable<Stocks.Services.Data.Entities.RequestMaster>
+
+@{
+    ViewData["Title"] = "RequestsListALL";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>حالة الطلب</th>           
+            <th>هوية مقدم الطلب</th>
+            <th>الجهة الطالبة</th>
+            <th> المستودع المطلوب منه  </th>
+          @*   <th>المستفيد من الطلب</th> *@
+            <th>تاريخ الطلب</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var RequestMasters in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.Id)</td>
+            <td style="text-align:center">
+                @if (RequestMasters.StatusID == 7 || RequestMasters.StatusID == 5 || RequestMasters.StatusID == 10)
+                {
+                    @Html.DisplayFor(modelItem => RequestMasters.RequestStatuss.StatusName)
+                    <span class="text-danger">
+                        (  @Html.DisplayFor(modelItem => RequestMasters.ReasonRefuse) )
+                    </span>
+                }
+                else
+                {
+                    @Html.DisplayFor(modelItem => RequestMasters.RequestStatuss.StatusName)
+                }
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.NationalID)</td>
+                <td style="text-align:center">
+                    @if (RequestMasters.RequestBeneficiaryID == 3)
+                    {
+                          @Html.DisplayFor(modelItem => RequestMasters.ToWarehouseName)  
+                    }
+                    else
+                    {
+
+                        @if (RequestMasters.WarehouseID == 1 || RequestMasters.WarehouseID == 4 || RequestMasters.WarehouseID == 11 || RequestMasters.WarehouseID == 12)
+                        {
+
+                            @Html.DisplayFor(modelItem => RequestMasters.DepartmentName1)
+                        }
+                        else
+                        {
+                            @Html.DisplayFor(modelItem => RequestMasters.DepartmentName2)
+                        }
+                    }
+                   </td>
+            <td style="text-align:center">
+                
+                     @Html.DisplayFor(modelItem => RequestMasters.WarehouseName) 
+               
+            </td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => RequestMasters.CreationDate)
+                     
+                  
+                </td>
+            <td>
+                <a href="#" onclick="showData(@RequestMasters.Id)" class="btn btn-secondary">التفاصيل</a>
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+

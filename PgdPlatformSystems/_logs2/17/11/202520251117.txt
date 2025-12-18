@@ -1,0 +1,524 @@
+2025-11-17 15:45:49.365 +03:00 [INF] Starting Web Host
+2025-11-17 15:45:53.745 +03:00 [INF] User profile is available. Using 'C:\Users\LUTFH.SVR\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-17 15:45:56.851 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-17 15:45:56.852 +03:00 [INF] Hosting environment: Development
+2025-11-17 15:45:56.852 +03:00 [INF] Content root path: E:\warehouseapp\PgdPlatformSystems
+2025-11-17 15:45:56.970 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/ - -
+2025-11-17 15:45:58.560 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 15:45:59.512 +03:00 [INF] Executed DbCommand (57ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-11-17 15:45:59.680 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]
+FROM [AspNetUserClaims] AS [a]
+WHERE [a].[UserId] = @__user_Id_0
+2025-11-17 15:45:59.714 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2025-11-17 15:45:59.727 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 15:45:59.754 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 15:45:59.759 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 15:45:59.762 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 15:45:59.763 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 15:45:59.765 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 15:45:59.767 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 15:45:59.768 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 15:45:59.769 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 15:45:59.771 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 15:45:59.772 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 15:45:59.773 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 15:45:59.775 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 15:45:59.787 +03:00 [INF] Authorization was successful.
+2025-11-17 15:45:59.788 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 15:45:59.812 +03:00 [INF] Route matched with {action = "Main", controller = "Home", area = "", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Main() on controller PgdPlatformSystems.Controllers.HomeController (PgdPlatformSystems).
+2025-11-17 15:46:10.139 +03:00 [INF] Executing ViewResult, running view Main.
+2025-11-17 15:46:11.524 +03:00 [INF] Executed ViewResult - view Main executed in 11701.6676ms.
+2025-11-17 15:46:11.530 +03:00 [INF] Executed action PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems) in 11716.8344ms
+2025-11-17 15:46:11.531 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 15:46:11.537 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/assets/css/material-dashboard.css?v=3.0.2 - -
+2025-11-17 15:46:11.538 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/assets/css/style.css - -
+2025-11-17 15:46:11.550 +03:00 [INF] The file /assets/css/style.css was not modified
+2025-11-17 15:46:11.550 +03:00 [INF] The file /assets/css/material-dashboard.css was not modified
+2025-11-17 15:46:11.553 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/assets/css/style.css - - - 304 - text/css 16.2259ms
+2025-11-17 15:46:11.553 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/assets/css/material-dashboard.css?v=3.0.2 - - - 304 - text/css 16.2411ms
+2025-11-17 15:46:11.553 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/ - - - 200 - text/html;+charset=utf-8 14585.3918ms
+2025-11-17 15:46:11.588 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-17 15:46:11.592 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/css/Portifilio.css - -
+2025-11-17 15:46:11.593 +03:00 [INF] The file /css/Portifilio.css was not modified
+2025-11-17 15:46:11.593 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/css/Portifilio.css - - - 304 - text/css 0.5088ms
+2025-11-17 15:46:11.593 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 4.3758ms
+2025-11-17 15:46:11.617 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-17 15:46:11.663 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 45.9855ms
+2025-11-17 15:46:11.746 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/img/news-bg.jpg - -
+2025-11-17 15:46:11.751 +03:00 [INF] Authorization was successful.
+2025-11-17 15:46:11.752 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/img/news-bg.jpg - - - 404 - - 5.8729ms
+2025-11-17 22:40:36.141 +03:00 [INF] Starting Web Host
+2025-11-17 22:40:40.397 +03:00 [INF] User profile is available. Using 'C:\Users\LUTFH.SVR\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-17 22:40:46.328 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-17 22:40:46.328 +03:00 [INF] Hosting environment: Development
+2025-11-17 22:40:46.328 +03:00 [INF] Content root path: E:\warehouseapp\PgdPlatformSystems
+2025-11-17 22:40:46.424 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/ - -
+2025-11-17 22:40:47.919 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 22:40:48.783 +03:00 [INF] Executed DbCommand (54ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-11-17 22:40:48.948 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]
+FROM [AspNetUserClaims] AS [a]
+WHERE [a].[UserId] = @__user_Id_0
+2025-11-17 22:40:48.984 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2025-11-17 22:40:48.997 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:40:49.023 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:40:49.030 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:40:49.032 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:40:49.033 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:40:49.035 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:40:49.036 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:40:49.037 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:40:49.039 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:40:49.041 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:40:49.043 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:40:49.044 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:40:49.045 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:40:49.058 +03:00 [INF] Authorization was successful.
+2025-11-17 22:40:49.059 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 22:40:49.083 +03:00 [INF] Route matched with {action = "Main", controller = "Home", area = "", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Main() on controller PgdPlatformSystems.Controllers.HomeController (PgdPlatformSystems).
+2025-11-17 22:40:58.620 +03:00 [INF] Executing ViewResult, running view Main.
+2025-11-17 22:40:59.937 +03:00 [INF] Executed ViewResult - view Main executed in 10843.7628ms.
+2025-11-17 22:40:59.943 +03:00 [INF] Executed action PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems) in 10859.7231ms
+2025-11-17 22:40:59.944 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 22:40:59.974 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-17 22:40:59.984 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/ - - - 200 - text/html;+charset=utf-8 13552.2799ms
+2025-11-17 22:40:59.985 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 10.8952ms
+2025-11-17 22:41:00.017 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-17 22:41:00.076 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 58.7909ms
+2025-11-17 22:41:00.117 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/img/news-bg.jpg - -
+2025-11-17 22:41:00.122 +03:00 [INF] Authorization was successful.
+2025-11-17 22:41:00.126 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/img/news-bg.jpg - - - 404 - - 8.9022ms
+2025-11-17 22:41:02.889 +03:00 [INF] Request starting HTTP/2 POST https://localhost:44310/Identity/Account/Logout?returnUrl=%2F%3Fpage%3D%252F application/x-www-form-urlencoded 225
+2025-11-17 22:41:03.135 +03:00 [INF] Executing endpoint '/Account/Logout'
+2025-11-17 22:41:03.378 +03:00 [INF] Route matched with {page = "/Account/Logout", area = "Identity", action = "", controller = ""}. Executing page /Account/Logout
+2025-11-17 22:41:03.414 +03:00 [INF] Executing handler method PgdPlatformSystems.Areas.Identity.Pages.Account.LogoutModel.OnPost - ModelState is "Valid"
+2025-11-17 22:41:03.419 +03:00 [INF] AuthenticationScheme: Identity.Application signed out.
+2025-11-17 22:41:03.420 +03:00 [INF] AuthenticationScheme: Identity.External signed out.
+2025-11-17 22:41:03.420 +03:00 [INF] AuthenticationScheme: Identity.TwoFactorUserId signed out.
+2025-11-17 22:41:03.420 +03:00 [INF] User logged out.
+2025-11-17 22:41:03.421 +03:00 [INF] Executed handler method OnPost, returned result Microsoft.AspNetCore.Mvc.LocalRedirectResult.
+2025-11-17 22:41:03.422 +03:00 [INF] Executing LocalRedirectResult, redirecting to /?page=%2F.
+2025-11-17 22:41:03.422 +03:00 [INF] Executed page /Account/Logout in 44.0537ms
+2025-11-17 22:41:03.422 +03:00 [INF] Executed endpoint '/Account/Logout'
+2025-11-17 22:41:03.423 +03:00 [INF] Request finished HTTP/2 POST https://localhost:44310/Identity/Account/Logout?returnUrl=%2F%3Fpage%3D%252F application/x-www-form-urlencoded 225 - 302 - - 534.3096ms
+2025-11-17 22:41:03.428 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/?page=%2F - -
+2025-11-17 22:41:03.432 +03:00 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2025-11-17 22:41:03.435 +03:00 [INF] AuthenticationScheme: Identity.Application was challenged.
+2025-11-17 22:41:03.435 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/?page=%2F - - - 302 - - 7.2727ms
+2025-11-17 22:41:03.438 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F%3Fpage%3D%252F - -
+2025-11-17 22:41:03.783 +03:00 [INF] Executing endpoint '/Account/Login'
+2025-11-17 22:41:03.795 +03:00 [INF] Route matched with {page = "/Account/Login", area = "Identity", action = "", controller = ""}. Executing page /Account/Login
+2025-11-17 22:41:03.800 +03:00 [INF] Executing handler method PgdPlatformSystems.Areas.Identity.Pages.Account.LoginModel.OnGetAsync - ModelState is "Valid"
+2025-11-17 22:41:03.802 +03:00 [INF] AuthenticationScheme: Identity.External signed out.
+2025-11-17 22:41:03.803 +03:00 [INF] Executed handler method OnGetAsync, returned result .
+2025-11-17 22:41:03.808 +03:00 [INF] Executing an implicit handler method - ModelState is "Valid"
+2025-11-17 22:41:03.808 +03:00 [INF] Executed an implicit handler method, returned result Microsoft.AspNetCore.Mvc.RazorPages.PageResult.
+2025-11-17 22:41:03.850 +03:00 [INF] Executed page /Account/Login in 55.0097ms
+2025-11-17 22:41:03.850 +03:00 [INF] Executed endpoint '/Account/Login'
+2025-11-17 22:41:03.851 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F%3Fpage%3D%252F - - - 200 - text/html;+charset=utf-8 412.9334ms
+2025-11-17 22:41:03.905 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-17 22:41:03.905 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/assets/img/fsf_logo_200.png - -
+2025-11-17 22:41:03.907 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 1.7177ms
+2025-11-17 22:41:03.910 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-17 22:41:03.915 +03:00 [INF] The file /assets/img/fsf_logo_200.png was not modified
+2025-11-17 22:41:03.918 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/assets/img/fsf_logo_200.png - - - 304 - image/png 13.0280ms
+2025-11-17 22:41:03.930 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 19.8811ms
+2025-11-17 22:41:08.983 +03:00 [INF] Request starting HTTP/2 POST https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F%3Fpage%3D%252F application/x-www-form-urlencoded 235
+2025-11-17 22:41:08.986 +03:00 [INF] Executing endpoint '/Account/Login'
+2025-11-17 22:41:08.986 +03:00 [INF] Route matched with {page = "/Account/Login", area = "Identity", action = "", controller = ""}. Executing page /Account/Login
+2025-11-17 22:41:09.001 +03:00 [INF] Executing handler method PgdPlatformSystems.Areas.Identity.Pages.Account.LoginModel.OnPostAsync - ModelState is "Valid"
+2025-11-17 22:41:09.038 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 22:41:09.052 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2025-11-17 22:41:09.057 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2025-11-17 22:41:09.108 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]
+FROM [AspNetUserClaims] AS [a]
+WHERE [a].[UserId] = @__user_Id_0
+2025-11-17 22:41:09.113 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2025-11-17 22:41:09.115 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:41:09.116 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:41:09.121 +03:00 [INF] AuthenticationScheme: Identity.Application signed in.
+2025-11-17 22:41:09.125 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2025-11-17 22:41:09.126 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]
+FROM [AspNetUserClaims] AS [a]
+WHERE [a].[UserId] = @__user_Id_0
+2025-11-17 22:41:09.130 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2025-11-17 22:41:09.131 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AppId], [a].[ConcurrencyStamp], [a].[Details], [a].[IsEditable], [a].[IsEnabled], [a].[IsEnabledExpiration], [a].[Name], [a].[NormalizedName], [a].[TitleAr], [a].[TitleEn]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-17 22:41:09.133 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__role_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[ClaimType], [a].[ClaimValue]
+FROM [AspNetRoleClaims] AS [a]
+WHERE [a].[RoleId] = @__role_Id_0
+2025-11-17 22:41:09.134 +03:00 [INF] AuthenticationScheme: Identity.Application signed in.
+2025-11-17 22:41:09.135 +03:00 [INF] User logged in.
+2025-11-17 22:41:09.136 +03:00 [INF] Executed handler method OnPostAsync, returned result Microsoft.AspNetCore.Mvc.LocalRedirectResult.
+2025-11-17 22:41:09.138 +03:00 [INF] Executing LocalRedirectResult, redirecting to /Home/Main.
+2025-11-17 22:41:09.138 +03:00 [INF] Executed page /Account/Login in 152.1382ms
+2025-11-17 22:41:09.138 +03:00 [INF] Executed endpoint '/Account/Login'
+2025-11-17 22:41:09.139 +03:00 [INF] Request finished HTTP/2 POST https://localhost:44310/Identity/Account/Login?ReturnUrl=%2F%3Fpage%3D%252F application/x-www-form-urlencoded 235 - 302 - - 156.2065ms
+2025-11-17 22:41:09.142 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Home/Main - -
+2025-11-17 22:41:09.146 +03:00 [INF] Authorization was successful.
+2025-11-17 22:41:09.146 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 22:41:09.146 +03:00 [INF] Route matched with {action = "Main", controller = "Home", area = "", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Main() on controller PgdPlatformSystems.Controllers.HomeController (PgdPlatformSystems).
+2025-11-17 22:41:09.147 +03:00 [INF] Executing ViewResult, running view Main.
+2025-11-17 22:41:09.155 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 22:41:09.158 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-11-17 22:41:09.160 +03:00 [INF] Executed ViewResult - view Main executed in 13.5059ms.
+2025-11-17 22:41:09.160 +03:00 [INF] Executed action PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems) in 13.8349ms
+2025-11-17 22:41:09.160 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 22:41:09.160 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Home/Main - - - 200 - text/html;+charset=utf-8 18.0699ms
+2025-11-17 22:41:09.183 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-17 22:41:09.183 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-17 22:41:09.186 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 1.7924ms
+2025-11-17 22:41:09.198 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 14.8451ms
+2025-11-17 22:41:14.495 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/RequestMasters/AddNew - -
+2025-11-17 22:41:14.498 +03:00 [INF] Authorization was successful.
+2025-11-17 22:41:14.498 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.AddNew (PgdPlatformSystems)'
+2025-11-17 22:41:14.500 +03:00 [INF] Route matched with {area = "Stock", action = "AddNew", controller = "RequestMasters", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult AddNew() on controller PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController (PgdPlatformSystems).
+2025-11-17 22:41:22.549 +03:00 [WRN] No type was specified for the decimal property 'Price' on entity type 'Custdy'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType()', specify precision and scale using 'HasPrecision()' or configure a value converter using 'HasConversion()'.
+2025-11-17 22:41:22.549 +03:00 [WRN] No type was specified for the decimal property 'Price' on entity type 'MovementsItems'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType()', specify precision and scale using 'HasPrecision()' or configure a value converter using 'HasConversion()'.
+2025-11-17 22:41:22.596 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 22:41:22.763 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@__GetUserName_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[hrmjrstid]
+FROM [HR_EmployeeVW] AS [h]
+WHERE [h].[nationalid] = @__GetUserName_0
+2025-11-17 22:41:29.013 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__GetUserName_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[stpstid]
+FROM [HR_EmployeeVW] AS [h]
+WHERE [h].[nationalid] = @__GetUserName_0
+2025-11-17 22:41:44.773 +03:00 [INF] Executed DbCommand (5ms) [Parameters=[@__STP_ST_ID_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__STP_ST_ID_0
+2025-11-17 22:41:47.315 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__STP_ST_ID_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [s].[STP_ST_ID], [s].[CD], [s].[DESC_A], [s].[HR_MJR_ST_ID], [s].[LVL], [s].[NM_A], [s].[PRNT_ST_ID], [s].[STP_PRISN_ID], [s].[TYP], [s].[VSBL]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__STP_ST_ID_0
+2025-11-17 22:42:32.453 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__MJR_ST_0='?' (DbType = Int32), @__STP_PRISN_STP_PRISN_ID_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Warehouse] AS [w]
+WHERE (((([w].[IsActive] = CAST(1 AS bit)) AND ([w].[Mechanisms] <> CAST(1 AS bit))) AND ([w].[HR_MJR_ST_ID] = @__MJR_ST_0)) AND ([w].[PRISN_ID] = @__STP_PRISN_STP_PRISN_ID_1)) AND ([w].[WarehouseNatureID] = CAST(2 AS bigint))
+2025-11-17 22:42:41.239 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 22:42:41.241 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 22:42:41.242 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 22:42:41.242 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 22:43:09.330 +03:00 [INF] Executing ViewResult, running view AddNew.
+2025-11-17 22:43:09.589 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [r].[BeneficiaryName]
+FROM [RequestBeneficiarys] AS [r]
+WHERE [r].[Id] = 2
+2025-11-17 22:43:09.614 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__MJR_ST_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [w].[WarehouseID], [w].[CityID], [w].[CreatedBy], [w].[CreationDate], [w].[Description], [w].[HR_MJR_ST_ID], [w].[InMain], [w].[IsActive], [w].[Mechanisms], [w].[ModifiedBy], [w].[ModifiedDate], [w].[Note], [w].[PRISN_ID], [w].[Stp_ST_ID], [w].[SupplyDepartmentID], [w].[WarehouseName], [w].[WarehouseNatureID], [w].[WarehousesCategoryID]
+FROM [Warehouse] AS [w]
+WHERE ((([w].[IsActive] = CAST(1 AS bit)) AND ([w].[Mechanisms] <> CAST(1 AS bit))) AND ([w].[HR_MJR_ST_ID] = @__MJR_ST_0)) AND ([w].[WarehouseNatureID] = CAST(2 AS bigint))
+2025-11-17 22:43:09.736 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [i].[Id], [i].[Code], [i].[CreatedBy], [i].[CreationDate], [i].[Description], [i].[GroupCategoryId], [i].[IsActive], [i].[ItemsGroupName], [i].[Mechanisms], [i].[ModifiedBy], [i].[ModifiedDate], [i].[Note], [i].[SpareParts], [i].[SupplyDepartmentID], [i].[TypeGroup]
+FROM [ItemsGroup] AS [i]
+WHERE (([i].[IsActive] = CAST(1 AS bit)) AND ([i].[Mechanisms] <> CAST(1 AS bit))) AND ([i].[SpareParts] <> CAST(1 AS bit))
+2025-11-17 22:43:09.780 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [i].[ID], [i].[CreatedBy], [i].[CreationDate], [i].[Description], [i].[ItemID], [i].[ModifiedBy], [i].[ModifiedDate]
+FROM [ItemDescriptions] AS [i]
+2025-11-17 22:43:10.042 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 22:43:10.044 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-11-17 22:43:10.053 +03:00 [INF] Executed ViewResult - view AddNew executed in 1242.9703ms.
+2025-11-17 22:43:10.053 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.AddNew (PgdPlatformSystems) in 115553.3072ms
+2025-11-17 22:43:10.054 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.AddNew (PgdPlatformSystems)'
+2025-11-17 22:43:10.055 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/RequestMasters/AddNew - - - 200 - text/html;+charset=utf-8 115559.5500ms
+2025-11-17 22:43:10.092 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-17 22:43:10.094 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 2.2313ms
+2025-11-17 22:43:10.105 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/assets/css/select2.css - -
+2025-11-17 22:43:10.105 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-17 22:43:10.106 +03:00 [INF] The file /assets/css/select2.css was not modified
+2025-11-17 22:43:10.106 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/assets/css/select2.css - - - 304 - text/css 0.6319ms
+2025-11-17 22:43:10.108 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/assets/js/jquery-2.1.1.min.js - -
+2025-11-17 22:43:10.108 +03:00 [INF] The file /assets/js/jquery-2.1.1.min.js was not modified
+2025-11-17 22:43:10.110 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/assets/js/jquery-2.1.1.min.js - - - 304 - application/javascript 1.1591ms
+2025-11-17 22:43:10.115 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 9.6889ms
+2025-11-17 22:43:10.272 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/RequestMasters/GetEmployeeInfo?currentDepartment2=13202&RequestBeneficiarysID=2 - -
+2025-11-17 22:43:16.721 +03:00 [INF] Authorization was successful.
+2025-11-17 22:43:16.721 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.GetEmployeeInfo (PgdPlatformSystems)'
+2025-11-17 22:43:16.723 +03:00 [INF] Route matched with {area = "Stock", action = "GetEmployeeInfo", controller = "RequestMasters", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.JsonResult GetEmployeeInfo(Int32, Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController (PgdPlatformSystems).
+2025-11-17 22:43:50.019 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 22:43:50.075 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[@__UserName_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[hrempid], [h].[ctgryid], [h].[ctgryname], [h].[email], [h].[hrgrdid], [h].[hrgrdname], [h].[hrjbpstnid], [h].[hrjbpstnname], [h].[hrmjrstid], [h].[ismanager], [h].[mobail], [h].[name], [h].[nationalid], [h].[stpstdesc], [h].[stpstid], [h].[stpstidlvl1], [h].[stpstname], [h].[stpstnamelvl1], [h].[stts]
+FROM [HR_EmployeeVW] AS [h]
+WHERE [h].[nationalid] = @__UserName_1 COLLATE SQL_Latin1_General_CP1_CI_AS
+2025-11-17 22:43:56.647 +03:00 [INF] Executed DbCommand (18ms) [Parameters=[@__UserName_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [RequestMasters] AS [r]
+WHERE (((((([r].[NationalID] = @__UserName_0) AND ([r].[RequestBeneficiaryID] <> 3)) AND ([r].[StatusID] <> 4)) AND ([r].[StatusID] <> 5)) AND ([r].[StatusID] <> 6)) AND ([r].[StatusID] <> 7)) AND ([r].[StatusID] <> 8)
+2025-11-17 22:48:22.964 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[@__STP_ST_ID_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[nationalid]
+FROM [HR_EmployeeVW] AS [h]
+WHERE (CAST([h].[stpstid] AS bigint) = @__STP_ST_ID_0) AND ([h].[ismanager] = CAST(1 AS bit))
+2025-11-17 22:52:51.690 +03:00 [INF] Executed DbCommand (14ms) [Parameters=[@__NationalIdMNG_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[hrempid], [h].[ctgryid], [h].[ctgryname], [h].[email], [h].[hrgrdid], [h].[hrgrdname], [h].[hrjbpstnid], [h].[hrjbpstnname], [h].[hrmjrstid], [h].[ismanager], [h].[mobail], [h].[name], [h].[nationalid], [h].[stpstdesc], [h].[stpstid], [h].[stpstidlvl1], [h].[stpstname], [h].[stpstnamelvl1], [h].[stts]
+FROM [HR_EmployeeVW] AS [h]
+WHERE [h].[nationalid] = @__NationalIdMNG_0
+2025-11-17 22:54:11.463 +03:00 [INF] Executing JsonResult, writing value of type 'Stocks.Services.Data.Entities.HR_Employee'.
+2025-11-17 22:54:11.589 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.GetEmployeeInfo (PgdPlatformSystems) in 654859.6128ms
+2025-11-17 22:54:11.589 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.GetEmployeeInfo (PgdPlatformSystems)'
+2025-11-17 22:54:11.589 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/RequestMasters/GetEmployeeInfo?currentDepartment2=13202&RequestBeneficiarysID=2 - - - 200 - application/json;+charset=utf-8 661311.8496ms
+2025-11-17 22:54:20.344 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/RequestMasters/GetGroupsByWarehouseID?Id=41 - -
+2025-11-17 22:54:20.346 +03:00 [INF] Authorization was successful.
+2025-11-17 22:54:20.346 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.GetGroupsByWarehouseID (PgdPlatformSystems)'
+2025-11-17 22:54:20.348 +03:00 [INF] Route matched with {area = "Stock", action = "GetGroupsByWarehouseID", controller = "RequestMasters", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.JsonResult GetGroupsByWarehouseID(Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController (PgdPlatformSystems).
+2025-11-17 22:54:20.352 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 22:54:20.357 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [w].[SupplyDepartmentID]
+FROM [Warehouse] AS [w]
+WHERE [w].[WarehouseID] = @__p_0
+2025-11-17 22:54:20.358 +03:00 [INF] Executing JsonResult, writing value of type 'Microsoft.EntityFrameworkCore.Query.Internal.EntityQueryable`1[[<>f__AnonymousType11`2[[System.Int32, System.Private.CoreLib, Version=5.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=5.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]], PgdPlatformSystems, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-11-17 22:54:20.365 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[@__departmentId_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [i].[Id] AS [ID], [i].[ItemsGroupName] AS [Text]
+FROM [ItemsGroup] AS [i]
+WHERE [i].[SupplyDepartmentID] = @__departmentId_0
+2025-11-17 22:54:20.386 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.GetGroupsByWarehouseID (PgdPlatformSystems) in 38.3514ms
+2025-11-17 22:54:20.386 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.GetGroupsByWarehouseID (PgdPlatformSystems)'
+2025-11-17 22:54:20.388 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/RequestMasters/GetGroupsByWarehouseID?Id=41 - - - 200 - application/json;+charset=utf-8 43.2284ms
+2025-11-17 23:04:12.234 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Home/Main - -
+2025-11-17 23:04:12.260 +03:00 [INF] Authorization was successful.
+2025-11-17 23:04:12.260 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 23:04:12.260 +03:00 [INF] Route matched with {action = "Main", controller = "Home", area = "", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult Main() on controller PgdPlatformSystems.Controllers.HomeController (PgdPlatformSystems).
+2025-11-17 23:04:12.264 +03:00 [INF] Executing ViewResult, running view Main.
+2025-11-17 23:04:12.269 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 23:04:12.292 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-11-17 23:04:12.294 +03:00 [INF] Executed ViewResult - view Main executed in 33.548ms.
+2025-11-17 23:04:12.294 +03:00 [INF] Executed action PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems) in 33.9355ms
+2025-11-17 23:04:12.294 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Controllers.HomeController.Main (PgdPlatformSystems)'
+2025-11-17 23:04:12.295 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Home/Main - - - 200 - text/html;+charset=utf-8 61.0865ms
+2025-11-17 23:04:12.323 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-17 23:04:12.324 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-17 23:04:12.326 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 2.4038ms
+2025-11-17 23:04:12.338 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 13.8428ms
+2025-11-17 23:04:12.380 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/img/news-bg.jpg - -
+2025-11-17 23:04:12.381 +03:00 [INF] Authorization was successful.
+2025-11-17 23:04:12.382 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/img/news-bg.jpg - - - 404 - - 1.6372ms
+2025-11-17 23:04:14.805 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/RequestMasters/AddNew - -
+2025-11-17 23:04:14.808 +03:00 [INF] Authorization was successful.
+2025-11-17 23:04:14.808 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.AddNew (PgdPlatformSystems)'
+2025-11-17 23:04:14.808 +03:00 [INF] Route matched with {area = "Stock", action = "AddNew", controller = "RequestMasters", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.IActionResult AddNew() on controller PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController (PgdPlatformSystems).
+2025-11-17 23:04:22.366 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 23:04:22.536 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__GetUserName_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[hrmjrstid]
+FROM [HR_EmployeeVW] AS [h]
+WHERE [h].[nationalid] = @__GetUserName_0
+2025-11-17 23:04:23.493 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__GetUserName_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[stpstid]
+FROM [HR_EmployeeVW] AS [h]
+WHERE [h].[nationalid] = @__GetUserName_0
+2025-11-17 23:04:24.125 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__STP_ST_ID_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__STP_ST_ID_0
+2025-11-17 23:04:25.122 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__STP_ST_ID_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [s].[STP_ST_ID], [s].[CD], [s].[DESC_A], [s].[HR_MJR_ST_ID], [s].[LVL], [s].[NM_A], [s].[PRNT_ST_ID], [s].[STP_PRISN_ID], [s].[TYP], [s].[VSBL]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__STP_ST_ID_0
+2025-11-17 23:04:38.848 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__MJR_ST_0='?' (DbType = Int32), @__STP_PRISN_STP_PRISN_ID_1='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Warehouse] AS [w]
+WHERE (((([w].[IsActive] = CAST(1 AS bit)) AND ([w].[Mechanisms] <> CAST(1 AS bit))) AND ([w].[HR_MJR_ST_ID] = @__MJR_ST_0)) AND ([w].[PRISN_ID] = @__STP_PRISN_STP_PRISN_ID_1)) AND ([w].[WarehouseNatureID] = CAST(2 AS bigint))
+2025-11-17 23:04:43.142 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 23:04:43.143 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 23:04:43.144 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 23:04:43.144 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__departmentId_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) CAST([s].[STP_ST_ID] AS bigint) AS [DepartmentID], [s].[NM_A] AS [DepartmentName], [s].[PRNT_ST_ID] AS [ParentID], [s].[LVL] AS [lvl], [s].[HR_MJR_ST_ID]
+FROM [STP_ST_VW] AS [s]
+WHERE CAST([s].[STP_ST_ID] AS bigint) = @__departmentId_0
+2025-11-17 23:05:30.001 +03:00 [INF] Executing ViewResult, running view AddNew.
+2025-11-17 23:05:33.214 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [r].[Id], [r].[BeneficiaryName]
+FROM [RequestBeneficiarys] AS [r]
+WHERE [r].[Id] = 2
+2025-11-17 23:05:33.216 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[@__MJR_ST_0='?' (DbType = Int32)], CommandType='"Text"', CommandTimeout='30']
+SELECT [w].[WarehouseID], [w].[CityID], [w].[CreatedBy], [w].[CreationDate], [w].[Description], [w].[HR_MJR_ST_ID], [w].[InMain], [w].[IsActive], [w].[Mechanisms], [w].[ModifiedBy], [w].[ModifiedDate], [w].[Note], [w].[PRISN_ID], [w].[Stp_ST_ID], [w].[SupplyDepartmentID], [w].[WarehouseName], [w].[WarehouseNatureID], [w].[WarehousesCategoryID]
+FROM [Warehouse] AS [w]
+WHERE ((([w].[IsActive] = CAST(1 AS bit)) AND ([w].[Mechanisms] <> CAST(1 AS bit))) AND ([w].[HR_MJR_ST_ID] = @__MJR_ST_0)) AND ([w].[WarehouseNatureID] = CAST(2 AS bigint))
+2025-11-17 23:05:33.219 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [i].[Id], [i].[Code], [i].[CreatedBy], [i].[CreationDate], [i].[Description], [i].[GroupCategoryId], [i].[IsActive], [i].[ItemsGroupName], [i].[Mechanisms], [i].[ModifiedBy], [i].[ModifiedDate], [i].[Note], [i].[SpareParts], [i].[SupplyDepartmentID], [i].[TypeGroup]
+FROM [ItemsGroup] AS [i]
+WHERE (([i].[IsActive] = CAST(1 AS bit)) AND ([i].[Mechanisms] <> CAST(1 AS bit))) AND ([i].[SpareParts] <> CAST(1 AS bit))
+2025-11-17 23:05:33.220 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [i].[ID], [i].[CreatedBy], [i].[CreationDate], [i].[Description], [i].[ItemID], [i].[ModifiedBy], [i].[ModifiedDate]
+FROM [ItemDescriptions] AS [i]
+2025-11-17 23:05:42.692 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'MainDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 23:05:42.695 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__p_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[CollapseSidebar], [a].[ConcurrencyStamp], [a].[DarkTheme], [a].[DepartmentId], [a].[Email], [a].[EmailConfirmed], [a].[EmployeeNumber], [a].[FirstName], [a].[IsActive], [a].[IsActiveUser], [a].[IsEnabled], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[LogoBackgrounds], [a].[NationalId], [a].[NavbarBackgrounds], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[ProfileImage], [a].[SecurityStamp], [a].[SidebarBackgrounds], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[Id] = @__p_0
+2025-11-17 23:05:42.709 +03:00 [INF] Executed ViewResult - view AddNew executed in 12709.5644ms.
+2025-11-17 23:05:42.709 +03:00 [INF] Executed action PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.AddNew (PgdPlatformSystems) in 87900.1484ms
+2025-11-17 23:05:42.709 +03:00 [INF] Executed endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.AddNew (PgdPlatformSystems)'
+2025-11-17 23:05:42.710 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/Stock/RequestMasters/AddNew - - - 200 - text/html;+charset=utf-8 87904.2544ms
+2025-11-17 23:05:42.760 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - -
+2025-11-17 23:05:42.761 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_framework/aspnetcore-browser-refresh.js - - - 200 12368 application/javascript;+charset=utf-8 1.1834ms
+2025-11-17 23:05:42.764 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/_vs/browserLink - -
+2025-11-17 23:05:42.774 +03:00 [INF] Request finished HTTP/2 GET https://localhost:44310/_vs/browserLink - - - 200 - text/javascript;+charset=UTF-8 9.9741ms
+2025-11-17 23:05:42.819 +03:00 [INF] Request starting HTTP/2 GET https://localhost:44310/Stock/RequestMasters/GetEmployeeInfo?currentDepartment2=13202&RequestBeneficiarysID=2 - -
+2025-11-17 23:05:42.820 +03:00 [INF] Authorization was successful.
+2025-11-17 23:05:42.820 +03:00 [INF] Executing endpoint 'PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController.GetEmployeeInfo (PgdPlatformSystems)'
+2025-11-17 23:05:42.820 +03:00 [INF] Route matched with {area = "Stock", action = "GetEmployeeInfo", controller = "RequestMasters", page = ""}. Executing controller action with signature Microsoft.AspNetCore.Mvc.JsonResult GetEmployeeInfo(Int32, Int32) on controller PgdPlatformSystems.Areas.Stock.Controllers.RequestMastersController (PgdPlatformSystems).
+2025-11-17 23:06:03.186 +03:00 [INF] Entity Framework Core 5.0.17 initialized 'StocksDbContext' using provider 'Microsoft.EntityFrameworkCore.SqlServer' with options: None
+2025-11-17 23:06:03.208 +03:00 [INF] Executed DbCommand (3ms) [Parameters=[@__UserName_1='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[hrempid], [h].[ctgryid], [h].[ctgryname], [h].[email], [h].[hrgrdid], [h].[hrgrdname], [h].[hrjbpstnid], [h].[hrjbpstnname], [h].[hrmjrstid], [h].[ismanager], [h].[mobail], [h].[name], [h].[nationalid], [h].[stpstdesc], [h].[stpstid], [h].[stpstidlvl1], [h].[stpstname], [h].[stpstnamelvl1], [h].[stts]
+FROM [HR_EmployeeVW] AS [h]
+WHERE [h].[nationalid] = @__UserName_1 COLLATE SQL_Latin1_General_CP1_CI_AS
+2025-11-17 23:06:16.827 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__UserName_0='?' (Size = 4000)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [RequestMasters] AS [r]
+WHERE (((((([r].[NationalID] = @__UserName_0) AND ([r].[RequestBeneficiaryID] <> 3)) AND ([r].[StatusID] <> 4)) AND ([r].[StatusID] <> 5)) AND ([r].[StatusID] <> 6)) AND ([r].[StatusID] <> 7)) AND ([r].[StatusID] <> 8)
+2025-11-17 23:07:19.639 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[@__STP_ST_ID_0='?' (DbType = Int64)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [h].[nationalid]
+FROM [HR_EmployeeVW] AS [h]
+WHERE (CAST([h].[stpstid] AS bigint) = @__STP_ST_ID_0) AND ([h].[ismanager] = CAST(1 AS bit))

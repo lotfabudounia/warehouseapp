@@ -6,6 +6,15 @@
     Layout = null;
 }
 
+<div class="row">
+    <div class="col-12 text-start">
+        <div class="view-icons">
+        @*     <button onclick='return PrintElem("contents");' class="btn bg-gradient-success">طباعة <i class="fa fa-prin"></i></button> *@
+            <button id="btnExportExcel" onclick='exportExpendedItemsExcel()' class="btn bg-gradient-success">تصدير الى إكسل <i class="fa fa-file-excel"></i></button>
+        </div>
+    </div>
+</div>
+<div id="contents">
 
 <table class="table table-striped text-center">
     <thead>
@@ -19,7 +28,7 @@
             <th>من مستودع</th>
             <th>إلى مستودع</th>
             <th>المستفيد</th>
-            <th></th>
+                <th class="d-print-none"></th>
         </tr>
     </thead>
     <tbody>
@@ -36,7 +45,7 @@
             <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.WarehouseName)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.ToWarehouseName)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => RequestDetail.RequestMasters.RequestBeneficiarys.BeneficiaryName)</td>
-            <td>
+                    <td class="d-print-none">
                 <a href="#" onclick="showData3(@RequestDetail.Id)" class="btn btn-info">تفاصيل</a>
             </td>
                  
@@ -45,5 +54,6 @@
 
     </tbody>
 </table>
+</div>
 <div> @Html.Raw(ViewBag.Paging)</div>
 
