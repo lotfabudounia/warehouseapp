@@ -2356,7 +2356,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                             parameters.Add("@UserName", User.Identity.GetUserName());
                                             parameters.Add("@ID", item.ID);
                                             if (con.State == ConnectionState.Closed) con.Open();
-                                            var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure).ToList();
+                                            var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure,commandTimeout:3000).ToList();
                                             if (oRequests != null && oRequests.Count() > 0)
                                             {
                                                 StartInsertMovements = oRequests.ToList();
@@ -2396,7 +2396,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                 MovementLog.CreateDate = DateTime.Now;
                                 MovementLog.NationalID = User.Identity.GetUserName();
                                 _context.Add(MovementLog);
-                                _context.SaveChanges();
+                                _context.SaveChanges();                            
                                 return Json(new
                                 {
                                     success = 1,
@@ -2420,7 +2420,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                         parameters.Add("@UserName", User.Identity.GetUserName());
                                         parameters.Add("@ID", item.ID);
                                         if (con.State == ConnectionState.Closed) con.Open();
-                                        var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure).ToList();
+                                        var oRequests = con.Query<StartInsertMovement>("SetCustdysFromMovements", parameters, commandType: CommandType.StoredProcedure,commandTimeout:3000).ToList();
                                         if (oRequests != null && oRequests.Count() > 0)
                                         {
                                             StartInsertMovements = oRequests.ToList();
@@ -2458,6 +2458,13 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                             MovementLog.NationalID = User.Identity.GetUserName();
                             _context.Add(MovementLog);
                             _context.SaveChanges();
+                            var PresidentNationalID = _context.Committee.Where(a => a.IsActive == true && a.CommitteeResponsibilitieId == 1).Select(a => a.HR_EMP_NO).FirstOrDefault();
+                            var DataPresident = _context.HR_Employees.Where(a => a.nationalid == PresidentNationalID).FirstOrDefault();
+                            if (DataPresident.mobail is not null && DataPresident.mobail.Length == 10)
+                            {
+                                SendMessage(" تم إدراج طلب توريد جديد تحت مسمى : " + Movments.TendersName, DataPresident.mobail);
+
+                            }
                             return Json(new
                             {
                                 success = 1,
@@ -2974,7 +2981,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                               Name = hr.name,
                               DateAr = e.CreationDateAr,
                               ResonReject = e.ResonReject,
-                              ReservationReject = e.ReservationReject
+                              ReservationReject = e.ReservationReject 
                           }).ToListAsync()).Take(3);
 
                 var comApproved2 = (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsPresident == true && e.IsActive == true).Join(
@@ -3010,7 +3017,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                           {
                               nationalid = e.NationalIdApproved,
                               Name = hr.name
-                          }).ToListAsync()).Take(3);
+                          }).ToListAsync()).Take(7);
                 var commithead = await _context.Committee.FirstOrDefaultAsync(e => e.CommitteeResponsibilitieId == 1);
 
 
@@ -3054,7 +3061,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         };
                         await _context.ApproveMovementComitPaths.AddAsync(entity);
                         var result = await _context.SaveChangesAsync();
-                        if ((await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() > 2)
+                        if ((await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() > 6)
                         {
                             Movments movement = await _context.Movment.FirstOrDefaultAsync(e => e.ID == id);
                             movement.MovementStatusId = (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept;
@@ -3083,7 +3090,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else if (await _context.Committee.AnyAsync(e => e.HR_EMP_NO == nid && e.CommitteeResponsibilitieId == 1 && e.IsActive == true))
                 {
                     Movments movement = await _context.Movment.FirstOrDefaultAsync(e => e.ID == id);
-                    if (movement.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept && (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() > 2)
+                    if (movement.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept && (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() ==7 )
                     {
                         if (!await _context.ApproveMovementComitPaths.AnyAsync(e => e.NationalIdApproved == nid && e.MovementId == id && e.IsActive == true))
                         {
@@ -3179,7 +3186,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         await _context.ApproveMovementComitPaths.AddAsync(entity);
                         var result = await _context.SaveChangesAsync();
 
-                        if ((await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true && e.IsApproves == false).ToListAsync()).Count() > 2)
+                        if ((await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true && e.IsApproves == false).ToListAsync()).Count() > 6)
                         {
                             Movments movement = await _context.Movment.FirstOrDefaultAsync(e => e.ID == id);
                             movement.MovementStatusId = (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept;
@@ -3206,7 +3213,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else if (await _context.Committee.AnyAsync(e => e.HR_EMP_NO == nid && e.CommitteeResponsibilitieId == 1 && e.IsActive == true))
                 {
                     Movments movement = await _context.Movment.FirstOrDefaultAsync(e => e.ID == id);
-                    if (movement.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept && (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true && e.IsApproves == false).ToListAsync()).Count() > 2)
+                    if (movement.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept && (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true && e.IsApproves == false).ToListAsync()).Count() == 7)
                     {
                         if (!await _context.ApproveMovementComitPaths.AnyAsync(e => e.NationalIdApproved == nid && e.MovementId == id && e.IsActive == true))
                         {
@@ -4960,6 +4967,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ViewData["MovementStatusId"] = new SelectList(_context.MovementStatus, "ID", "Name");
             ViewData["MovementTypeId"] = new SelectList(_context.MovementType, "ID", "Name");
             ViewData["SupplierId"] = new SelectList(_context.Supplier, "ID", "Name");
+            ViewData["TaxValue"] = new SelectList(_context.TaxValues, "Id", "TaxValue","2");
             ViewData["SupplyDepartmentId"] = new SelectList(_context.SupplyDepartments, "ID", "Name");
             ViewData["MovementSupplyTypeId"] = new SelectList(_context.MovementSupplyType, "ID", "Name");
             ViewData["RegionID"] = new SelectList(_context.STP_STVW.Where(a => (a.PRNT_ST_ID == 12928 && a.VSBL == true && a.HR_MJR_ST_ID != -1)), "STP_ST_ID", "NM_A");
@@ -5034,7 +5042,6 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ViewData["MovementTypeId"] = new SelectList(_context.MovementType, "ID", "Name", movments.MovementTypeId);
             //ViewData["SupplierId"] = new SelectList(_context.Supplier, "ID", "Name", movments.SupplierId);
             ViewData["WarehouseId"] = new SelectList(_context.Warehouse.Where(x => x.WarehouseNatureID == 3), "WarehouseID", "WarehouseName", movments.WarehouseId);
-
             ViewData["HoursTableID"] = new SelectList(_context.HoursTable, "ID", "Name", movments.FromHourID);
             ViewData["HoursTableID2"] = new SelectList(_context.HoursTable, "ID", "Name", movments.ToHourID);
 
@@ -5067,10 +5074,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         long Quantity = Convert.ToInt64(lines[6]);
                         long SuppliedQuantity = Convert.ToInt64(lines[7]);
                         Decimal Price = Convert.ToDecimal(lines[8]);
-                        string IsSerialNumber = lines[9];
-                        string HaveReleaseAndExpiryDate = lines[10];
-                        string HaveReleaseAndExpiryDate2 = lines[11];
-                        string HaveWarrantDate = lines[12];
+                        int TaxValueitem=Convert.ToInt16(lines[9]);
+                        string IsSerialNumber = lines[10];
+                        string HaveReleaseAndExpiryDate = lines[11];
+                        string HaveReleaseAndExpiryDate2 = lines[12];
+                        string HaveWarrantDate = lines[13];
                         DateTime ReleaseDate;
                         DateTime ExpiryDate;
                         DateTime WarrantyDate;
@@ -5081,14 +5089,14 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                         if (HaveReleaseAndExpiryDate == "true")
                         {
-                            ReleaseDate = DateTime.Parse(lines[13]);
+                            ReleaseDate = DateTime.Parse(lines[14]);
                             MovementsItem.HaveReleaseAndExpiryDate = true;
                             MovementsItem.ReleaseDateG = ReleaseDate;
                         }
 
                         if (HaveReleaseAndExpiryDate2 == "true")
                         {
-                            ExpiryDate = DateTime.Parse(lines[14]);
+                            ExpiryDate = DateTime.Parse(lines[15]);
                             MovementsItem.ExpiryDateG = ExpiryDate;
                         }
 
@@ -5097,6 +5105,17 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         {
                             MovementsItem.HaveWarrantDate = true;
                             if (HaveReleaseAndExpiryDate == "true" && HaveReleaseAndExpiryDate2 == "true")
+                            {
+                                WarrantyDate = DateTime.Parse(lines[16]);
+                                WarrantyName = lines[17];
+                                ImageItems = lines[18];
+                                MovementsItem.WarrantyDateG = WarrantyDate;
+                                if (lines.Length == 20)
+                                {
+                                    Note = lines[19];
+                                }
+                            }
+                            else if ((HaveReleaseAndExpiryDate == "false" && HaveReleaseAndExpiryDate2 == "true") || (HaveReleaseAndExpiryDate == "true" && HaveReleaseAndExpiryDate2 == "false"))
                             {
                                 WarrantyDate = DateTime.Parse(lines[15]);
                                 WarrantyName = lines[16];
@@ -5107,7 +5126,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                     Note = lines[18];
                                 }
                             }
-                            else if ((HaveReleaseAndExpiryDate == "false" && HaveReleaseAndExpiryDate2 == "true") || (HaveReleaseAndExpiryDate == "true" && HaveReleaseAndExpiryDate2 == "false"))
+                            else
                             {
                                 WarrantyDate = DateTime.Parse(lines[14]);
                                 WarrantyName = lines[15];
@@ -5118,39 +5137,28 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                     Note = lines[17];
                                 }
                             }
-                            else
+                        }
+                        else
+                        {
+                            if (HaveReleaseAndExpiryDate == "true" && HaveReleaseAndExpiryDate2 == "true")
                             {
-                                WarrantyDate = DateTime.Parse(lines[13]);
-                                WarrantyName = lines[14];
-                                ImageItems = lines[15];
-                                MovementsItem.WarrantyDateG = WarrantyDate;
                                 if (lines.Length == 17)
                                 {
                                     Note = lines[16];
                                 }
                             }
-                        }
-                        else
-                        {
-                            if (HaveReleaseAndExpiryDate == "true" && HaveReleaseAndExpiryDate2 == "true")
+                            else if ((HaveReleaseAndExpiryDate == "false" && HaveReleaseAndExpiryDate2 == "true") || (HaveReleaseAndExpiryDate == "true" && HaveReleaseAndExpiryDate2 == "false"))
                             {
                                 if (lines.Length == 16)
                                 {
                                     Note = lines[15];
                                 }
                             }
-                            else if ((HaveReleaseAndExpiryDate == "false" && HaveReleaseAndExpiryDate2 == "true") || (HaveReleaseAndExpiryDate == "true" && HaveReleaseAndExpiryDate2 == "false"))
+                            else
                             {
                                 if (lines.Length == 15)
                                 {
                                     Note = lines[14];
-                                }
-                            }
-                            else
-                            {
-                                if (lines.Length == 14)
-                                {
-                                    Note = lines[13];
                                 }
                             }
                         }
@@ -5177,7 +5185,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         MovementsItem.QuantityforMovementUnit = Quantity2;
 
                         MovementsItem.IsVehicles = movments.IsVehicles;
-                        MovementsItem.TaxValue = TaxValue;
+                        MovementsItem.TaxValue = TaxValueitem;
                         MovementsItem.WarrantyName = WarrantyName;
                         MovementsItem.Quantity = Quantity;
                         MovementsItem.SuppliedQuantity = SuppliedQuantity;
