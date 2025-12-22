@@ -3728,6 +3728,21 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return Json(Data);
         }
+        public JsonResult GetRegionMngWarehouse(long WarehouseID)
+        {
+            int Stp_ST_ID = _context.Warehouse.Where(a => a.WarehouseID == WarehouseID).Select(a => a.Stp_ST_ID).FirstOrDefault();
+            int? MAnagerSTP_ST_ID = _context.STP_STVW.Where(a => a.STP_ST_ID == Stp_ST_ID).Select(a => a.managerId).FirstOrDefault();
+            var Data = _context.HR_Employees.Where(a => a.hrempid == MAnagerSTP_ST_ID).FirstOrDefault();
+            //var Data = _context.HR_Employees.Where(a => a.nationalid == EF.Functions.Collate(NationalIdMNG, "SQL_Latin1_General_CP1_CI_AS")).FirstOrDefault();
+            if (Data is not null)
+            {
+                Data.ManagerName = Data.hrgrdname + " / " + Data.name;
+                Data.ManagerID = Data.nationalid;
+                Data.ManagerFlage = 1;
+            }
+
+            return Json(Data);
+        }
 
         //public IActionResult CahngWarehouseID(long WarehouseID)
         //{
