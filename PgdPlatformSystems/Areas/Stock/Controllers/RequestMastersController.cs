@@ -559,13 +559,25 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
                 {
+                    item.DepartmentName = "----";
+                    item.RegionName = "----";
                     string ToWarehouseName = "";
                     if (item.TypeID == 2)
                     {
                         int ReqID = item.TransactionID;
                         item.NoForm = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.NoForm7).FirstOrDefault();
-                        long ToWarehouseID = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.ToWarehouseID).FirstOrDefault();
+                        var ToWarehouseData = _context.RequestMasters.Where(a => a.Id == ReqID).FirstOrDefault();
+                        long ToWarehouseID = ToWarehouseData.ToWarehouseID;
                         ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
+                        if (ToWarehouseData.DepartmentID > 0)
+                        {          
+                            var DeptData = _context.STP_STVW.Where(s => s.STP_ST_ID == ToWarehouseData.DepartmentID).FirstOrDefault();
+                            item.DepartmentName = DeptData.NM_A;
+                            if (DeptData.HR_MJR_ST_ID > 0)
+                            {
+                                item.RegionName = _context.HR_MJR_STS.Where(s => s.HR_MJR_ST_ID == DeptData.HR_MJR_ST_ID && s.IsVisible).Select(s => s.Sec_unt_Nm).FirstOrDefault();
+                            }
+                        }  
                     }
                     else if (item.TypeID == 4)
                     {
@@ -579,8 +591,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                         ToWarehouseName = SupplierName;
                     }
-
-
+                    
                     item.ForWhom = ToWarehouseName;
                     item.Balance = Balance + item.InsideQuantity - item.OutsideQuantity;
                     Balance = item.Balance;
@@ -632,13 +643,25 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
                 {
+                    item.DepartmentName = "----";
+                    item.RegionName = "----";
                     string ToWarehouseName = "";
                     if (item.TypeID == 2)
                     {
                         int ReqID = item.TransactionID;
                         item.NoForm = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.NoForm7).FirstOrDefault();
-                        long ToWarehouseID = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.ToWarehouseID).FirstOrDefault();
+                        var ToWarehouseData = _context.RequestMasters.Where(a => a.Id == ReqID).FirstOrDefault();
+                        long ToWarehouseID = ToWarehouseData.ToWarehouseID;
                         ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
+                        if (ToWarehouseData.DepartmentID > 0)
+                        {
+                            var DeptData = _context.STP_STVW.Where(s => s.STP_ST_ID == ToWarehouseData.DepartmentID).FirstOrDefault();
+                            item.DepartmentName = DeptData.NM_A;
+                            if (DeptData.HR_MJR_ST_ID > 0)
+                            {
+                                item.RegionName = _context.HR_MJR_STS.Where(s => s.HR_MJR_ST_ID == DeptData.HR_MJR_ST_ID && s.IsVisible).Select(s => s.Sec_unt_Nm).FirstOrDefault();
+                            }
+                        }
                     }
                     else if (item.TypeID == 4)
                     {
