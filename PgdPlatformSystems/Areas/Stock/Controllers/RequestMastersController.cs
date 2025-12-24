@@ -4326,7 +4326,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             var DataManager = _context.HR_Employees.Where(a => a.nationalid == RequestMasters.ManagerNationalID).FirstOrDefault();
 
-           // SendMessage("تم رفع طلب صرف جديد من قبل موظف أرجو الدخول لنظام المستودعات من البوابة الداخلية لإكمال الإجراء", DataManager.mobail);
+           //// SendMessage("تم رفع طلب صرف جديد من قبل موظف أرجو الدخول لنظام المستودعات من البوابة الداخلية لإكمال الإجراء", DataManager.mobail);
 
             ViewData["ItemId"] = new SelectList(_context.Item, "ItemID", "Name");
             ViewData["ItemDescriptionId"] = new SelectList(_context.ItemDescriptions, "ID", "Description");
