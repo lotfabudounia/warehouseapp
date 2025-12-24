@@ -306,6 +306,23 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             //} 
         }
 
+        [Authorize(Roles = "TraningManagerApprovement")]
+        public IActionResult TraningManagerApprovement()
+        {
+            //var Data = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName() && a.stpstidlvl1 == a.stpstid && a.ismanager == true).FirstOrDefault();
+
+            //if(Data is null)
+            //{ 
+            //    return LocalRedirect("~/Home/Main");
+            //}
+            //else
+            //{
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+            //} 
+        }
+
 
         public IActionResult ItemTracking()
         {
@@ -566,7 +583,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         item.NoForm = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.NoForm7).FirstOrDefault();
                         long ToWarehouseID = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.ToWarehouseID).FirstOrDefault();
                         ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
-                    }
+                            }
                     else if (item.TypeID == 4)
                     {
                         ToWarehouseName = "";
@@ -639,7 +656,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         item.NoForm = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.NoForm7).FirstOrDefault();
                         long ToWarehouseID = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.ToWarehouseID).FirstOrDefault();
                         ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
-                    }
+                            }
                     else if (item.TypeID == 4)
                     {
                         ToWarehouseName = "";
@@ -3063,6 +3080,80 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             return View();
         }
+        public async Task<IActionResult> TraningManagerApprovementList(int Pages, int Takes, int searchText, string searchval)
+        {
+            Paging pg = new Paging(_httpContextAccessor);
+            int offset = 1;
+            int skip = 0;
+            int total = 0;
+            string paging;
+            long[] WarehouseID = null;
+            var data1 = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.WarehouseOfficialTypeID == 4).Select(a => a.WarehouseID).ToList();
+            WarehouseID = data1.ToArray();
+
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+
+                total = _context.RequestMasters.Include(t => t.RequestStatuss).Include(t => t.RequestBeneficiarys).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.StatusID == 15).Count();
+
+                var data = (await _context.RequestMasters.Include(t => t.RequestStatuss).Include(t => t.RequestStatuss).Include(t => t.RequestBeneficiarys).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.StatusID == 15).OrderByDescending(x => x.Id)
+                .Join(
+                     _context.HR_Employees,  // inner sequence 
+                     e => e.NationalID,    // outerKeySelector
+                     hr => EF.Functions.Collate(hr.nationalid, "SQL_Latin1_General_CP1_CI_AS"),  // innerKeySelector
+                     (e, hr) => new RequestMaster() // result selector
+                     {
+                         Id = e.Id,
+                         NationalID = e.NationalID,
+                         StatusName = e.RequestStatuss.StatusName,
+                         RequestBeneficiaryName = e.RequestBeneficiarys.BeneficiaryName,
+                         FullName = hr.name,
+                         UploadAttach = e.UploadAttach,
+                         ProcessingDate = _context.RequestMasterLogs.Where(a => a.RequestID == e.Id && a.StatusID == 8).Select(a => a.CreationDate).FirstOrDefault()
+                     }).ToListAsync()).Skip(skip).Take(Takes);
+
+                paging = pg.Pagination(total, Pages, Takes, offset, "", "RequestMasters", "/Index", "");
+                ViewBag.Paging = paging;
+
+                return View(data);
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+
+                total = _context.RequestMasters.Include(t => t.RequestStatuss).Include(t => t.RequestBeneficiarys).Where(x => x.StatusID == 15).Count();
+
+                var data = (await _context.RequestMasters.Include(t => t.RequestStatuss).Include(t => t.RequestBeneficiarys).Where(x => x.StatusID == 15).OrderByDescending(x => x.Id)
+                .Join(
+                _context.HR_Employees,  // inner sequence 
+                e => e.NationalID,    // outerKeySelector
+                hr => EF.Functions.Collate(hr.nationalid, "SQL_Latin1_General_CP1_CI_AS"),  // innerKeySelector
+                (e, hr) => new RequestMaster() // result selector
+                {
+                    Id = e.Id,
+                    NationalID = e.NationalID,
+                    StatusName = e.RequestStatuss.StatusName,
+                    RequestBeneficiaryName = e.RequestBeneficiarys.BeneficiaryName,
+                    FullName = hr.name,
+                    UploadAttach = e.UploadAttach,
+                    ProcessingDate = _context.RequestMasterLogs.Where(a => a.RequestID == e.Id && a.StatusID == 8).Select(a => a.CreationDate).FirstOrDefault()
+                }).ToListAsync()).Skip(skip).Take(Takes);
+
+                paging = pg.Pagination(total, Pages, Takes, offset, "", "RequestMasters", "/Index", "");
+                ViewBag.Paging = paging;
+                return View(data);
+            }
+            return View();
+        }
 
         public async Task<IActionResult> AddRecipient(int id, string NationalIDRecipient, string NameRecipient)
         {
@@ -3728,6 +3819,21 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return Json(Data);
         }
+        public JsonResult GetRegionMngWarehouse(long WarehouseID)
+        {
+            int Stp_ST_ID = _context.Warehouse.Where(a => a.WarehouseID == WarehouseID).Select(a => a.Stp_ST_ID).FirstOrDefault();
+            int? MAnagerSTP_ST_ID = _context.STP_STVW.Where(a => a.STP_ST_ID == Stp_ST_ID).Select(a => a.managerId).FirstOrDefault();
+            var Data = _context.HR_Employees.Where(a => a.hrempid == MAnagerSTP_ST_ID).FirstOrDefault();
+            //var Data = _context.HR_Employees.Where(a => a.nationalid == EF.Functions.Collate(NationalIdMNG, "SQL_Latin1_General_CP1_CI_AS")).FirstOrDefault();
+            if (Data is not null)
+            {
+                Data.ManagerName = Data.hrgrdname + " / " + Data.name;
+                Data.ManagerID = Data.nationalid;
+                Data.ManagerFlage = 1;
+            }
+
+            return Json(Data);
+        }
 
         //public IActionResult CahngWarehouseID(long WarehouseID)
         //{
@@ -4213,6 +4319,16 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     RequestMasters.DepartmentName5 = item.DepartmentName;
                 }
             }
+            // 16710 ذهبان
+            // 16731 مكة
+            // 16752 مدينة
+            // 16683 رياض
+            // 16656 الشرقية
+
+            if (new[] { 16710, 16731, 16752, 16683, 16656 }.Contains(RequestMasters.DepartmentID3))
+            {
+                RequestMasters.StatusID = 15;
+            }
             _context.Add(RequestMasters);
 
 
@@ -4326,7 +4442,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             var DataManager = _context.HR_Employees.Where(a => a.nationalid == RequestMasters.ManagerNationalID).FirstOrDefault();
 
-           //// SendMessage("تم رفع طلب صرف جديد من قبل موظف أرجو الدخول لنظام المستودعات من البوابة الداخلية لإكمال الإجراء", DataManager.mobail);
+            //// SendMessage("تم رفع طلب صرف جديد من قبل موظف أرجو الدخول لنظام المستودعات من البوابة الداخلية لإكمال الإجراء", DataManager.mobail);
 
             ViewData["ItemId"] = new SelectList(_context.Item, "ItemID", "Name");
             ViewData["ItemDescriptionId"] = new SelectList(_context.ItemDescriptions, "ID", "Description");
