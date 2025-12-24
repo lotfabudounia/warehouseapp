@@ -181,16 +181,16 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.WarehouseOfficialTypeID == 6 && a.Active == true).Select(a => a.WarehouseID).ToArray();
 
 
-            var data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => (WarehouseIDs.Contains(t.WarehouseId) || User.Identity.GetUserName() == "1111111111") && t.MovementStatusId == (int)MovementsEnums.MovementsStatus.Recipient).ToList();
+            var data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => (WarehouseIDs.Contains(t.WarehouseId.GetValueOrDefault()) || User.Identity.GetUserName() == "1111111111") && t.MovementStatusId == (int)MovementsEnums.MovementsStatus.Recipient).ToList();
 
             if (ConfermationNo != "" && ConfermationNo is not null)
             {
-                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ConfermationNo == ConfermationNo && t.MovementStatusId == (int)MovementsEnums.MovementsStatus.Recipient && (WarehouseIDs.Contains(t.WarehouseId) || User.Identity.GetUserName() == "1111111111")).ToList();
+                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ConfermationNo == ConfermationNo && t.MovementStatusId == (int)MovementsEnums.MovementsStatus.Recipient && (WarehouseIDs.Contains(t.WarehouseId.GetValueOrDefault()) || User.Identity.GetUserName() == "1111111111")).ToList();
             }
 
             if (id != 0)
             {
-                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ID == id && t.MovementStatusId == (int)MovementsEnums.MovementsStatus.Recipient && (WarehouseIDs.Contains(t.WarehouseId) || User.Identity.GetUserName() == "1111111111")).ToList();
+                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ID == id && t.MovementStatusId == (int)MovementsEnums.MovementsStatus.Recipient && (WarehouseIDs.Contains(t.WarehouseId.GetValueOrDefault() ) || User.Identity.GetUserName() == "1111111111")).ToList();
             }
 
             return View(data);
@@ -236,16 +236,16 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.WarehouseOfficialTypeID == 4 && a.Active == true).Select(a => a.WarehouseID).ToArray();
 
-            var data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => WarehouseIDs.Contains(t.WarehouseId) && t.MovementStatusId == 25).ToList();
+            var data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => WarehouseIDs.Contains(t.WarehouseId.GetValueOrDefault()) && t.MovementStatusId == 25).ToList();
 
             if (ConfermationNo != "" && ConfermationNo is not null)
             {
-                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ConfermationNo == ConfermationNo && WarehouseIDs.Contains(t.WarehouseId) && t.MovementStatusId == 25).ToList();
+                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ConfermationNo == ConfermationNo && WarehouseIDs.Contains(t.WarehouseId.GetValueOrDefault()) && t.MovementStatusId == 25).ToList();
             }
 
             if (id != 0)
             {
-                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ID == id && WarehouseIDs.Contains(t.WarehouseId) && t.MovementStatusId == 25).ToList();
+                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ID == id && WarehouseIDs.Contains(t.WarehouseId.GetValueOrDefault() ) && t.MovementStatusId == 25).ToList();
             }
 
             return View(data);
@@ -276,7 +276,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var data4 = _context.Committee.Where(a => (a.HR_EMP_NO == User.Identity.GetUserName() || User.Identity.GetUserName() == "1111111111")).Select(a => a.HR_MJR_ST_ID).ToList();
             CommitteesMJR_ST_ID = data4.ToArray();
 
-            var data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == StatusID && (WarehouseID == null || WarehouseID.Contains(t.WarehouseId)) && t.MovementStatusId != (int)MovementsEnums.MovementsStatus.WaitingFeatureSerialNumber && t.MovementStatusId != (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation && t.MovementStatusId != (int)MovementsEnums.MovementsStatus.AwaitingDistribution).ToList();
+            var data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == StatusID && (WarehouseID == null || WarehouseID.Contains(t.WarehouseId.GetValueOrDefault())) && t.MovementStatusId != (int)MovementsEnums.MovementsStatus.WaitingFeatureSerialNumber && t.MovementStatusId != (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation && t.MovementStatusId != (int)MovementsEnums.MovementsStatus.AwaitingDistribution).ToList();
 
             if (ConfermationNo == "ReceiptDoneReceipt6" && StatusID == 8)
             {
@@ -292,16 +292,16 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                 if (ConfermationNo != null)
                 {
-                    data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => (t.MovementStatusId == (int)MovementsEnums.MovementsStatus.SupplyDone || t.MovementStatusId == (int)MovementsEnums.MovementsStatus.InstllationDone) && (id == 0 || t.ID == id) && ((ManagerWarehouseID == null || ManagerWarehouseID.Contains(t.WarehouseId2) || ManagerWarehouseID.Contains(t.WarehouseId)) || (WarehouseID == null || WarehouseID.Contains(t.WarehouseId2))) && t.ConfermationNo == ConfermationNo).ToList();
+                    data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => (t.MovementStatusId == (int)MovementsEnums.MovementsStatus.SupplyDone || t.MovementStatusId == (int)MovementsEnums.MovementsStatus.InstllationDone) && (id == 0 || t.ID == id) && ((ManagerWarehouseID == null || ManagerWarehouseID.Contains(t.WarehouseId2) || ManagerWarehouseID.Contains(t.WarehouseId.GetValueOrDefault())) || (WarehouseID == null || WarehouseID.Contains(t.WarehouseId2))) && t.ConfermationNo == ConfermationNo).ToList();
                 }
                 else
                 {
-                    data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => (t.MovementStatusId == (int)MovementsEnums.MovementsStatus.SupplyDone || t.MovementStatusId == (int)MovementsEnums.MovementsStatus.InstllationDone) && (id == 0 || t.ID == id) && ((ManagerWarehouseID == null || ManagerWarehouseID.Contains(t.WarehouseId2) || ManagerWarehouseID.Contains(t.WarehouseId)) || (WarehouseID == null || WarehouseID.Contains(t.WarehouseId2)))).ToList();
+                    data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => (t.MovementStatusId == (int)MovementsEnums.MovementsStatus.SupplyDone || t.MovementStatusId == (int)MovementsEnums.MovementsStatus.InstllationDone) && (id == 0 || t.ID == id) && ((ManagerWarehouseID == null || ManagerWarehouseID.Contains(t.WarehouseId2) || ManagerWarehouseID.Contains(t.WarehouseId.GetValueOrDefault())) || (WarehouseID == null || WarehouseID.Contains(t.WarehouseId2)))).ToList();
                 }
             }
             else if (StatusID == 6)
             {
-                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == (int)MovementsEnums.MovementsStatus.TemporaryReceiptAfterExamination && (id == 0 || t.ID == id) && ((ManagerRecievWarehouseID == null || ManagerRecievWarehouseID.Contains(t.WarehouseId)))).ToList();
+                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == (int)MovementsEnums.MovementsStatus.TemporaryReceiptAfterExamination && (id == 0 || t.ID == id) && ((ManagerRecievWarehouseID == null || ManagerRecievWarehouseID.Contains(t.WarehouseId.GetValueOrDefault())))).ToList();
             }
             else if (StatusID == 3)
             {
@@ -309,18 +309,20 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 bool ReceiveRoleAssignDateByIdentity = User.IsInRole("TechnicalRoleAssignDateByIdentity");
                 
                 data = _context.Movment
-                    .Where(x => (ReceivingYardOfficer ?
-                    ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationTechnicaleNationalID == User.Identity.GetUserName()) || x.MovementSupplyTypeId != 2 : x.MovementSupplyTypeId != 2
-                 : ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.InstallationTechnicaleNationalID == User.Identity.GetUserName()) : 1 != 1))
-                    .Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == (int)MovementsEnums.MovementsStatus.AwaitingTemporaryReceipt && (id == 0 || t.ID == id) && (ManagerRecievWarehouseID == null || ManagerRecievWarehouseID.Contains(t.WarehouseId))).ToList();
+                    .Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.AwaitingTemporaryReceipt && (id == 0 || x.ID == id)
+                    && (ReceivingYardOfficer ?
+                    ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.WarehouseId == null && x.InstallationTechnicaleNationalID == User.Identity.GetUserName()) 
+                    || x.MovementSupplyTypeId != 2 && x.WarehouseId != null && (ManagerRecievWarehouseID == null || ManagerRecievWarehouseID.Contains(x.WarehouseId.GetValueOrDefault())) : x.MovementSupplyTypeId != 2
+                 : ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.WarehouseId == null && x.InstallationTechnicaleNationalID == User.Identity.GetUserName()) : 1 != 1))
+                    .Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).ToList();
             }
             else if (StatusID == 25)
             {
-                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == (int)MovementsEnums.MovementsStatus.MngWarehouseInsallation1 && (id == 0 || t.ID == id) && (ManagerWarehouseID == null || ManagerWarehouseID.Contains(t.WarehouseId))).ToList();
+                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == (int)MovementsEnums.MovementsStatus.MngWarehouseInsallation1 && (id == 0 || t.ID == id) && (ManagerWarehouseID == null || ManagerWarehouseID.Contains(t.WarehouseId.GetValueOrDefault()))).ToList();
             }
             else if (StatusID == 26)
             {
-                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == (int)MovementsEnums.MovementsStatus.PermissionsUser && (id == 0 || t.ID == id) && ((PerWarehouseID == null || PerWarehouseID.Contains(t.WarehouseId)))).ToList();
+                data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.MovementStatusId == (int)MovementsEnums.MovementsStatus.PermissionsUser && (id == 0 || t.ID == id) && ((PerWarehouseID == null || PerWarehouseID.Contains(t.WarehouseId.GetValueOrDefault())))).ToList();
             }
             else if (StatusID == 17)
             {
@@ -334,7 +336,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
                 else
                 {
-                    data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ID == id && (WarehouseID == null || WarehouseID.Contains(t.WarehouseId))).ToList();
+                    data = _context.Movment.Include(t => t.Warehouse).Include(t => t.MovementSupplyType).Include(t => t.SupplyDepartment).Include(t => t.MovementType).Include(t => t.MovementStatus).Where(t => t.ID == id && (WarehouseID == null || WarehouseID.Contains(t.WarehouseId.GetValueOrDefault()))).ToList();
                 }
             }
             else if (StatusID == 0)
@@ -5024,6 +5026,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             movments.MovementTypeId = 1;
             movments.TaxValue = TaxValue;
             movments.FinanceYear = movments.ConfermationDateG.Year;
+            if (movments.MovementSupplyTypeId==2)
+            {
+                movments.WarehouseId = null;
+            }
             _context.Add(movments);
             await _context.SaveChangesAsync();
 

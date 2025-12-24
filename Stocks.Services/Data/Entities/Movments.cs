@@ -47,10 +47,9 @@ namespace Stocks.Services.Data.Entities
         [Display(Name = "إرفاق ملف")]
         public string UploadAttach { get; set; }
 
-        [Required]
         [ForeignKey("Warehouse")]
         [Display(Name = "ساحة الإستلام")]
-        public long WarehouseId { get; set; }
+        public long? WarehouseId { get; set; }
 
 
         [NotMapped]

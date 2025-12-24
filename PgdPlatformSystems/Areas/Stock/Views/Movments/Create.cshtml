@@ -992,7 +992,7 @@
         }
 
 
-        if (MovementSupplyTypeId == "2") {
+            if (MovementSupplyTypeId == "2") {
             if (InstallationDepartmentID == '0') {
                 Text = Text + ' -- ' + 'فضلاً إختر الإدارة';
             }
@@ -1004,6 +1004,14 @@
             }
             if (InstallationRecipientNationalID2 == '') {
                 Text = Text + ' -- ' + 'فضلاً أدخل رقم المستلم';
+            }
+        }else
+        {
+    if (WarehouseId != '0') {
+
+            }
+            else {
+                Text = Text + ' -- ' + 'فضلاً اختر المستودع';
             }
         }
 
@@ -1026,13 +1034,6 @@
         //     Text = Text + ' -- ' + 'فضلاً أدخل مدة التوريد';
         // }
 
-
-        if (WarehouseId != '0') {
-
-        }
-        else {
-            Text = Text + ' -- ' + 'فضلاً اختر المستودع';
-        }
 
         if (SupplyDepartmentId != '0') {
 
@@ -1560,12 +1561,12 @@
 
     function ChangeSupplayType() {
         var MovementSupplyTypeId = $('#MovementSupplyTypeId').val();
-
         if (MovementSupplyTypeId == 2) {
             document.getElementById("InstallationBuilding").disabled = false;
             document.getElementById("InstallationNote").disabled = false;
             // document.getElementById("ToPRISN").disabled = false;
             document.getElementById("Stp_ST_ID").disabled = false;
+            document.getElementById("WarehouseId").disabled = true;
             document.getElementById("InstallationTechnicaleNationalID2").disabled = false;
             document.getElementById("btngetTechnicaleNationalInfo").disabled = false;
             document.getElementById("InstallationRecipientNationalID2").disabled = false;
@@ -1576,6 +1577,7 @@
             document.getElementById("InstallationNote").disabled = true;
             // document.getElementById("ToPRISN").disabled = true;
             document.getElementById("Stp_ST_ID").disabled = true;
+            document.getElementById("WarehouseId").disabled = false;
             document.getElementById("InstallationTechnicaleNationalID2").disabled = true;
             document.getElementById("btngetTechnicaleNationalInfo").disabled = true;
             document.getElementById("InstallationRecipientNationalID2").disabled = true;

@@ -2235,7 +2235,7 @@ namespace Stocks.Services.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
-                    b.Property<int>("Duration")
+                    b.Property<int?>("Duration")
                         .HasColumnType("int");
 
                     b.Property<int>("FinanceYear")
@@ -2333,7 +2333,7 @@ namespace Stocks.Services.Migrations
                     b.Property<string>("UploadAttach")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<long>("WarehouseId")
+                    b.Property<long?>("WarehouseId")
                         .HasColumnType("bigint");
 
                     b.Property<long>("WarehouseId2")
@@ -5905,9 +5905,7 @@ namespace Stocks.Services.Migrations
 
                     b.HasOne("Stocks.Services.Data.Entities.Warehouses", "Warehouse")
                         .WithMany()
-                        .HasForeignKey("WarehouseId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("WarehouseId");
 
                     b.Navigation("MovementStatus");
 
