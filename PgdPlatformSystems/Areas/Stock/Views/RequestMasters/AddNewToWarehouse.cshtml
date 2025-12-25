@@ -210,7 +210,7 @@
 
                                 <div class="my-3 col-lg-3 col-12">
                                     <div class="col-12 d-flex justify-content-between">
-                                        <label for="exampleFormControlInput1" class="form-label"> مدير المستودع </label>
+                                        <label for="exampleFormControlInput1" class="form-label"> قائد المنطقة </label>
                                     </div>
                                     <div class="col-auto">
                                         <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
@@ -623,7 +623,7 @@
     function GetMng() {
 
       $.ajax({
-          url: '@Url.Action("GetMngWarehouse", "RequestMasters")',
+          url: '@Url.Action("GetRegionMngWarehouse", "RequestMasters")',
           type: 'Get',
           /*cache: false,*/
           data: {

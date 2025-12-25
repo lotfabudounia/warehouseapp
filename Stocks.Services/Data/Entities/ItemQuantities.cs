@@ -69,6 +69,12 @@ namespace Stocks.Services.Data.Entities
         [NotMapped]
         [Display(Name = "الجهة المنصرف لها")]
         public string ForWhom { get; set; }
+        [NotMapped]
+        [Display(Name = "المنطقة")]
+        public string RegionName { get; set; }
+        [NotMapped]
+        [Display(Name = "الادارة")]
+        public string DepartmentName { get; set; }
 
         [NotMapped]
         [Display(Name = "االرصيد")]

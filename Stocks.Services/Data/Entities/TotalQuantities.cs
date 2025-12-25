@@ -36,6 +36,10 @@ namespace Stocks.Services.Data.Entities
 
         [NotMapped]
         public int QuantitieIsBook { get; set; }
+        [NotMapped]
+        public int TotalQuantity { get; set; }
+        [NotMapped]
+        public int TotalIssueQuantity { get; set; }
 
         [Display(Name = "أرقام السمات")]
         public string AttributeIds { get; set; }
