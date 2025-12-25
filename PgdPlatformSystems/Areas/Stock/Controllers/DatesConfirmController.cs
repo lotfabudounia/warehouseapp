@@ -74,13 +74,6 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else
                     skip = ((Pages - 1) * Takes);
 
-
-                //var query =
-                //   (from movment in _context.Movment
-                //    join warehouseOfficial in _context.WarehouseOfficial on movment.WarehouseId equals warehouseOfficial.WarehouseID
-                //    where warehouseOfficial.HR_EMP_ID == User.Identity.GetUserName()
-                //    select new { Movment = movment }).ToList();
-
                 total = _context.Movment.Where(x => x.ConfermationNo.Contains(searchval.Trim()) 
                 && x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation 
                 && (ReceivingYardOfficer ?
@@ -101,50 +94,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else
                     skip = ((Pages - 1) * Takes);
 
-                //total = _context.Movment.Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation
-                //  && (ReceivingYardOfficer ?
-                //     ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.WarehouseId == null && x.InstallationRecipientNationalID == User.Identity.GetUserName()) || x.MovementSupplyTypeId != 2 && x.WarehouseId != null && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId.GetValueOrDefault())) : x.MovementSupplyTypeId != 2
-                //  : ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.WarehouseId == null && x.InstallationRecipientNationalID == User.Identity.GetUserName()) : 1 != 1)).Count();
-                var query = _context.Movment
-     .Where(x => x.MovementStatusId ==
-         (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation);
-
-                if (ReceivingYardOfficer)
-                {
-                    if (ReceiveRoleAssignDateByIdentity)
-                    {
-                        query = query.Where(x =>
-                            (x.MovementSupplyTypeId == 2
-                             && x.WarehouseId == null
-                             && x.InstallationRecipientNationalID == User.Identity.GetUserName())
-                            ||
-                            (x.MovementSupplyTypeId != 2
-                             && x.WarehouseId != null
-                             && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId.Value)))
-                        );
-                    }
-                    else
-                    {
-                        query = query.Where(x => x.MovementSupplyTypeId != 2);
-                    }
-                }
-                else
-                {
-                    if (ReceiveRoleAssignDateByIdentity)
-                    {
-                        query = query.Where(x =>
-                            x.MovementSupplyTypeId == 2
-                            && x.WarehouseId == null
-                            && x.InstallationRecipientNationalID == User.Identity.GetUserName()
-                        );
-                    }
-                    else
-                    {
-                        query = query.Where(x => false);
-                    }
-                }
-
-                int count = query.Count();
+                total = _context.Movment.Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation
+                  && (ReceivingYardOfficer ?
+                     ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.WarehouseId == null && x.InstallationRecipientNationalID == User.Identity.GetUserName()) || x.MovementSupplyTypeId != 2 && x.WarehouseId != null && (WarehouseID == null || WarehouseID.Contains(x.WarehouseId.GetValueOrDefault())) : x.MovementSupplyTypeId != 2
+                  : ReceiveRoleAssignDateByIdentity ? (x.MovementSupplyTypeId == 2 && x.WarehouseId == null && x.InstallationRecipientNationalID == User.Identity.GetUserName()) : 1 != 1)).Count();
 
                 var data = await _context.Movment.Where(x => x.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingAppointmentConfirmation
                  && (ReceivingYardOfficer ?
