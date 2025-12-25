@@ -450,10 +450,14 @@
                             window.location.reload();
                         });
                     }
+                     let titleText = 'تم ارسال الطلب لمأمور الساحة لتأكيد موعد التوريد';
+                    if (data.movementSupplyTypeId == 2) {
+                        titleText = 'تم ارسال الطلب للمستلم لتأكيد الموعد';
+                    }
                     if (data.movementStatusId == 2) {
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'تم ارسال الطلب لمأمور الساحة لتأكيد موعد التوريد',
+                            title: titleText,
                             type: 'success',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
