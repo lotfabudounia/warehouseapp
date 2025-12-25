@@ -214,7 +214,8 @@
                                     </div>
                                     <div class="col-auto">
                                         <select class="form-control" id="GroupId" name="GroupId" disabled="disabled" onchange="GetItems()" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
-                                        <input type="hidden" id="RequestMasterID" />
+                                        <input type="hidden" id="RequestMasterID" /> 
+                                        
                                     </div>
                                 </div>
 
@@ -223,8 +224,7 @@
                                         <label for="exampleFormControlInput1" class="form-label">الصنف</label>
                                     </div>
                                     <div class="col-auto">
-                                        @*<select asp-for="Item.ItemsGroup.Id" class="form-control" asp-items="ViewBag.Id" OnSelectedIndexChanged="ddl_SelectedIndexChanged"><option value="0" selected>اختر</option></select>*@
-                                        <select class="form-control" id="ItemId" disabled="disabled" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                                       <select class="form-control" id="ItemId" disabled="disabled" name="ItemId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div>
 
@@ -237,71 +237,6 @@
                                         <input type="hidden" id="UnitId" name="UnitId">
                                     </div>
                                 </div>
-
-                                @*<div class="my-3 col-lg-4 col-12">
-                                <div class="col-12 d-flex justify-content-between">
-                                <label for="exampleFormControlInput1" hidden="hidden" class="form-label">الحد الأدنى لكل المستودعات</label>
-                                </div>
-                                <div class="col-auto">
-                                <input class="form-control" disabled="disabled" id="Minimum" name="Minimum" />
-                                </div>
-                                </div>
-
-                                <div class="my-3 col-lg-4 col-12">
-                                <div class="col-12 d-flex justify-content-between">
-                                <label for="exampleFormControlInput1" class="form-label">الحد الأعلى لكل المستودعات</label>
-                                </div>
-                                <div class="col-auto">
-                                <input class="form-control" disabled="disabled" id="Maximum" name="Maximum" />
-                                </div>
-                                </div>
-
-                                <div class="my-3 col-lg-4 col-12">
-                                <div class="col-12 d-flex justify-content-between">
-                                <label for="exampleFormControlInput1" class="form-label">الحد الأعلى للمستودع الواحد</label>
-                                </div>
-                                <div class="col-auto">
-                                <input class="form-control" disabled="disabled" id="MaximumOneWarehouse" name="MaximumOneWarehouse" />
-                                </div>
-                                </div>
-
-                                <div class="my-3 col-lg-4 col-12">
-                                <div class="col-12 d-flex justify-content-between">
-                                <label for="exampleFormControlInput1" class="form-label">الحد الأدنى للمستودع الواحد</label>
-                                &nbsp;&nbsp;
-                                <div>
-                                <label id="ApproveRate" class="text-danger"></label>
-                                </div>
-
-                                </div>
-                                <div class="col-auto">
-                                <input class="form-control" disabled="disabled" id="MinimumOneWarehouse" name="MinimumOneWarehouse" />
-                                </div>
-                                </div>*@
-
-                                @*<div class="my-3 col-lg-4 col-12">
-                                <div class="col-12 d-flex justify-content-between">
-                                <label for="exampleFormControlInput1" class="form-label">الحد الأدنى لاعادة طلب التوريد لكل المستودعات</label>
-                                </div>
-                                <div class="col-auto">
-                                <input class="form-control" disabled="disabled" id="MinimumAllWarehouseSupply" name="MinimumAllWarehouseSupply" />
-                                </div>
-                                </div>
-
-                                <div class="my-3 col-lg-4 col-12">
-                                <div class="col-12 d-flex justify-content-between">
-                                <label for="exampleFormControlInput1" class="form-label">الحد الأدنى لاعادة طلب التوريد للمستودع الواحد</label>
-                                &nbsp;&nbsp;
-                                <div>
-                                <label id="SupplyRate" class="text-danger"></label>
-                                </div>
-                                </div>
-                                <div class="col-auto">
-                                <input class="form-control" disabled="disabled" id="MinimumOneWarehouseSupply" name="MinimumOneWarehouseSupply" />
-                                </div>
-                                </div>*@
-
-
 
                                 <div class="my-3 col-lg-4 col-12">
                                     <div class="col-12 d-flex justify-content-between">
@@ -344,8 +279,7 @@
                                         <label for="exampleFormControlInput1" class="form-label">السمات</label>
                                     </div>
                                     <div class="col-auto">
-                                        @*<select asp-for="Item.ItemsGroup.Id" class="form-control" asp-items="ViewBag.Id" OnSelectedIndexChanged="ddl_SelectedIndexChanged"><option value="0" selected>اختر</option></select>*@
-                                        <select class="form-control" id="AttrebuteValuesID" name="AttrebuteValuesID" onchange="GetQuant()" asp-items="ViewBag.AttrebuteValuesID"><option value="0" >اختر</option></select>
+                                       <select class="form-control" id="AttrebuteValuesID" name="AttrebuteValuesID" onchange="GetQuant()" asp-items="ViewBag.AttrebuteValuesID"><option value="0" >اختر</option></select>
                                     </div>
                                 </div>
 
@@ -364,7 +298,6 @@
                                     </div>
                                     <div class="col-auto">
                                         <select class="form-control" id="ReasonRefuse" name="ReasonRefuse" asp-items="ViewBag.ReasonRefuse"></select>
-
                                     </div>
                                 </div>
 
@@ -542,8 +475,8 @@
         $("#QtyApprove").keyup(function () {
 
             var qtyApprove = $('#QtyApprove').val();
-
-            if (qtyApprove == 0) {
+            //var StatusID = $('#StatusID').val();
+             if (qtyApprove == 0) {
                 $('#ReasonRefuse').val("1");
                 document.getElementById("ReasonRefuse").disabled = false;
                 document.getElementById("Description").disabled = false;
@@ -692,8 +625,28 @@
 
                         /*$('#Desc').val(data.itemDescription.description);*/
                         $('#Qty').val(data.quantity);
-                        $('#QtyApprove').val(data.quantityApproved);
-                      
+
+                        if (parseInt(data.statusID) !=1){
+                         $('#QtyApprove').val(data.quantityApproved);
+                             if (data.quantityApproved !=0){
+                                 $('#ReasonRefuse').val("1");
+                                document.getElementById("ReasonRefuse").disabled = true;
+                                document.getElementById("Description").disabled = true;
+                             }
+                             else{
+                                $('#ReasonRefuse').val(data.reasonRefuseID);
+                                document.getElementById("ReasonRefuse").disabled = false;
+                                document.getElementById("Description").disabled = false;
+                             }
+                        }else
+                        { 
+                              $('#QtyApprove').val(data.quantity);
+                             $('#ReasonRefuse').val("1");
+                             document.getElementById("ReasonRefuse").disabled = true;
+                             document.getElementById("Description").disabled = true;
+                        }
+                       
+                        console.log(typeof data.StatusID, data.StatusID);
                         $('#Description').val(data.description);
                         $('#RequestMasterID').val(data.id);
                         $('#ItemsQuantitiesInAllWarehouse').val(data.itemsQuantitiesInAllWarehouse);
