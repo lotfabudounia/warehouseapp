@@ -1090,7 +1090,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             if (AttrebuteValuesIDs == null || AttrebuteValuesIDs == 0)
             {
-                long[] WarehouseIDs = _context.WarehouseExchangeOfficer.Where(a => a.NationalID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehousesId).ToArray();
+                long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehouseID).ToArray();
 
                 var Data = _context.RequestDetail.Include(t => t.RequestMasters).Include(t => t.Mensuration).Include(t => t.Item).Where(a => a.Id == id).FirstOrDefault();
                 var total = _context.ItemsQuantities.Where(t => t.ItemId == Data.ItemID && WarehouseIDs.Contains(t.WarehouseID)).Sum(i => i.InsideQuantity - i.OutsideQuantity) - _context.RequestDetail.Include(t => t.RequestMasters).Where(t => t.RequestMasters.StatusID != 6 && t.RequestMasters.StatusID != 9 && t.RequestMasters.StatusID != 12 && t.ItemID == Data.ItemID && WarehouseIDs.Contains(t.RequestMasters.WarehouseID) && (t.StatusID == 2 || t.StatusID == 3)).Sum(i => i.QuantityApproved);
@@ -1108,7 +1108,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             else
             {
-                long[] WarehouseIDs = _context.WarehouseExchangeOfficer.Where(a => a.NationalID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehousesId).ToArray();
+                long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehouseID).ToArray();
 
                 var Data = _context.RequestDetail.Include(t => t.RequestMasters).Include(t => t.Mensuration).Include(t => t.Item).Where(a => a.Id == id).FirstOrDefault();
                 var TotalQuantitieData = _context.TotalQuantitie.Include(t => t.Item).Where(a => a.ID == AttrebuteValuesIDs).FirstOrDefault();

@@ -809,6 +809,7 @@
         var id = $('#GroupId').val();
         var SupplyDepartmentId = $("#ResponsibleDepartmentID").val();
         var RequestBeneficiaryID = 3;
+         var CurrWarehouseId = $("#WarehouseID").val();
 
         if ($("#ResponsibleDepartmentID").val() == '') {
             SupplyDepartmentId = 0;
@@ -821,12 +822,12 @@
 
         var url = '@Url.Action("GetItemsWithBeneficiaryID", "Movments")';
         $('#ItemId').empty();
-        if (id != '') {
+          if (id != '') {
             $('#ItemId').append($('<option></option>').text('اختر').val('0'));
-            $.getJSON(url, { Id: id, supplyDepartmentId: SupplyDepartmentId, requestBeneficiaryID: RequestBeneficiaryID }, function (response) {
-			$.each(response, function (index, item) {
+            $.getJSON(url, { Id: id, supplyDepartmentId: SupplyDepartmentId, requestBeneficiaryID: RequestBeneficiaryID, warehouseId:CurrWarehouseId }, function (response) {
+            $.each(response, function (index, item) {
                 $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
-        	});
+            });
         });
     }
     else {
