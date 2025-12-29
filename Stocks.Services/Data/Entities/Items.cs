@@ -132,6 +132,7 @@ namespace Stocks.Services.Data.Entities
         public Mensurations Mensuration2 { get; set; }
         public CustodyOn CustodyOn { get; set; }
 
+        public ICollection<ItemQuantities> ItemQuantities { get; set; }
 
 
     }
