@@ -58,34 +58,45 @@
     });
 
 
-    $('#btnApproval1').click(function () { 
-            $.ajax({
-                url: '@Url.Action("AcceptOrderFromTechnicale", "Movments")',
-                type: 'Get',
-                data: {
-                    id: $('#txtID').val(),
-                    ManagerNationalid: '',
-                    StatusID: 22,
-                },
-                /*cache: false,*/
-                dataType: "json",
-                success: function (data) {
-                    console.log(data);
-                    if (data.movementStatusId == 22) {
-                        $('#comitteApprove').modal('hide');
-                        swal.fire({
-                            title: 'تم إرسال كود التحقق للجهة المستلمة وبإنتظار تسليم الأصناف',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location.reload();
-                        });
-                    }
+        $('#btnApproval1').click(function () {
+        $.ajax({
+            url: '@Url.Action("AcceptOrderFromTechnicale", "Movments")',
+            type: 'GET',
+            data: {
+                id: $('#txtID').val(),
+                ManagerNationalid: null,
+                StatusID: 22
+            },
+            success: function (data) {
+                console.log(data);
+
+                if (data.movementStatusId == 22) {
+                    $('#comitteApprove').modal('hide');
+
+                    Swal.fire({
+                        title: 'تم إرسال كود التحقق للجهة المستلمة وبإنتظار تسليم الأصناف',
+                        icon: 'success',
+                        confirmButtonText: 'موافق'
+                    }).then(() => {
+                        window.location.reload();
+                    });
                 }
-            }); 
+                else{
+                    Swal.fire({
+                        title: 'تم العملية بنجاح',
+                        icon: 'success',
+                        confirmButtonText: 'موافق'
+                    }).then(() => {
+                        window.location.reload();
+                    });
+                }
+            },
+            error: function (xhr) {
+                console.log(xhr.responseText);
+            }
+        });
     });
+
 
 
     $(document).ready(function () {
