@@ -331,6 +331,7 @@
                                 <div class="my-3 col-lg-4 col-12">
                                     <br />
                                     <button type="button" class="btn bg-success text-white mb-0 me-3 toast-btn" onclick="ActionDetail()">حفظ الاجراء</button>
+                                    <button type="button" class="btn bg-success text-white mb-0 me-3 toast-btn" onclick="goBack()">عودة</button>
                                 </div>
 
                             </div>
@@ -865,96 +866,14 @@
                 dataType: "html",
                 data: { idDetail: $('#IdDetail').val(), warehouseid: $('#WarehouseId').val(), statusId: StatusId, qtyapprove: qtyApprove, reasonrefuse: reasonRefuse, attrebuteValuesID: AttrebuteValuesID, attrebuteValuesName: AttrebuteValuesName, Description: description, Notes: Note },
                 success: function (data) {
-                    var obj = jQuery.parseJSON(data);
-                    if (obj.success == 1) {
-                        swal.fire({
-                            title: StatusName + " " + $("#ItemId option:selected").text(),
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "../InventoryController";
-                        });
-                    }
-                    else if (obj.success == 2) {
-                        /*GetStockMovmentsList(1, 10);*/
-                        swal.fire({
-                            title: 'تم ارسال الطلبات الموافق عليها الى مدير المستودعات والتموين',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "../InventoryController";
-                        });
-                    }
-                    else if (obj.success == 5) {
-                        /*GetStockMovmentsList(1, 10);*/
-                        swal.fire({
-                            title: 'تم ارسال الطلبات الموافق عليها الى صاحب الصلاحية',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "../WarehouseLogisticsManager";
-                        });
-                    }
-                    else if (obj.success == 6) {
-                        /*GetStockMovmentsList(1, 10);*/
-                        swal.fire({
-                            title: 'تم ارسال الطلبات الموافق عليها الى مدير المستودع',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "../OwnerAuthority";
-                        });
-                    }
-                    else if (obj.success == 3) {
-                        swal.fire({
-                            title: 'تم رفض جميع الطلبات',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "../InventoryController";
-                        });
-                    }
-                      else if (obj.success == 13) {
-                        swal.fire({
-                            title: 'تم رفض جميع الطلبات',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "../WarehouseLogisticsManager";
-                        });
-                    }
-                      else if (obj.success == 14) {
-                        swal.fire({
-                            title: 'تم رفض جميع الطلبات',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "../OwnerAuthority";
-                        });
-                    }
-                    else if (obj.success == 4) {
+                    var obj = jQuery.parseJSON(data);                   
+                    if (obj.success == 4) {
                         swal.fire({
                             title: 'لا يمكن قبول صنفين متطابقين في السمات',
                             type: 'error',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
                             confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location = "/Stock/RequestMasters/Conferm/" + $('#Id').val();
                         });
                     }
 
@@ -970,6 +889,8 @@
         }
 
     }
-
-
+ 
+     function goBack() {
+        window.history.back();
+    }
 </script>

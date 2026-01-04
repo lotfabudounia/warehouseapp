@@ -117,6 +117,8 @@ namespace Stocks.Services.Data.Entities
         [Display(Name = "ModifiedBy")]
         public string ModifiedBy { get; set; }
 
+        [Display(Name = "IsArchived")]
+        public bool IsArchived { get; set; } = false;
 
         [NotMapped]
         public string Paging { get; set; }

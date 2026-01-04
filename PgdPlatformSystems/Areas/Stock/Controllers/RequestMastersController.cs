@@ -1665,7 +1665,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return Json(new { success });
         }
 
-
+        
         public JsonResult ActionDetail(int idDetail, int warehouseid, int statusId, long qtyapprove, int reasonrefuse, int attrebuteValuesID, string attrebuteValuesName, string Description, string Notes)
         {
             RequestMasterLog RequestMasterLogs = new RequestMasterLog();
@@ -1729,68 +1729,110 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var RequestDetails3 = _context.RequestDetail.Where(a => a.RequestID == RequestDetails.RequestID && (a.StatusID == 2 || a.StatusID == 3)).Count();
             var RequestDetails5 = _context.RequestDetail.Where(a => a.RequestID == RequestDetails.RequestID && a.StatusID == 4).Count();
 
-            if (RequestDetails2 == 0 && RequestDetails3 != 0)
-            {
-                RequestMasterLogs.StatusIDOld = RequestMaster.StatusID;
-                success = 2;
-                if (RequestMaster.StatusID == 2)
-                {
-                    RequestMaster.StatusID = 12;
-                }
-                else if (RequestMaster.StatusID == 12)
-                {
-                    RequestMaster.StatusID = 9;
-                    success = 5;
-                }
-                else if (RequestMaster.StatusID == 9)
-                {
-                    RequestMaster.StatusID = 11;
-                    success = 6;
-                }
-
-
-                RequestMasterLogs.RequestID = RequestDetails.RequestID;
-                RequestMasterLogs.StatusID = RequestMaster.StatusID;
-                RequestMasterLogs.CreationDate = DateTime.Now;
-                RequestMasterLogs.NationalID = User.Identity.GetUserName();
-                _context.Add(RequestMasterLogs);
-            }
-            else if (RequestDetails2 == 0 && RequestDetails3 == 0)
-            {
-                RequestMasterLogs.StatusIDOld = RequestMaster.StatusID;
-
-
-                if (RequestMaster.StatusID == 2)
-                {
-                    RequestMaster.StatusID = 5;
-                    success = 3;
-                }
-                else if (RequestMaster.StatusID == 12)
-                {
-                    RequestMaster.StatusID = 13;
-                    success = 13;
-                }
-                else if (RequestMaster.StatusID == 9)
-                {
-                    RequestMaster.StatusID = 14;
-                    success = 14;
-                }
-
-
-                RequestMasterLogs.RequestID = RequestDetails.RequestID;
-                RequestMasterLogs.StatusID = RequestMaster.StatusID;
-                RequestMasterLogs.CreationDate = DateTime.Now;
-                RequestMasterLogs.NationalID = User.Identity.GetUserName();
-                _context.Add(RequestMasterLogs);
-            }
             _context.SaveChanges();
-
-            //var Data = _context.RequestDetail.Where(a => a.Id == idDetail).FirstOrDefault();
-            //return Json(Data);
 
             return Json(new { success });
         }
 
+
+
+        [HttpPost]
+        public JsonResult ApproveRequest(int id)
+        {
+            try
+            {
+                RequestMasterLog RequestMasterLogs = new RequestMasterLog();
+                var success = 1;
+                int statusId = 2;
+                string message = "";
+
+                var RequestMaster = _context.RequestMasters.Where(a => a.Id == id).FirstOrDefault();
+
+                if (RequestMaster == null)
+                {
+                    return Json(new { success = false, message = "الطلب غير موجود" });
+                }
+
+                var RequestDetails = _context.RequestDetail.Where(a => a.RequestID == id).ToList();
+
+                foreach (var detail in RequestDetails)
+                {
+                    detail.StatusID = statusId;
+                    detail.ModifiedBy = User.Identity.Name;
+                    detail.ModifiedDate = DateTime.Now;
+                }
+
+                var RequestDetails2 = _context.RequestDetail.Where(a => a.RequestID == id && a.StatusID == 1).Count();
+                var RequestDetails3 = _context.RequestDetail.Where(a => a.RequestID == id && (a.StatusID == 2 || a.StatusID == 3)).Count();
+                var RequestDetails5 = _context.RequestDetail.Where(a => a.RequestID == id && a.StatusID == 4).Count();
+
+                if (RequestDetails2 == 0 && RequestDetails3 != 0)
+                {
+                    RequestMasterLogs.StatusIDOld = RequestMaster.StatusID;
+                    success = 2;
+                    if (RequestMaster.StatusID == 2)
+                    {
+                        RequestMaster.StatusID = 12;
+                        message = "تم ارسال الطلبات الموافق عليها الى مدير المستودعات والتموين";
+                    }
+                    else if (RequestMaster.StatusID == 12)
+                    {
+                        RequestMaster.StatusID = 9;
+                        success = 5;
+                        message = "تم ارسال الطلبات الموافق عليها الى صاحب الصلاحية";
+                    }
+                    else if (RequestMaster.StatusID == 9)
+                    {
+                        RequestMaster.StatusID = 11;
+                        success = 6;
+                        message = "تم ارسال الطلبات الموافق عليها الى مدير المستودع";
+                    }
+
+                    RequestMasterLogs.RequestID = id;
+                    RequestMasterLogs.StatusID = RequestMaster.StatusID;
+                    RequestMasterLogs.CreationDate = DateTime.Now;
+                    RequestMasterLogs.NationalID = User.Identity.GetUserName();
+                    _context.Add(RequestMasterLogs);
+                }
+                else if (RequestDetails2 == 0 && RequestDetails3 == 0)
+                {
+                    RequestMasterLogs.StatusIDOld = RequestMaster.StatusID;
+
+
+                    if (RequestMaster.StatusID == 2)
+                    {
+                        RequestMaster.StatusID = 5;
+                        success = 3;
+                        message = "تم رفض جميع الطلبات";
+                    }
+                    else if (RequestMaster.StatusID == 12)
+                    {
+                        RequestMaster.StatusID = 13;
+                        success = 13;
+                        message = "تم رفض جميع الطلبات";
+                    }
+                    else if (RequestMaster.StatusID == 9)
+                    {
+                        RequestMaster.StatusID = 14;
+                        success = 14;
+                        message = "تم رفض جميع الطلبات";
+                    }
+
+                    RequestMasterLogs.RequestID = id;
+                    RequestMasterLogs.StatusID = RequestMaster.StatusID;
+                    RequestMasterLogs.CreationDate = DateTime.Now;
+                    RequestMasterLogs.NationalID = User.Identity.GetUserName();
+                    _context.Add(RequestMasterLogs);
+                }
+                _context.SaveChanges();
+                return Json(new { success = success, statusId = statusId, message = message });
+
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "حدث خطأ: " + ex.Message });
+            }
+        }
 
         public async Task<IActionResult> InventoryControllerList(int Pages, int Takes, int searchText, string searchval, string NationalID, int ItemId, int GroupId)
         {
