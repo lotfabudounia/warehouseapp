@@ -57,12 +57,13 @@
                 </td>
                 <td>
                     @Html.ActionLink("تحديد كمية الصرف", "Conferm", new { id = RequestMasters.Id }, new { @class = "btn btn-info", title = "تعديل" })
+                    <a href="#" onclick="ApproveRequest(this,@RequestMasters.Id)" class="btn btn-info">الموافقة على الطلب</a>
                     @if (RequestMasters.SendSMS == "1111111111")
                     {
                         <a href="#" onclick="ReqCancle(@RequestMasters.Id)" class="btn btn-secondary">إلغاء الطلب</a>
                     }
                 </td>
-              @*   <td>
+                @*   <td>
                     @Html.ActionLink("الموافقة على الطلب", "WarehouseLogisticsManagerAction", new { id = RequestMasters.Id }, new { @class = "btn btn-info", title = "تعديل" })
                   
                 </td> *@
@@ -76,3 +77,99 @@
 </table>
 <div> @Html.Raw(ViewBag.Paging)</div>
 
+
+<script>
+    function ApproveRequest(btn,requestId) {
+
+        Swal.fire({
+            title: 'تأكيد العملية',
+            text: 'هل أنت متأكد من الموافقة على الطلب؟',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'نعم، موافق',
+            cancelButtonText: 'إلغاء',
+            buttonsStyling: false,
+            confirmButtonClass: 'btn btn-success font-weight-bold',
+            cancelButtonClass: 'btn btn-secondary font-weight-bold'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    url: "@Url.Action("ApproveRequest", "RequestMasters")",
+                    type: "POST",
+                    dataType: "json",
+                    data: {
+                        id: requestId
+                    },
+                    success: function (data) {
+
+                        var obj = data;
+
+                        if (obj.success == 1) {
+                            Swal.fire({
+                                title: 'تمت الموافقة بنجاح',
+                                icon: 'success',
+                                confirmButtonText: 'موافق',
+                                buttonsStyling: false,
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            });
+                            $(btn).closest('tr').fadeOut(400, function () {
+                            $(this).remove();
+                        });
+                        }
+                        else if (obj.success == 2) {
+                            Swal.fire({
+                                title: 'تم ارسال الطلبات الموافق عليها الى مدير المستودعات والتموين',
+                                icon: 'success',
+                                confirmButtonText: 'موافق',
+                                buttonsStyling: false,
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            });
+                            $(btn).closest('tr').fadeOut(400, function () {
+                            $(this).remove();
+                        });
+                        }
+                        else if (obj.success == 5) {
+                            Swal.fire({
+                                title: 'تم ارسال الطلبات الموافق عليها الى صاحب الصلاحية',
+                                icon: 'success',
+                                confirmButtonText: 'موافق',
+                                buttonsStyling: false,
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            });
+                            $(btn).closest('tr').fadeOut(400, function () {
+                            $(this).remove();
+                        });
+                        }
+                        else if (obj.success == 6) {
+                            Swal.fire({
+                                title: 'تم ارسال الطلبات الموافق عليها الى مدير المستودع',
+                                icon: 'success',
+                                confirmButtonText: 'موافق',
+                                buttonsStyling: false,
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            });
+                           $(btn).closest('tr').fadeOut(400, function () {
+                            $(this).remove();
+                        });
+                        }
+                        else if (obj.success == 3 || obj.success == 13 || obj.success == 14) {
+                            Swal.fire({
+                                title: 'تم رفض جميع الطلبات',
+                                icon: 'success',
+                                confirmButtonText: 'موافق',
+                                buttonsStyling: false,
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            });
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("خطأ", "حدث خطأ في الاتصال بالخادم", "error");
+                    }
+                });
+
+            }
+        });
+    }
+</script>

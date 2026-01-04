@@ -1693,5 +1693,26 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             return _context.Item.Any(e => e.ItemID == id);
         }
+
+        [HttpPut]
+        public IActionResult ArchiveItem(int id)
+        {
+            try
+            {
+                var item = _context.Item.FirstOrDefault(x => x.ItemID == id);
+
+                if (item == null)
+                    return Json(new { success = 0 });
+
+                item.IsArchived = !item.IsArchived;
+                _context.SaveChanges();
+
+                return Json(new { success = 1 });
+            }
+            catch
+            {
+                return Json(new { success = 0 });
+            }
+        }
     }
 }

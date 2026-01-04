@@ -4787,7 +4787,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     i.GroupId == Id &&
                     i.CustdysByid == CustodyOnId &&
                     i.IsActive &&
-
+                    i.IsActive && !i.IsArchived &&
                     (
                         (
                             _context.ItemsQuantities
@@ -4825,7 +4825,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 ranks = _context.Item
                     .Include(x => x.ItemQuantities)
                     .Where(y => y.GroupId == Id && y.CustdysByid == CustodyOnId && ItemsIDs.Contains(y.ItemID) &&
-
+                    y.IsActive && !y.IsArchived &&
                     (
                         (
                             _context.ItemsQuantities
@@ -4861,7 +4861,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 if (supplyDepartmentId == 0)
                 {
                     ranks = _context.Item.Where(y => y.GroupId == Id &&
-
+                    y.IsActive && !y.IsArchived &&
                     (
                         (
                             _context.ItemsQuantities
@@ -4895,7 +4895,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     long[] ItemsIDs2 = _context.ItemsOfDepartment.Where(a => a.SupplyDepartmentsID == supplyDepartmentId && a.IsActive == true).Select(a => a.ItemID).ToArray();
 
                     ranks = _context.Item.Where(y => y.GroupId == Id && ItemsIDs2.Contains(y.ItemID) &&
-
+                    y.IsActive && !y.IsArchived &&
                     (
                         (
                             _context.ItemsQuantities
