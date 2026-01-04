@@ -45,53 +45,57 @@
             </a>
         </div>
     </div>
-    <div class="my-3  col-6">
-        <div class="my-3 col-lg-3 col-6">
-            <div class="col-12 d-flex justify-content-between">
-                <label for="exampleFormControlInput1" class="form-label">  مدير الجهة المستلمة </label>
+    @if (Model != null && Model.MovementSupplyTypeId == 2)
+    {
+        <div class="my-3  col-6">
+            <div class="my-3 col-lg-3 col-6">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">  مدير الجهة المستلمة </label>
+                </div>
+                <div class="col-auto">
+                    <input type="text" id="InstallationRecipientMnglID" name="InstallationRecipientMnglID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="مدير الجهة المستلمة">
+                    <input type="hidden" asp-for="InstallationRecipientMnglID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="مدير الجهة المستلمة">
+                </div>
             </div>
-            <div class="col-auto">
-                <input type="text" id="InstallationRecipientMnglID" name="InstallationRecipientMnglID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="مدير الجهة المستلمة">
-                <input type="hidden" asp-for="InstallationRecipientMnglID" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="مدير الجهة المستلمة">
+
+            <div class="my-3 col-lg-9 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                </div>
+                <div class="col-auto">
+                    <input type="button" value="بحث" class="btn btn-primary" id="btngetInstallationRecipientMnglID">
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-6 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"> إسم مدير الجهة المستلمة </label>
+                </div>
+                <div class="col-auto">
+                    <input type="text" id="TechnicaleEmployeeName" disabled="disabled" name="TechnicaleEmployeeName" class="form-control border-secondary" placeholder="2488543733">
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-6 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"> رتبة مدير الجهة المستلمة</label>
+                </div>
+                <div class="col-auto">
+                    <input type="text" id="TechnicaleLevelName" name="TechnicaleLevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                </div>
+            </div>
+
+            <div class="my-3 col-lg-6 col-12">
+                <div class="col-12 d-flex justify-content-between">
+                    <label for="exampleFormControlInput1" class="form-label"> رقم الجوال مدير الجهة المستلمة</label>
+                </div>
+                <div class="col-auto">
+                    <input type="text" id="TechnicaleMobail" name="TechnicaleMobail" disabled="disabled" class="form-control border-secondary" placeholder="0500157230">
+                </div>
             </div>
         </div>
 
-        <div class="my-3 col-lg-9 col-12">
-            <div class="col-12 d-flex justify-content-between">
-                <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
-            </div>
-            <div class="col-auto">
-                <input type="button" value="بحث" class="btn btn-primary" id="btngetInstallationRecipientMnglID">
-            </div>
-        </div>
-
-        <div class="my-3 col-lg-6 col-12">
-            <div class="col-12 d-flex justify-content-between">
-                <label for="exampleFormControlInput1" class="form-label"> إسم مدير الجهة المستلمة </label>
-            </div>
-            <div class="col-auto">
-                <input type="text" id="TechnicaleEmployeeName" disabled="disabled" name="TechnicaleEmployeeName" class="form-control border-secondary" placeholder="2488543733">
-            </div>
-        </div>
-
-        <div class="my-3 col-lg-6 col-12">
-            <div class="col-12 d-flex justify-content-between">
-                <label for="exampleFormControlInput1" class="form-label"> رتبة مدير الجهة المستلمة</label>
-            </div>
-            <div class="col-auto">
-                <input type="text" id="TechnicaleLevelName" name="TechnicaleLevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
-            </div>
-        </div>
-
-        <div class="my-3 col-lg-6 col-12">
-            <div class="col-12 d-flex justify-content-between">
-                <label for="exampleFormControlInput1" class="form-label"> رقم الجوال مدير الجهة المستلمة</label>
-            </div>
-            <div class="col-auto">
-                <input type="text" id="TechnicaleMobail" name="TechnicaleMobail" disabled="disabled" class="form-control border-secondary" placeholder="0500157230">
-            </div>
-        </div>
-    </div>
+    }
 
 
     <div class="modal fade" id="comitteApprove" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
@@ -229,63 +233,56 @@
     });
 
     $('#btnApproval1').click(function () {
-        if ($('#WarehouseId').val() == 0) {
-            Swal.fire("يجب إختيار مستودع للتوريد", Text, "error");
-        }else if ($('#txtDelegateActivateCode').val() == '') {
-            Swal.fire("يجب إدخال كود التحقق", Text, "error");
-        }
-        else {
-            $.ajax({
-                url: '@Url.Action("AcceptOrder", "Movments")',
-                type: 'Get',
-                data: {
-                    id: $('#txtID').val(),
-                    Type: 5,
-                    WarehouseId: $('#WarehouseId').val(), activateCode: $('#txtDelegateActivateCode').val(),
-                    installationRecipientMnglID:$('#InstallationRecipientMnglID').val()
-                },
-                /*cache: false,*/
-                dataType: "json",
-                success: function (data) {
-                    console.log(data);
-                    document.getElementById("BtnActionDone").disabled = true;
-                    // var obj = jQuery.parseJSON(data);
-                    if (data.success == 1) {
-                        let titleText = '';
-                         if (data.MovementSupplyTypeId == 2) {
-                                 titleText = 'تم قبول الأصناف بنجاح وتحويلها الى مدير الجهه المستلمة ';
-                         } 
-                         else {
-                            titleText: 'تم قبول الأصناف بنجاح وتحويلها الى مدير المستودعات لموافقة على النموذج (1)  '
-                        }
-                    if (data.movementStatusId == 25) {
-                        $('#comitteApprove').modal('hide');
-                        swal.fire({
-                            title: titleText,
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'موافق',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location.reload();
-                        });
-                    }
-                    else {
-                        Swal.fire("لم تتم مطابقة الأصناف", Text, "error");
-                        $('#comitteApprove').modal('hide');
-                    }
-                }
-                 else if (data.success == 2)
-                    {
-                         console.log(data.success);
-                        document.getElementById("BtnActionDone").disabled = false;
-                        Swal.fire("خطأ في كود التحقق", "أدخل كود التحقق الصحيح", "error");
-                    }
-                }
-            });
-        }
-    });
-
+           if ($('#WarehouseId').val() == 0) {
+               Swal.fire("يجب إختيار مستودع للتوريد", Text, "error");
+           }else if ($('#txtDelegateActivateCode').val() == '') {
+               Swal.fire("يجب إدخال كود التحقق", Text, "error");
+           }
+           else {
+               $.ajax({
+                   url: '@Url.Action("AcceptOrder", "Movments")',
+                   type: 'Get',
+                   data: {
+                       id: $('#txtID').val(),
+                       Type: 5,
+                       WarehouseId: $('#WarehouseId').val(), activateCode: $('#txtDelegateActivateCode').val(),
+                       installationRecipientMnglID:$('#InstallationRecipientMnglID').val()
+                   },
+                   /*cache: false,*/
+                   dataType: "json",
+                   success: function (data) {
+                       console.log(data);
+                       document.getElementById("BtnActionDone").disabled = true;
+                       // var obj = jQuery.parseJSON(data);
+                       if (data.success == 1) {
+                           let titleText = 'تم قبول الأصناف بنجاح';                           
+                       if (data.movementStatusId == 25) {
+                           $('#comitteApprove').modal('hide');
+                           swal.fire({
+                               title: titleText,
+                               type: 'success',
+                               buttonsStyling: false,
+                               confirmButtonText: 'موافق',
+                               confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                           }).then((result) => {
+                               window.location.reload();
+                           });
+                       }
+                       else {
+                           Swal.fire("لم تتم مطابقة الأصناف", Text, "error");
+                           $('#comitteApprove').modal('hide');
+                       }
+                   }
+                    else if (data.success == 2)
+                       {
+                            console.log(data.success);
+                           document.getElementById("BtnActionDone").disabled = false;
+                           Swal.fire("خطأ في كود التحقق", "أدخل كود التحقق الصحيح", "error");
+                       }
+                   }
+               });
+           }
+       });
 
     $('#btnReject1').click(function () {
         if ($('#txtID').val() == '') {
