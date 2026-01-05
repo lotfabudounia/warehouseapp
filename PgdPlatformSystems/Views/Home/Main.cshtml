@@ -294,6 +294,16 @@
                                 </div>
                             </a>
                         }
+                        @if (User.IsInRole("TraningManagerApprovement"))
+                        {
+                            <a href="~/Stock/RequestMasters/TraningManagerApprovement">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/TemporaryReceipt.png'); background-size: 90px; "></i>
+                                    <h5>مدير التدريب</h5>
+                                    <h6>طلبات  بإنتظار الإعتماد من قبل مدير التدريب </h6>
+                                </div>
+                            </a>
+                        }
                         @if (User.IsInRole("DepartmentManager"))
                         {
                             <a href="~/Stock/RequestMasters/DepartmentManager">
