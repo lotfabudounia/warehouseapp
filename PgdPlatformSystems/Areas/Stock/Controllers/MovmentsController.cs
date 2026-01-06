@@ -2979,7 +2979,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                               DateAr = e.CreationDateAr,
                               ResonReject = e.ResonReject,
                               ReservationReject = e.ReservationReject
-                          }).ToListAsync()).Take(3);
+                          }).ToListAsync()).Take(7);
 
                 var comApproved2 = (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsPresident == true && e.IsActive == true).Join(
                           _context.HR_Employees,  // inner sequence 
