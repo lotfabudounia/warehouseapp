@@ -420,6 +420,16 @@
                                     <h6> طلبات بإنتظار الإعتماد </h6>
                                 </div>
                             </a>
+                            @if (User.IsInRole("ReturnWarehouseManagerApprovalList"))
+                            {
+                                <a href="~/Stock/ReturnRequestMasters/ReturnWarehouseManagerApproval">
+                                    <div class="Portfolio">
+                                        <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                        <h5>مدير مستودع الرجيع</h5>
+                                        <h6> طلبات بإنتظار الإعتماد </h6>
+                                    </div>
+                                </a>
+                            }
                             @if (User.IsInRole("ReturnStorekeepers"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/ChooseReturnDate">
@@ -458,6 +468,16 @@
                                     <h6> الطلبات لدة لجنة الفحص </h6>
                                 </div>
                             </a>
+                            @if (User.IsInRole("AuthorityReturnWarehouseManagerApprovalList"))
+                            {
+                                <a href="~/Stock/ReturnRequestMasters/AuthorityApproval">
+                                    <div class="Portfolio">
+                                        <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                        <h5>موافقة صاحب الصلاحية للرجيع</h5>
+                                        <h6> طلبات بإنتظار الإعتماد </h6>
+                                    </div>
+                                </a>
+                            }
                             @if (User.IsInRole("ReturnStorekeepers"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/DeliveryToWarehouse">

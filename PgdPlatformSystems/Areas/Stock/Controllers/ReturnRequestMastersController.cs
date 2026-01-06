@@ -1,5 +1,5 @@
-﻿
-using Main.Services.Models;
+﻿using Dapper;
+using Main.Services.Common;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -7,35 +7,20 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
-using PgdPlatformSystems.Data;
+using PgdPlatformSystems.Areas.Stock.Models;
 using PgdPlatformSystems.Models;
+using PgdPlatformSystems.Services;
+using Stocks.Services.Commn;
 using Stocks.Services.Data;
 using Stocks.Services.Data.Entities;
 using Stocks.Services.IServices;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Security.Claims;
-using System.Text;
-using System.Text.Json;
-using System.Threading.Tasks;
-using QRCoder;
-using System.Drawing;
-using System.IO;
-using Grpc.Core;
-using System.Drawing.Imaging;
 using System.Data;
 using System.Data.SqlClient;
-using Main.Services.Common;
-using Dapper;
-using PgdPlatformSystems.Areas.Stock.Models;
-using Stocks.Services.Commn;
-using PgdPlatformSystems.Services;
-using Microsoft.Extensions.Hosting;
-using System.Text.RegularExpressions;
+using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
 
 
 namespace PgdPlatformSystems.Areas.Stock.Controllers
@@ -44,7 +29,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
     [Authorize]
     public class ReturnRequestMastersController : Controller
     {
-       
+
 
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly IStockService _stockService;
@@ -64,15 +49,26 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ViewBag.Page = Page;
             return View();
         }
-         
+
         public IActionResult ManagerApproval()
         {
             int Page = 1;
             ViewBag.Page = Page;
             return View();
         }
-
-       // [ClaimRequirement(ClaimTypes.Role, "Return.Storekeeper")]
+        public IActionResult ReturnWarehouseManagerApproval()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        public IActionResult AuthorityApproval()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        // [ClaimRequirement(ClaimTypes.Role, "Return.Storekeeper")]
         public IActionResult DeliveryToWarehouse()
         {
             int Page = 1;
@@ -80,7 +76,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
 
-      //  [ClaimRequirement(ClaimTypes.Role, "Return.MaintenanceReceipt")]
+        //  [ClaimRequirement(ClaimTypes.Role, "Return.MaintenanceReceipt")]
         public IActionResult MaintenanceReceipt()
         {
             int Page = 1;
@@ -88,7 +84,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
 
-       // [ClaimRequirement(ClaimTypes.Role, "Return.MaintenanceReceipt")]
+        // [ClaimRequirement(ClaimTypes.Role, "Return.MaintenanceReceipt")]
         public IActionResult MaintenanceManager()
         {
             int Page = 1;
@@ -96,7 +92,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
 
-       // [ClaimRequirement(ClaimTypes.Role, "Return.DestroyItems")]
+        // [ClaimRequirement(ClaimTypes.Role, "Return.DestroyItems")]
         public IActionResult DestroyItems()
         {
             int Page = 1;
@@ -104,7 +100,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
 
-       // [ClaimRequirement(ClaimTypes.Role, "Return.TechnicalSpecialist")]
+        // [ClaimRequirement(ClaimTypes.Role, "Return.TechnicalSpecialist")]
         public IActionResult TechnicalSpecialist()
         {
             int Page = 1;
@@ -112,7 +108,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
 
-       // [ClaimRequirement(ClaimTypes.Role, "Return.Storekeeper")]
+        // [ClaimRequirement(ClaimTypes.Role, "Return.Storekeeper")]
         public IActionResult SelectionExaminationCommittee()
         {
             int Page = 1;
@@ -120,7 +116,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
 
-       // [ClaimRequirement(ClaimTypes.Role, "Return.Storekeeper")]
+        // [ClaimRequirement(ClaimTypes.Role, "Return.Storekeeper")]
         public IActionResult ChooseReturnDate()
         {
             ViewData["HoursTableID"] = new SelectList(_context.HoursTable, "ID", "Name");
@@ -130,7 +126,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
 
-      //  [ClaimRequirement(ClaimTypes.Role, "Return.CheckCommittee")]
+        //  [ClaimRequirement(ClaimTypes.Role, "Return.CheckCommittee")]
         public IActionResult ActionItemStatus()
         {
             ViewData["ReturnRequestDetailsStatusID"] = new SelectList(_context.ReturnRequestDetailsStatus, "ID", "Name");
@@ -174,7 +170,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View();
         }
         public async Task<IActionResult> ManagerApprovalList(int Pages, int Takes, int searchText, string searchval)
-        { 
+        {
             Paging pg = new Paging(_httpContextAccessor);
             int skip = 0;
             int total = 0;
@@ -201,6 +197,65 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 return View(data);
             }
         }
+        public async Task<IActionResult> ReturnWarehouseManagerApprovalList(int Pages, int Takes, int searchText, string searchval)
+        {
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.WarehouseOfficialTypeID == 4 && a.Active == true).Select(a => a.WarehouseID).ToArray();
+
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && (WarehouseIDs.Contains(x.WarehouseID)) && x.StatusID == 12).Count();
+                var data = await _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && (WarehouseIDs.Contains(x.WarehouseID)) && x.StatusID == 12).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => (WarehouseIDs.Contains(x.WarehouseID)) && x.StatusID == 12).Count();
+                var data = await _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => (WarehouseIDs.Contains(x.WarehouseID)) && x.StatusID == 12).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+        }
+        public async Task<IActionResult> AuthorityApprovalList(int Pages, int Takes, int searchText, string searchval)
+        {
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && x.StatusID == 14).Count();
+                var data = await _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && x.StatusID == 14).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => x.StatusID == 14).Count();
+                var data = await _context.ReturnRequestMaster.Include(t => t.returnRequestMasterStatus).Include(t => t.RequestBeneficiarys).Where(x => x.StatusID == 14).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+        }
+
         public async Task<IActionResult> ChooseReturnDateList(int Pages, int Takes, int searchText, string searchval)
         {
             //long[] WarehouseIDs = _context.Warehouse.Where(a => a.WarehouseNatureID == 4).Select(a => a.WarehouseID).ToArray();
@@ -738,7 +793,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             catch (Exception e)
             {
-            } 
+            }
             return Json(new { success = 1 });
         }
 
@@ -812,11 +867,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ReturnRequestMasterLogs.CreateDate = DateTime.Now;
             _context.Add(ReturnRequestMasterLogs);
             _context.SaveChangesAsync();
-
+            ReturnRequestMaster1 = _context.ReturnRequestMaster.Include(x => x.Warehouse).Include(x => x.HowReturn).Where(x => x.ID == RequestID).FirstOrDefault();
 
             if (ReturnRequestMaster1.Mobail is not null && ReturnRequestMaster1.Mobail.Length == 10)
             {
-                SendMessage(" عزيزي مقدم طلب ارجاع أصناف تم تحديد موعد الإرجاع بتاريخ " + ReturnRequestMaster1.ReturnDateH  + " لدى " + ReturnRequestMaster1.Warehouse.WarehouseName + " عن طريق : " + ReturnRequestMaster1.HowReturn.Name, ReturnRequestMaster1.Mobail);
+                SendMessage(" عزيزي مقدم طلب ارجاع أصناف تم تحديد موعد الإرجاع بتاريخ " + ReturnRequestMaster1.ReturnDateH + " لدى " + ReturnRequestMaster1.Warehouse.WarehouseName + " عن طريق : " + ReturnRequestMaster1.HowReturn.Name, ReturnRequestMaster1.Mobail);
             }
             return Json(new { success = 1 });
         }
@@ -1119,6 +1174,21 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         public JsonResult ApprovalDone(int RequestID)
         {
             var ReturnRequestMaster1 = _context.ReturnRequestMaster.Where(x => x.ID == RequestID).FirstOrDefault();
+            ReturnRequestMaster1.StatusID = 12;
+
+            ReturnRequestMasterLog ReturnRequestMasterLogs = new ReturnRequestMasterLog();
+            ReturnRequestMasterLogs.ReturnRequestMasterID = ReturnRequestMaster1.ID;
+            ReturnRequestMasterLogs.NationalID = User.Identity.GetUserName();
+            ReturnRequestMasterLogs.StatusID = 12;
+            ReturnRequestMasterLogs.CreateDate = DateTime.Now;
+            _context.Add(ReturnRequestMasterLogs);
+            _context.SaveChangesAsync();
+
+            return Json(new { success = 1 });
+        }
+        public JsonResult ManagerApprovalDone(int RequestID)
+        {
+            var ReturnRequestMaster1 = _context.ReturnRequestMaster.Where(x => x.ID == RequestID).FirstOrDefault();
             ReturnRequestMaster1.StatusID = 2;
 
             ReturnRequestMasterLog ReturnRequestMasterLogs = new ReturnRequestMasterLog();
@@ -1131,7 +1201,21 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return Json(new { success = 1 });
         }
+        public JsonResult AuthorityApprovalDone(int RequestID)
+        {
+            var ReturnRequestMaster1 = _context.ReturnRequestMaster.Where(x => x.ID == RequestID).FirstOrDefault();
+            ReturnRequestMaster1.StatusID = 5;
 
+            ReturnRequestMasterLog ReturnRequestMasterLogs = new ReturnRequestMasterLog();
+            ReturnRequestMasterLogs.ReturnRequestMasterID = ReturnRequestMaster1.ID;
+            ReturnRequestMasterLogs.NationalID = User.Identity.GetUserName();
+            ReturnRequestMasterLogs.StatusID = 5;
+            ReturnRequestMasterLogs.CreateDate = DateTime.Now;
+            _context.Add(ReturnRequestMasterLogs);
+            _context.SaveChangesAsync();
+
+            return Json(new { success = 1 });
+        }
 
         public JsonResult ManagerReject(int RequestID, string ResonReject, int statusId)
         {
@@ -1161,20 +1245,20 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return Json(new { success = 1 });
         }
 
-        public JsonResult ApprovalCommittee(int RequestID)
+        public async Task<JsonResult> ApprovalCommittee(int RequestID)
         {
             var ReturnRequestCommitteeApprove = _context.ReturnRequestCommittee.Where(x => x.ReturnRequestMastersID == RequestID && x.NationalID == User.Identity.GetUserName()).FirstOrDefault();
             ReturnRequestCommitteeApprove.Approved = true;
             ReturnRequestCommitteeApprove.Rejected = false;
             ReturnRequestCommitteeApprove.ActionDate = DateTime.Now;
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
 
             var CountApprove = _context.ReturnRequestCommittee.Where(x => x.ReturnRequestMastersID == RequestID && x.Approved == true).Count();
             if (CountApprove == 3)
             {
                 var ReturnRequestMaster1 = _context.ReturnRequestMaster.Where(x => x.ID == RequestID).FirstOrDefault();
-                ReturnRequestMaster1.StatusID = 5;
+                ReturnRequestMaster1.StatusID = 14;
 
                 ReturnRequestMasterLog ReturnRequestMasterLogs = new ReturnRequestMasterLog();
                 ReturnRequestMasterLogs.ReturnRequestMasterID = ReturnRequestMaster1.ID;
@@ -1182,7 +1266,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 ReturnRequestMasterLogs.StatusID = 5;
                 ReturnRequestMasterLogs.CreateDate = DateTime.Now;
                 _context.Add(ReturnRequestMasterLogs);
-                _context.SaveChangesAsync();
+                await _context.SaveChangesAsync();
                 return Json(new { success = 2 });
             }
             else
