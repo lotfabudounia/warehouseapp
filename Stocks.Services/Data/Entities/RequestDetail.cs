@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 namespace Stocks.Services.Data.Entities
 {
     public class RequestDetail
@@ -21,15 +17,15 @@ namespace Stocks.Services.Data.Entities
         [ForeignKey("RequestStatusDetails")]
         [Display(Name = "حالة الطلب")]
         public int StatusID { get; set; }
-         
+
         [ForeignKey("ItemsGroup")]
         [Display(Name = "المجموعة")]
         public int GroupID { get; set; }
-          
+
         [Required]
         [ForeignKey("Item")]
         [Display(Name = "الصنف")]
-        public long ItemID { get; set; } 
+        public long ItemID { get; set; }
 
         [StringLength(500)]
         [Display(Name = "وصف الصنف")]
@@ -38,11 +34,13 @@ namespace Stocks.Services.Data.Entities
         [ForeignKey("Mensuration")]
         [Display(Name = "الوحدة")]
         public int UnitID { get; set; }
+        [Display(Name = "المستلم")]
+        public long? NationalIDRecipient { get; set; }
 
         [Required]
         [Display(Name = "الكمية")]
         public long Quantity { get; set; }
-         
+
         [Display(Name = "الكمية المقبولة")]
         public long QuantityApproved { get; set; }
 
@@ -102,7 +100,7 @@ namespace Stocks.Services.Data.Entities
         [NotMapped]
         [Display(Name = "الكمية الموجودة في جميع المستودعات")]
         public long ItemsQuantitiesInAllWarehouse { get; set; }
-         
+
         [NotMapped]
         [Display(Name = "الكمية الموجودة في المستودع المحدد")]
         public long ItemsQuantitiesInWarehouse { get; set; }
@@ -113,7 +111,7 @@ namespace Stocks.Services.Data.Entities
 
         [NotMapped]
         [Display(Name = "الكمية المصروفة له خلال السنة الحالية")]
-        public long ItemsQuantitiesByYear{ get; set; }
+        public long ItemsQuantitiesByYear { get; set; }
 
         [NotMapped]
         [Display(Name = "أصناف لديها ملحقات")]
