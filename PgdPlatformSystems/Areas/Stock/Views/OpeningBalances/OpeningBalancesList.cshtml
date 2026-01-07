@@ -39,6 +39,16 @@
                 <td style="text-align:center">
                     <a href="#" onclick="showData3(@openingBalance.ID)" class="btn btn-info">إدخال الأرقام التسلسلية</a>
                     <a href="#" onclick="showDataToDelete(@openingBalance.ID,@openingBalance.WarehouseId)" class="btn btn-info">حذف</a>
+                    @if (User.IsInRole("ArchiveItems"))
+                    {
+                        <a href="#"
+                           onclick="ArchiveItem(@openingBalance.ItemId,@openingBalance.WarehouseId)"
+                           class="btn btn-info @(openingBalance.Item.OpeningBalances.Any(x=>x.IsArchived)
+                           ? "bg-success text-white"
+                           : "bg-secondary text-danger")">
+                    @(openingBalance.Item.OpeningBalances.Any(x => x.IsArchived) ? "فك الأرشفة" : "أرشفة")
+                        </a>
+                    }
                 </td>
                 @*<td style="text-align:center">
                         <a href="#" onclick="showDataToEdit(@openingBalance.ID,@openingBalance.ItemId,@openingBalance.WarehouseId,'@openingBalance.Item.Name')" class="btn btn-info">تعديل</a>

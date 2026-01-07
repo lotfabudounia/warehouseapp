@@ -1283,5 +1283,32 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             return _context.OpeningBalance.Any(e => e.ID == id);
         }
+
+        [HttpPut]
+        public IActionResult ArchiveItem(int itemId, int warehouseId)
+        {
+            try
+            {
+                var openingBalanceItem = _context.OpeningBalance.Where(x => x.ItemId == itemId && x.WarehouseId == warehouseId).ToList();
+                if (openingBalanceItem != null && openingBalanceItem.Any())
+                {
+                    foreach (var item in openingBalanceItem)
+                    {
+                        if (item == null)
+                            return Json(new { success = 0 });
+
+                        item.IsArchived = !item.IsArchived;
+                        item.ArchivedBy = User.Identity.GetUserName();
+                        item.ArchivedDate=DateTime.Now;
+                    }
+                    _context.SaveChanges();
+                }
+                return Json(new { success = 1 });
+            }
+            catch
+            {
+                return Json(new { success = 0 });
+            }
+        }
     }
 }
