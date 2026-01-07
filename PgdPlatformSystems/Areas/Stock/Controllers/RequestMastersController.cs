@@ -1,7 +1,5 @@
 ﻿
 using Dapper;
-using Grpc.Core;
-using Hangfire.States;
 using Main.Services.Common;
 using Main.Services.Models;
 using Microsoft.AspNet.Identity;
@@ -10,11 +8,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using OfficeOpenXml;
 using PgdPlatformSystems.Areas.Stock.Models;
-using PgdPlatformSystems.Data;
 using PgdPlatformSystems.Models;
 using PgdPlatformSystems.Services;
 using QRCoder;
@@ -31,11 +27,6 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Security.Claims;
-using System.Text;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
@@ -1682,7 +1673,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return Json(new { success });
         }
 
-        
+
         public JsonResult ActionDetail(int idDetail, int warehouseid, int statusId, long qtyapprove, int reasonrefuse, int attrebuteValuesID, string attrebuteValuesName, string Description, string Notes)
         {
             RequestMasterLog RequestMasterLogs = new RequestMasterLog();
@@ -4064,6 +4055,19 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return Json(ranks);
         }
+        public JsonResult GetItemTypeForItem(int Id)
+        {
+            if (Id == 0)
+                return Json(0);
+
+            var ItemType = _context.Item.Where(i => i.ItemID == Id).Select(c => new
+            {
+                ID = c.CustdysByid
+            }).FirstOrDefault();
+
+
+            return Json(ItemType);
+        }
 
         [Authorize(Roles = "RequestStorekeeperOrder")]
         public IActionResult AddNewToWarehouse()
@@ -4438,12 +4442,16 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         string AttributeIds = "";
                         string AttributeNames = "";
                         string Notes = "";
+                        var nationalIdRecipient = "";
 
                         if (lines.Length == 10)
                         {
                             AttributeIds = lines[7];
                             AttributeNames = lines[8];
-                            Notes = lines[9];
+                            //Notes = lines[9];
+                            var parts = lines[9].ToString().Split('|');
+                            Notes = parts[0].Trim();
+                            nationalIdRecipient = parts[1].Trim();
                         }
                         else if (lines.Length == 9)
                         {
@@ -4452,7 +4460,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         }
                         else if (lines.Length == 8)
                         {
-                            Notes = lines[7];
+                            //Notes = lines[7];
+                            var parts = lines[7].ToString().Split('|');
+                            Notes = parts[0].Trim();
+                            nationalIdRecipient = parts[1].Trim();
                         }
 
                         if (AttributeIds != "")
@@ -4477,7 +4488,14 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                 }
                             }
                         }
-
+                        if (long.TryParse(nationalIdRecipient, out long id))
+                        {
+                            RequestDetails.NationalIDRecipient = id;
+                        }
+                        else
+                        {
+                            RequestDetails.NationalIDRecipient = null;
+                        }
                         RequestDetails.StatusID = 1;
                         RequestDetails.GroupID = GroupId;
                         RequestDetails.Notes = Notes;
