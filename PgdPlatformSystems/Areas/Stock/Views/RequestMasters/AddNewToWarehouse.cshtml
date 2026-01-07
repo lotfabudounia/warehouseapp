@@ -210,7 +210,7 @@
 
                                 <div class="my-3 col-lg-3 col-12">
                                     <div class="col-12 d-flex justify-content-between">
-                                        <label for="exampleFormControlInput1" class="form-label"> مدير المستودع </label>
+                                        <label for="exampleFormControlInput1" class="form-label"> قائد المنطقة </label>
                                     </div>
                                     <div class="col-auto">
                                         <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
@@ -623,7 +623,7 @@
     function GetMng() {
 
       $.ajax({
-          url: '@Url.Action("GetMngWarehouse", "RequestMasters")',
+          url: '@Url.Action("GetRegionMngWarehouse", "RequestMasters")',
           type: 'Get',
           /*cache: false,*/
           data: {
@@ -809,6 +809,7 @@
         var id = $('#GroupId').val();
         var SupplyDepartmentId = $("#ResponsibleDepartmentID").val();
         var RequestBeneficiaryID = 3;
+         var CurrWarehouseId = $("#WarehouseID").val();
 
         if ($("#ResponsibleDepartmentID").val() == '') {
             SupplyDepartmentId = 0;
@@ -821,12 +822,12 @@
 
         var url = '@Url.Action("GetItemsWithBeneficiaryID", "Movments")';
         $('#ItemId').empty();
-        if (id != '') {
+          if (id != '') {
             $('#ItemId').append($('<option></option>').text('اختر').val('0'));
-            $.getJSON(url, { Id: id, supplyDepartmentId: SupplyDepartmentId, requestBeneficiaryID: RequestBeneficiaryID }, function (response) {
-			$.each(response, function (index, item) {
+            $.getJSON(url, { Id: id, supplyDepartmentId: SupplyDepartmentId, requestBeneficiaryID: RequestBeneficiaryID, warehouseId:CurrWarehouseId }, function (response) {
+            $.each(response, function (index, item) {
                 $('#ItemId').append($('<option></option>').text(item.text).val(item.id));
-        	});
+            });
         });
     }
     else {

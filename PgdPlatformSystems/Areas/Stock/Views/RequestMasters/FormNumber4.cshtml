@@ -54,12 +54,15 @@
                 <tr class="bg-table-header">
                     <th scope="col">رقم الطلب</th>
                     <th scope="col">التاريخ</th>
-                    <th scope="col">رقم المستند</th>
+                    <th scope="col">رقم المستند</th>               
                     <th scope="col">المصدر</th>
                     <th scope="col">الوارد</th>
                     <th scope="col">المنصرف</th>
                     <th scope="col">الرصيد</th>
-                    <th scope="col">الجهة المنصرف لها</th>
+                    <th scope="col">المنطقة</th>
+                    <th scope="col">الأدارة</th>
+                    <th scope="col">النوع</th>
+                    
                 </tr>
                 @foreach (var item in ViewBag.ItemsQuantitie)
                 {
@@ -67,10 +70,13 @@
                         <td>@item.TransactionID</td>
                         <td>@item.CreationDate.ToString("yyyy/MM/dd")</td>
                         <td>@item.NoForm</td>
+                        
                         <td></td>
                         <td>@item.InsideQuantity</td>
                         <td>@item.OutsideQuantity</td>
                         <td>@item.Balance</td>
+                        <td>@item.RegionName</td>
+                        <td>@item.DepartmentName</td>
                         <td>@item.ForWhom (@item.MovementType.Name)</td>
                     </tr>
                 }

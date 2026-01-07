@@ -576,14 +576,26 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
                 {
+                    item.DepartmentName = "----";
+                    item.RegionName = "----";
                     string ToWarehouseName = "";
                     if (item.TypeID == 2)
                     {
                         int ReqID = item.TransactionID;
                         item.NoForm = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.NoForm7).FirstOrDefault();
-                        long ToWarehouseID = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.ToWarehouseID).FirstOrDefault();
+                        var ToWarehouseData = _context.RequestMasters.Where(a => a.Id == ReqID).FirstOrDefault();
+                        long ToWarehouseID = ToWarehouseData.ToWarehouseID;
                         ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
+                        if (ToWarehouseData.DepartmentID > 0)
+                        {
+                            var DeptData = _context.STP_STVW.Where(s => s.STP_ST_ID == ToWarehouseData.DepartmentID).FirstOrDefault();
+                            item.DepartmentName = DeptData.NM_A;
+                            if (DeptData.HR_MJR_ST_ID > 0)
+                            {
+                                item.RegionName = _context.HR_MJR_STS.Where(s => s.HR_MJR_ST_ID == DeptData.HR_MJR_ST_ID && s.IsVisible).Select(s => s.Sec_unt_Nm).FirstOrDefault();
                             }
+                        }
+                    }
                     else if (item.TypeID == 4)
                     {
                         ToWarehouseName = "";
@@ -596,7 +608,6 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                         ToWarehouseName = SupplierName;
                     }
-
 
                     item.ForWhom = ToWarehouseName;
                     item.Balance = Balance + item.InsideQuantity - item.OutsideQuantity;
@@ -649,14 +660,26 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
                 {
+                    item.DepartmentName = "----";
+                    item.RegionName = "----";
                     string ToWarehouseName = "";
                     if (item.TypeID == 2)
                     {
                         int ReqID = item.TransactionID;
                         item.NoForm = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.NoForm7).FirstOrDefault();
-                        long ToWarehouseID = _context.RequestMasters.Where(a => a.Id == ReqID).Select(a => a.ToWarehouseID).FirstOrDefault();
+                        var ToWarehouseData = _context.RequestMasters.Where(a => a.Id == ReqID).FirstOrDefault();
+                        long ToWarehouseID = ToWarehouseData.ToWarehouseID;
                         ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
+                        if (ToWarehouseData.DepartmentID > 0)
+                        {
+                            var DeptData = _context.STP_STVW.Where(s => s.STP_ST_ID == ToWarehouseData.DepartmentID).FirstOrDefault();
+                            item.DepartmentName = DeptData.NM_A;
+                            if (DeptData.HR_MJR_ST_ID > 0)
+                            {
+                                item.RegionName = _context.HR_MJR_STS.Where(s => s.HR_MJR_ST_ID == DeptData.HR_MJR_ST_ID && s.IsVisible).Select(s => s.Sec_unt_Nm).FirstOrDefault();
                             }
+                        }
+                    }
                     else if (item.TypeID == 4)
                     {
                         ToWarehouseName = "";
@@ -1084,7 +1107,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             if (AttrebuteValuesIDs == null || AttrebuteValuesIDs == 0)
             {
-                long[] WarehouseIDs = _context.WarehouseExchangeOfficer.Where(a => a.NationalID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehousesId).ToArray();
+                long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehouseID).ToArray();
 
                 var Data = _context.RequestDetail.Include(t => t.RequestMasters).Include(t => t.Mensuration).Include(t => t.Item).Where(a => a.Id == id).FirstOrDefault();
                 var total = _context.ItemsQuantities.Where(t => t.ItemId == Data.ItemID && WarehouseIDs.Contains(t.WarehouseID)).Sum(i => i.InsideQuantity - i.OutsideQuantity) - _context.RequestDetail.Include(t => t.RequestMasters).Where(t => t.RequestMasters.StatusID != 6 && t.RequestMasters.StatusID != 9 && t.RequestMasters.StatusID != 12 && t.ItemID == Data.ItemID && WarehouseIDs.Contains(t.RequestMasters.WarehouseID) && (t.StatusID == 2 || t.StatusID == 3)).Sum(i => i.QuantityApproved);
@@ -1102,7 +1125,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             else
             {
-                long[] WarehouseIDs = _context.WarehouseExchangeOfficer.Where(a => a.NationalID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehousesId).ToArray();
+                long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Active == true).Select(a => a.WarehouseID).ToArray();
 
                 var Data = _context.RequestDetail.Include(t => t.RequestMasters).Include(t => t.Mensuration).Include(t => t.Item).Where(a => a.Id == id).FirstOrDefault();
                 var TotalQuantitieData = _context.TotalQuantitie.Include(t => t.Item).Where(a => a.ID == AttrebuteValuesIDs).FirstOrDefault();
@@ -1823,6 +1846,9 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          FullName = hr.name,
                          UploadAttach = e.UploadAttach,
                          CreationDate = e.CreationDate,
+                         DepartmentID = hr.hrmjrstid,
+                         DepartmentName2 = e.DepartmentName2,
+                         DepartmentName1 = e.DepartmentName1,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
                          ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == e.ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault()
                      }).ToListAsync()).Skip(skip).Take(Takes);
@@ -1858,6 +1884,9 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          FullName = hr.name,
                          UploadAttach = e.UploadAttach,
                          CreationDate = e.CreationDate,
+                         DepartmentID = hr.hrmjrstid,
+                         DepartmentName2 = e.DepartmentName2,
+                         DepartmentName1 = e.DepartmentName1,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
                          ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == e.ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault(),
                          SendSMS = User.Identity.GetUserName()
@@ -1890,6 +1919,9 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          FullName = hr.name,
                          UploadAttach = e.UploadAttach,
                          CreationDate = e.CreationDate,
+                         DepartmentID = hr.hrmjrstid,
+                         DepartmentName2 = e.DepartmentName2,
+                         DepartmentName1 = e.DepartmentName1,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
                          ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == e.ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault()
                      }).ToListAsync()).Skip(skip).Take(Takes);
@@ -2684,8 +2716,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return View(data);
 
         }
-        public IActionResult ExportExpendedItemsList(    string toDeliveryDateH, string deliveryDateH, string NationalID,
-                                                         int ItemId, int GroupId, int ToWarehouseId, int FromWarehouseId,     int FromRegionId, int ToRegionId)
+        public IActionResult ExportExpendedItemsList(string toDeliveryDateH, string deliveryDateH, string NationalID,
+                                                         int ItemId, int GroupId, int ToWarehouseId, int FromWarehouseId, int FromRegionId, int ToRegionId)
         {
             ExcelPackage.LicenseContext = OfficeOpenXml.LicenseContext.NonCommercial;
 
@@ -4442,7 +4474,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             var DataManager = _context.HR_Employees.Where(a => a.nationalid == RequestMasters.ManagerNationalID).FirstOrDefault();
 
-            //// SendMessage("تم رفع طلب صرف جديد من قبل موظف أرجو الدخول لنظام المستودعات من البوابة الداخلية لإكمال الإجراء", DataManager.mobail);
+            // SendMessage("تم رفع طلب صرف جديد من قبل موظف أرجو الدخول لنظام المستودعات من البوابة الداخلية لإكمال الإجراء", DataManager.mobail);
 
             ViewData["ItemId"] = new SelectList(_context.Item, "ItemID", "Name");
             ViewData["ItemDescriptionId"] = new SelectList(_context.ItemDescriptions, "ID", "Description");

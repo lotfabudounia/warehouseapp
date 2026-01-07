@@ -1318,7 +1318,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             foreach(var Item in data)
             {
                 var CountBook = _context.Custdys.Where(x => x.WarehouseID == Item.WarehouseId && x.ItemID == Item.ItemID && x.AttributeIds == Item.AttributeIds && x.Active == true && x.ReservedForExchange == true).Count();
+                var TotalItemQuantity = _context.Custdys.Where(x => x.WarehouseID == Item.WarehouseId && x.ItemID == Item.ItemID).Count();
+                var TotalIssueItemQuantity = _context.Custdys.Where(x => x.WarehouseID == Item.WarehouseId && x.ItemID == Item.ItemID && !x.Active).Count();
                 Item.QuantitieIsBook = CountBook;
+                Item.TotalQuantity = TotalItemQuantity;
+                Item.TotalIssueQuantity = TotalIssueItemQuantity;
             }
          
 

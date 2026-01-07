@@ -101,22 +101,22 @@
                             </div>
                         </a>
                         }*@
-                        @if (User.IsInRole("ReceivingYardOfficer"))
+                        @if (User.IsInRole("ReceivingYardOfficer") || User.IsInRole("ReceiveRoleAssignDateByIdentity"))
                         {
                             <a href="~/Stock/DatesConfirm/Index">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/DateIcon.png'); background-size: 90px; "></i>
-                                    <h5>تاكيد الموعد</h5>
+                                    <h5>تاكيد الموعد والمستلم للتوريد المباشر</h5>
                                     <h6>شاشة تاكيد الموعد </h6>
                                 </div>
                             </a>
                         }
-                        @if (User.IsInRole("ReceivingYardOfficer"))
+                        @if (User.IsInRole("ReceivingYardOfficer") || User.IsInRole("TechnicalRoleAssignDateByIdentity"))
                         {
                             <a href="~/Stock/Movments/ReceiptTemporary">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                    <h5>استلام تحت الفحص</h5>
+                                    <h5 style="font-size: initial;">استلام تحت الفحص والعضو الفني للتوريد المباشر</h5>
                                     <h6>شاشة استلام مؤقت تحت الفحص </h6>
                                 </div>
                             </a>
@@ -151,7 +151,7 @@
                                 </div>
                             </a>
                         }
-                        @if (User.IsInRole("RequestTechnicale"))
+                        @* @if (User.IsInRole("RequestTechnicale"))
                         {
                             <a href="~/Stock/Movments/OrderToTechnicale">
                                 <div class="Portfolio">
@@ -168,8 +168,8 @@
                                     <h6 class="direct">مدير العضو الفني ( التركيب المباشر )</h6>
                                 </div>
                             </a>
-                        }
-                        @if (User.IsInRole("ReceivingYardManager"))
+                        } *@
+                        @* @if (User.IsInRole("ReceivingYardManager"))
                         {
                             <a href="~/Stock/Movments/OrderToMngWareHouse">
                                 <div class="Portfolio">
@@ -178,23 +178,23 @@
                                     <h6 class="direct">مدير ساحة الإستلام  ( التركيب المباشر )</h6>
                                 </div>
                             </a>
-                        }
+                        } *@
 
                         <a href="~/Stock/Movments/OrderToMngRecipient">
                             <div class="Portfolio">
                                 <i class="" style="background-image: url('../services/Receipt.png'); background-size: 90px; "></i>
                                 <h5> مدير الجهة المستلمة</h5>
-                                <h6 class="direct">مدير الجهة المستلمة ( التركيب المباشر)</h6>
+                                <h6 >تأكيد مدير الجهة المستلمة للتوريد المباشر</h6>
                             </div>
                         </a>
 
-                        <a href="~/Stock/Movments/OrderToRecipient">
+                       @*  <a href="~/Stock/Movments/OrderToRecipient">
                             <div class="Portfolio">
                                 <i class="" style="background-image: url('../services/Receipt.png'); background-size: 90px; "></i>
                                 <h5> تسليم توريد التركيب المباشر </h5>
                                 <h6 class="direct"> تسليم توريد ( التركيب المباشر )</h6>
                             </div>
-                        </a>
+                        </a> *@
 
                         @if (User.IsInRole("ReceivingYardOfficer"))
                         {
