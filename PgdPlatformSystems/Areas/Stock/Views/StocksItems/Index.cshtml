@@ -575,36 +575,6 @@
         }
     });
 
-    function ArchiveItem(ItemID) {
-
-        Swal.fire({
-            title: 'تأكيد العملية',
-            text: 'هل أنت متأكد من تنفيذ العملية؟',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'نعم',
-            cancelButtonText: 'إلغاء'
-        }).then((result) => {
-
-            if (result.isConfirmed) {
-
-                $.ajax({
-                    url: "@Url.Action("ArchiveItem", "StocksItems")",
-                    type: "PUT",
-                    data: { id: ItemID },
-                    success: function () {
-
-                        Swal.fire("تم", "تم تنفيذ العملية بنجاح", "success");
-                        GetStockItemsList(@ViewBag.Page, $("#Take").val());
-                    },
-                    error: function () {
-                        Swal.fire("خطأ", "حدث خطأ أثناء تنفيذ العملية", "error");
-                    }
-                });
-
-            }
-        });
-    }
 </script>
 
 @section Scripts {

@@ -599,6 +599,45 @@
             Swal.fire("خطأ", "حدث خطأ", "error");
         }
     }
+           function ArchiveItem(ItemID, WarehouseId) {
+
+        Swal.fire({
+            title: 'تأكيد العملية',
+            text: 'هل أنت متأكد من تنفيذ العملية؟',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'نعم',
+            cancelButtonText: 'إلغاء'
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+
+                $.ajax({
+                    url: "@Url.Action("ArchiveItem", "OpeningBalances")",
+                    type: "PUT",
+                    data: {
+                        itemId: ItemID,
+                        warehouseId: WarehouseId
+                    },
+                    success: function (data) {
+                        if (data.success === 1) {
+                            Swal.fire("تم", "تم تنفيذ العملية بنجاح", "success")
+                                .then(() => {
+                                 GetOpeningBalancesList($('#WarehouseID').val(),1, 10);
+
+                                });
+                        } else {
+                            Swal.fire("خطأ", "لم يتم تنفيذ العملية", "error");
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("خطأ", "حدث خطأ أثناء تنفيذ العملية", "error");
+                    }
+                });
+
+            }
+        });
+    }
 
     function showData3(Id) {
         $("#AddSerialNumber").modal({ backdrop: "static", keyboard: false });
@@ -1044,7 +1083,7 @@
         //mywindow.close();
 
         return true;
-    }
+    }  
 </script>
 
 

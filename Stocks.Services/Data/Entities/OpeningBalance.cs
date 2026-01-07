@@ -61,6 +61,15 @@ namespace Stocks.Services.Data.Entities
         [Display(Name = "ModifiedBy")]
         public string ModifiedBy { get; set; }
 
+        [Display(Name = "IsArchived")]
+        public bool IsArchived { get; set; } = false;
+
+        [Display(Name = "ArchivedBy")]
+        public string? ArchivedBy { get; set; }
+
+        [Display(Name = "ArchivedDate")]
+        public DateTime? ArchivedDate { get; set; }
+
         [NotMapped]
         [Display(Name = "Upload File")]
         public string ImageQRCode { get; set; }
