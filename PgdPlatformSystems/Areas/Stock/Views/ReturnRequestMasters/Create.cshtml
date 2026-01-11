@@ -133,6 +133,7 @@
                                     <div class="col-auto">
                                         <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
                                         <input asp-for="ManagerName" hidden="hidden" class="form-control" />
+                                        <input type="hidden" id="currentDepartment2" value='@ViewBag.currentDepartment2' name="currentDepartment2">
                                         <input asp-for="ManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
                                         <input hidden="hidden" id="ManagerFlag" name="ManagerFlag">
                                     </div>
@@ -284,7 +285,7 @@
         var ItemID = $("#ItemID").val();
         var ItemsGroupID = $("#ItemsGroupID").val();
         var RequestBeneficiaryID = $("#RequestBeneficiaryID").val();
-        var dataPost = { RequestBeneficiaryId: RequestBeneficiaryID, ItemsGroupID: ItemsGroupID ,ItemID: ItemID};
+        var dataPost = { RequestBeneficiaryId: RequestBeneficiaryID, ItemsGroupID: ItemsGroupID ,ItemID: ItemID,currentDepartment2: $("#currentDepartment2").val()};
 
         $.ajax({
             url: "@Url.Action("SelectedReturnFromCustdyList", "ReturnRequestMasters")",
@@ -300,7 +301,7 @@
     function SelectedReturnList() {
         var ItemsGroupID = $("#ItemsGroupID").val();
         var RequestBeneficiaryID = $("#RequestBeneficiaryID").val();
-        var dataPost = { BeneficiaryId: RequestBeneficiaryID, ItemsGroupID: ItemsGroupID };
+        var dataPost = { BeneficiaryId: RequestBeneficiaryID, ItemsGroupID: ItemsGroupID ,currentDepartment2: $("#currentDepartment2").val()};
 
         $.ajax({
             url: "@Url.Action("SelectedReturnList", "ReturnRequestMasters")",
@@ -397,6 +398,7 @@
     function IsVaildstepper2() {
         var NationalID = $("#NationalID").val();
         var DepartmentID = $("#DepartmentID").val();
+        //var DepartmentID = $("#currentDepartment2").val()
         var LevelName = $("#LevelName").val();
         var HR_JB_ID = $("#HR_JB_ID").val();
         var Mobail = $("#Mobail").val();
@@ -493,6 +495,8 @@
                 url: '@Url.Action("GetEmployeeInfo", "ReturnRequestMasters")',
                 type: 'Get',
                 /*cache: false,*/
+                   data: {currentDepartment2: $("#currentDepartment2").val()
+                },
                 dataType: "json",
                 success: function (data) {
                     if (data != false) {
@@ -500,6 +504,7 @@
                         $('#FullName').val(data.name);
                         $('#NationalID').val(data.nationalid);
                         $('#DepartmentID').val(data.stpstid);
+                         $('#STP_ST_ID').val( $("#currentDepartment2").val());
                         $('#DepartmentName').val(data.stpstname);
                         $('#LevelName').val(data.hrgrdname);
                         $('#LevelId').val(data.hrgrdid);
