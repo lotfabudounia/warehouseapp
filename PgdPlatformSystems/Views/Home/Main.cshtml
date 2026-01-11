@@ -515,7 +515,25 @@
                                     </div>
                                 </a>
                             }
-                       
+                        }
+                        @if (User.IsInRole("ReturnSellReferenceMastersses"))
+                        {
+                            <a href="~/Stock/SellReferenceMastersses/Create">
+                                <div class="Portfolio">
+                                    <i style="background-image: url('../services/approved.png'); background-size: 90px;"></i>
+                                    <h5>إختيار الأصناف للبيع أو الهبة</h5>
+                                    <h6>إكمال إجراءات بيع أو هبة الأصناف</h6>
+                                </div>
+                            </a>
+
+                            <a href="~/Stock/SellOrGiftMasters/Create">
+                                <div class="Portfolio">
+                                    <i style="background-image: url('../services/approved.png'); background-size: 90px;"></i>
+                                    <h5>إسناد أصناف تم عرضها للبيع أو الهبة</h5>
+                                    <h6>إكمال إجراءات بيع أو هبة الأصناف</h6>
+                                </div>
+                            </a>
+                        }
                         <a href="#" id="backid" onclick="GetList(8)">
                             <div class="Portfolio">
                                 <i class="" style="background-image: url('../services/back.png'); background-size: 90px; "></i>
