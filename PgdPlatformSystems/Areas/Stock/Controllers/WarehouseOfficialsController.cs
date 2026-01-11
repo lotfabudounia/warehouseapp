@@ -232,8 +232,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             if (Id == 0)
                 return Json(false);
 
-             
-            var ranks = _context.Warehouse.Where(y => y.HR_MJR_ST_ID == Id && y.IsActive == true && y.WarehouseNatureID == 2).Select(c => new
+              //var ranks = _context.Warehouse.Where(y => y.HR_MJR_ST_ID == Id && y.IsActive == true && y.WarehouseNatureID == 2).Select(c => new
+            var ranks = _context.Warehouse.Where(y => y.HR_MJR_ST_ID == Id && y.IsActive == true ).Select(c => new
             {
                 ID = c.WarehouseID,
                 Text = c.WarehouseName
