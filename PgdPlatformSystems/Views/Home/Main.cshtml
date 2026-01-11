@@ -393,18 +393,7 @@
 
                 <div class="tab-contente" id="pills-tabContent" style="text-align: center;">
                     <div class="tab-pane fade show active" id="showall" role="tabpanel" aria-labelledby="showall-tab">
-                        @if (!User.IsInRole("TechnicalManager"))
-                        {
-                            <a href="#">
-                                <div class="Portfolio">
-                                    <i class="" style="background-image: url('../services/DateIcon.png'); background-size: 90px; "></i>
-                                    <h5>تحت التطوير</h5>
-                                    <h6 class="direct">سيتم تدشينها قريبا</h6>
-                                </div>
-                            </a>
-                        }
-                        @if (User.IsInRole("TechnicalManager"))
-                        {
+                      
                             <a href="~/Stock/ReturnRequestMasters/Create">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
@@ -420,6 +409,16 @@
                                     <h6> طلبات بإنتظار الإعتماد </h6>
                                 </div>
                             </a>
+                            @if (User.IsInRole("ReturnWarehouseManagerApprovalList"))
+                            {
+                                <a href="~/Stock/ReturnRequestMasters/ReturnWarehouseManagerApproval">
+                                    <div class="Portfolio">
+                                        <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                        <h5>مدير مستودع الرجيع</h5>
+                                        <h6> طلبات بإنتظار الإعتماد </h6>
+                                    </div>
+                                </a>
+                            }
                             @if (User.IsInRole("ReturnStorekeepers"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/ChooseReturnDate">
@@ -430,7 +429,7 @@
                                     </div>
                                 </a>
                             }
-                            @if (User.IsInRole("ReturnCheckCommittees"))
+                        @if (User.IsInRole("ReturnStorekeepers"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/SelectionExaminationCommittee">
                                     <div class="Portfolio">
@@ -458,6 +457,16 @@
                                     <h6> الطلبات لدة لجنة الفحص </h6>
                                 </div>
                             </a>
+                            @if (User.IsInRole("AuthorityReturnWarehouseManagerApprovalList"))
+                            {
+                                <a href="~/Stock/ReturnRequestMasters/AuthorityApproval">
+                                    <div class="Portfolio">
+                                        <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                        <h5>موافقة صاحب الصلاحية للرجيع</h5>
+                                        <h6> طلبات بإنتظار الإعتماد </h6>
+                                    </div>
+                                </a>
+                            }
                             @if (User.IsInRole("ReturnStorekeepers"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/DeliveryToWarehouse">
@@ -506,6 +515,24 @@
                                     </div>
                                 </a>
                             }
+                        }
+                        @if (User.IsInRole("ReturnSellReferenceMastersses"))
+                        {
+                            <a href="~/Stock/SellReferenceMastersses/Create">
+                                <div class="Portfolio">
+                                    <i style="background-image: url('../services/approved.png'); background-size: 90px;"></i>
+                                    <h5>إختيار الأصناف للبيع أو الهبة</h5>
+                                    <h6>إكمال إجراءات بيع أو هبة الأصناف</h6>
+                                </div>
+                            </a>
+
+                            <a href="~/Stock/SellOrGiftMasters/Create">
+                                <div class="Portfolio">
+                                    <i style="background-image: url('../services/approved.png'); background-size: 90px;"></i>
+                                    <h5>إسناد أصناف تم عرضها للبيع أو الهبة</h5>
+                                    <h6>إكمال إجراءات بيع أو هبة الأصناف</h6>
+                                </div>
+                            </a>
                         }
                         <a href="#" id="backid" onclick="GetList(8)">
                             <div class="Portfolio">

@@ -117,7 +117,6 @@ namespace Stocks.Services.Data.Entities
         [Display(Name = "ModifiedBy")]
         public string ModifiedBy { get; set; }
 
-
         [NotMapped]
         public string Paging { get; set; }
 
@@ -133,6 +132,7 @@ namespace Stocks.Services.Data.Entities
         public CustodyOn CustodyOn { get; set; }
 
         public ICollection<ItemQuantities> ItemQuantities { get; set; }
+        public ICollection<OpeningBalance> OpeningBalances  { get; set; }
 
 
     }

@@ -2979,7 +2979,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                               DateAr = e.CreationDateAr,
                               ResonReject = e.ResonReject,
                               ReservationReject = e.ReservationReject
-                          }).ToListAsync()).Take(3);
+                          }).ToListAsync()).Take(7);
 
                 var comApproved2 = (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsPresident == true && e.IsActive == true).Join(
                           _context.HR_Employees,  // inner sequence 
@@ -4782,7 +4782,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     i.GroupId == Id &&
                     i.CustdysByid == CustodyOnId &&
                     i.IsActive &&
-
+                    i.IsActive && !i.OpeningBalances.Any(x=>x.IsArchived && x.WarehouseId==warehouseId ) &&
                     (
                         (
                             _context.ItemsQuantities
@@ -4820,7 +4820,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 ranks = _context.Item
                     .Include(x => x.ItemQuantities)
                     .Where(y => y.GroupId == Id && y.CustdysByid == CustodyOnId && ItemsIDs.Contains(y.ItemID) &&
-
+                    y.IsActive && !y.OpeningBalances.Any(x => x.IsArchived && x.WarehouseId == warehouseId) &&
                     (
                         (
                             _context.ItemsQuantities
@@ -4856,7 +4856,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 if (supplyDepartmentId == 0)
                 {
                     ranks = _context.Item.Where(y => y.GroupId == Id &&
-
+                    y.IsActive && !y.OpeningBalances.Any(x => x.IsArchived && x.WarehouseId == warehouseId) &&
                     (
                         (
                             _context.ItemsQuantities
@@ -4890,7 +4890,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     long[] ItemsIDs2 = _context.ItemsOfDepartment.Where(a => a.SupplyDepartmentsID == supplyDepartmentId && a.IsActive == true).Select(a => a.ItemID).ToArray();
 
                     ranks = _context.Item.Where(y => y.GroupId == Id && ItemsIDs2.Contains(y.ItemID) &&
-
+                    y.IsActive && !y.OpeningBalances.Any(x => x.IsArchived && x.WarehouseId == warehouseId) &&
                     (
                         (
                             _context.ItemsQuantities

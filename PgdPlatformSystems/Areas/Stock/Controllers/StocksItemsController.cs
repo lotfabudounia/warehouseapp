@@ -1693,5 +1693,6 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             return _context.Item.Any(e => e.ItemID == id);
         }
+
     }
 }
