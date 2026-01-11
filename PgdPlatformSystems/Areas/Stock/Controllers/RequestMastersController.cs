@@ -1,7 +1,5 @@
 ﻿
 using Dapper;
-using Grpc.Core;
-using Hangfire.States;
 using Main.Services.Common;
 using Main.Services.Models;
 using Microsoft.AspNet.Identity;
@@ -10,11 +8,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using OfficeOpenXml;
 using PgdPlatformSystems.Areas.Stock.Models;
-using PgdPlatformSystems.Data;
 using PgdPlatformSystems.Models;
 using PgdPlatformSystems.Services;
 using QRCoder;
@@ -31,11 +27,6 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Security.Claims;
-using System.Text;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
