@@ -285,6 +285,8 @@
         <h1 class="text-secondary text-md pb-3">طلبات الصرف لدى مسؤول الصرف</h1>
         <div id="RequestsListInventory" class="table-responsive mt-3">
         </div>
+        <div id="PrintRequestDetails" class="table-responsive mt-3">
+        </div>
     </div> 
 
 </div>
@@ -387,8 +389,41 @@
         }
 
     }
+    
 
-    function confirmData(ID) {
+        function PrintRequest(RequestID, WarehouseID) {
+        // if (WarehouseID !== 11) {
+        //     // Masquer le modal de confirmation
+        //     $('#ComfirmDatemodal').modal('hide');
+
+        //     $('#RequestsListDepartment').toast('show');
+
+        //     // Afficher l'alerte
+        //     Swal.fire(
+        //         "تنبيه",
+        //         "لا يمكن طباعة الطلبات إلا من مستودع التقنية والذكاء الاصطناعي (بقيادة القوات)",
+        //         "warning"
+        //     );
+        // } else {
+            // Si warehouseId == 11, procéder à l'impression
+            $.ajax({
+                url: '@Url.Action("PrintRequest", "RequestMasters")',
+                data: { id: RequestID },
+                type: 'GET',
+                success: function(html) {
+                    var printWindow = window.open('', '_blank');
+                    printWindow.document.write(html);
+                    printWindow.document.close();
+                    printWindow.focus();
+                    printWindow.print();
+                },
+                error: function(err) {
+                    alert('Error printing request!');
+                }
+            });
+        //}
+    }
+        function confirmData(ID) {
         $("#ComfirmDatemodal").modal({ backdrop: "static", keyboard: false });
         requestID = ID
         $('#ComfirmDatemodal').modal('show');
