@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using OfficeOpenXml;
+using PgdPlatformSystems.Areas.Stock.Dto;
 using PgdPlatformSystems.Areas.Stock.Models;
 using PgdPlatformSystems.Models;
 using PgdPlatformSystems.Services;
@@ -27,6 +28,7 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
@@ -4711,5 +4713,99 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             return _context.RequestMasters.Any(e => e.Id == id);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> PrintRequest(int id)
+        {
+            try
+            {
+                // ===== Manager info =====
+                int? managerId = _context.STP_STVW
+                    .Where(a => a.STP_ST_ID == 17214)
+                    .Select(a => a.managerId)
+                    .FirstOrDefault();
+
+                var managerInfo = _context.HR_Employees
+                    .Where(e => e.hrempid == managerId)
+                    .Select(e => new
+                    {
+                        Name = e.name,
+                        Grade = e.hrgrdname
+                    })
+                    .FirstOrDefault();
+
+                // ===== Request master =====
+                var data = await _context.RequestMasters
+                    .FirstOrDefaultAsync(a => a.Id == id);
+
+                if (data == null)
+                    return NotFound();
+
+                // ===== Items =====
+                var requestItems = await _context.RequestDetail
+                    .Include(rd => rd.Item)
+                    .Include(rd => rd.Mensuration)
+                    .Where(rd => rd.RequestID == id)
+                    .Select(rd => new PrintRequestItemDto
+                    {
+                        itemName = rd.Item != null ? rd.Item.Name : null,
+                        itemUnit = rd.Mensuration != null ? rd.Mensuration.MensurationName : null,
+
+                        requestedQuantity = rd.Quantity,
+                        acceptedQuantity = rd.QuantityApproved,
+                        balance = rd.Quantity - rd.QuantityApproved,
+                        previouslySpent = rd.ItemsQuantitiesByYear,
+
+                        recipIdentidentityNumber = rd.NationalIDRecipient != null
+                            ? rd.NationalIDRecipient.ToString()
+                            : null,
+
+                        recipientName = rd.NationalIDRecipient != null
+                            ? _context.HR_Employees
+                                .Where(e => e.nationalid == rd.NationalIDRecipient.ToString())
+                                .Select(x => x.name)
+                                .FirstOrDefault()
+                            : null
+                    })
+                    .ToListAsync();
+
+                var requestedDepartment = "";
+                if (!string.IsNullOrWhiteSpace(data.DepartmentName) &&
+                            !string.IsNullOrWhiteSpace(data.DepartmentName2))
+                {
+                    requestedDepartment = $"{data.DepartmentName} > {data.DepartmentName2}";
+                }
+                else if (!string.IsNullOrWhiteSpace(data.DepartmentName))
+                {
+                    requestedDepartment = data.DepartmentName;
+                }
+                else if (!string.IsNullOrWhiteSpace(data.DepartmentName2))
+                {
+                    requestedDepartment = data.DepartmentName2;
+                }
+
+
+                // ===== Final DTO =====
+                var model = new PrintRequestDto
+                {
+                    requestNumber = data.Id,
+                    requestDate = data.CreationDate,
+                    requestedPart = requestedDepartment,
+                    requestedJustification = data.ReasonRequest,
+                    managerName = managerInfo?.Name,
+                    managerGrade = managerInfo?.Grade,
+                    warehouseName = _context.Warehouse.Where (x=>x.WarehouseID == data.WarehouseID).FirstOrDefault().WarehouseName ,
+                    requestItems = requestItems
+                };
+                var jsonString = JsonSerializer.Serialize(model);
+                // IMPORTANT: return PARTIAL VIEW
+                return PartialView("PrintRequest", model);
+            }
+            catch
+            {
+                return StatusCode(500, "حدث خطأ أثناء معالجة الطلب");
+            }
+        }
+
     }
 }
