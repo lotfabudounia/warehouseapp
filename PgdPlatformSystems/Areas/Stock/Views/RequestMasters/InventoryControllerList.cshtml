@@ -103,10 +103,12 @@
             <td>
                 <a href="#" onclick="showData(@RequestMasters.Id)" class="btn btn-secondary">التفاصيل</a>
             </td>
-                
-            <td>
-                    <a href="#" onclick="PrintRequest(@RequestMasters.Id, @RequestMasters.WarehouseID)" class="btn btn-secondary">طباعة</a>
-            </td>
+            @if (RequestMasters.WarehouseID == 11)
+            {
+                    <td>
+                            <a href="#" onclick="PrintRequest(@RequestMasters.Id, @RequestMasters.WarehouseID)" class="btn btn-secondary">طباعة</a>
+                    </td>
+            }
                 
         </tr>
         }

@@ -1882,6 +1882,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          UploadAttach = e.UploadAttach,
                          CreationDate = e.CreationDate,
                          DepartmentID = hr.hrmjrstid,
+                         WarehouseID = e.WarehouseID,
                          DepartmentName2 = e.DepartmentName2,
                          DepartmentName1 = e.DepartmentName1,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
@@ -1922,6 +1923,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          DepartmentID = hr.hrmjrstid,
                          DepartmentName2 = e.DepartmentName2,
                          DepartmentName1 = e.DepartmentName1,
+                         WarehouseID = e.WarehouseID,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
                          ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == e.ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault(),
                          SendSMS = User.Identity.GetUserName()
@@ -1957,6 +1959,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          DepartmentID = hr.hrmjrstid,
                          DepartmentName2 = e.DepartmentName2,
                          DepartmentName1 = e.DepartmentName1,
+                         WarehouseID = e.WarehouseID,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
                          ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == e.ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault()
                      }).ToListAsync()).Skip(skip).Take(Takes);
@@ -4794,7 +4797,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     requestedJustification = data.ReasonRequest,
                     managerName = managerInfo?.Name,
                     managerGrade = managerInfo?.Grade,
-                    warehouseName = _context.Warehouse.Where (x=>x.WarehouseID == data.WarehouseID).FirstOrDefault().WarehouseName ,
+                    warehouseName = _context.Warehouse.Where(x => x.WarehouseID == data.WarehouseID).FirstOrDefault().WarehouseName,
                     requestItems = requestItems
                 };
                 var jsonString = JsonSerializer.Serialize(model);
