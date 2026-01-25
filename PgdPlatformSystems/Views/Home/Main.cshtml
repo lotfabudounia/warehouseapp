@@ -393,23 +393,35 @@
 
                 <div class="tab-contente" id="pills-tabContent" style="text-align: center;">
                     <div class="tab-pane fade show active" id="showall" role="tabpanel" aria-labelledby="showall-tab">
-                      
+                        @if (User.IsInRole("Requests"))
+                        {
                             <a href="~/Stock/ReturnRequestMasters/Create">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
                                     <h5>طلب إرجاع</h5>
                                     <h6> طلب إرجاع جديد </h6>
                                 </div>
+                       
                             </a>
-
+                        <a href="~/Stock/ReturnRequestMasters/MyRequestItemsReturn">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                <h5>طلباتي  </h5>
+                                    <h6>متابعة طلبات الإرجاع </h6>
+                                </div>
+                            </a>
+                                }       
+                        @if (User.IsInRole("ReturnDeptMngrs"))
+                        {
                             <a href="~/Stock/ReturnRequestMasters/ManagerApproval">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                    <h5>مدير الإدارة</h5>
+                                    <h5>مدير الإدارة المرجعة</h5>
                                     <h6> طلبات بإنتظار الإعتماد </h6>
                                 </div>
                             </a>
-                            @if (User.IsInRole("ReturnWarehouseManagerApprovalList"))
+                        }
+                        @if (User.IsInRole("ReturnWarehouseManagerApprovalList"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/ReturnWarehouseManagerApproval">
                                     <div class="Portfolio">
@@ -434,8 +446,8 @@
                                 <a href="~/Stock/ReturnRequestMasters/SelectionExaminationCommittee">
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                        <h5>تحديد العضو الفني و لجنة الفحص</h5>
-                                        <h6> مسؤول لجنة فحص الرجيع </h6>
+                                    <h5>تحديد لجنة الفحص</h5>
+                                    <h6> تحديد مسؤول واعضاء لجنة فحص الرجيع </h6>
                                     </div>
                                 </a>
                             }
@@ -444,7 +456,7 @@
                                 <a href="~/Stock/ReturnRequestMasters/ActionItemStatus">
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                    <h5>مسؤل لجنة الفحص</h5>
+                                    <h5>مسؤول لجنة الفحص</h5>
                                         <h6> تحديد مسار أصناف الرجيع </h6>
                                     </div>
                                 </a>
@@ -472,11 +484,46 @@
                                 <a href="~/Stock/ReturnRequestMasters/DeliveryToWarehouse">
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                        <h5>إستلام الرجيع</h5>
+                                    <h5> إدخال الأصناف لمستودع الرجيع</h5>
                                         <h6> إستلام أصناف طلبات الإرجاع </h6>
                                     </div>
                                 </a>
                             }
+                        @if (User.IsInRole("ReturnStorekeepers"))
+                        {
+                            <a href="~/Stock/ReturnToWarehouses/Create">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                    <h5>اختيار المستودع النظامي</h5>
+                                    <h6> نقل الأصناف الرجيعة لمستودع نظامي </h6>
+                                </div>
+                            </a>
+                          
+                        }
+                        @if (User.IsInRole("ReturnStorekeepers"))
+                        {
+                            <a href="~/Stock/ReturnToWarehouses/MyReturnToWarehouses">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                    <h5>طلبات نقل الأصناف الرجيع</h5>
+                                    <h6>متابعة طلبات نقل الأصناف الرجيع </h6>
+                                </div>
+                            </a>
+                           
+                        }
+                        @if (User.IsInRole("ReturnStorekeepers") || User.IsInRole("WarehouseKeeper"))
+                        {
+                            <a href="~/Stock/ReturnToWarehouses/ReceiveItem">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                    <h5> إدخال الأصناف لمستودع نظامي</h5>
+                                    <h6> إستلام الأصناف من مستودع الرجيع </h6>
+                                </div>
+                            </a>
+
+                           
+                        }
+                    
                             @if (User.IsInRole("ReturnMaintenanceReceipt"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/MaintenanceReceipt">
@@ -487,24 +534,29 @@
                                     </div>
                                 </a>
 
-                                <a href="~/Stock/ReturnRequestMasters/MaintenanceManager">
-                                    <div class="Portfolio">
-                                        <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                        <h5>مدير الصيانة</h5>
-                                        <h6> إكمال إجراءات طلبات الصيانة </h6>
-                                    </div>
-                                </a>
-                            }
+                                
                             @if (User.IsInRole("ReturnTechnicalSpecialist"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/TechnicalSpecialist">
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                        <h5>المختصين الفنيين</h5>
+                                        <h5>المختص الفني </h5>
                                         <h6> إكمال صيانة الأصناف </h6>
                                     </div>
                                 </a>
                             }
+                        @if (User.IsInRole("ReturnMaintenanceReceipt"))
+                        {
+                           
+
+                            <a href="~/Stock/ReturnRequestMasters/MaintenanceManager">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                    <h5>تأكيد الصيانة  </h5>
+                                    <h6>تاكيد الصيانة من قبل مدير الصيانة </h6>
+                                </div>
+                            </a>
+                        }
                             @if (User.IsInRole("ReturnDestroyItems"))
                             {
                                 <a href="~/Stock/ReturnRequestMasters/DestroyItems">

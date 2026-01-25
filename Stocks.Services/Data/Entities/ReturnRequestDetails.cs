@@ -96,8 +96,11 @@ namespace Stocks.Services.Data.Entities
          
         public int CustdyId2 { get; set; }
 
-        [Display(Name = "حالة الصنف 1 تم الإصلاح 0 تحت إجراء الصيانة")]
+        [Display(Name = "حالة الصنف 1 تم الاتلاف 0 تحت إجراء الإتلاف")]
         public int DestroyDetailsStatusId { get; set; }
+
+        [Display(Name = "حالة الصنف 1 تم البيع 0 تحت إجراء البيع")]
+        public int SellDetailsStatusId { get; set; }
 
         public ReturnRequestMaster ReturnRequestMasters { get; set; }
         public Custdy Custdys { get; set; }

@@ -142,6 +142,10 @@ namespace Stocks.Services.Data.Entities
         public string SinMngWarehouse { get; set; }
 
         [NotMapped]
+        [Display(Name = "توقيع صاحب الصلاحية")]
+        public string SinAuthority { get; set; }
+
+        [NotMapped]
         [Display(Name = "توقيع مسؤول لجنة الفحص")]
         public string SinNameCommittee { get; set; }
 

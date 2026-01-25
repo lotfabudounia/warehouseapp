@@ -178,14 +178,12 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 ReturnToWarehouse.ReturnToWarehouseStatusID = 2;
                 ReturnToWarehouse.ModifiedBy = User.Identity.GetUserName();
                 ReturnToWarehouse.ModifiedDate = DateTime.Now;
-
-
                 ReturnToWarehouseLog.RequestID = ReturnToWarehouse.ID;
                 ReturnToWarehouseLog.NationalID = User.Identity.GetUserName();
                 ReturnToWarehouseLog.StatusID = 2;
                 ReturnToWarehouseLog.CreationDate = DateTime.Now;
                 _context.Add(ReturnToWarehouseLog);
-                _context.SaveChangesAsync();
+                _context.SaveChanges();
 
                 var ReturnRequestDetailsSave = _context.ReturnToWarehouseDetails.Include(a => a.ReturnToWarehouse).Include(a => a.Custdys).Where(a => a.ReturnToWarehouseID == id && a.FlagInventoryWarehouse == true).ToList();
 
@@ -199,7 +197,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     ItemQuantitie.WarehouseID = item.ReturnToWarehouse.ToWarehousesID;
                     ItemQuantitie.NationalID = User.Identity.GetUserName();
                     ItemQuantitie.BarCode = item.Custdys.BarCode;
-                    ItemQuantitie.ItemStatusID = 4;
+                    ItemQuantitie.ItemStatusID = item.Custdys.ItemStatusID;
                     ItemQuantitie.TransactionID = item.ID;
                     ItemQuantitie.InsideQuantity = 1;
                     ItemQuantitie.OutsideQuantity = 0;
@@ -208,7 +206,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     _context.ItemsQuantities.Add(ItemQuantitie);
                     _context.SaveChanges();
 
-                    var TotalQuantitieOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.ToWarehousesID && a.ItemStatusID == 4).FirstOrDefault();
+                    var TotalQuantitieOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.ToWarehousesID && a.ItemStatusID == item.Custdys.ItemStatusID).FirstOrDefault();
 
                     if (TotalQuantitieOld != null)
                     {
@@ -234,7 +232,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         TotalQuantitie.WarehouseId = item.ReturnToWarehouse.ToWarehousesID;
                         TotalQuantitie.BarCode = item.Custdys.BarCode;
                         TotalQuantitie.Quantitie = 1;
-                        TotalQuantitie.ItemStatusID = 4;
+                        TotalQuantitie.ItemStatusID = item.Custdys.ItemStatusID;
                         TotalQuantitie.LastUpdate = DateTime.Now;
                         TotalQuantitie.LastUserUpdate = User.Identity.GetUserName();
                         _context.Add(TotalQuantitie);
@@ -259,7 +257,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     ItemQuantitieFrom.WarehouseID = item.ReturnToWarehouse.FromWarehousesID;
                     ItemQuantitieFrom.NationalID = User.Identity.GetUserName();
                     ItemQuantitieFrom.BarCode = item.Custdys.BarCode;
-                    ItemQuantitieFrom.ItemStatusID = 4;
+                    ItemQuantitieFrom.ItemStatusID = item.Custdys.ItemStatusID;
                     ItemQuantitieFrom.TransactionID = item.ID;
                     ItemQuantitieFrom.InsideQuantity = 0;
                     ItemQuantitieFrom.OutsideQuantity = 1;
@@ -268,7 +266,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     _context.ItemsQuantities.Add(ItemQuantitieFrom);
                     _context.SaveChanges();
 
-                    var TotalQuantitieFromOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.FromWarehousesID && a.ItemStatusID == 4).FirstOrDefault();
+                    var TotalQuantitieFromOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.FromWarehousesID && a.ItemStatusID == item.Custdys.ItemStatusID).FirstOrDefault();
 
                     if (TotalQuantitieFromOld != null)
                     {
@@ -304,7 +302,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     Custdys.AttributeIds = item.Custdys.AttributeIds;
                     Custdys.AttributeNames = item.Custdys.AttributeNames;
                     Custdys.Quantity = 1;
-                    Custdys.ItemStatusID = 4;
+                    Custdys.ItemStatusID = item.Custdys.ItemStatusID;
                     Custdys.BarCode = item.Custdys.BarCode;
                     Custdys.Description = item.Custdys.Description;
                     Custdys.CustdyById = 6;
@@ -438,7 +436,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             _context.Add(returnToWarehouseLogs);
             await _context.SaveChangesAsync();
 
-            var Custdy = _context.Custdys.Where(a => a.WarehouseID == returnToWarehouse.FromWarehousesID && a.IsReserved == true && a.NationalID == User.Identity.GetUserName()).ToList();
+            var Custdy = _context.Custdys.Where(a => a.WarehouseID == returnToWarehouse.FromWarehousesID && a.IsReserved == true && a.Active==true && a.NationalID == User.Identity.GetUserName()).ToList();
             
 
             foreach (var item in Custdy)

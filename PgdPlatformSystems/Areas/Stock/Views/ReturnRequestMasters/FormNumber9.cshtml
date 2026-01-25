@@ -18,9 +18,9 @@
     <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
         <div class="col-4 text-end fs-7">
             <p>المملكة العربية السعودية</p>
-            <p>الجهة <span>إدارة المستودعات</span></p>
-            <p> الجهة المرجعة <span>........................</span></p>
-            <p>مستودع <span>@Model.Warehouse.WarehouseName</span></p>
+            <p> <span>إدارة المستودعات</span></p>
+            <p> الجهة المرجعة: <span> @Model.DepartmentName</span></p>
+            <p> <span>@Model.Warehouse.WarehouseName</span></p>
         </div>
         <div class="col-4 text-center d-flex flex-column justify-content-end">
             <p>مستند إرجاع</p>
@@ -316,14 +316,36 @@
                     </table>
                 </tr>
                 <tr>
+                  
                     <table class="table mb-0">
                         <tr>
-                            <td rowspan="4" class="pt-5 text-start">
-                                <p class="mb-1 mb-3">صاحب الصاحية :</p>
-                                <p class="mb-1 mb-3">التوقيع :</p>
+                           
+                            <td rowspan="4" class="pt-3 text-start">
+                               
+                                     @if (ViewBag.HR_Employees5 == null)
+                                    {
+                                    <p class="mb-1 mb-3">صاحب الصلاحية:  </p>
+                                    <p class="mb-1 mb-3">التوقيع :</p>
+                                    <p class="mb-1 mb-3"> التاريخ :  </p>
+                                    }
+                                     else
+                                    {
+                                        @foreach (var item in ViewBag.HR_Employees5)
+                                        {
+                                        <p class="mb-1 mb-3">صاحب الصلاحية :@item.name</p>
+                                        <p class="mb-1 mb-3">التوقيع : تم التوقيع إلكترونيا</p>
+                                        <p class="mb-1 mb-3"> التاريخ : @Model.SinAuthority  </p>
+                                        }
+                                    }
+                             
+                                
+                            
+                               
+                           
                             </td>
-                            <td class=" border-end-0">
-                            </td>
+                            
+                           
+                            
                         </tr>
                     </table>
                 </tr>

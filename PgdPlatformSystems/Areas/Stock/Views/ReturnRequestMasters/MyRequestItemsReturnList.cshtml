@@ -29,7 +29,16 @@
             <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.returnRequestMasterStatus.Name)</td> 
             <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestMasters.RequestBeneficiarys.BeneficiaryName)</td>
             <td>
-                <a href="#" onclick="showData(@ReturnRequestMasters.ID)" class="btn btn-secondary">التفاصيل</a>
+                   @*  @if (ReturnRequestMasters.MaintenanceMasterStatusId == 4)
+                    {
+                        <a href="#" onclick="GetFormNumber3(@ReturnRequestMasters.ID)" class="btn btn-info">نموذج (3)</a>
+                    } *@
+                     @if (ReturnRequestMasters.StatusID == 9)
+                    {
+                        <a href="#" onclick="GetFormNumber9(@ReturnRequestMasters.ID)" class="btn btn-info">نموذج (9)</a>
+                        <a href="#" onclick="GetFormNumber10(@ReturnRequestMasters.ID)" class="btn btn-info">نموذج 10</a>
+                    }
+                    <a href="#" onclick="showData(@ReturnRequestMasters.ID)" class="btn btn-info">التفاصيل</a>
             </td>
         </tr>
         }

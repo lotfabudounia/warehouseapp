@@ -480,8 +480,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             else
                 skip = ((Pages - 1) * Takes);
 
-            total = _context.Custdys.Include(t => t.Item).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).Count();
-            var data = _context.Custdys.Include(t => t.Item).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).OrderByDescending(x => x.StartDate).Skip(skip).Take(Takes).ToList();
+            total = _context.Custdys.Include(t => t.Item).Include(t => t.ItemStatus).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).Count();
+            var data = _context.Custdys.Include(t => t.Item).Include(t => t.ItemStatus).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).OrderByDescending(x => x.StartDate).Skip(skip).Take(Takes).ToList();
 
             foreach (var item in data)
             {
@@ -555,7 +555,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
             }
 
-            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).FirstOrDefault();
+            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).FirstOrDefault();
 
             try
             {
@@ -564,7 +564,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 {
                     data2.LocationName = _context.City.Where(a => a.ID == data2.Warehouse.CityID).Select(a => a.NameAr).FirstOrDefault() + " - " + data2.Warehouse.WarehouseName; ;
                 }
-                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).ToList();
+                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).ToList();
 
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
@@ -639,7 +639,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
             }
 
-            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).FirstOrDefault();
+            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).FirstOrDefault();
 
             try
             {
@@ -648,7 +648,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 {
                     data2.LocationName = _context.City.Where(a => a.ID == data2.Warehouse.CityID).Select(a => a.NameAr).FirstOrDefault() + " - " + data2.Warehouse.WarehouseName;
                 }
-                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).ToList();
+                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).ToList();
 
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
