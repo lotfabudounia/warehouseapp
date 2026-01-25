@@ -166,26 +166,7 @@
             </div>
         </div>
 
-        <div class="modal fade" id="SendToWarehouseManager" tabindex="-1" aria-labelledby="changeDateLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="changeDateLabel"> إرسال الطلب لمدير المستودع  </h5>
-                        <button type="button" class="btn-close ms-0" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-footer justify-content-center">
-                        <br />
-                        <input type="hidden" id="MasterByID" />
-                        <a href="javascript:void(0);" class="btn bg-success text-white mb-0 me-3 mt-1 toast-btn" id="btnSend" alt="تأكيد">
-                            تأكيد
-                        </a>
-                        <a href="#" class="btn bg-danger text-white mb-0 me-3 mt-1 toast-btn" data-bs-dismiss="modal" alt="إلغاء">
-                            إلغاء
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        
 
         <h1 class="text-secondary text-md pb-3">طلبات الإتلاف </h1>
         <input type="hidden" id="RequestID" />
@@ -203,11 +184,7 @@
 </div>
 <script>
 
-    function SendToWarehouseManager(Id) {
-        $('#MasterByID').val(Id);
-        $("#SendToWarehouseManager").modal({ backdrop: "static", keyboard: false });
-        $('#SendToWarehouseManager').modal('show');
-    }
+    
 
     function DestroyItemByID(Id) {
         $('#DetailsByID').val(Id);
@@ -236,46 +213,7 @@
     };
 
 
-    $('#btnSend').click(function () {
-        if ($('#MasterByID').val() == '') {
-            Swal.fire("يجب إختيار الطلب", Text, "error");
-        }
-        else {
-            var dataPost = { MasterByID: $('#MasterByID').val() };
-            $.ajax({
-                url: "@Url.Action("SendToWarehouseManager", "ReturnRequestMasters")",
-                type: "GET",
-                dataType: "html",
-                data: dataPost,
-                success: function (data) {
-                    if (data == 'true') {
-                        $('#MasterByID').val("");
-                        $('#SendToWarehouseManager').modal('hide');
-                        swal.fire({
-                            title: 'تم إكمال إجراء الصيانة للطلب',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'تم ',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            window.location.reload();
-                        });
-                    }
-                    else if (data == 'false') {
-                        $('#MasterByID').val("");
-                        $('#SendToWarehouseManager').modal('hide');
-                        Swal.fire("عدم تطابق", "هناك أصناف لم يتم إكمال إجراء الصيانة لها", "error");
-                    }
-                },
-                error: function (data) {
-                },
-                complete: function (xhr, status) {
-                //$('#showresults').slideDown('slow')
-                }
-            });
-        }
-    });
-
+     
 
     $('#btnDone').click(function () {
         if ($('#DetailsByID').val() == '') {

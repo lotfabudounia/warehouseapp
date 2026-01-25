@@ -521,16 +521,8 @@
                     <li class="nav-item ">
                         <div class="collapse" id="pagesExamples7" style="">
                             <ul class="nav ">
-                            @if (!User.IsInRole("TechnicalManager"))
-                                  { <li class="nav-item ">
-                                    <a class="nav-link text-dark " href="#">
-                                        <span class="sidenav-mini-icon"></span>
-                                        <span class="sidenav-normal  ms-2  ps-1 direct fa-bold">سيتم تدشينها قريبا</span>
-                                    </a>
-                                </li>
-                                  }
-                                  @if (User.IsInRole("TechnicalManager"))
-                                {
+                                  @if (User.IsInRole("Requests"))
+                                    {
                                     <li class="nav-item ">
                                         <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/Create">
                                             <span class="sidenav-mini-icon"> </span>
@@ -543,6 +535,7 @@
                                             <span class="sidenav-normal  ms-2  ps-1"> طلباتي </span>
                                         </a>
                                     </li>
+                                      }
                                     @if (User.IsInRole("ReturnDeptMngrs"))
                                     {
                                         <li class="nav-item ">
@@ -663,7 +656,7 @@
                                         </li>
                                     }
 
-                                }
+                                
                             </ul>
                         </div>
                     </li>

@@ -81,18 +81,20 @@
                             @{i++;}
                             @i
                         </td>
-                        <td>@item.BarCode</td>
-                        @*@if (item.AttributeNames == "")
-                {
-                    <td>@item.Item.Name</td>
-                    }
-                else
-                {*@
-                        <td>@item.Item.Name (@item.Description) </td>
-                        @*}*@
-                        <td>@item.Item.Mensuration.MensurationName</td>
-                        <td>@item.SuppliedQuantityAR</td>
-                        <td>@item.Pricear</td>
+                        <td>@item.Custdys.BarCodeInternal</td>
+                        @if (item.Custdys.AttributeNames == "")
+                        {
+                            <td>@item.Custdys.Item.Name</td>
+                        }
+                        else
+                        {
+                            <td>@item.Custdys.Item.Name (@item.Custdys.AttributeNames) </td>
+                        }
+                        <td>@item.Custdys.Item.Mensuration2.MensurationName</td>
+                       @*  <td>@item.SuppliedQuantityAR</td> *@
+                        <td>1</td>
+                        <td>1</td>
+                       @*  <td>@item.Pricear</td> *@
                         <td>@item.ApproximatePrice</td>
                         <td>@item.Note</td>
                     </tr>
