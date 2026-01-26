@@ -4289,11 +4289,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var STP_PRISN = _context.STP_STVW.Where(a => a.STP_ST_ID == STP_ST_ID).FirstOrDefault();
             if ((User.IsInRole("Requests")))
             {
-                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id == 2), "Id", "BeneficiaryName"); /*a.Id == 1 ||*/
+                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id != 3 ), "Id", "BeneficiaryName"); /*a.Id == 1 ||*/
             }
             else
             {
-                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id == 0), "Id", "BeneficiaryName");/*a.Id == 1 ||*/
+                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id == 1 || a.Id == 0), "Id", "BeneficiaryName");/*a.Id == 1 ||*/
             }
 
             ViewData["GroupId"] = new SelectList(_context.ItemsGroup.Where(x => x.IsActive == true && x.Mechanisms == false && x.SpareParts == false), "Id", "ItemsGroupName");
