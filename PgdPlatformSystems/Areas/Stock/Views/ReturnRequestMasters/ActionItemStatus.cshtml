@@ -193,10 +193,16 @@
                     id: $('#RequestMID2').val(),
                 },
                 /*cache: false,*/
-                dataType: "json",
+                 dataType: "json",
                 success: function (data) {
-                    var obj = jQuery.parseJSON(data); 
-                    window.location.reload();
+                    if (data.success === 1) {
+                        window.location.reload();
+                    } else {
+                        alert(data.message);
+                    }
+                },
+                error: function () {
+                    alert("حصل خطأ أثناء التنفيذ");
                 }
             });
     });

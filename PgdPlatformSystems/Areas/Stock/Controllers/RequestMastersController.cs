@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using OfficeOpenXml;
+using PgdPlatformSystems.Areas.Stock.Dto;
 using PgdPlatformSystems.Areas.Stock.Models;
 using PgdPlatformSystems.Models;
 using PgdPlatformSystems.Services;
@@ -27,6 +28,7 @@ using System.Drawing.Imaging;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
@@ -478,8 +480,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             else
                 skip = ((Pages - 1) * Takes);
 
-            total = _context.Custdys.Include(t => t.Item).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).Count();
-            var data = _context.Custdys.Include(t => t.Item).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).OrderByDescending(x => x.StartDate).Skip(skip).Take(Takes).ToList();
+            total = _context.Custdys.Include(t => t.Item).Include(t => t.ItemStatus).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).Count();
+            var data = _context.Custdys.Include(t => t.Item).Include(t => t.ItemStatus).Include(t => t.CustdyBy).Include(t => t.Item.ItemsType).Where(a => a.BarCode == searchval.Trim() || a.BarCodeInternal.Replace("/", "".ToString()).Contains(searchval.Replace("/", "".ToString()).Trim()) || a.SerialNumber.Contains(searchval.Trim())).OrderByDescending(x => x.StartDate).Skip(skip).Take(Takes).ToList();
 
             foreach (var item in data)
             {
@@ -553,7 +555,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
             }
 
-            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).FirstOrDefault();
+            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).FirstOrDefault();
 
             try
             {
@@ -562,7 +564,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 {
                     data2.LocationName = _context.City.Where(a => a.ID == data2.Warehouse.CityID).Select(a => a.NameAr).FirstOrDefault() + " - " + data2.Warehouse.WarehouseName; ;
                 }
-                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).ToList();
+                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).ToList();
 
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
@@ -637,7 +639,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
             }
 
-            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).FirstOrDefault();
+            var data2 = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).FirstOrDefault();
 
             try
             {
@@ -646,7 +648,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 {
                     data2.LocationName = _context.City.Where(a => a.ID == data2.Warehouse.CityID).Select(a => a.NameAr).FirstOrDefault() + " - " + data2.Warehouse.WarehouseName;
                 }
-                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).ToList();
+                ViewBag.ItemsQuantitie = _context.ItemsQuantities.Include(a => a.Warehouse).Include(a => a.MovementType).Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.ItemId == Itemid && a.WarehouseID == Warehouseid && a.AttributeIds == AttributeIds).OrderBy(a => a.ID).ToList();
 
                 long Balance = 0;
                 foreach (var item in ViewBag.ItemsQuantitie)
@@ -1880,6 +1882,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          UploadAttach = e.UploadAttach,
                          CreationDate = e.CreationDate,
                          DepartmentID = hr.hrmjrstid,
+                         WarehouseID = e.WarehouseID,
                          DepartmentName2 = e.DepartmentName2,
                          DepartmentName1 = e.DepartmentName1,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
@@ -1920,6 +1923,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          DepartmentID = hr.hrmjrstid,
                          DepartmentName2 = e.DepartmentName2,
                          DepartmentName1 = e.DepartmentName1,
+                         WarehouseID = e.WarehouseID,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
                          ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == e.ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault(),
                          SendSMS = User.Identity.GetUserName()
@@ -1955,6 +1959,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                          DepartmentID = hr.hrmjrstid,
                          DepartmentName2 = e.DepartmentName2,
                          DepartmentName1 = e.DepartmentName1,
+                         WarehouseID = e.WarehouseID,
                          DepartmentName = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == hr.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
                          ToWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == e.ToWarehouseID).Select(a => a.WarehouseName).FirstOrDefault()
                      }).ToListAsync()).Skip(skip).Take(Takes);
@@ -4284,11 +4289,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var STP_PRISN = _context.STP_STVW.Where(a => a.STP_ST_ID == STP_ST_ID).FirstOrDefault();
             if ((User.IsInRole("Requests")))
             {
-                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id == 2), "Id", "BeneficiaryName"); /*a.Id == 1 ||*/
+                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id != 3 ), "Id", "BeneficiaryName"); /*a.Id == 1 ||*/
             }
             else
             {
-                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id == 0), "Id", "BeneficiaryName");/*a.Id == 1 ||*/
+                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id == 1 || a.Id == 0), "Id", "BeneficiaryName");/*a.Id == 1 ||*/
             }
 
             ViewData["GroupId"] = new SelectList(_context.ItemsGroup.Where(x => x.IsActive == true && x.Mechanisms == false && x.SpareParts == false), "Id", "ItemsGroupName");
@@ -4711,5 +4716,99 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             return _context.RequestMasters.Any(e => e.Id == id);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> PrintRequest(int id)
+        {
+            try
+            {
+                // ===== Manager info =====
+                int? managerId = _context.STP_STVW
+                    .Where(a => a.STP_ST_ID == 17214)
+                    .Select(a => a.managerId)
+                    .FirstOrDefault();
+
+                var managerInfo = _context.HR_Employees
+                    .Where(e => e.hrempid == managerId)
+                    .Select(e => new
+                    {
+                        Name = e.name,
+                        Grade = e.hrgrdname
+                    })
+                    .FirstOrDefault();
+
+                // ===== Request master =====
+                var data = await _context.RequestMasters
+                    .FirstOrDefaultAsync(a => a.Id == id);
+
+                if (data == null)
+                    return NotFound();
+
+                // ===== Items =====
+                var requestItems = await _context.RequestDetail
+                    .Include(rd => rd.Item)
+                    .Include(rd => rd.Mensuration)
+                    .Where(rd => rd.RequestID == id)
+                    .Select(rd => new PrintRequestItemDto
+                    {
+                        itemName = rd.Item != null ? rd.Item.Name : null,
+                        itemUnit = rd.Mensuration != null ? rd.Mensuration.MensurationName : null,
+
+                        requestedQuantity = rd.Quantity,
+                        acceptedQuantity = rd.QuantityApproved,
+                        balance = rd.Quantity - rd.QuantityApproved,
+                        previouslySpent = rd.ItemsQuantitiesByYear,
+
+                        recipIdentidentityNumber = rd.NationalIDRecipient != null
+                            ? rd.NationalIDRecipient.ToString()
+                            : null,
+
+                        recipientName = rd.NationalIDRecipient != null
+                            ? _context.HR_Employees
+                                .Where(e => e.nationalid == rd.NationalIDRecipient.ToString())
+                                .Select(x => x.name)
+                                .FirstOrDefault()
+                            : null
+                    })
+                    .ToListAsync();
+
+                var requestedDepartment = "";
+                if (!string.IsNullOrWhiteSpace(data.DepartmentName) &&
+                            !string.IsNullOrWhiteSpace(data.DepartmentName2))
+                {
+                    requestedDepartment = $"{data.DepartmentName} > {data.DepartmentName2}";
+                }
+                else if (!string.IsNullOrWhiteSpace(data.DepartmentName))
+                {
+                    requestedDepartment = data.DepartmentName;
+                }
+                else if (!string.IsNullOrWhiteSpace(data.DepartmentName2))
+                {
+                    requestedDepartment = data.DepartmentName2;
+                }
+
+
+                // ===== Final DTO =====
+                var model = new PrintRequestDto
+                {
+                    requestNumber = data.Id,
+                    requestDate = data.CreationDate,
+                    requestedPart = requestedDepartment,
+                    requestedJustification = data.ReasonRequest,
+                    managerName = managerInfo?.Name,
+                    managerGrade = managerInfo?.Grade,
+                    warehouseName = _context.Warehouse.Where(x => x.WarehouseID == data.WarehouseID).FirstOrDefault().WarehouseName,
+                    requestItems = requestItems
+                };
+                var jsonString = JsonSerializer.Serialize(model);
+                // IMPORTANT: return PARTIAL VIEW
+                return PartialView("PrintRequest", model);
+            }
+            catch
+            {
+                return StatusCode(500, "حدث خطأ أثناء معالجة الطلب");
+            }
+        }
+
     }
 }

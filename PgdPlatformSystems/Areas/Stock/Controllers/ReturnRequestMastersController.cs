@@ -456,11 +456,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
         }
 
-
-
+       
         public async Task<IActionResult> DestroyItemsList(int Pages, int Takes, int searchText, string searchval)
         {
-            int[] ReturnRequestMastersIDs = _context.ReturnRequestDetails.Where(a => a.StatusID == 5).Select(a => a.ReturnRequestMastersID).ToArray();
+            int[] ReturnRequestMastersIDs = _context.ReturnRequestDetails.Where(a => a.StatusID == 5 && a.DestroyDetailsStatusId==0).Select(a => a.ReturnRequestMastersID).ToArray();
 
             Paging pg = new Paging(_httpContextAccessor);
             int skip = 0;
@@ -644,7 +643,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public IActionResult CommitteeCheckMasterList(int id, int OrderNumber)
         {
-            int[] RequestIDs = _context.ReturnRequestCommittee.Where(a => a.NationalID == User.Identity.GetUserName() && a.ReturnRequestMasters.StatusID == 10).Select(a => a.ReturnRequestMastersID).ToArray();
+            int[] RequestIDs = _context.ReturnRequestCommittee.Where(a => a.NationalID == User.Identity.GetUserName() && !a.Approved && !a.Rejected && a.ReturnRequestMasters.StatusID == 10).Select(a => a.ReturnRequestMastersID).ToArray();
 
 
             if (id != 0 && OrderNumber == 0)
@@ -861,8 +860,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var Data = _context.HR_Employees.Where(a => a.nationalid == UserName).FirstOrDefault();
             Data.CountOfRequest = _context.ReturnRequestMaster.Where(a => a.NationalID == UserName && a.StatusID != 6 && a.StatusID != 7 && a.StatusID != 8 && a.StatusID != 9 && a.StatusID != 11).Count();
 
-         //   int NationalIdMNG = GetManeger(currentDepartment2);
-            
+            //   int NationalIdMNG = GetManeger(currentDepartment2);
+
             int NationalIdMNG = GetManeger(currentDepartment2);
             if (NationalIdMNG > 0)
             {
@@ -923,9 +922,14 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return Json(new { success = 1 });
         }
 
-        public JsonResult ConfermTrackItems(int ID)
+        public async Task<JsonResult> ConfermTrackItems(int ID)
         {
-            var ReturnRequestMaster1 = _context.ReturnRequestMaster.Where(x => x.ID == ID).FirstOrDefault();
+            var ReturnRequestMaster1 = await _context.ReturnRequestMaster
+               .FirstOrDefaultAsync(x => x.ID == ID);
+
+            if (ReturnRequestMaster1 == null)
+                return Json(new { success = 0, message = "الطلب غير موجود" });
+
             ReturnRequestMaster1.StatusID = 10;
 
             ReturnRequestMasterLog ReturnRequestMasterLogs = new ReturnRequestMasterLog();
@@ -934,12 +938,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ReturnRequestMasterLogs.StatusID = 10;
             ReturnRequestMasterLogs.CreateDate = DateTime.Now;
             _context.Add(ReturnRequestMasterLogs);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
             return Json(new { success = 1 });
         }
-
-
+      
         public async Task<bool> SendMessage(string MassegeBody, string PhoneNumbers)
         {
             //const string baseUrl = "http://app2:219/api/SmsMessage";
@@ -967,7 +970,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return true;
         }
 
-        public JsonResult ApprovalReturnDate(int RequestID, string ReturnDateH, int FromHoursID, int ToHoursID, int HowReturnID)
+        public async Task<JsonResult> ApprovalReturnDate(int RequestID, string ReturnDateH, int FromHoursID, int ToHoursID, int HowReturnID)
         {
             var ReturnRequestMaster1 = _context.ReturnRequestMaster.Include(x => x.Warehouse).Include(x => x.HowReturn).Where(x => x.ID == RequestID).FirstOrDefault();
             ReturnRequestMaster1.StatusID = 3;
@@ -983,7 +986,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ReturnRequestMasterLogs.StatusID = 3;
             ReturnRequestMasterLogs.CreateDate = DateTime.Now;
             _context.Add(ReturnRequestMasterLogs);
-            _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
             ReturnRequestMaster1 = _context.ReturnRequestMaster.Include(x => x.Warehouse).Include(x => x.HowReturn).Where(x => x.ID == RequestID).FirstOrDefault();
 
             if (ReturnRequestMaster1.Mobail is not null && ReturnRequestMaster1.Mobail.Length == 10)
@@ -1157,7 +1160,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             Custdys1.ItemStatusID = 8;
             Custdys1.ModifiedBy = User.Identity.GetUserName();
             Custdys1.ModifiedDate = DateTime.Now;
-            await _context.SaveChangesAsync();
+             await _context.SaveChangesAsync();
 
 
             Success = ReturnRequestDetailsByID.ReturnRequestMastersID;
@@ -1380,7 +1383,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 ReturnRequestMasterLog ReturnRequestMasterLogs = new ReturnRequestMasterLog();
                 ReturnRequestMasterLogs.ReturnRequestMasterID = ReturnRequestMaster1.ID;
                 ReturnRequestMasterLogs.NationalID = User.Identity.GetUserName();
-                ReturnRequestMasterLogs.StatusID = 5;
+                ReturnRequestMasterLogs.StatusID = 14;
                 ReturnRequestMasterLogs.CreateDate = DateTime.Now;
                 _context.Add(ReturnRequestMasterLogs);
                 await _context.SaveChangesAsync();
@@ -1504,7 +1507,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public IActionResult MaintenanceReceiptActionList(int id)
         {
-            var data = _context.ReturnRequestDetails.Where(x => x.ReturnRequestMastersID == id).Include(t => t.ReturnRequestMasters).Include(t => t.Custdys.Item.ItemsGroup).Include(t => t.Custdys.Item).ToList();
+            var data = _context.ReturnRequestDetails.Where(x => x.ReturnRequestMastersID == id && x.StatusID==3).Include(t => t.ReturnRequestMasters).Include(t => t.Custdys.Item.ItemsGroup).Include(t => t.Custdys.Item).ToList();
 
             return View(data);
         }
@@ -1684,7 +1687,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         public JsonResult ActionDeliveryToMaintenance(int id)
         {
             var ReturnRequestMaster = _context.ReturnRequestMaster.Where(a => a.ID == id).FirstOrDefault();
-            var ReturnRequestDetails = _context.ReturnRequestDetails.Where(a => a.ReturnRequestMastersID == id && a.FlagInventoryMaintenance == false).Count();
+            var ReturnRequestDetails = _context.ReturnRequestDetails.Where(a => a.ReturnRequestMastersID == id && a.FlagInventoryMaintenance == false && a.StatusID==3).Count();
 
             if (ReturnRequestDetails == 0)
             {
@@ -1761,25 +1764,27 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             ViewBag.ReturnRequestDetails = _context.ReturnRequestDetails.Include(v => v.Custdys).Include(v => v.Custdys.Item).Include(v => v.Custdys.Item.Mensuration2).Where(v => v.ReturnRequestMastersID == id).ToList();
 
-
-            var data2 = _context.WarehouseOfficial.Where(a => a.WarehouseID == data.WarehouseID && a.WarehouseOfficialTypeID == 4).FirstOrDefault();
+            data.DepartmentName = _context.STP_STVW.Where(a => a.STP_ST_ID == data.STP_ST_ID).Select(a => a.NM_A).FirstOrDefault(); 
+            //var data2 = _context.WarehouseOfficial.Where(a => a.WarehouseID == data.WarehouseID && a.WarehouseOfficialTypeID == 2).FirstOrDefault();
+            var data2 = _context.ReturnRequestMasterLogs.Where(a => a.ReturnRequestMasterID == id && a.StatusID == 2).FirstOrDefault();
             var data3 = _context.ReturnRequestMasterLogs.Where(a => a.ReturnRequestMasterID == id && a.StatusID == 9).FirstOrDefault();
-            var data4 = _context.ReturnRequestMasterLogs.Where(a => a.ReturnRequestMasterID == id && a.StatusID == 2).FirstOrDefault();
+            var data4 = _context.ReturnRequestMasterLogs.Where(a => a.ReturnRequestMasterID == id && a.StatusID == 12).FirstOrDefault();
             var data5 = _context.ReturnRequestMasterLogs.Where(a => a.ReturnRequestMasterID == id && a.StatusID == 10).FirstOrDefault();
+            var data6 = _context.ReturnRequestMasterLogs.Where(a => a.ReturnRequestMasterID == id && a.StatusID == 5).FirstOrDefault();
             //var data4 = _context.HR_Employees.Where(s => s.nationalid == data.NationalID).FirstOrDefault();
 
             string HR_Emp_id = "0";
             string HR_Emp_id2 = "0";
             string HR_Emp_id3 = "0";
             string HR_Emp_id4 = "0";
-
-            if (data2 is not null && data.StatusID == 9)
+            string HR_Emp_id5 = "0";
+            if (data2 is not null)
             {
-                HR_Emp_id = data2.HR_EMP_ID;
-                data.SinMngWarehouse = StringExtensions.ConvertNumerals(data3.CreateDate.ToString("yyyy/MM/dd"), CultureInfo.GetCultureInfo("ar-SA"));
+                HR_Emp_id = data2.NationalID;
+                data.SinMngWarehouse = StringExtensions.ConvertNumerals(data2.CreateDate.ToString("yyyy/MM/dd"), CultureInfo.GetCultureInfo("ar-SA"));
                 ViewBag.HR_Employees = _context.HR_Employees.Where(a => a.nationalid == HR_Emp_id).ToList();
             }
-            if (data3 is not null)
+            if (data3 is not null && data.StatusID == 9)
             {
                 HR_Emp_id2 = data3.NationalID;
                 data.SinRecived = StringExtensions.ConvertNumerals(data3.CreateDate.ToString("yyyy/MM/dd"), CultureInfo.GetCultureInfo("ar-SA"));
@@ -1797,6 +1802,13 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 HR_Emp_id4 = data5.NationalID;
                 data.SinNameCommittee = StringExtensions.ConvertNumerals(data5.CreateDate.ToString("yyyy/MM/dd"), CultureInfo.GetCultureInfo("ar-SA"));
                 ViewBag.HR_Employees4 = _context.HR_Employees.Where(a => a.nationalid == HR_Emp_id4).ToList();
+            }
+
+            if (data6 is not null)
+            {
+                HR_Emp_id5 = data6.NationalID;
+                data.SinAuthority = StringExtensions.ConvertNumerals(data6.CreateDate.ToString("yyyy/MM/dd"), CultureInfo.GetCultureInfo("ar-SA"));
+                ViewBag.HR_Employees5 = _context.HR_Employees.Where(a => a.nationalid == HR_Emp_id5).ToList();
             }
 
             return View(data);
@@ -1894,7 +1906,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             else
             {
-               // var data2 = _context.HR_Employees.Where(x => x.nationalid == User.Identity.GetUserName()).FirstOrDefault();
+                // var data2 = _context.HR_Employees.Where(x => x.nationalid == User.Identity.GetUserName()).FirstOrDefault();
                 var data = _context.Custdys.Include(a => a.Item).Where(x => x.DepartmentID == currentDepartment2 && x.FlagReturn == 1 && x.RequestBeneficiaryID == 2 && x.Item.GroupId == ItemsGroupID && x.Active == true).ToList();
                 foreach (var item in data)
                 {
@@ -1922,7 +1934,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             else
             {
-               // var data2 = _context.HR_Employees.Where(x => x.nationalid == User.Identity.GetUserName()).FirstOrDefault();
+                // var data2 = _context.HR_Employees.Where(x => x.nationalid == User.Identity.GetUserName()).FirstOrDefault();
                 if (ItemID == 0)
                 {
                     var data = _context.Custdys.Include(a => a.Item).Where(x => x.DepartmentID == currentDepartment2 && x.FlagReturn == 0 && x.RequestBeneficiaryID == 2 && x.Item.GroupId == ItemsGroupID && x.Active == true).ToList();
@@ -1984,7 +1996,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             //var Data = _context.HR_Employees.Where(a => a.nationalid == returnRequestMaster.NationalID).FirstOrDefault();
             var Data = _context.STP_STVW.Where(a => a.STP_ST_ID == returnRequestMaster.STP_ST_ID).FirstOrDefault();
             returnRequestMaster.STP_ST_ID = Data.STP_ST_ID;
-            returnRequestMaster.DepartmentIDLVL1 =Convert.ToInt32(Data.LVL);
+            returnRequestMaster.DepartmentIDLVL1 = Convert.ToInt32(Data.LVL);
             returnRequestMaster.CreationDate = DateTime.Now;
             returnRequestMaster.CreatedBy = User.Identity.GetUserName();
             returnRequestMaster.StatusID = 1;
@@ -2004,7 +2016,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var Custdy = _context.Custdys.Where(a => a.Item.GroupId == returnRequestMaster.ItemsGroupID && a.RequestBeneficiaryID == returnRequestMaster.RequestBeneficiaryID && a.FlagReturn == 1 && a.NationalID == User.Identity.GetUserName()).ToList();
             if (returnRequestMaster.RequestBeneficiaryID == 2)
             {
-               // var HR_Employee = _context.HR_Employees.Where(x => x.nationalid == User.Identity.GetUserName()).FirstOrDefault();
+                // var HR_Employee = _context.HR_Employees.Where(x => x.nationalid == User.Identity.GetUserName()).FirstOrDefault();
                 Custdy = _context.Custdys.Where(x => x.Item.GroupId == returnRequestMaster.ItemsGroupID && x.DepartmentID == Data.STP_ST_ID && x.FlagReturn == 1 && x.RequestBeneficiaryID == returnRequestMaster.RequestBeneficiaryID).ToList();
             }
             foreach (var item in Custdy)
