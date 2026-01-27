@@ -4289,7 +4289,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var STP_PRISN = _context.STP_STVW.Where(a => a.STP_ST_ID == STP_ST_ID).FirstOrDefault();
             if ((User.IsInRole("Requests")))
             {
-                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id != 3 ), "Id", "BeneficiaryName"); /*a.Id == 1 ||*/
+                ViewData["RequestBeneficiaryID"] = new SelectList(_context.RequestBeneficiarys.Where(a => a.Id != 3).OrderByDescending(x => x.Id), "Id", "BeneficiaryName"); /*a.Id == 1 ||*/
             }
             else
             {
@@ -4756,8 +4756,39 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                         requestedQuantity = rd.Quantity,
                         acceptedQuantity = rd.QuantityApproved,
-                        balance = rd.Quantity - rd.QuantityApproved,
-                        previouslySpent = rd.ItemsQuantitiesByYear,
+                        //balance = rd.Quantity - rd.QuantityApproved,
+                        balance =
+                                (
+                                    _context.ItemsQuantities
+                                        .Where(t =>
+                                            t.ItemId == rd.ItemID &&
+                                            t.WarehouseID == data.WarehouseID &&
+                                            t.IsReserved == false)
+                                        .Sum(i => (int?)i.InsideQuantity - i.OutsideQuantity) ?? 0
+                                )
+                                -
+                                (
+                                    _context.RequestDetail
+                                        .Where(t =>
+                                            t.ItemID == rd.ItemID &&
+                                            t.RequestMasters.WarehouseID == data.WarehouseID &&
+                                            t.RequestMasters.StatusID != 6 &&
+                                            t.RequestMasters.StatusID != 9 &&
+                                            t.RequestMasters.StatusID != 12 &&
+                                            (t.StatusID == 2 || t.StatusID == 3))
+                                        .Sum(i => (int?)i.QuantityApproved) ?? 0
+                                ),
+                        //previouslySpent = rd.ItemsQuantitiesByYear,
+                        previouslySpent =
+                                _context.RequestDetail
+                                    .Where(a =>
+                                        a.RequestMasters.NationalID == rd.RequestMasters.NationalID &&
+                                        a.RequestMasters.RequestBeneficiaryID == rd.RequestMasters.RequestBeneficiaryID &&
+                                        a.ItemID == rd.ItemID &&
+                                        (a.StatusID == 2 || a.StatusID == 3) &&
+                                        new[] { 3, 6, 8, 9 }.Contains(a.RequestMasters.StatusID)
+                                    )
+                                    .Sum(i => (int?)i.QuantityApproved) ?? 0,
 
                         recipIdentidentityNumber = rd.NationalIDRecipient != null
                             ? rd.NationalIDRecipient.ToString()
