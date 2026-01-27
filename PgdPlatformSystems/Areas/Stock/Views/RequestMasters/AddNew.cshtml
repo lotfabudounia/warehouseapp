@@ -333,7 +333,7 @@
                                 </div>
 
 
-                                <section id="NationalIDRecipientDIv">
+                                <section id="NationalIDRecipientDIv" style="display:none;">
                                     <div class="my-3 col-lg-3 col-6">
                                         <div class="col-12 d-flex justify-content-between">
                                             <label for="exampleFormControlInput1" class="form-label">   المستلم </label>
@@ -502,6 +502,7 @@
             $("#NationalIDRecipient").val('');
             $("#TechnicaleEmployeeName").val('');
             $("#TechnicaleLevelName").val('');
+            $('#NationalIDRecipientDIv').hide();
             document.getElementById("submitButn").disabled = false;
             GetItems();
         };
