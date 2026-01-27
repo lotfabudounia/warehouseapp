@@ -32,6 +32,16 @@
                 @{i++;}
                 @i
             </td>
+            <td>
+                @Html.ActionLink("تحديد كمية الصرف", "Conferm", new { id = RequestMasters.Id }, new { @class = "btn btn-info", title = "تعديل" })
+                <a href="#" onclick="ApproveRequest(this,@RequestMasters.Id)" class="btn btn-info">الموافقة على الطلب</a>
+                @if (RequestMasters.WarehouseID == 11)
+                {
+
+                        <a href="#" onclick="PrintRequest(@RequestMasters.Id, @RequestMasters.WarehouseID)" class="btn btn-info">طباعة</a>
+             
+                }
+            </td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.Id)</td>
             @* <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.StatusName)</td> *@
             <td style="text-align:center">@Html.DisplayFor(modelItem => RequestMasters.FullName)</td>
@@ -96,19 +106,10 @@
                         <a href='~/Attachments/@RequestMasters.UploadAttach' target="_blank" class="btn btn-outline-success btn-sm mr-3"> تحميل </a>
                     }
                 </td>
-            <td>
-                @Html.ActionLink("تحديد كمية الصرف", "Conferm", new { id = RequestMasters.Id }, new { @class = "btn btn-info", title = "تعديل" })
-                <a href="#" onclick="ApproveRequest(this,@RequestMasters.Id)" class="btn btn-info">الموافقة على الطلب</a>
-            </td>
+            
             <td>
                 <a href="#" onclick="showData(@RequestMasters.Id)" class="btn btn-secondary">التفاصيل</a>
             </td>
-            @if (RequestMasters.WarehouseID == 11)
-            {
-                    <td>
-                            <a href="#" onclick="PrintRequest(@RequestMasters.Id, @RequestMasters.WarehouseID)" class="btn btn-secondary">طباعة</a>
-                    </td>
-            }
                 
         </tr>
         }
