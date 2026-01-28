@@ -1,0 +1,414 @@
+﻿@using System.Globalization
+@using PgdPlatformSystems.Areas.Stock.Dto
+@model PrintRequestDto
+
+@{
+    Layout = null;
+
+    var hijri = new HijriCalendar();
+    var today = DateTime.Now;
+    var hijriDate = $"{hijri.GetYear(today)}/{hijri.GetMonth(today):00}/{hijri.GetDayOfMonth(today):00}";
+}
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>بطاقة طلب الصرف</title>
+    <style>
+        /* Pour l'impression */
+        @@media print {
+            @@page {
+                size: A4;
+                margin: 0;
+            }
+
+            body {
+                height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .page {
+                min-height: 297mm;
+                max-height: 297mm;
+                page-break-after: always;
+                position: relative;
+            }
+
+            .content-container {
+                flex-grow: 1;
+            }
+
+            .footer-space {
+                min-height: 0;
+            }
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .items-table th,
+            .items-table td {
+                border: 1px solid #000;
+                padding: 6px 8px;
+                text-align: center;
+                vertical-align: middle;
+            }
+        /* Global reset and black text */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: #000; /* all text black */
+        }
+
+        body {
+            font-family: 'Traditional Arabic', Arial, sans-serif;
+            direction: rtl;
+            font-size: 13px;
+            padding: 0;
+            background: #fff;
+            color: #000;
+            height: 100%;
+        }
+
+        /* Page container */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: auto;
+            border: 2px solid #000;
+            color: #000;
+            position: relative;
+            page-break-after: always;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #000;
+            padding: 15px;
+            color: #000;
+        }
+
+        .header-right h3 {
+            font-size: 14px;
+            margin: 2px 0;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .header-left {
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-logo {
+            flex: 0 0 auto;
+            text-align: center;
+        }
+
+            .header-logo img {
+                max-height: 70px;
+                width: auto;
+            }
+        /* Title */
+        .title {
+            text-align: center;
+            padding: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none; /* ❌ حذف الإطار */
+            background: none; /* احتياط */
+        }
+
+        /* INFO TABLE */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #000; /* all text black */
+            margin-bottom: 15px;
+        }
+
+            .info-table td {
+                padding: 10px;
+                border: 1px solid #000; /* border around all cells */
+                font-size: 12px;
+                color: #000; /* force text black */
+            }
+
+                /* Right column: labels */
+                .info-table td.info-label {
+                    background-color: #999999; /* darker grey */
+                    font-weight: bold; /* bold text */
+                    text-align: center; /* center text */
+                    color: #000; /* black text */
+                    width: 30%;
+                    font-size: 16px;
+                }
+
+                /* Left column: data */
+                .info-table td:not(.info-label) {
+                    background-color: #fff; /* white background */
+                    text-align: right; /* left-align data */
+                    font-weight: normal;
+                    color: #000; /* black text */
+                    width: 70%;
+                }
+        /* Section title */
+        .section-title {
+            background: none;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold; 
+            font-size: 18px;
+        }
+
+        /* ITEMS TABLE */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #000;
+            margin-bottom: 15px;
+        }
+
+            .items-table th {
+                background: #f5f5f5;
+                border: 1px solid #000;
+                font-size: 11px;
+                padding: 6px;
+                color: #000;
+            }
+
+        .items-row {
+            display: flex;
+            border-bottom: 1px solid #000;
+            color: #000;
+        }
+
+            .items-row div {
+                border-left: 1px solid #000;
+                padding: 6px;
+                text-align: center;
+                font-size: 11px;
+                color: #000;
+            }
+
+                .items-row div:last-child {
+                    border-left: none;
+                }
+
+        /* Espace vide avant la signature */
+        .footer-space {
+            min-height: 150px;
+            width: 100%;
+        }
+
+        /* Signature box */
+        .signature-box {
+            padding: 15px;
+            border: 2px solid #000;
+            font-weight: bold;
+            font-size: 20px;
+            margin-top: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .checkbox {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #000;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 20px;
+            font-size: 12px;
+            color: #000;
+        }
+
+        /* Content container */
+        .content-container {
+            padding: 0 15px;
+        }
+
+        .items-table thead th {
+            background-color: #999999 !important;
+            font-weight: bold !important;
+            text-align: center !important;
+            color: #000 !important;
+            font-size: 14px !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-right">
+                <h3>المملكة العربية السعودية</h3>
+                <h3>وزارة الداخلية</h3>
+                <h3>272</h3>
+                <h3>قوات أمن المنشآت</h3>
+                <h3>المساعد للتقنية والذكاء الإصطناعي</h3>
+            </div>
+            <div class="header-logo">
+                <img src="/assets/img/fsf_logo.png" alt="FSF Logo" />
+            </div>
+            <div class="header-left">
+                التاريخ / @hijriDate
+            </div>
+        </div>
+
+        <!-- TITLE -->
+        <div class="title">بطاقة طلب الصرف</div>
+
+        <div class="content-container">
+            <!-- INFO -->
+            <table class="info-table">
+                <tr>
+                    <td class="info-label">رقم الطلب:</td>
+                    <td>@Model.requestNumber</td>
+                </tr>
+                <tr>
+                    <td class="info-label">تاريخ الطلب:</td>
+                    <td>@Model.requestDate?.ToString("yyyy/MM/dd")</td>
+                </tr>
+                <tr>
+                    <td class="info-label">المستودع:</td>
+                    <td>@Model.warehouseName</td>
+                </tr>
+                <tr>
+                    <td class="info-label">الجهة الطالبة:</td>
+                    <td>@Model.requestedPart (@Model.requestedPart)</td>
+                </tr>
+                <tr>
+                    <td class="info-label">مبرر الطلب:</td>
+                    <td>@Model.requestedJustification</td>
+                </tr>
+                
+            </table>
+
+            <!-- ITEMS -->
+            <div class="section-title">معلومات الأصناف المطلوبة</div>
+
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th class="info-label" style="width:20%">اسم الصنف</th>
+                        <th class="info-label" style="width:10%">الوحدة</th>
+                        <th class="info-label" style="width:12%">الكمية المطلوبة</th>
+                        <th class="info-label" style="width:10%">المتبقي</th>
+                        <th class="info-label" style="width:12%">المعتمد</th>
+                        <th class="info-label" style="width:10%">المصروف سابقاً</th>
+                        <th class="info-label" style="width:10%">الهوية</th>
+                        <th class="info-label" style="width:26%">اسم المستلم</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model.requestItems)
+                    {
+                        <tr>
+                            <td>@item.itemName</td>
+                            <td>@item.itemUnit</td>
+                            <td>@item.requestedQuantity</td>
+                            <td>@item.balance</td>
+                            <td>@item.acceptedQuantity</td>
+                            <td>@item.previouslySpent</td>
+                            <td>@item.recipIdentidentityNumber</td>
+                            <td>@item.recipientName</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Espace vide avant la signature -->
+            <div class="footer-space"></div>
+
+            <!-- SIGNATURE BOX -->
+            <div class="signature-box">
+                <div>يعمل من قبل المساعد للتقنية والذكاء الاصطناعي:</div>
+
+                <div style="margin-top: 10px;">
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 10px; font-weight: bold; font-size: 20px;">
+                        <tr>
+                            <td style="vertical-align: top; width: 20%; text-align: right;">
+                                الإجراء المتخذ:
+                            </td>
+                            <td style="vertical-align: top; width: 80%;">
+                                <span class="checkbox"></span> تحت الموافقة
+                                <br /><br />
+                                <span class="checkbox"></span> لم تتم الموافقة بسبب........................................
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <table style="width: 100%; border-collapse: collapse">
+                <tr>
+                    <td style="width: 50%; padding-top: 2px; padding-right: 100px; font-weight: bold; font-size: 14px;">
+                        الختم الرسمي
+                    </td>
+
+                    <td style="vertical-align: top; width: 30%; text-align: right; font-weight: bold;">
+                        <div class="footer" style="font-size: 20px;">
+                            المساعد للتقنية والذكاء الإصطناعي<br />
+                            @Model.managerGrade<br />
+                            @Model.managerName
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
+<script>
+       function PrintElem(elemId) {
+        var elem = document.getElementById(elemId);
+        if (!elem) {
+            alert("Content not found!");
+            return;
+        }
+
+        // Clone the content so it’s safe
+        var content = elem.cloneNode(true);
+
+        // Create a new window for printing
+        var printWindow = window.open('', '_blank', 'width=1200,height=900');
+        printWindow.document.write('<html lang="ar" dir="rtl"><head><title>Print Request</title>');
+
+        // Optional: copy all your page styles
+        Array.from(document.querySelectorAll('style, link[rel="stylesheet"]')).forEach(function(node){
+            printWindow.document.write(node.outerHTML);
+        });
+
+        printWindow.document.write('</head><body>');
+        printWindow.document.body.appendChild(content);
+        printWindow.document.write('</body></html>');
+
+        printWindow.document.close();
+        printWindow.focus();
+        printWindow.print();
+    }
+
+</script>

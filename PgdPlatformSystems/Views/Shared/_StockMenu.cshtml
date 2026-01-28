@@ -521,16 +521,8 @@
                     <li class="nav-item ">
                         <div class="collapse" id="pagesExamples7" style="">
                             <ul class="nav ">
-                            @if (!User.IsInRole("TechnicalManager"))
-                                  { <li class="nav-item ">
-                                    <a class="nav-link text-dark " href="#">
-                                        <span class="sidenav-mini-icon"></span>
-                                        <span class="sidenav-normal  ms-2  ps-1 direct fa-bold">سيتم تدشينها قريبا</span>
-                                    </a>
-                                </li>
-                                  }
-                                  @if (User.IsInRole("TechnicalManager"))
-                                {
+                                  @if (User.IsInRole("Requests"))
+                                    {
                                     <li class="nav-item ">
                                         <a class="nav-link text-dark " href="~/Stock/ReturnRequestMasters/Create">
                                             <span class="sidenav-mini-icon"> </span>
@@ -543,6 +535,7 @@
                                             <span class="sidenav-normal  ms-2  ps-1"> طلباتي </span>
                                         </a>
                                     </li>
+                                      }
                                     @if (User.IsInRole("ReturnDeptMngrs"))
                                     {
                                         <li class="nav-item ">
@@ -637,33 +630,33 @@
                                         <li class="nav-item ">
                                             <a class="nav-link text-dark " href="~/Stock/SellReferenceMastersses/Create">
                                                 <span class="sidenav-mini-icon"> </span>
-                                                <span class="sidenav-normal  ms-2  ps-1"> إختيار أصناف للعرض على منصة البوابة </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إختيار الأصناف للبيع أو الهبة </span>
                                             </a>
                                         </li>
 
                                         <li class="nav-item ">
                                             <a class="nav-link text-dark " href="~/Stock/SellReferenceMastersses/SellRefenanceOrders">
                                                 <span class="sidenav-mini-icon"> </span>
-                                                <span class="sidenav-normal  ms-2  ps-1"> الطلبات المعروضة للهبات </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> الطلبات المعروضة للبيع أو الهبة </span>
                                             </a>
                                         </li>
 
                                         <li class="nav-item ">
                                             <a class="nav-link text-dark " href="~/Stock/SellOrGiftMasters/Create">
                                                 <span class="sidenav-mini-icon"> </span>
-                                                <span class="sidenav-normal  ms-2  ps-1"> إسناد أصناف ما بعد عرضها للهبة </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> إسناد أصناف تم عرضها للبيع أو الهبة </span>
                                             </a>
                                         </li>
 
                                         <li class="nav-item ">
                                             <a class="nav-link text-dark " href="~/Stock/SellOrGiftMasters/SellOrGiftMastersOrders">
                                                 <span class="sidenav-mini-icon"> </span>
-                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات تحت الإجراء للبيع أو للهبة </span>
+                                                <span class="sidenav-normal  ms-2  ps-1"> طلبات البيع أو الهبة </span>
                                             </a>
                                         </li>
                                     }
 
-                                }
+                                
                             </ul>
                         </div>
                     </li>

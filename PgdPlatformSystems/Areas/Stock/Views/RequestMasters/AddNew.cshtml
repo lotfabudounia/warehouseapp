@@ -332,6 +332,49 @@
                                     </div>
                                 </div>
 
+
+                                <section id="NationalIDRecipientDIv" style="display:none;">
+                                    <div class="my-3 col-lg-3 col-6">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label">   المستلم </label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="text" id="NationalIDRecipient" name="NationalIDRecipient" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="  المستلم">
+                                        </div>
+                                    </div>
+
+                                    <div class="my-3 col-lg-9 col-12">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="button" value="بحث" class="btn btn-primary" id="btngetInstallationRecipientMnglID">
+                                        </div>
+                                    </div>
+
+                                    <div class="my-3 col-lg-6 col-12">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label"> إسم المستلم </label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="text" id="TechnicaleEmployeeName" disabled="disabled" name="TechnicaleEmployeeName" class="form-control border-secondary" placeholder="2488543733">
+                                        </div>
+                                    </div>
+
+                                    <div class="my-3 col-lg-6 col-12">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label"> رتبة المستلم</label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="text" id="TechnicaleLevelName" name="TechnicaleLevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                                        </div>
+                                    </div>
+                   
+                                </section>
+
+
+
+
                                 <div class="col-12 my-3 text-center">
                                     <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" alt="اضافة" onclick="IsVaild()">
                                         اضافة
@@ -371,6 +414,7 @@
                                             <th style="display:none"></th>
                                             <th>السمات</th>
                                             <th>الملاحظات</th>
+                                            <th>المستلم</th>
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -391,11 +435,41 @@
     </div>
 </div>
 <script>
+     $('#btngetInstallationRecipientMnglID').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#NationalIDRecipient').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#InstallationRecipientMnglID').val(data[0].nationalid);
+                        $('#TechnicaleLevelName').val(data[0].hrgrdname);
+                        $('#TechnicaleMobail').val(data[0].mobail);
+                        $('#TechnicaleEmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#InstallationRecipientMnglID').val("");
+                        $('#TechnicaleLevelName').val("");
+                        $('#TechnicaleMobail').val("");
+                        $('#TechnicaleEmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
 
         function AddItems() {
-
+                var notesWithRecipient = $('#Notes').val() + '|' + $('#NationalIDRecipient').val();
+                console.log("notesWithRecipient",notesWithRecipient)
             $('#tblitems').append('<tbody><tr id="' + $("#ItemId option:selected").val() + 'R' + $('#AttrebutesValuesID').val() + '"><td>  <input class="PerosnDeptMaped" type="hidden" value="' +
-                $("#ItemId option:selected").text() + 'X' + $('#AttrebutesValuesID').val() + 'X' + $('#Unit').val() + 'X' + $('#ItemId').val() + 'X' + $('#GroupId').val() + 'X' + $('#AttrebutesValuesName').val() + 'X' + $('#Unit').val() + 'X' + $('#Qty').val() + 'X' + $('#Notes').val()
+                $("#ItemId option:selected").text() + 'X' + $('#AttrebutesValuesID').val() + 'X' + $('#Unit').val() + 'X' + $('#ItemId').val() + 'X' + $('#GroupId').val() + 'X' + $('#AttrebutesValuesName').val() + 'X' + $('#Unit').val() + 'X' + $('#Qty').val() + 'X' + notesWithRecipient
                 + '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $("#GroupId option:selected").text() + '"/></td>' +
                 '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $("#ItemId option:selected").text() + '"/></td>' +
                 '<td><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $('#Unit').val() + '"/></td>' +
@@ -406,7 +480,13 @@
                 '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $('#UnitId').val() + '"/></td>' +
                 '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $('#AttrebutesValuesID').val() + '"/></td>' +
                 '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $('#AttrebutesValuesName').val() + '"/></td>' +
-                '<td><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $('#Notes').val() + '"/></td>' +
+@*                 '<td><input readonly class="form-control" id ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $('#Notes').val()+ $('#NationalIDRecipient').val()+ '"/></td>' +
+ *@                 
+ '<td>' +
+        '<input readonly class="form-control" value="' + $('#Notes').val() + '" />' +
+        '<input type="hidden" class="PerosnDeptMaped" name="tblValue ' + $("#ItemId option:selected").val() + $('#AttrebutesValuesID').val() + '" value="' + $('#Notes').val() + '|' + $('#NationalIDRecipient').val() + '" />' +
+    '</td>'+
+ '<td><input readonly class="form-control" value="' + $('#NationalIDRecipient').val() + '"/></td>' +
 
                 '<td onclick="RemoveRow(\'' + $("#ItemId option:selected").val() + 'R' + $('#AttrebutesValuesID').val() + '\')"><a   href="javascript::" class="delete" >حذف<i class="glyphicon glyphicon-remove"  title="حذف"></i></a></td></tr></tbody>')
 
@@ -419,6 +499,10 @@
             $("#AttrebutesValuesName").val('');
             $("#Qty").val('');
             $("#Notes").val('');
+            $("#NationalIDRecipient").val('');
+            $("#TechnicaleEmployeeName").val('');
+            $("#TechnicaleLevelName").val('');
+            $('#NationalIDRecipientDIv').hide();
             document.getElementById("submitButn").disabled = false;
             GetItems();
         };
@@ -862,7 +946,28 @@
             GetAttributes2();
                         }
                     });
-                } else {
+
+
+                     $.ajax({
+                            url: '@Url.Action("GetItemTypeForItem", "RequestMasters")',
+                            type: 'GET',         
+                            data: { Id: id },
+                            success: function (response) {
+                                if (response.id == 2) {
+                                    $('#Qty').val(1).prop('readonly', true);
+                                    $('#NationalIDRecipientDIv').show();
+                                } else {
+                                   $('#Qty').val('').prop('readonly', false);
+                                   $('#NationalIDRecipientDIv').hide();
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error(error);
+        }
+    });
+                } 
+                
+            else {
                     $('#ItemDescriptionId').attr('disabled', 'disabled');
                 }
             }

@@ -193,12 +193,13 @@
         <h1 class="text-secondary text-md pb-3">طلبات الإرجاع </h1>
 
         <div id="MyRequestItemsReturnList" class="table-responsive mt-3">
-
+       
 
         </div>
 
-
-
+        <div id="FormNumber9"></div>
+        <div id="FormNumber3"></div>
+        <div id="FormNumber10"></div>
 
     </div>
 
@@ -286,7 +287,63 @@
         }
 
     }
+    
+    function GetFormNumber3(ID) {
+            var dataPost = { id:ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber3", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    console.log(data);
+                    $('#FormNumber3').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
 
+    function GetFormNumber9(ID) {
+            var dataPost = { id:ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber9", "ReturnRequestMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    console.log(data);
+                    $('#FormNumber9').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
+
+    function GetFormNumber10(ID) {
+          var dataPost = { id: ID, StatusID: 3};
+              $.ajax({
+                  url: "@Url.Action("FormNumber10", "ReturnRequestMasters")",
+                  type: "GET",
+                  dataType: "html",
+                  data: dataPost,
+                  success: function (data) {
+                      console.log(data);
+                      $('#FormNumber9').html(data);
+                  },
+                  error: function (data) {
+                  },
+                  complete: function (xhr, status) {
+                      //$('#showresults').slideDown('slow')
+                  }
+              });
+      };
 </script>
 
 <script>

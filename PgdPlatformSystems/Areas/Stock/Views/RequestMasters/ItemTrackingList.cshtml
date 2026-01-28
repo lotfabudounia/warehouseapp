@@ -14,7 +14,7 @@
             <th>صاحب العهدة</th>
             <th>الصنف</th>
             <th>الرقم التسلسلي الداخلي</th>
-            <th>النوع</th>
+            <th>حالة الصنف</th>
             <th>نوع الحركة</th>
             <th>المستودع</th>
             <th>تاريخ العهدة</th>
@@ -34,7 +34,7 @@
             <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.FullName)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Item.Name) - (@Html.DisplayFor(modelItem => Custdys.AttributeNames))</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.BarCodeInternal)</td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Item.ItemsType.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.ItemStatus.Name)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.CustdyBy.Name)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.WarehouseName)</td>
             <td style="text-align:center">@Custdys.StartDate.ToString("yyyy/MM/dd") </td>

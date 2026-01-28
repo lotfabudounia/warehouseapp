@@ -193,10 +193,16 @@
                     id: $('#RequestMID2').val(),
                 },
                 /*cache: false,*/
-                dataType: "json",
+                 dataType: "json",
                 success: function (data) {
-                    var obj = jQuery.parseJSON(data); 
-                    window.location.reload();
+                    if (data.success === 1) {
+                        window.location.reload();
+                    } else {
+                        alert(data.message);
+                    }
+                },
+                error: function () {
+                    alert("حصل خطأ أثناء التنفيذ");
                 }
             });
     });
@@ -251,47 +257,46 @@
     }
 
 
-    $('#btnDone').click(function () {
-        if ($('#ReturnRequestDetailsStatusID').val() == 1) {
-            Swal.fire("يجب إختيار مسار الصنف", Text, "error");
+        $('#btnDone').click(function () {
+
+        if ($('#ReturnRequestDetailsStatusID').val() === "1") {
+            Swal.fire("يجب إختيار مسار الصنف", "", "error");
+            return;
         }
-        else {
-            var dataPost = { RequestID: $('#RequestDID').val(), ReturnRequestDetailsStatusID: $('#ReturnRequestDetailsStatusID').val() };
-            $.ajax({
-                url: "@Url.Action("ActionDetails", "ReturnRequestMasters")",
-                type: "GET",
-                dataType: "html",
-                data: dataPost,
-                success: function (data) {
-                    var obj = jQuery.parseJSON(data);
-                    if (obj.success == 1) {
-                        $('#RequestDID').val('');
-                        /*$('#RequestMID').val('');*/
-                        $('#ReturnRequestDetailsStatusID').val('');
-                        $('#comitteDone').modal('hide');
-                        Swal.fire("تم إختيار المسار للصنف", Text, "success");
 
-                        swal.fire({
-                            title: 'تم إختيار المسار للصنف',
-                            type: 'success',
-                            buttonsStyling: false,
-                            confirmButtonText: 'تم ',
-                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
-                        }).then((result) => {
-                            GetActionItemStatusDetailsListList3($('#RequestMID').val());
-                        });
+        var dataPost = {
+            RequestID: $('#RequestDID').val(),
+            ReturnRequestDetailsStatusID: $('#ReturnRequestDetailsStatusID').val()
+        };
 
-                        
-                    } 
-                },
-                error: function (data) {
-                },
-                complete: function (xhr, status) {
-                    //$('#showresults').slideDown('slow')
+        $.ajax({
+            url: "@Url.Action("ActionDetails", "ReturnRequestMasters")",
+            type: "GET",
+            dataType: "json",
+            data: dataPost,
+            success: function (obj) {
+
+                if (obj.success == 1) {
+                    $('#RequestDID').val('');
+                    $('#ReturnRequestDetailsStatusID').val('');
+                    $('#comitteDone').modal('hide');
+
+                    Swal.fire({
+                        title: 'تم إختيار المسار للصنف',
+                        icon: 'success',
+                        confirmButtonText: 'تم',
+                        customClass: {
+                            confirmButton: 'btn btn-secondary font-weight-bold'
+                        },
+                        buttonsStyling: false
+                    }).then(() => {
+                        GetActionItemStatusDetailsListList3($('#RequestMID').val());
+                    });
                 }
-            });
-        }
+            }
+        });
     });
+
 
 </script>
   
