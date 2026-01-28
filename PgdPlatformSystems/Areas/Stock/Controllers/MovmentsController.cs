@@ -4761,7 +4761,170 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return Json(ranks);
         }
 
-        public JsonResult GetItemsWithBeneficiaryID(int Id, int supplyDepartmentId, int requestBeneficiaryID, long warehouseId)
+        //public JsonResult GetItemsWithBeneficiaryID(int Id, int supplyDepartmentId, int requestBeneficiaryID, long warehouseId)
+        //{
+        //    if (Id == 0)
+        //        return Json(false);
+
+        //    int CustodyOnId;
+        //    if (requestBeneficiaryID == 1)
+        //    {
+        //        CustodyOnId = 2;
+        //    }
+        //    else
+        //    {
+        //        CustodyOnId = 1;
+        //    }
+
+
+        //    var ranks = _context.Item
+        //        .Where(i =>
+        //            i.GroupId == Id &&
+        //            i.CustdysByid == CustodyOnId &&
+        //            i.IsActive &&
+
+        //            (
+        //                (
+        //                    _context.ItemsQuantities
+        //                        .Where(q =>
+        //                            q.ItemId == i.ItemID &&
+        //                            q.WarehouseID == warehouseId &&
+        //                            q.IsReserved == false
+        //                        )
+        //                        .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
+        //                )
+        //                -
+        //                (
+        //                    _context.RequestDetail
+        //                        .Where(r =>
+        //                            r.ItemID == i.ItemID &&
+        //                            r.RequestMasters.WarehouseID == warehouseId &&
+        //                            !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
+        //                            (r.StatusID == 2 || r.StatusID == 3)
+        //                        )
+        //                        .Sum(r => (long?)r.QuantityApproved) ?? 0
+        //                )
+        //            ) > 0
+        //        )
+        //        .Select(i => new
+        //        {
+        //            ID = i.ItemID,
+        //            Text = i.Name
+        //        });
+
+
+        //    if (supplyDepartmentId > 0)
+        //    {
+        //        long[] ItemsIDs = _context.ItemsOfDepartment.Where(a => a.SupplyDepartmentsID == supplyDepartmentId && a.IsActive == true).Select(a => a.ItemID).ToArray();
+
+        //        ranks = _context.Item
+        //            .Include(x => x.ItemQuantities)
+        //            .Where(y => y.GroupId == Id && y.CustdysByid == CustodyOnId && ItemsIDs.Contains(y.ItemID) &&
+
+        //            (
+        //                (
+        //                    _context.ItemsQuantities
+        //                        .Where(q =>
+        //                            q.ItemId == y.ItemID &&
+        //                            q.WarehouseID == warehouseId &&
+        //                            q.IsReserved == false
+        //                        )
+        //                        .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
+        //                )
+        //                -
+        //                (
+        //                    _context.RequestDetail
+        //                        .Where(r =>
+        //                            r.ItemID == y.ItemID &&
+        //                            r.RequestMasters.WarehouseID == warehouseId &&
+        //                            !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
+        //                            (r.StatusID == 2 || r.StatusID == 3)
+        //                        )
+        //                        .Sum(r => (long?)r.QuantityApproved) ?? 0
+        //                )
+        //            ) > 0)
+        //            .Select(c => new
+        //            {
+        //                ID = c.ItemID,
+        //                Text = c.Name
+        //            });
+
+        //    }
+
+        //    if (requestBeneficiaryID == 3)
+        //    {
+        //        if (supplyDepartmentId == 0)
+        //        {
+        //            ranks = _context.Item.Where(y => y.GroupId == Id &&
+
+        //            (
+        //                (
+        //                    _context.ItemsQuantities
+        //                        .Where(q =>
+        //                            q.ItemId == y.ItemID &&
+        //                            q.WarehouseID == warehouseId &&
+        //                            q.IsReserved == false
+        //                        )
+        //                        .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
+        //                )
+        //                -
+        //                (
+        //                    _context.RequestDetail
+        //                        .Where(r =>
+        //                            r.ItemID == y.ItemID &&
+        //                            r.RequestMasters.WarehouseID == warehouseId &&
+        //                            !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
+        //                            (r.StatusID == 2 || r.StatusID == 3)
+        //                        )
+        //                        .Sum(r => (long?)r.QuantityApproved) ?? 0
+        //                )
+        //            ) > 0)
+        //            .Select(c => new
+        //            {
+        //                ID = c.ItemID,
+        //                Text = c.Name
+        //            });
+        //        }
+        //        else
+        //        {
+        //            long[] ItemsIDs2 = _context.ItemsOfDepartment.Where(a => a.SupplyDepartmentsID == supplyDepartmentId && a.IsActive == true).Select(a => a.ItemID).ToArray();
+
+        //            ranks = _context.Item.Where(y => y.GroupId == Id && ItemsIDs2.Contains(y.ItemID) &&
+
+        //            (
+        //                (
+        //                    _context.ItemsQuantities
+        //                        .Where(q =>
+        //                            q.ItemId == y.ItemID &&
+        //                            q.WarehouseID == warehouseId &&
+        //                            q.IsReserved == false
+        //                        )
+        //                        .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
+        //                )
+        //                -
+        //                (
+        //                    _context.RequestDetail
+        //                        .Where(r =>
+        //                            r.ItemID == y.ItemID &&
+        //                            r.RequestMasters.WarehouseID == warehouseId &&
+        //                            !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
+        //                            (r.StatusID == 2 || r.StatusID == 3)
+        //                        )
+        //                        .Sum(r => (long?)r.QuantityApproved) ?? 0
+        //                )
+        //            ) > 0)
+        //            .Select(c => new
+        //            {
+        //                ID = c.ItemID,
+        //                Text = c.Name
+        //            });
+        //        }
+        //    }
+
+        //    return Json(ranks);
+        //}
+
+        public JsonResult GetItemsWithBeneficiaryID(int Id, int supplyDepartmentId, int requestBeneficiaryID)
         {
             if (Id == 0)
                 return Json(false);
@@ -4776,78 +4939,22 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 CustodyOnId = 1;
             }
 
-
-            var ranks = _context.Item
-                .Where(i =>
-                    i.GroupId == Id &&
-                    i.CustdysByid == CustodyOnId &&
-                    i.IsActive &&
-                    i.IsActive && !i.OpeningBalances.Any(x=>x.IsArchived && x.WarehouseId==warehouseId ) &&
-                    (
-                        (
-                            _context.ItemsQuantities
-                                .Where(q =>
-                                    q.ItemId == i.ItemID &&
-                                    q.WarehouseID == warehouseId &&
-                                    q.IsReserved == false
-                                )
-                                .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
-                        )
-                        -
-                        (
-                            _context.RequestDetail
-                                .Where(r =>
-                                    r.ItemID == i.ItemID &&
-                                    r.RequestMasters.WarehouseID == warehouseId &&
-                                    !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
-                                    (r.StatusID == 2 || r.StatusID == 3)
-                                )
-                                .Sum(r => (long?)r.QuantityApproved) ?? 0
-                        )
-                    ) > 0
-                )
-                .Select(i => new
-                {
-                    ID = i.ItemID,
-                    Text = i.Name
-                });
+            var ranks = _context.Item.Where(y => y.GroupId == Id && y.CustdysByid == CustodyOnId && y.IsActive == true).Select(c => new
+            {
+                ID = c.ItemID,
+                Text = c.Name
+            });
 
 
             if (supplyDepartmentId > 0)
             {
                 long[] ItemsIDs = _context.ItemsOfDepartment.Where(a => a.SupplyDepartmentsID == supplyDepartmentId && a.IsActive == true).Select(a => a.ItemID).ToArray();
 
-                ranks = _context.Item
-                    .Include(x => x.ItemQuantities)
-                    .Where(y => y.GroupId == Id && y.CustdysByid == CustodyOnId && ItemsIDs.Contains(y.ItemID) &&
-                    y.IsActive && !y.OpeningBalances.Any(x => x.IsArchived && x.WarehouseId == warehouseId) &&
-                    (
-                        (
-                            _context.ItemsQuantities
-                                .Where(q =>
-                                    q.ItemId == y.ItemID &&
-                                    q.WarehouseID == warehouseId &&
-                                    q.IsReserved == false
-                                )
-                                .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
-                        )
-                        -
-                        (
-                            _context.RequestDetail
-                                .Where(r =>
-                                    r.ItemID == y.ItemID &&
-                                    r.RequestMasters.WarehouseID == warehouseId &&
-                                    !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
-                                    (r.StatusID == 2 || r.StatusID == 3)
-                                )
-                                .Sum(r => (long?)r.QuantityApproved) ?? 0
-                        )
-                    ) > 0)
-                    .Select(c => new
-                    {
-                        ID = c.ItemID,
-                        Text = c.Name
-                    });
+                ranks = _context.Item.Where(y => y.GroupId == Id && y.CustdysByid == CustodyOnId && ItemsIDs.Contains(y.ItemID)).Select(c => new
+                {
+                    ID = c.ItemID,
+                    Text = c.Name
+                });
 
             }
 
@@ -4855,31 +4962,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             {
                 if (supplyDepartmentId == 0)
                 {
-                    ranks = _context.Item.Where(y => y.GroupId == Id &&
-                    y.IsActive && !y.OpeningBalances.Any(x => x.IsArchived && x.WarehouseId == warehouseId) &&
-                    (
-                        (
-                            _context.ItemsQuantities
-                                .Where(q =>
-                                    q.ItemId == y.ItemID &&
-                                    q.WarehouseID == warehouseId &&
-                                    q.IsReserved == false
-                                )
-                                .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
-                        )
-                        -
-                        (
-                            _context.RequestDetail
-                                .Where(r =>
-                                    r.ItemID == y.ItemID &&
-                                    r.RequestMasters.WarehouseID == warehouseId &&
-                                    !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
-                                    (r.StatusID == 2 || r.StatusID == 3)
-                                )
-                                .Sum(r => (long?)r.QuantityApproved) ?? 0
-                        )
-                    ) > 0)
-                    .Select(c => new
+                    ranks = _context.Item.Where(y => y.GroupId == Id).Select(c => new
                     {
                         ID = c.ItemID,
                         Text = c.Name
@@ -4889,31 +4972,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 {
                     long[] ItemsIDs2 = _context.ItemsOfDepartment.Where(a => a.SupplyDepartmentsID == supplyDepartmentId && a.IsActive == true).Select(a => a.ItemID).ToArray();
 
-                    ranks = _context.Item.Where(y => y.GroupId == Id && ItemsIDs2.Contains(y.ItemID) &&
-                    y.IsActive && !y.OpeningBalances.Any(x => x.IsArchived && x.WarehouseId == warehouseId) &&
-                    (
-                        (
-                            _context.ItemsQuantities
-                                .Where(q =>
-                                    q.ItemId == y.ItemID &&
-                                    q.WarehouseID == warehouseId &&
-                                    q.IsReserved == false
-                                )
-                                .Sum(q => (long?)(q.InsideQuantity - q.OutsideQuantity)) ?? 0
-                        )
-                        -
-                        (
-                            _context.RequestDetail
-                                .Where(r =>
-                                    r.ItemID == y.ItemID &&
-                                    r.RequestMasters.WarehouseID == warehouseId &&
-                                    !new[] { 6, 9, 12 }.Contains(r.RequestMasters.StatusID) &&
-                                    (r.StatusID == 2 || r.StatusID == 3)
-                                )
-                                .Sum(r => (long?)r.QuantityApproved) ?? 0
-                        )
-                    ) > 0)
-                    .Select(c => new
+                    ranks = _context.Item.Where(y => y.GroupId == Id && ItemsIDs2.Contains(y.ItemID)).Select(c => new
                     {
                         ID = c.ItemID,
                         Text = c.Name
