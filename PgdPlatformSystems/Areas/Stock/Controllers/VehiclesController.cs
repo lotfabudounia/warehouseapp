@@ -131,7 +131,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ViewData["YearsTBId"] = new SelectList(_context.YearsTB, "ID", "Name");
             ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name");
             ViewData["CarColorId"] = new SelectList(_context.CarColor, "ID", "Name");
-
+            ViewData["id"] = id;
             var vehicles = await _context.Vehicle
                 .Include(v => v.Car)
                 .Include(v => v.CarColor)
@@ -142,6 +142,24 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
 
             return View(vehicles);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Details(int id, Vehicles vehicles)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+            var vehicle = await _context.Vehicle.FirstOrDefaultAsync(m => m.ID == id);
+            if (vehicle == null)
+            {
+                return NotFound();
+            }
+            
+                vehicle.isconfirm = true;
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
         }
 
         // GET: Stock/Vehicles/Create
@@ -320,6 +338,29 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var HaveChassisNumber = _context.Vehicle.Where(a => a.ChassisNumber == ChassisNumber).Count();
             var HaveSerialNumber = _context.Vehicle.Where(a => a.SerialNumber == SerialNumber).Count();
             var HavePlateNumber = _context.Vehicle.Where(a => a.PlateNumber == PlateNumber && a.Letter1 == Letter1 && a.Letter2 == Letter2 && a.Letter3 == Letter3 && a.LetterE1 == LetterE1 && a.LetterE2 == LetterE2 && a.LetterE3 == LetterE3).Count();
+
+            var success = 1;
+
+            if (HaveChassisNumber > 0)
+            {
+                success = 2;
+            }
+            if (HaveSerialNumber > 0)
+            {
+                success = 3;
+            }
+            if (HavePlateNumber > 0)
+            {
+                success = 4;
+            } 
+            return Json(new { success });
+        }
+        public JsonResult CheckoldVehicles(string id,string SerialNumber, string ChassisNumber, string PlateNumber, string Letter1, string Letter2, string Letter3, string LetterE1, string LetterE2, string LetterE3)
+        {
+            int VId = int.Parse(id);
+            var HaveChassisNumber = _context.Vehicle.Where(a => a.ChassisNumber == ChassisNumber && a.ID!= VId).Count();
+            var HaveSerialNumber = _context.Vehicle.Where(a => a.SerialNumber == SerialNumber && a.ID != VId).Count();
+            var HavePlateNumber = _context.Vehicle.Where(a => a.ID != VId&&a.PlateNumber == PlateNumber && a.Letter1 == Letter1 && a.Letter2 == Letter2 && a.Letter3 == Letter3 && a.LetterE1 == LetterE1 && a.LetterE2 == LetterE2 && a.LetterE3 == LetterE3).Count();
 
             var success = 1;
 

@@ -20,6 +20,8 @@ namespace Stocks.Services.Data.Entities
         public long ItemID { get; set; }
          
         [Display(Name = "المستودع")]
+        [Required]
+        [Range(1, int.MaxValue, ErrorMessage = "يجب اختيار مستودع")]
         public long WarehouseID { get; set; }
 
         [Display(Name = "الهوية")]
@@ -51,6 +53,7 @@ namespace Stocks.Services.Data.Entities
         [ForeignKey("Car")]
         [Required]
         [Display(Name = "السيارة")]
+        [Range(1, int.MaxValue, ErrorMessage = "يجب اختيار سيارة")]
         public int CarID { get; set; }
 
         [ForeignKey("CarColor")]
@@ -119,6 +122,7 @@ namespace Stocks.Services.Data.Entities
         [Display(Name = "ModifiedBy")]
         public string ModifiedBy { get; set; }
 
+        public bool? isconfirm { get; set; }
          
         public Items Item { get; set; }
         public Cars Car { get; set; }
