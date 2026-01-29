@@ -354,3 +354,49 @@
         </div>
     </div>
 </div>
+
+<script type="text/javascript">
+    function PrintElem(divID) {
+        debugger;
+        var divContent = document.getElementById(divID);
+        var WinPrint = window.open('', 'PRINT', 'height=900,width=1800');
+
+        WinPrint.document.write('<html lang="ar" dir="rtl" ><head><title>' + document.title + '</title>');
+        WinPrint.document.write('<link rel="shortcut icon" type="image/x-icon" href="~/assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+         WinPrint.document.write('</head>');
+        
+        WinPrint.document.write(divContent.innerHTML);
+  
+        WinPrint.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        WinPrint.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+        WinPrint.document.close();
+        WinPrint.focus();
+        WinPrint.print();
+        WinPrint.close();
+    }
+</script>
+@* 
+<script type="text/javascript">
+    function PrintElem(elem) {
+        debugger;
+        var mywindow = window.open('', 'PRINT', 'height=900,width=1800');
+        var body = document.getElementById(elem).innerHTML;
+
+        mywindow.document.write('<html lang="ar" dir="rtl"><head><title>' + document.title + '</title>');
+        mywindow.document.write('<link rel="shortcut icon" type="image/x-icon" href="~/assets/img/favicon.png"><link rel="stylesheet" href="../../assets/js/fontawesome.js"/><link rel="stylesheet" href="../../assets/css/material-dashboard.css?v=3.0.2"/><link rel="stylesheet" href="../../assets/css/stepper.css"/><link rel="stylesheet" href="../../assets/css/style.css"/>');
+        mywindow.document.write('</head><body >');
+        mywindow.document.write(body);
+        mywindow.document.write('</div></body>');
+        mywindow.document.write('<scr' + 'ipt src="../../lib/jquery/dist/jquery.js"></scr' + 'ipt><scr' + 'ipt src="../../js/Ajax.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/popper.min.js"></scr' + 'ipt><scr' + 'ipt src="../../assets/js/core/bootstrap.min.js"></sc' + 'ript><script src="../../assets/js/bs-stepper.min.js"></scr' + 'ipt><script src="../../assets/js/material-dashboard.min.js?v=3.0.2"></scr' + 'ipt>');
+        mywindow.document.write('<scr' + 'ipt> const myTimeout = setTimeout(myGreeting, 1000); function myGreeting() {window.print()};</scr' + 'ipt>');
+
+        mywindow.document.write('</html>');
+        mywindow.document.close(); // necessary for IE >= 10
+        mywindow.focus(); // necessary for IE >= 10*/
+
+
+        //mywindow.close();
+
+        //return true;
+    }
+</script> *@

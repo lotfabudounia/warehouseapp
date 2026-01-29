@@ -16,8 +16,9 @@
     <br />
     <div class="card-body">
         <div class="row">
-            <form asp-action="Details">
+            <form asp-action="Details" onsubmit="return submitForm()" name="Vehicleform">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="ID" />
                 <div class="row">
                      
                     <div class="col-md-6">
@@ -121,10 +122,142 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    </br>
-                    &nbsp;&nbsp; <a asp-action="Index" class="btn bg-success text-white mb-0 me-3 toast-btn">عودة</a>
+                    
+                    @if (Model.isconfirm == true)
+                    {
+                        <input type="submit" value="تم تاكيد الفحص" class="btn bg-success text-white mb-0 me-3 toast-btn" style="background-color: green; color: white;" disabled />
+
+                    }
+                    else
+                    {
+                        @* <input type="submit" value="تاكيد الفحص" class="btn bg-success text-white mb-0 me-3 toast-btn" /> *@
+                        <button type="button" class="btn btn-primary" onclick="submitForm()">تاكيد الفحص</button>
+
+                        <a  asp-action="Edit" asp-route-id="@Model.ID" class="btn bg-success text-white mb-0 me-3 toast-btn">تعديل</a>
+                    }
+ 
+                    <a asp-action="Index" class="btn bg-success text-white mb-0 me-3 toast-btn">عودة</a>
                 </div>
             </form>
         </div>
     </div>
 </div>
+<script>
+
+    function submitForm() {
+        var id= $('#ID').val();
+        var TypeOfUseID = $('#TypeOfUseID').val();
+        var CarID = $('#CarID').val();
+        var CarCompanyId = $('#CarCompanyId').val();
+        var YearsID = $('#YearsID').val();
+        var StatusID = $('#StatusID').val();
+        var CarColorId = $('#CarColorId').val();
+        var ChassisNumber = $('#ChassisNumber').val();
+        var SerialNumber = $('#SerialNumber').val();
+        var PlateNumber = $('#PlateNumber').val();
+        var Letter1 = $('#Letter1').val();
+        var Letter2 = $('#Letter2').val();
+        var Letter3 = $('#Letter3').val();
+        var LetterE1 = $('#LetterE1').val();
+        var LetterE2 = $('#LetterE2').val();
+        var LetterE3 = $('#LetterE3').val();
+        var Text = "";
+
+        if (YearsID == 0) {
+            Text = 'فضلاً إختر الموديل';
+        }
+        if (TypeOfUseID == '') {
+            Text = 'فضلاً إختر طبيعة الإستخدام';
+        }
+
+
+        if (CarID == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر السيارة';
+        }
+
+        if (CarCompanyId == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر شركة السيارة';
+        }
+
+        if (YearsID == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر صنة الصنع';
+        }
+
+        if (StatusID == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر حالة المركبة';
+        }
+
+        if (CarColorId == '') {
+            Text = Text + ' -- ' + 'فضلاً إختر اللون';
+        }
+
+        if (ChassisNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم الهيكل';
+        }
+
+        if (SerialNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الرقم التسلسلي';
+        }
+
+        if (PlateNumber == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل رقم اللوحة';
+        }
+
+        if (Letter1 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الأول العربي';
+        }
+
+        if (Letter2 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثاني العربي';
+        }
+
+        if (Letter3 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثالث العربي';
+        }
+
+        if (LetterE1 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الأول العربي';
+        }
+
+        if (LetterE2 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثاني العربي';
+        }
+
+        if (LetterE3 == '') {
+            Text = Text + ' -- ' + 'فضلاً أدخل الحرف الثالث العربي';
+        }
+
+        if (Text != '') {
+            Swal.fire("يجب إكمال البيانات", Text, "error");
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("CheckoldVehicles", "Vehicles")",
+                type: "GET",
+                dataType: "html",
+                data: {id:id ,SerialNumber: SerialNumber, ChassisNumber: ChassisNumber, PlateNumber: PlateNumber, Letter1: Letter1, Letter2: Letter2, Letter3: Letter3, LetterE1: LetterE1, LetterE2: LetterE2, LetterE3: LetterE3},
+                success: function (data) {
+                    var obj = jQuery.parseJSON(data);
+                    if (obj.success == 1) {
+                        document.Vehicleform.submit()
+                    }
+                    else if (obj.success == 2) {
+                        Swal.fire("لم يتم الإدخال", "رقم الهيكل المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                    else if (obj.success == 3) {
+                        Swal.fire("لم يتم الإدخال", "الرقم التسلسلي المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                    else if (obj.success == 4) {
+                        Swal.fire("لم يتم الإدخال", "رقم اللوحة المدخل مسجل مسبقا لمركبة أخرى", "error");
+                    }
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+        }
+    }
+
+</script>

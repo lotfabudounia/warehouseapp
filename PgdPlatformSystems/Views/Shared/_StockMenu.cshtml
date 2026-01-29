@@ -744,8 +744,7 @@
 
 
 
-        @if (User.IsInRole("MovementAddNew"))
-        {
+        
             <li class="nav-item">
                 <a data-bs-toggle="collapse" href="#pagesExamples10" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
                     <div class="icons-bg text-dark text-center ms-2 d-flex align-items-center justify-content-center">
@@ -767,12 +766,21 @@
                                             </a>
                                         </li>
                                     }
-                                    @if (User.IsInRole("TechnicalManager"))
+                                @if (User.IsInRole("TechnicalManager") || User.IsInRole("WarehouseKeeper"))
                                     {
                                         <li class="nav-item ">
                                             <a class="nav-link text-dark " href="~/Stock/Vehicles/Index">
                                                 <span class="sidenav-mini-icon"> </span>
                                                 <span class="sidenav-normal  ms-2  ps-1"> المركبات </span>
+                                            </a>
+                                        </li>
+                                    }
+                                    @if (User.IsInRole("TechnicalManager") || User.IsInRole("WarehouseKeeper"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/VehiclesNotComplete/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1">   بيانات المركبات الناقصة </span>
                                             </a>
                                         </li>
                                     }  
@@ -782,7 +790,7 @@
                     </ul>
                 </div>
             </li>
-        }
+       
 
 
         <li class="nav-item">
