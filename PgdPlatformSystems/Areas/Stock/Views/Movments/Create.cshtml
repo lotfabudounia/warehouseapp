@@ -1085,22 +1085,22 @@
             return;
         }
 
-        $.ajax({
-                url: '@Url.Action("CheckConfermationNo", "Movments")',
-                type: 'Get',
-                data: {
-                    ConfermationNo: $("#ConfermationNo").val(),
-                    warehouseId: $("#WarehouseId").val(),
-                },
-                /*cache: false,*/
-                dataType: "json",
-                success: function (data) {
-                    if (data != false) {
-                        Swal.fire("خطأ", 'رقم التعميد موجود مسبقا لنفس المنطقة ولا يمكن تكرار رقم التعميد', "error");
-                        stepper1.previous();
-                    }
-                }
-            });
+        // $.ajax({
+        //         url: '@Url.Action("CheckConfermationNo", "Movments")',
+        //         type: 'Get',
+        //         data: {
+        //             ConfermationNo: $("#ConfermationNo").val(),
+        //             warehouseId: $("#WarehouseId").val(),
+        //         },
+        //         /*cache: false,*/
+        //         dataType: "json",
+        //         success: function (data) {
+        //             if (data != false) {
+        //                 Swal.fire("خطأ", 'رقم التعميد موجود مسبقا لنفس المنطقة ولا يمكن تكرار رقم التعميد', "error");
+        //                 stepper1.previous();
+        //             }
+        //         }
+        //     });
 
     };
 
