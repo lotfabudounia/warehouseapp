@@ -55,32 +55,32 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 switch (searchText)
                 {
                     case 1:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.Car.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Count();
-                        var data = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.Car.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Skip(skip).Take(Takes);
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.Car.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Count();
+                        var data = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.Car.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Skip(skip).Take(Takes);
                         paging = pg.Pagination(total, Pages, Takes, offset, "", "Vehicles", "/Index", "");
                         ViewBag.Paging = paging;
                         return View(data);
                     case 2:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.VehicleUseTypes.Name.Contains(searchval)   && ( WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Count();
-                        var data5 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.VehicleUseTypes.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Skip(skip).Take(Takes);
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.VehicleUseTypes.Name.Contains(searchval)   && ( WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Count();
+                        var data5 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.VehicleUseTypes.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Skip(skip).Take(Takes);
                         paging = pg.Pagination(total, Pages, Takes, offset, "", "Vehicles", "/Index", "");
                         ViewBag.Paging = paging;
                         return View(data5);
                     case 3:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.SerialNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Count();
-                        var data2 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.SerialNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Skip(skip).Take(Takes);
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.SerialNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Count();
+                        var data2 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.SerialNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Skip(skip).Take(Takes);
                         paging = pg.Pagination(total, Pages, Takes, offset, "", "Vehicles", "/Index", "");
                         ViewBag.Paging = paging;
                         return View(data2);
                     case 4:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.ChassisNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Count();
-                        var data3 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.ChassisNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Skip(skip).Take(Takes);
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.ChassisNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Count();
+                        var data3 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.ChassisNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Skip(skip).Take(Takes);
                         paging = pg.Pagination(total, Pages, Takes, offset, "", "Vehicles", "/Index", "");
                         ViewBag.Paging = paging;
                         return View(data3);
                     case 5:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.PlateNumber==searchval && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Count();
-                        var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.PlateNumber==searchval && (WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null)).Skip(skip).Take(Takes);
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.PlateNumber==searchval && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Count();
+                        var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.PlateNumber==searchval && (WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null)).Skip(skip).Take(Takes);
                         paging = pg.Pagination(total, Pages, Takes, offset, "", "Vehicles", "/Index", "");
                         ViewBag.Paging = paging;
                         return View(data4);
@@ -92,8 +92,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     skip = 0;
                 else
                     skip = ((Pages - 1) * Takes);
-                total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x =>  WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null ).Count();
-                var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x =>  WarehouseIDs.Contains(x.WarehouseID) || x.NationalID != null).Skip(skip).Take(Takes);
+                total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x =>  WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null ).Count();
+                var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x =>  WarehouseIDs.Contains(x.WarehouseID) && x.NationalID != null).Skip(skip).Take(Takes);
                 paging = pg.Pagination(total, Pages, Takes, offset, "", "Vehicles", "/Index", "");
                 ViewBag.Paging = paging;
                 return View(data4);
