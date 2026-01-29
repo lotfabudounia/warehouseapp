@@ -502,7 +502,7 @@ namespace Stocks.Services.Migrations
                     b.Property<int?>("VehiclesTableID")
                         .HasColumnType("int");
 
-                    b.Property<long>("WarehouseID")
+                    b.Property<long?>("WarehouseID")
                         .HasColumnType("bigint");
 
                     b.HasKey("ID");
@@ -2403,6 +2403,12 @@ namespace Stocks.Services.Migrations
                         .HasColumnType("bigint")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<string>("ArchivedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("ArchivedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("AttributeValueID")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -2424,6 +2430,9 @@ namespace Stocks.Services.Migrations
 
                     b.Property<string>("InternalCode")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
 
                     b.Property<long>("ItemId")
                         .HasColumnType("bigint");
@@ -2610,6 +2619,9 @@ namespace Stocks.Services.Migrations
 
                     b.Property<DateTime>("ModifiedDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<long?>("NationalIDRecipient")
+                        .HasColumnType("bigint");
 
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
@@ -3280,6 +3292,9 @@ namespace Stocks.Services.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("ReturnRequestMastersID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SellDetailsStatusId")
                         .HasColumnType("int");
 
                     b.Property<long>("ShelfLife")
@@ -4818,6 +4833,9 @@ namespace Stocks.Services.Migrations
                     b.Property<int>("inventoryCount")
                         .HasColumnType("int");
 
+                    b.Property<bool?>("isconfirm")
+                        .HasColumnType("bit");
+
                     b.HasKey("ID");
 
                     b.HasIndex("CarColorId");
@@ -5544,7 +5562,7 @@ namespace Stocks.Services.Migrations
                         .HasForeignKey("ItemDescriptionID");
 
                     b.HasOne("Stocks.Services.Data.Entities.Items", "Item")
-                        .WithMany()
+                        .WithMany("ItemQuantities")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -5921,7 +5939,7 @@ namespace Stocks.Services.Migrations
             modelBuilder.Entity("Stocks.Services.Data.Entities.OpeningBalance", b =>
                 {
                     b.HasOne("Stocks.Services.Data.Entities.Items", "Item")
-                        .WithMany()
+                        .WithMany("OpeningBalances")
                         .HasForeignKey("ItemId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -6580,6 +6598,13 @@ namespace Stocks.Services.Migrations
                     b.Navigation("WarehouseNature");
 
                     b.Navigation("WarehousesCategory");
+                });
+
+            modelBuilder.Entity("Stocks.Services.Data.Entities.Items", b =>
+                {
+                    b.Navigation("ItemQuantities");
+
+                    b.Navigation("OpeningBalances");
                 });
 #pragma warning restore 612, 618
         }

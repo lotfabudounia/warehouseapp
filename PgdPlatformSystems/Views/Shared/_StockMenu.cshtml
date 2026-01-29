@@ -775,6 +775,15 @@
                                                 <span class="sidenav-normal  ms-2  ps-1"> المركبات </span>
                                             </a>
                                         </li>
+                                    }
+                                    @if (User.IsInRole("TechnicalManager") || User.IsInRole("WarehouseKeeper"))
+                                    {
+                                        <li class="nav-item ">
+                                            <a class="nav-link text-dark " href="~/Stock/VehiclesNotComplete/Index">
+                                                <span class="sidenav-mini-icon"> </span>
+                                                <span class="sidenav-normal  ms-2  ps-1">   بيانات المركبات الناقصة </span>
+                                            </a>
+                                        </li>
                                     }  
                                 </ul>
                             </div>

@@ -18,6 +18,7 @@
             <th>الفئة</th>
             <th>رقم السيارة</th>
             <th>هوية المستلم</th>
+            <th>المراجعة</th>
             <th></th>
             <th></th>
         </tr>
@@ -38,6 +39,16 @@
             <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.Car.Name)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.PlateNumber)  @Html.DisplayFor(modelItem => Vehicle.Letter1)  @Html.DisplayFor(modelItem => Vehicle.Letter2)  @Html.DisplayFor(modelItem => Vehicle.Letter3)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => Vehicle.NationalID)</td>
+                <td style="text-align:center">
+                    @if (Vehicle.isconfirm == true)
+                    {
+                        <h7 class="modal-title" style="background-color: green; color: white;" id="changeDateLabel"> تم التاكيد</h7>
+                    }
+                    else
+                    {
+                        <h7 class="modal-title" id="changeDateLabel"> لم يتم التاكيد</h7>
+                    }
+                </td>
             <td>
                 @Html.ActionLink(" ", "Edit", new { id = Vehicle.ID }, new { @class = "fa fa-edit", title = "تعديل" }) &nbsp;|&nbsp;
                 @Html.ActionLink(" ", "Details", new { id = Vehicle.ID }, new { @class = "fa fa-info-circle", title = "تفاصيل" })
