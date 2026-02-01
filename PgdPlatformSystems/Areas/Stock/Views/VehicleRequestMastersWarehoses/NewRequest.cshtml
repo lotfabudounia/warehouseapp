@@ -320,7 +320,32 @@
         }
 
         if (Text == '') {
-            stepper1.next();
+                   $.ajax({
+                  url: '@Url.Action("CheckNotComplete", "VehicleRequestMastersWarehoses")',
+                      type: 'GET',
+                      dataType: "html",
+                      data: { WarehouseID: ToWarehouseID},
+                      success: function (data) {
+                         var obj = jQuery.parseJSON(data);
+                  if (obj.success == 1)
+                  {
+                       stepper1.next();
+                  }
+                  else
+                  {
+                          Swal.fire("خطأ", "يوجد لدي المستودع بيانات مركبات ناقصة برجاء اكمل البيانات اولا", "error");
+                          return;
+                  }
+                  } 
+                  ,error: function (data) {
+                    alert("error"+data);
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+              });
+
+       
         }
         else {
             Swal.fire("خطأ", Text, "error");
