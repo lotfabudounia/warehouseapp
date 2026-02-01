@@ -31,7 +31,7 @@
             </a>
         </li>
 
-        @if (User.IsInRole("SettingsAll") || User.IsInRole("SettingsWarehouseOfficials") || User.IsInRole("InspectionandSurveyCommittee") || User.IsInRole("ReceivingYardOfficer"))
+        @if (User.IsInRole("SettingsAll") || User.IsInRole("StocksItems") || User.IsInRole("SettingsWarehouseOfficials") || User.IsInRole("InspectionandSurveyCommittee") || User.IsInRole("ReceivingYardOfficer"))
         {
             <li class="nav-item">
                 <a data-bs-toggle="collapse" href="#pagesExamples" class="nav-link text-dark" aria-controls="pagesExamples" role="button" aria-expanded="false">
@@ -121,7 +121,7 @@
                                 </div>
                             }
                         </li>
-                        @if (User.IsInRole("SettingsAll") || User.IsInRole("TechnicalManager"))
+                        @if (User.IsInRole("SettingsAll") ||  User.IsInRole("StocksItems") || User.IsInRole("TechnicalManager"))
                         {
 
                             <li class="nav-item ">

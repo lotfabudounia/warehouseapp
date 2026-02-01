@@ -466,7 +466,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
 
             VehicleByID.NationalID = NationalIDH;
-            VehicleByID.WarehouseID = 0;
+           // VehicleByID.WarehouseID = 0;
             
             _context.SaveChanges();
 
