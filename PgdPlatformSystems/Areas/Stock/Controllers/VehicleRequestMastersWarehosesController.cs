@@ -670,6 +670,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> NewRequest(VehicleRequestMaster VehicleRequestMasters)
         {
+
+         
             VehicleRequestMasters.NationalID = User.Identity.GetUserName();
             var Data = _context.HR_Employees.Where(a => a.nationalid == VehicleRequestMasters.NationalID).FirstOrDefault();
             var MJR_NAME = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == Data.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault();
@@ -755,6 +757,33 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
 
             return RedirectToAction(nameof(MyRequests));
+        }
+
+        public JsonResult CheckNotComplete(int WarehouseID) 
+        {
+            var total = _context.Vehicle.
+        Where(x => x.WarehouseID == WarehouseID && (
+        string.IsNullOrEmpty(x.NationalID) ||
+         x.CarColorId == 0 ||
+         x.CarID == 0 ||
+        string.IsNullOrEmpty(x.ChassisNumber) ||
+        string.IsNullOrEmpty(x.PlateNumber) ||
+        string.IsNullOrEmpty(x.Letter1) ||
+        string.IsNullOrEmpty(x.Letter2) ||
+        string.IsNullOrEmpty(x.Letter3) ||
+        string.IsNullOrEmpty(x.LetterE1) ||
+        string.IsNullOrEmpty(x.LetterE2) ||
+        string.IsNullOrEmpty(x.LetterE3) ||
+        string.IsNullOrEmpty(x.SerialNumber)
+        ) //&& (x.isconfirm!=true)
+        ).Count();
+            if (total > 0)
+            {
+                TempData["ErrorMessage"] = "يوجد لدي المستودع بيانات مركبات ناقصة برجاء اكمل البيانات اولا";
+                return Json(new { success = 0 });
+            }
+
+            return Json(new { success = 1 });
         }
     }
 }
