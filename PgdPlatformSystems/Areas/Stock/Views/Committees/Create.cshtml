@@ -86,6 +86,14 @@
 
                         </div>
                     </div>
+                    <div class="my-3 col-lg-6 col-12">
+                        <div class="form-group">
+                            <label asp-for="CommitteeEmpStateID" class="control-label"></label>
+                            <select asp-for="CommitteeEmpStateID" class="form-control" asp-items="ViewBag.CommitteeEmpStateId"><option value="">اختر</option></select>
+                            <span asp-validation-for="CommitteeEmpStateID" class="text-danger"></span>
+
+                        </div>
+                    </div>
 
                     <div class="my-3 col-lg-6 col-12">
                         <div class="form-group form-check">

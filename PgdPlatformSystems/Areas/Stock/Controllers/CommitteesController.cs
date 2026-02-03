@@ -237,7 +237,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     else
                         skip = ((Pages - 1) * Takes);
                     total = (await _context.Committee.ToListAsync()).Count();
-                    var data = (await _context.Committee.Join(
+                    var data = (await _context.Committee.Include(a => a.CommitteeEmpState).Join(
                              _context.HR_Employees,  // inner sequence 
                              e => e.HR_EMP_NO,    // outerKeySelector
                              hr => EF.Functions.Collate(hr.nationalid, "SQL_Latin1_General_CP1_CI_AS"),  // innerKeySelector
@@ -247,7 +247,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                                  HR_EMP_NO = e.HR_EMP_NO,
                                  EmpName = hr.name,
                                  CreatedBy = e.CommitteeResponsibilitie.Name,
-                                 MJR_NAME = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == e.HR_MJR_ST_ID).Select(a => a.Sec_unt_Nm).FirstOrDefault()
+                                 MJR_NAME = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == e.HR_MJR_ST_ID).Select(a => a.Sec_unt_Nm).FirstOrDefault(),
+                                CommitteeEmpState=e.CommitteeEmpState
                              }).ToListAsync()).Skip(skip).Take(Takes);
 
                     // var data =(await _context.Committee.Include(t => t.CommitteeResponsibilitie).ToListAsync()).Skip(skip).Take(Takes);
@@ -380,6 +381,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 ViewData["CommitteeResponsibilitieId"] = new SelectList(_context.CommitteeResponsibilitie, "ID", "Name");
 
             }
+                ViewData["CommitteeEmpStateId"] = new SelectList(_context.CommitteeEmpState, "ID", "Name");
             return View();
         }
         public async Task<IActionResult> CheckExistingID(string HR_EMP_NO)
@@ -425,6 +427,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 return NotFound();
             }
             ViewData["CommitteeResponsibilitieId"] = new SelectList(_context.CommitteeResponsibilitie, "ID", "Name", committees.CommitteeResponsibilitieId);
+            ViewData["CommitteeState"] = new SelectList(_context.CommitteeEmpState, "ID", "Name", committees.CommitteeEmpStateID);
             return View(committees);
         }
 

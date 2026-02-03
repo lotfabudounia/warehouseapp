@@ -32,7 +32,10 @@ namespace Stocks.Services.Data.Entities
 
         [Display(Name = "فعال")]
         public Boolean IsActive { get; set; }
-
+        [ForeignKey("CommitteeEmpState")]
+        [Required(ErrorMessage = "الرجاء اختيار الحالة")]
+        [Display(Name = "الحالة")]
+        public int? CommitteeEmpStateID { get; set; } = 1;
         [Display(Name = "المنطقة")]
         public int HR_MJR_ST_ID { get; set; }
 
@@ -56,5 +59,7 @@ namespace Stocks.Services.Data.Entities
 
 
         public CommitteeResponsibilities CommitteeResponsibilitie { get; set; }
+        public CommitteeEmpStates CommitteeEmpState { get; set; }
+
     }
 }

@@ -55,7 +55,11 @@ namespace Stocks.Services.Data.Entities
 
         [Display(Name = "ترتيب")]
         public int Sort { get; set; }
-          
+        [Display(Name = "لم يوقع")]
+        public bool IsNotSign { get; set; } = false;
+        [Display(Name = "سبب عدم التوقيع")]
+        public string ResonNotSign { get; set; }
+
         [Display(Name = "CreationDate")]
         public DateTime CreationDate { get; set; }
 
