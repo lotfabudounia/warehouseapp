@@ -142,7 +142,7 @@
         @*@foreach (var item1 in ViewBag.comApproved)*@
         @*{*@
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-3 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID0">.......................</span><br /><span id="commitID000" style="color:red"></span></p>
             </div>
@@ -151,7 +151,7 @@
 
                 <p>التوقيع : <span id="commitID00">.......................</span></p>
             </div>
-            <div class="col-2 my-0">
+            <div class="col-3 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID1">.......................</span><br /><span id="commitID111" style="color:red"></span></p>
             </div>
@@ -162,7 +162,7 @@
             </div>
         </div>
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-3 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID2">.......................</span><br /><span id="commitID222" style="color:red"></span></p>
             </div>
@@ -171,7 +171,7 @@
 
                 <p>التوقيع : <span id="commitID22">.......................</span></p>
             </div> 
-            <div class="col-2 my-0">
+            <div class="col-3 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID3">.......................</span><br /><span id="commitID333" style="color:red"></span></p>
             </div>
@@ -182,7 +182,7 @@
             </div>
         </div>
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-3 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID4">.......................</span><br /><span id="commitID444" style="color:red"></span></p>
             </div>
@@ -191,7 +191,7 @@
 
                 <p>التوقيع : <span id="commitID44">.......................</span></p>
             </div>
-            <div class="col-2 my-0">
+            <div class="col-3 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID5">.......................</span><br /><span id="commitID555" style="color:red"></span></p>
             </div>
@@ -202,7 +202,7 @@
             </div>
         </div>
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-3 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID6">.......................</span><br /><span id="commitID666" style="color:red"></span></p>
             </div>
@@ -297,16 +297,24 @@
                 success: function (data) {
                     //alert("okb");
                     var obj = jQuery.parseJSON(data);
-                    console.log(obj.list)
+                    console.log(obj.list);
+                    debugger;
                     for (var i = 0; i < obj.list.length; i++) {
                         $('#commitID' + i).html(obj.list[i].name)
                         if (obj.list[i].reservationReject != null) {
                             $('#commitID' + i + i + i).html("( تم التحفظ على التوريد بسبب : " + obj.list[i].reservationReject + " )")
+                              $('#commitID' + i + i).html("تم التوقيع إلكترونيا")
                         }
                         else if (obj.list[i].resonReject != null) {
                             $('#commitID' + i + i + i).html("( تم رفض التوريد بسبب : " + obj.list[i].resonReject + " )")
+                              $('#commitID' + i + i).html("تم التوقيع إلكترونيا")
                         }
-                        $('#commitID' + i + i).html("تم التوقيع إلكترونيا")
+                        else if(obj.list[i].resonNotSign != null){
+                          $('#commitID' + i + i).html(obj.list[i].resonNotSign)
+                        }else{
+                          $('#commitID' + i + i).html("تم التوقيع إلكترونيا")
+                        }
+                      
                     }
 
                     for (var i = 0; i < obj.head.length; i++) {
@@ -384,7 +392,7 @@
                         /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'يجب إصدار قرار قبول من قبل 3 أعضاء اللجنة أولا',
+                            title: 'يجب اتخاذ اجراء من قبل 3 من أعضاء اللجنة أولا',
                             type: 'success',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -442,7 +450,7 @@
                     else {
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط',
+                            title: 'المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط او غير حاضر',
                             type: 'information',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -553,7 +561,7 @@
                             $('#denySpan').html('تم رفض طلب التوريد من قبل 3 أعضاء من لجنة الفحص و المعاينة');
                         }
                         else {
-                            $('#denySpan').html('المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط');
+                            $('#denySpan').html('المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط او غير حاضر');
                         }
                     },
                     error: function (data) {

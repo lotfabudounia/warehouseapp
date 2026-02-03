@@ -15,6 +15,7 @@
             <th>رقم الهوية</th>
             <th>المنطقة</th>
             <th>الوظيفة</th>
+            <th>الحالة</th>
             <th> </th>
         </tr>
     </thead>
@@ -31,6 +32,7 @@
             <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.HR_EMP_NO)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.MJR_NAME)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.CreatedBy)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => Committee.CommitteeEmpState.Name)</td>
             <td>
                 <a href="~/Stock/Committees/Edit/@Committee.ID" class="link-secondary fs-6"><i title="تعديل" class="edit"></i></a>
                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

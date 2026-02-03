@@ -45,6 +45,9 @@ namespace Stocks.Services.Migrations
                     b.Property<bool>("IsApproves")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsNotSign")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsPresident")
                         .HasColumnType("bit");
 
@@ -66,6 +69,9 @@ namespace Stocks.Services.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ReservationReject")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResonNotSign")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ResonReject")
@@ -282,6 +288,39 @@ namespace Stocks.Services.Migrations
                     b.ToTable("City");
                 });
 
+            modelBuilder.Entity("Stocks.Services.Data.Entities.CommitteeEmpStates", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ID");
+
+                    b.ToTable("CommitteeEmpState");
+
+                    b.HasData(
+                        new
+                        {
+                            ID = 1,
+                            Name = "حاضر"
+                        },
+                        new
+                        {
+                            ID = 2,
+                            Name = "مهمة"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            Name = "اجازة"
+                        });
+                });
+
             modelBuilder.Entity("Stocks.Services.Data.Entities.CommitteeResponsibilities", b =>
                 {
                     b.Property<int>("ID")
@@ -317,6 +356,10 @@ namespace Stocks.Services.Migrations
                         .HasColumnType("int")
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<int?>("CommitteeEmpStateID")
+                        .IsRequired()
+                        .HasColumnType("int");
+
                     b.Property<int?>("CommitteeResponsibilitieId")
                         .IsRequired()
                         .HasColumnType("int");
@@ -350,6 +393,8 @@ namespace Stocks.Services.Migrations
                         .HasColumnType("datetime2");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("CommitteeEmpStateID");
 
                     b.HasIndex("CommitteeResponsibilitieId");
 
@@ -5353,11 +5398,19 @@ namespace Stocks.Services.Migrations
 
             modelBuilder.Entity("Stocks.Services.Data.Entities.Committees", b =>
                 {
+                    b.HasOne("Stocks.Services.Data.Entities.CommitteeEmpStates", "CommitteeEmpState")
+                        .WithMany()
+                        .HasForeignKey("CommitteeEmpStateID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Stocks.Services.Data.Entities.CommitteeResponsibilities", "CommitteeResponsibilitie")
                         .WithMany()
                         .HasForeignKey("CommitteeResponsibilitieId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CommitteeEmpState");
 
                     b.Navigation("CommitteeResponsibilitie");
                 });

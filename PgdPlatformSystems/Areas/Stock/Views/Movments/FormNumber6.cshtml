@@ -128,7 +128,7 @@
         </div>
 
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-4 my-0">
                 <p>عضو اللجنة : الإسم : <span id="commitID0">.......................</span> <span id="commitID000"></span></p>
             </div>
 
@@ -136,7 +136,7 @@
 
                 <p>التوقيع : <span id="commitID00">.......................</span></p>
             </div>
-            <div class="col-2 my-0">
+            <div class="col-4 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID1">.......................</span> <span id="commitID111"></span></p>
             </div>
@@ -147,7 +147,7 @@
             </div>
         </div>
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-4 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID2">.......................</span><span id="commitID222"></span></p>
             </div>
@@ -156,7 +156,7 @@
 
                 <p>التوقيع : <span id="commitID22">.......................</span></p>
             </div>
-            <div class="col-2 my-0">
+            <div class="col-4 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID3">.......................</span><span id="commitID333"></span></p>
             </div>
@@ -167,7 +167,7 @@
             </div>
         </div>
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-4 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID4">.......................</span><span id="commitID444"></span></p>
             </div>
@@ -176,7 +176,7 @@
 
                 <p>التوقيع : <span id="commitID44">.......................</span></p>
             </div>
-            <div class="col-2 my-0">
+            <div class="col-4 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID5">.......................</span><span id="commitID555"></span></p>
             </div>
@@ -187,7 +187,7 @@
             </div>
         </div>
         <div class="row p-0 m-0">
-            <div class="col-2 my-0">
+            <div class="col-4 my-0">
 
                 <p>عضو اللجنة : الإسم : <span id="commitID6">.......................</span><span id="commitID666"></span></p>
             </div>
@@ -408,7 +408,33 @@
                         /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'يجب إصدار قرار  من قبل كافة أعضاء اللجنة أولا',
+                            title: 'يجب اتخاذ اجراء من قبل كافة اعضاء اللجنة أولا',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            $('#comitteApprove').modal('hide');
+                        });
+                    }
+                    else if (obj.success == 7) {
+                        /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'يجب اتخاذ اجراء من قبل كافة أعضاء اللجنة المتاحين',
+                            type: 'success',
+                            buttonsStyling: false,
+                            confirmButtonText: 'موافق',
+                            confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                        }).then((result) => {
+                            $('#comitteApprove').modal('hide');
+                        });
+                    }
+                    else if (obj.success == 8) {
+                        /*$('#approvSpan').html('يجب قبول 3 من أعضاء اللجنة أولا');*/
+                        $('#comitteApprove').modal('hide');
+                        swal.fire({
+                            title: 'يجب توفر 3 من أعضاء اللجنة متاحين',
                             type: 'success',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -462,7 +488,7 @@
                     else {
                         $('#comitteApprove').modal('hide');
                         swal.fire({
-                            title: 'المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط',
+                            title: 'المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط او غير حاضر',
                             type: 'information',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',
@@ -669,7 +695,7 @@
                             $('#denySpan').html('تم رفض طلب التوريد من قبل كافة أعضاء من لجنة الفحص و المعاينة');
                         }
                         else {
-                            $('#denySpan').html('المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط');
+                            $('#denySpan').html('المستخدم ليس  من لجنة الفحص والمعاينة او غير نشط او غير حاضر');
                         }
                     },
                     error: function (data) {

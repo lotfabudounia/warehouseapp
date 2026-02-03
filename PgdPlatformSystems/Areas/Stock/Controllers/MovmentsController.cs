@@ -24,6 +24,7 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using static Main.Services.Models.MovementsEnums;
 
 namespace PgdPlatformSystems.Areas.Stock.Controllers
 {
@@ -2978,7 +2979,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                               Name = hr.name,
                               DateAr = e.CreationDateAr,
                               ResonReject = e.ResonReject,
-                              ReservationReject = e.ReservationReject
+                              ReservationReject = e.ReservationReject,
+                              ResonNotSign=e.ResonNotSign
                           }).ToListAsync()).Take(7);
 
                 var comApproved2 = (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsPresident == true && e.IsActive == true).Join(
@@ -3038,7 +3040,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
                 string nid = User.Identity.GetUserName();
                 //string nid = "1076749611"; //User.Identity.GetUserName();
-                if (await _context.Committee.AnyAsync(e => e.HR_EMP_NO == nid && e.CommitteeResponsibilitieId == 2 && e.IsActive == true))
+                if (await _context.Committee.AnyAsync(e => e.HR_EMP_NO == nid && e.CommitteeResponsibilitieId == 2 && e.IsActive == true && e.CommitteeEmpStateID == 1))
                 {
                     if (!await _context.ApproveMovementComitPaths.AnyAsync(e => e.NationalIdApproved == nid && e.MovementId == id && e.IsActive == true))
                     {
@@ -3058,7 +3060,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         };
                         await _context.ApproveMovementComitPaths.AddAsync(entity);
                         var result = await _context.SaveChangesAsync();
-                        if ((await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() > 6)
+                        if ((await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() > 2)
                         {
                             Movments movement = await _context.Movment.FirstOrDefaultAsync(e => e.ID == id);
                             movement.MovementStatusId = (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept;
@@ -3087,6 +3089,49 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else if (await _context.Committee.AnyAsync(e => e.HR_EMP_NO == nid && e.CommitteeResponsibilitieId == 1 && e.IsActive == true))
                 {
                     Movments movement = await _context.Movment.FirstOrDefaultAsync(e => e.ID == id);
+                    var ApproveCount=(await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() ;
+                    var CommittActive= _context.Committee.Include(a=>a.CommitteeEmpState).Where(e => e.CommitteeResponsibilitieId == 2 && e.IsActive == true ).ToList();
+                    if (CommittActive.Count(e=> e.CommitteeResponsibilitieId == 2 && e.CommitteeEmpStateID== (int)CommiteEmpStatus.active) >ApproveCount) 
+                    {
+                        return Json(new { success = 7 });
+                    }
+                    else 
+                    {
+                        if (CommittActive.Count(e => e.CommitteeResponsibilitieId == 2 && e.CommitteeEmpStateID == (int)CommiteEmpStatus.active) < 3)
+                        {
+                            return Json(new { success = 8 });
+                        }
+                        
+                        foreach (var commit in CommittActive) 
+                        {
+                        if(!_context.ApproveMovementComitPaths
+                                .Where(e => e.MovementId == id&& e.NationalIdApproved == commit.HR_EMP_NO).Any()
+                                && commit.CommitteeEmpStateID != (int)CommiteEmpStatus.active 
+                                && commit.CommitteeResponsibilitieId==2 
+                                && commit.IsActive
+                                ) 
+                            {
+                                ApproveMovementComitPath entity = new ApproveMovementComitPath()
+                                {
+                                    NationalIdApproved = commit.HR_EMP_NO,
+                                    IsApproves = false,
+                                    IsNotSign=true,
+                                    IsActive = true,
+                                    IsPresident = false,
+                                    ResonNotSign = commit.CommitteeEmpState.Name,
+                                    IsReservation = Isreservation,
+                                    DecisionDateG = DateTime.UtcNow,
+                                    DecisionDateH = DateTime.UtcNow.ToString(),
+                                    CreationDate = DateTime.UtcNow,
+                                    MovementId = id,
+                                    ModifiedDate = DateTime.UtcNow
+                                };
+                                await _context.ApproveMovementComitPaths.AddAsync(entity);
+                                var result = await _context.SaveChangesAsync();
+                            }
+                        }
+                    
+                    }
                     if (movement.MovementStatusId == (int)MovementsEnums.MovementsStatus.WaitingCommitteeManegerAccept && (await _context.ApproveMovementComitPaths.Where(e => e.MovementId == id && e.IsActive == true).ToListAsync()).Count() == 7)
                     {
                         if (!await _context.ApproveMovementComitPaths.AnyAsync(e => e.NationalIdApproved == nid && e.MovementId == id && e.IsActive == true))
@@ -3162,7 +3207,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             {
                 string nid = User.Identity.GetUserName();
 
-                if (await _context.Committee.AnyAsync(e => e.HR_EMP_NO == nid && e.CommitteeResponsibilitieId == 2 && e.IsActive == true))
+                if (await _context.Committee.AnyAsync(e => e.HR_EMP_NO == nid && e.CommitteeResponsibilitieId == 2 && e.IsActive == true && e.CommitteeEmpStateID==1))
                 {
                     if (!await _context.ApproveMovementComitPaths.AnyAsync(e => e.NationalIdApproved == nid && e.MovementId == id && e.IsActive == true))
                     {
