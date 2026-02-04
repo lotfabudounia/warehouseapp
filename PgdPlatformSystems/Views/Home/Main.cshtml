@@ -603,7 +603,7 @@
 
                 <div class="tab-contente" id="pills-tabContent" style="text-align: center;">
                     <div class="tab-pane fade show active" id="showall" role="tabpanel" aria-labelledby="showall-tab">
-                        @if (!User.IsInRole("TechnicalManager"))
+                  @*       @if (!User.IsInRole("TechnicalManager"))
                         {
                             <a href="#">
                                 <div class="Portfolio">
@@ -622,12 +622,12 @@
                                     <h6>إجراءات طلبات المركبات الرسمية </h6>
                                 </div>
                             </a>
-
+ *@
                             <a href="#" onclick="GetList(6)">
                                 <div class="Portfolio" style="width: 290px;">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                    <h5>المدنية</h5>
-                                    <h6>إجراءات طلبات المركبات المدنية </h6>
+                                    <h5>طلبات الادارات</h5>
+                                    <h6>إجراءات طلبات المركبات للادارات </h6>
                                 </div>
                             </a>
 
@@ -638,7 +638,7 @@
                                     <h6>طلبات المركبات للمستودعات </h6>
                                 </div>
                             </a>
-                        }
+                      @*   } *@
                         <a href="#" id="backid" onclick="GetList(8)">
                             <div class="Portfolio">
                                 <i class="" style="background-image: url('../services/back.png'); background-size: 90px; "></i>
@@ -651,7 +651,7 @@
             </div>
         </div>
 
-        <div class="collapse" id="CarListOfficial">
+        @*  <div class="collapse" id="CarListOfficial">
             <div class="container inner-services">
 
                 <div class="tab-contente" id="pills-tabContent" style="text-align: center;">
@@ -744,14 +744,14 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> *@
 
         <div class="collapse" id="CarListCivilian">
             <div class="container inner-services">
 
                 <div class="tab-contente" id="pills-tabContent" style="text-align: center;">
                     <div class="tab-pane fade show active" id="showall" role="tabpanel" aria-labelledby="showall-tab">
-                        @if (!User.IsInRole("TechnicalManager"))
+                     @*    @if (!User.IsInRole("TechnicalManager"))
                         {
                             <a href="#">
                                 <div class="Portfolio">
@@ -762,12 +762,14 @@
                             </a>
                         }
                         @if (User.IsInRole("TechnicalManager"))
+                        { *@
+                             @if (User.IsInRole("Requests"))
                         {
                             <a href="~/Stock/VehicleRequestMastersCivilian/NewRequest">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
                                     <h5>تقديم طلب</h5>
-                                    <h6> طلب مركبة مدنية جديد </h6>
+                                    <h6> طلب مركبة جديد </h6>
                                 </div>
                             </a>
                             <a href="~/Stock/VehicleRequestMastersCivilian/MyRequests">
@@ -777,16 +779,18 @@
                                     <h6> تتبع الطلبات </h6>
                                 </div>
                             </a>
-
+                        }
+                        @if (User.IsInRole("DepartmentManager"))
+                        {
                             <a href="~/Stock/VehicleRequestMastersCivilian/ManagerApproval">
                                 <div class="Portfolio">
                                     <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
                                     <h5>إجراء المدير</h5>
-                                    <h6> طلبات المركبات المدنية في إنتظار الموافقة من قبل المدير المباشر </h6>
+                                    <h6> طلبات المركبات في إنتظار الموافقة من قبل المدير المباشر </h6>
                                 </div>
                             </a>
-
-                            @if (User.IsInRole("VehicleRequestMastersCivilAdministrativeApproval"))
+                        }
+                        @if (User.IsInRole("VehicleRequestMastersCivilAdministrativeApproval"))
                             {
                                 <a href="~/Stock/VehicleRequestMastersCivilian/AdministrativeApproval">
                                     <div class="Portfolio">
@@ -803,7 +807,7 @@
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
                                         <h5>مدير المستودعات</h5>
-                                        <h6> طابور طلبات المركبات المدنية </h6>
+                                        <h6> أجراء مدير المستودعات على طلبات المركبات </h6>
                                     </div>
                                 </a>
                             }
@@ -827,7 +831,7 @@
                                     </div>
                                 </a>
                             }
-                        }
+                      @*   } *@
                         <a href="#" id="backid" onclick="GetList(4)">
                             <div class="Portfolio">
                                 <i class="" style="background-image: url('../services/back.png'); background-size: 90px; "></i>
@@ -845,7 +849,7 @@
 
                 <div class="tab-contente" id="pills-tabContent" style="text-align: center;">
                     <div class="tab-pane fade show active" id="showall" role="tabpanel" aria-labelledby="showall-tab">
-                        @if (!User.IsInRole("TechnicalManager"))
+                      @*   @if (!User.IsInRole("TechnicalManager"))
                         {
                             <a href="#">
                                 <div class="Portfolio">
@@ -856,7 +860,7 @@
                             </a>
                         }
                         @if (User.IsInRole("TechnicalManager"))
-                        {
+                        { *@
                             @if (User.IsInRole("WarehouseKeeper"))
                             {
                                 <a href="~/Stock/VehicleRequestMastersWarehoses/NewRequest">
@@ -913,7 +917,7 @@
                                     </div>
                                 </a>
                             }
-                        }
+                        @* } *@
                         <a href="#" id="backid" onclick="GetList(4)">
                             <div class="Portfolio">
                                 <i class="" style="background-image: url('../services/back.png'); background-size: 90px; "></i>
