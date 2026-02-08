@@ -101,17 +101,17 @@
                 <label for="exampleFormControlInput1" class="form-label"> الشركة المصنعة </label>
             </div>
             <div class="col-auto">
-                <select class="form-control" id="CarCompanyId" name="CarCompanyId" onchange="GetItems()" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
+                <select class="form-control" id="CarCompanyId" name="CarCompanyId"  asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
 
             </div>
         </div>
 
         <div class="my-3 col-lg-4 col-12">
             <div class="col-12 d-flex justify-content-between">
-                <label for="exampleFormControlInput1" class="form-label"> نوع السيارة </label>
+                <label for="exampleFormControlInput1" class="form-label"> فئة السيارة </label>
             </div>
             <div class="col-auto">
-                <select class="form-control" id="CarID" name="CarID" asp-items="ViewBag.CarID"><option value="0" selected>اختر</option></select>
+                <select class="form-control" id="CategoryId" name="CategoryId" asp-items="ViewBag.CategoryId"><option value="0" selected>اختر</option></select>
 
             </div>
         </div>
@@ -372,26 +372,27 @@
             });
         }
 
-    function GetItems() {
-        var id = $('#CarCompanyId').val();
-        var url = '@Url.Action("GetCars", "Vehicles")';
-        $('#CarID').empty();
-        if (id != '') {
-            $('#CarID').append($('<option></option>').text('اختر').val('0'));
-            $.getJSON(url, { Id: id }, function (response) {
-                $.each(response, function (index, item) {
-                    $('#CarID').append($('<option></option>').text(item.text).val(item.id));
-            });
-            });
-        }
-        else {
-            $('#CarID').attr('disabled', 'disabled');
-        }
-    };
+    // function GetItems() {
+    //     var id = $('#CarCompanyId').val();
+    //     var url = '@Url.Action("GetCars", "Vehicles")';
+    //     $('#CarID').empty();
+    //     if (id != '') {
+    //         $('#CarID').append($('<option></option>').text('اختر').val('0'));
+    //         $.getJSON(url, { Id: id }, function (response) {
+    //             $.each(response, function (index, item) {
+    //                 $('#CarID').append($('<option></option>').text(item.text).val(item.id));
+    //         });
+    //         });
+    //     }
+    //     else {
+    //         $('#CarID').attr('disabled', 'disabled');
+    //     }
+    // };
 
     function ActionAddVehicles () {
+        debugger;
         var TypeOfUseID = $('#TypeOfUseID').val(); 
-        var CarID = $('#CarID').val();
+        var CategoryId = $('#CategoryId').val();
         var CarCompanyId = $('#CarCompanyId').val();
         var YearsID = $('#YearsID').val();
         var StatusID  = $('#StatusID').val();
@@ -413,8 +414,8 @@
         }
          
 
-        if (CarID == '0') {
-            Text = Text + ' -- ' + 'فضلاً إختر السيارة';
+        if (CategoryId == '0') {
+            Text = Text + ' -- ' + 'فضلاً إختر  فئة السيارة';
         }
 
         if (CarCompanyId == '0') {
@@ -479,7 +480,7 @@
 				url: "@Url.Action("CheckVehicles", "Movments")",
 				type: "GET",
                 dataType: "html",
-                data: { id: $('#MovementsItemsID').val(),TypeOfUseID: $('#TypeOfUseID').val(),CarColorId: $('#CarColorId').val(), StatusID: $('#StatusID').val(), YearsID: $('#YearsID').val(), CarID: $('#CarID').val(),ChassisNumber: $('#ChassisNumber').val(), SerialNumber: $('#SerialNumber').val(), PlateNumber: $('#PlateNumber').val(), Letter1: $('#Letter1').val(), Letter2: $('#Letter2').val(), Letter3: $('#Letter3').val(), LetterE1: $('#LetterE1').val(), LetterE2: $('#LetterE2').val(), LetterE3: $('#LetterE3').val() },
+                data: { id: $('#MovementsItemsID').val(),TypeOfUseID: $('#TypeOfUseID').val(),CarColorId: $('#CarColorId').val(), StatusID: $('#StatusID').val(), YearsID: $('#YearsID').val(), CategoryId: $('#CategoryId').val(),ChassisNumber: $('#ChassisNumber').val(), SerialNumber: $('#SerialNumber').val(), PlateNumber: $('#PlateNumber').val(), Letter1: $('#Letter1').val(), Letter2: $('#Letter2').val(), Letter3: $('#Letter3').val(), LetterE1: $('#LetterE1').val(), LetterE2: $('#LetterE2').val(), LetterE3: $('#LetterE3').val(),CompanyId:CarCompanyId },
                 success: function (data) {
                     var obj = jQuery.parseJSON(data);
                     console.log(data);
@@ -487,7 +488,7 @@
                         Swal.fire("تم", "تم إدخال المركبة بنجاح", "success");
                         VehiclesDetailsList();
                         showData2($('#MovementsItemsID').val()); 
-                        document.getElementById("CarID").disabled = true;
+                        document.getElementById("CategoryId").disabled = true;
                         document.getElementById("YearsID").disabled = true;
                         document.getElementById("CarCompanyId").disabled = true;
                         $('#TypeOfUseID').val('0'); 
@@ -637,19 +638,19 @@
                         $('#MovementsItemsID').val(data.id);
                         $("#ItemId option[value=" + data.itemId + "]").attr('selected', 'selected');
                         if (data.haveVehicle == 1) {
-                            $("#CarID option[value=" + data.vehicleCarID + "]").attr('selected', 'selected');
+                            $("#CategoryId option[value=" + data.vehicleCarID + "]").attr('selected', 'selected');
                             $("#YearsID option[value=" + data.yearsID + "]").attr('selected', 'selected');
                             $("#CarCompanyId option[value=" + data.vehicleCarCompanyId + "]").attr('selected', 'selected');
 
-                            document.getElementById("CarID").disabled = true;
+                            document.getElementById("CategoryId").disabled = true;
                             document.getElementById("YearsID").disabled = true;
                             document.getElementById("CarCompanyId").disabled = true;
                         }
                         else {
-                            $('#CarID').val('0');
+                            $('#CategoryId').val('0');
                             $('#YearsID').val('0');
                             $('#CarCompanyId').val('0'); 
-                            document.getElementById("CarID").disabled = false;
+                            document.getElementById("CategoryId").disabled = false;
                             document.getElementById("YearsID").disabled = false;
                             document.getElementById("CarCompanyId").disabled = false;
                         }
