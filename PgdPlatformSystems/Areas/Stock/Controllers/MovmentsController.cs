@@ -17,6 +17,7 @@ using Stocks.Services.Data.Entities;
 using Stocks.Services.IServices;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
@@ -459,7 +460,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         public IActionResult Vehicles(int id)
         {
             var MovementsItems = _context.MovementsItem.Include(a => a.Item.ItemsGroup).Where(a => a.ID == id).FirstOrDefault();
-            var data = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).Where(x => x.MovementItemId == id).ToList();
+            var data = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor).Where(x => x.MovementItemId == id).ToList();
 
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
             ViewData["VehiclesStatusId"] = new SelectList(_context.VehiclesStatus, "ID", "Name");
@@ -584,7 +585,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         }
 
 
-        public JsonResult CheckVehicles(int id, int CarID, int TypeOfUseID, int CarColorId, int StatusID, int YearsID, string ChassisNumber, string SerialNumber, string PlateNumber, string Letter1, string Letter2, string Letter3, string LetterE1, string LetterE2, string LetterE3)
+        public JsonResult CheckVehicles(int id, int CategoryId, int TypeOfUseID, int CarColorId, int StatusID, int YearsID, string ChassisNumber, string SerialNumber, string PlateNumber, string Letter1, string Letter2, string Letter3, string LetterE1, string LetterE2, string LetterE3,int CompanyId)
         {
             var MovementsItem = _context.MovementsItem.Where(a => a.ID == id).FirstOrDefault();
             var VehiclesCount = _context.Vehicle.Where(a => a.MovementItemId == id).Count();
@@ -616,11 +617,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             {
                 try
                 {
-                    var AttributesValueID = CarID.ToString() + "-" + YearsID.ToString();
+                    var AttributesValueID = CategoryId.ToString() + "-" + YearsID.ToString();
 
-                    var CarName = _context.Cars.Where(a => a.ID == CarID).Select(a => a.Name).FirstOrDefault();
+                    var CategoryName = _context.CategoryCar.Where(a => a.ID == CategoryId).Select(a => a.Name).FirstOrDefault();
                     var YearsTBName = _context.YearsTB.Where(a => a.ID == YearsID).Select(a => a.Name).FirstOrDefault();
-                    var AttributesValueNames = CarName + "-" + YearsTBName;
+                    var AttributesValueNames = CategoryName + "-" + YearsTBName;
 
                     if (AttributesValueID != "")
                     {
@@ -649,7 +650,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     Vehicles Vehicle = new Vehicles();
                     Vehicle.MovementItemId = id;
                     Vehicle.ItemID = MovementsItem.ItemId;
-                    Vehicle.CarID = CarID;
+                    Vehicle.CarCategoryId = CategoryId;
+                    Vehicle.CarCompanyId = CompanyId;
                     Vehicle.TypeOfUseID = TypeOfUseID;
                     Vehicle.CarColorId = CarColorId;
                     Vehicle.StatusID = StatusID;
@@ -1510,7 +1512,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             if (Data.IsVehicles == true && Data.AttributeIds is not null)
             {
-                Data.VehicleCarID = _context.Vehicle.Where(a => a.MovementItemId == id).Select(a => a.CarID).FirstOrDefault();
+                Data.VehicleCarID = (int)_context.Vehicle.Where(a => a.MovementItemId == id).Select(a => a.CarCategoryId).FirstOrDefault();
                 Data.YearsID = _context.Vehicle.Where(a => a.MovementItemId == id).Select(a => a.YearsID).FirstOrDefault();
                 Data.VehicleCarCompanyId = _context.Cars.Where(a => a.ID == Data.VehicleCarID).Select(a => a.CarCompanyId).FirstOrDefault();
                 Data.HaveVehicle = 1;
@@ -1519,7 +1521,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             {
                 ViewData["YearsTBId"] = new SelectList(_context.YearsTB, "ID", "Name");
                 ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
-                ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name");
+                ViewData["CategoryId"] = new SelectList(_context.CategoryCar, "ID", "Name");
                 Data.HaveVehicle = 0;
             }
 
