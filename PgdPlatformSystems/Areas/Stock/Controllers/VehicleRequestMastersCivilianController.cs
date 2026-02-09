@@ -1,4 +1,18 @@
-﻿using System;
+﻿using Main.Services.Common;
+using Main.Services.Models;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using PgdPlatformSystems.Areas.Stock.Models;
+using PgdPlatformSystems.Models;
+using PgdPlatformSystems.Services;
+using Stocks.Services.Data;
+using Stocks.Services.Data.Entities;
+using Stocks.Services.IServices;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -8,19 +22,6 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Main.Services.Common;
-using Main.Services.Models;
-using Microsoft.AspNet.Identity;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
-using PgdPlatformSystems.Models;
-using PgdPlatformSystems.Services;
-using Stocks.Services.Data;
-using Stocks.Services.Data.Entities;
-using Stocks.Services.IServices;
 
 namespace PgdPlatformSystems.Areas.Stock.Controllers
 {
@@ -738,12 +739,75 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             return View();
         }
+        private List<DepartmentNode> GetHierarchyToRoot(long? departmentId)
+        {
+            var hierarchy = new List<DepartmentNode>();
+
+            // البحث بشكل متكرر للأب حتى الوصول إلى الجذر
+            while (departmentId != null)
+            {
+                var currentDepartment = _context.STP_STVW
+                    .Where(d => d.STP_ST_ID == departmentId)
+                    .Select(d => new DepartmentNode
+                    {
+                        DepartmentID = d.STP_ST_ID,   // رقم الإدارة
+                        DepartmentName = d.NM_A,     // اسم الإدارة
+                        ParentID = d.PRNT_ST_ID,      // معرف الأب
+                        lvl = d.LVL,                   // مستوى الادارة
+                        HR_MJR_ST_ID = d.HR_MJR_ST_ID   // معرف القوة
+
+                    })
+                    .FirstOrDefault();
+
+                if (currentDepartment == null)
+                    break;
+
+                // إضافة الإدارة الحالية إلى السلسلة
+                hierarchy.Add(currentDepartment);
+
+                // تحديث معرف الإدارة إلى معرف الأب
+                departmentId = currentDepartment.ParentID;
+            }
+
+            // عكس الترتيب بحيث تكون الإدارة الجذرية أولاً
+            hierarchy.Reverse();
+
+            return hierarchy;
+        }
+
+
 
         public IActionResult NewRequest()
         {
             ViewData["CategoryCarsId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
             ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+
+            long STP_ST_ID = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstid).FirstOrDefault();
+
+            // جلب سلسلة الإدارات
+            var hierarchy = GetHierarchyToRoot(STP_ST_ID);
+
+            // جلب الإدارة الحالية للموظف
+            var currentDepartment = hierarchy.LastOrDefault();
+            // جلب الإدارة الحالية للموظف
+            var currentDepartment2 = hierarchy.Where(a => (a.lvl == "2" && a.HR_MJR_ST_ID == 25) || (a.lvl == "3" && a.HR_MJR_ST_ID != 25)).FirstOrDefault();
+            ViewBag.currentDepartment2 = currentDepartment2.DepartmentID;
+            ViewBag.currentDepartmentName2 = currentDepartment2.DepartmentName;
+
+            // إرسال البيانات إلى الـ View
+            ViewBag.Departments = hierarchy;
+            //// إعداد القائمة المنسدلة
+            //ViewBag.Departments = hierarchy.Select(d => new SelectListItem
+            //{
+            //    Value = d.DepartmentID.ToString(),
+            //    Text = d.DepartmentName
+            //    //Selected = currentDepartment != null && d.DepartmentID == currentDepartment.DepartmentID
+            //}).ToList();
+
+            // إرسال بيانات الإدارة الحالية (إذا كنت تريد استخدامها)
+            ViewBag.CurrentDepartmentName = currentDepartment?.DepartmentName;
+            ViewBag.CurrentDepartmentID = currentDepartment?.DepartmentID;
             return View();
         }
 
