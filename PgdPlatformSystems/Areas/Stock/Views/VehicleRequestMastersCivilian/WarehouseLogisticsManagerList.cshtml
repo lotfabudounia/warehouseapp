@@ -1,0 +1,76 @@
+﻿
+@model IEnumerable<Stocks.Services.Data.Entities.VehicleRequestMaster>
+
+@{
+    ViewData["Title"] = "WarehouseLogisticsManagerList";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+          @*   <th>طلب مركبة</th> *@
+            <th>الإسم</th>
+            <th>الهوية</th>
+            <th>المنطقة</th>
+            <th>حالة الطلب</th>
+            <th>تفاصيل الطلب</th>
+            <th>الإجراء</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var vehicleRequestMaster in Model)
+        {
+            <tr>
+                <td style="text-align:center">
+                    @{i++;}
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.Id)</td>
+                @* <td style="text-align:center">
+                    @if (vehicleRequestMaster.VehicleUseTypesID == 1)
+                    {
+                        <span>رسمية</span>
+                        
+                    }
+                    else
+                    {
+                        <span>مدنية</span>
+                    }
+                </td> *@
+
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.FullName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.NationalID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.MJR_ST_NAME)</td>
+                <td style="text-align:center">
+                    @Html.DisplayFor(modelItem => vehicleRequestMaster.StatusName) @if (vehicleRequestMaster.ReasonRefuse is not null)
+                    {
+                        @Html.DisplayFor(modelItem => vehicleRequestMaster.ReasonRefuse)
+                    }
+                </td>
+                <td>
+                    <a href="#" onclick="showData(@vehicleRequestMaster.Id)" class="btn btn-secondary">التفاصيل</a>
+                </td>
+                <td style="text-align:center">
+                    @if (vehicleRequestMaster.VehicleRequestCivilianMasterStatusID == 5)
+                    {
+                        <a href="#" onclick="ApproveManager(@vehicleRequestMaster.Id)" class="btn bg-gradient-success" alt="قبول الطلب">
+                            قبول الطلب
+                        </a>
+
+                        <a href="#" onclick="RejectData(@vehicleRequestMaster.Id)" class="btn btn-danger" alt="رفض الطلب">
+                            رفض الطلب
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+
