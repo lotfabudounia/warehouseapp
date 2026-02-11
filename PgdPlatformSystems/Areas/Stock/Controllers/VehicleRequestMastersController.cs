@@ -1,4 +1,18 @@
-﻿using System;
+﻿using Main.Services.Common;
+using Main.Services.Models;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using PgdPlatformSystems.Areas.Stock.Models;
+using PgdPlatformSystems.Models;
+using PgdPlatformSystems.Services;
+using Stocks.Services.Data;
+using Stocks.Services.Data.Entities;
+using Stocks.Services.IServices;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -7,19 +21,6 @@ using System.Security.Claims;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using Main.Services.Common;
-using Main.Services.Models;
-using Microsoft.AspNet.Identity;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
-using PgdPlatformSystems.Models;
-using PgdPlatformSystems.Services;
-using Stocks.Services.Data;
-using Stocks.Services.Data.Entities;
-using Stocks.Services.IServices;
 
 namespace PgdPlatformSystems.Areas.Stock.Controllers
 {
@@ -162,7 +163,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> ReceiptVehicleActionSelectedDone(long id)
         { 
-            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == id && x.BookVehicles == true).ToListAsync();
+            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t=> t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == id && x.BookVehicles == true).ToListAsync();
 
             return View(data);
         }
@@ -335,7 +336,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> MyVehicleRequestDetailsList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t => t.VehicleRequestMaster).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t => t.VehicleRequestMaster).Include(t=>t.Items).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
 
@@ -357,63 +358,102 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return Json(new { vehicleRequestMasters = vehicleRequestMaster });
         }
 
-        public string GetManeger(long STP_ST_ID)
+        public int GetManeger(long STP_ST_ID)
         {
-            string NationalIdMNG = _context.HR_Employees.Where(a => a.stpstid == STP_ST_ID && a.ismanager == true).Select(a => a.nationalid).FirstOrDefault();
+            int? hrempid = _context.STP_STVW.Where(a => a.STP_ST_ID == STP_ST_ID).Select(a => a.managerId).FirstOrDefault();
 
-            if (NationalIdMNG is null || NationalIdMNG == User.Identity.GetUserName())
+            //string NationalIdMNG = _context.HR_Employees.Where(a => a.stpstid == STP_ST_ID && a.ismanager == true).Select(a => a.nationalid).FirstOrDefault();
+
+            if (hrempid == -1)
             {
                 for (int i = 0; i < 10; i++)
                 {
                     int? PRNT_ST_ID = _context.STP_STVW.Where(a => a.STP_ST_ID == STP_ST_ID).Select(a => a.PRNT_ST_ID).FirstOrDefault();
-                    string NationalIdMNGPrnt = _context.HR_Employees.Where(a => a.stpstid == PRNT_ST_ID && a.ismanager == true).Select(a => a.nationalid).FirstOrDefault();
+                    int? NationalIdMNGPrnt = _context.STP_STVW.Where(a => a.STP_ST_ID == PRNT_ST_ID).Select(a => a.managerId).FirstOrDefault();
 
                     if (NationalIdMNGPrnt is not null)
                     {
-                        NationalIdMNG = NationalIdMNGPrnt;
+                        hrempid = NationalIdMNGPrnt;
                         i = 10;
                     }
                     else
                     {
                         STP_ST_ID = Convert.ToInt64(PRNT_ST_ID);
-                    }    
+                    }
                 }
             }
-            return NationalIdMNG;
+
+            return (int)hrempid;
         }
+        
+        //public async Task<IActionResult> GetEmpData()
+        //{ 
+        //    var HR_Employee = await _context.HR_Employees 
+        //        .FirstOrDefaultAsync(m => m.nationalid == User.Identity.GetUserName());
+        //    if (HR_Employee == null)
+        //    {
+        //        return NotFound();
+        //    }
+        //    int NationalIdMNG = GetManeger(HR_Employee.stpstid);
 
-        public async Task<IActionResult> GetEmpData()
-        { 
-            var HR_Employee = await _context.HR_Employees 
-                .FirstOrDefaultAsync(m => m.nationalid == User.Identity.GetUserName());
-            if (HR_Employee == null)
-            {
-                return NotFound();
-            }
-            string NationalIdMNG = GetManeger(HR_Employee.stpstid);
+        //    if (NationalIdMNG>0)
+        //    {
+        //        var HR_EmployeesMng = _context.HR_Employees.Where(a => a.nationalid == NationalIdMNG).FirstOrDefault();
+        //        if (HR_EmployeesMng is not null)
+        //        {
+        //            HR_Employee.ManagerName = HR_EmployeesMng.hrgrdname + " / " + HR_EmployeesMng.name;
+        //            HR_Employee.ManagerID = HR_EmployeesMng.nationalid;
+        //            HR_Employee.ManagerFlage = 1;
+        //        }
+        //        else
+        //        {
+        //            HR_Employee.ManagerFlage = 0;
+        //        }
+        //    }
+        //    else
+        //    {
+        //        HR_Employee.ManagerFlage = 0;
+        //    }
 
-            if (NationalIdMNG is not null)
+        //    return Json(new { hR_Employee = HR_Employee });
+        //}
+        public JsonResult GetEmployeeInfo(int RequestBeneficiarysID, int currentDepartment2)
+        {
+            string UserName = User.Identity.GetUserName();
+            var Data = _context.HR_Employees.Where(a => a.nationalid == EF.Functions.Collate(UserName, "SQL_Latin1_General_CP1_CI_AS")).FirstOrDefault();
+            if (RequestBeneficiarysID == 3)
             {
-                var HR_EmployeesMng = _context.HR_Employees.Where(a => a.nationalid == NationalIdMNG).FirstOrDefault();
-                if (HR_EmployeesMng is not null)
-                {
-                    HR_Employee.ManagerName = HR_EmployeesMng.hrgrdname + " / " + HR_EmployeesMng.name;
-                    HR_Employee.ManagerID = HR_EmployeesMng.nationalid;
-                    HR_Employee.ManagerFlage = 1;
-                }
-                else
-                {
-                    HR_Employee.ManagerFlage = 0;
-                }
+                Data.CountOfRequest = _context.RequestMasters.Where(a => a.NationalID == UserName && a.RequestBeneficiaryID == 3 && a.StatusID != 4 && a.StatusID != 5 && a.StatusID != 6 && a.StatusID != 7 && a.StatusID != 8).Count();
             }
             else
             {
-                HR_Employee.ManagerFlage = 0;
+                Data.CountOfRequest = _context.RequestMasters.Where(a => a.NationalID == UserName && a.RequestBeneficiaryID != 3 && a.StatusID != 4 && a.StatusID != 5 && a.StatusID != 6 && a.StatusID != 7 && a.StatusID != 8).Count();
+                // string NationalIdMNG = GetManeger(Data.stpstid);
+                int NationalIdMNG = GetManeger(currentDepartment2);
+                if (NationalIdMNG > 0)
+                {
+                    var HR_EmployeesMng = _context.HR_Employees.Where(a => a.hrempid == NationalIdMNG).FirstOrDefault();
+                    if (HR_EmployeesMng is not null)
+                    {
+                        Data.ManagerName = HR_EmployeesMng.hrgrdname + " / " + HR_EmployeesMng.name;
+                        Data.ManagerID = HR_EmployeesMng.nationalid;
+                        Data.ManagerFlage = 1;
+                    }
+                    else
+                    {
+                        Data.ManagerFlage = 0;
+                    }
+                }
+                else
+                {
+                    Data.ManagerFlage = 0;
+                }
             }
 
-            return Json(new { hR_Employee = HR_Employee });
-        }
 
+
+            return Json(Data);
+        }
         public async Task<IActionResult> ApproveCarIDQuantity(int id, long Quantity)
         {
             var VehicleRequestDetails = _context.VehicleRequestDetails.Where(a => a.Id == id).FirstOrDefault();
@@ -538,7 +578,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> QuarterMasterActionList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t=>t.Items).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
         public async Task<IActionResult> QuarterMasterActionCustdyList(int Carid,long WarehouseID,long DetailsID)
@@ -977,12 +1017,50 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return Json(ranks);
         }
+        private List<DepartmentNode> GetHierarchyToRoot(long? departmentId)
+        {
+            var hierarchy = new List<DepartmentNode>();
 
+            // البحث بشكل متكرر للأب حتى الوصول إلى الجذر
+            while (departmentId != null)
+            {
+                var currentDepartment = _context.STP_STVW
+                    .Where(d => d.STP_ST_ID == departmentId)
+                    .Select(d => new DepartmentNode
+                    {
+                        DepartmentID = d.STP_ST_ID,   // رقم الإدارة
+                        DepartmentName = d.NM_A,     // اسم الإدارة
+                        ParentID = d.PRNT_ST_ID,      // معرف الأب
+                        lvl = d.LVL,                   // مستوى الادارة
+                        HR_MJR_ST_ID = d.HR_MJR_ST_ID   // معرف القوة
+
+                    })
+                    .FirstOrDefault();
+
+                if (currentDepartment == null)
+                    break;
+
+                // إضافة الإدارة الحالية إلى السلسلة
+                hierarchy.Add(currentDepartment);
+
+                // تحديث معرف الإدارة إلى معرف الأب
+                departmentId = currentDepartment.ParentID;
+            }
+
+            // عكس الترتيب بحيث تكون الإدارة الجذرية أولاً
+            hierarchy.Reverse();
+
+            return hierarchy;
+        }
+       
+
+       
         public IActionResult NewRequest()
         { 
             ViewData["CategoryCarsId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
-            ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name"); 
+            ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+
             return View();
         }
 

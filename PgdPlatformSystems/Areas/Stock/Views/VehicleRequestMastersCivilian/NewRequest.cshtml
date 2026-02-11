@@ -25,7 +25,7 @@
 </script>
 
 <div class="container-fluid pt-2 pb-2 px-3 bg-main">
-    <h1 class="text-white text-md pb-3">طلب مركبة مدنية</h1>
+    <h1 class="text-white text-md pb-3">طلب مركبة جديد</h1>
     <div class="row">
         <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
             <div id="stepper1" class="bs-stepper">
@@ -75,7 +75,8 @@
                                         <input asp-for="MJR_ST_NAME" disabled="disabled" class="form-control" />
                                     </div>
                                 </div>
-
+                                <input type="hidden" id="currentDepartment2" value='@ViewBag.currentDepartment2' name="currentDepartment2">
+                                <input type="hidden" id="currentDepartmentName2" value='@ViewBag.currentDepartmentName2' name="currentDepartmentName2">
                                 <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label asp-for="LevelName" class="control-label"></label>
@@ -84,16 +85,16 @@
                                         <input asp-for="LevelName" disabled="disabled" class="form-control" />
                                     </div>
                                 </div>
-                                <div class="my-3 col-lg-3 col-12">
+                                <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label asp-for="Mobail" class="control-label"></label>
                                     </div>
                                     <div class="col-auto">
-                                        <input asp-for="Mobail" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                        <input asp-for="Mobail"  onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
                                     </div>
                                 </div>
 
-                                <div class="my-3 col-lg-3 col-12">
+                                <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label asp-for="ManagerName" class="control-label"></label>
                                     </div>
@@ -101,9 +102,37 @@
                                         <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
                                         <input asp-for="ManagerName" hidden="hidden" class="form-control" />
                                         <input asp-for="ManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
-                                        <input hidden="hidden" id="ManagerFlag" name="ManagerFlag">
+                                        <input hidden="hidden" id="ManagerFlag" name="ManagerFlag"><input type="hidden" asp-for="STP_ST_ID">
                                     </div>
                                 </div>
+                                <fieldset class="row mx-0">
+                                    <legend>  <b>التصنيف لمقدم الطلب</b></legend>
+
+                                    @if (ViewBag.Departments != null)
+                                    {
+                                        int index = 1;
+                                        <!-- لتعداد الإدارات -->
+                                        foreach (var department in ViewBag.Departments)
+                                        {
+                                            <div class="my-3 col-lg-6 col-12">
+                                                <div class="col-12 d-flex justify-content-between">
+                                                    <label for="department_@department.DepartmentID" class="form-label">
+                                                        الإدارة رقم @index
+                                                    </label>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <input type="text" class="form-control department-input" id="department_@department.DepartmentID" value="@department.DepartmentName" readonly />
+
+                                                </div>
+                                            </div>
+
+                                            index++;
+                                            <!-- زيادة الرقم التسلسلي للإدارة -->
+                                        }
+                                    }
+
+                                </fieldset>
+
 
 
                                 <div class="my-3 col-lg-12 col-12">
@@ -155,22 +184,31 @@
 
                                 <div class="my-3 col-lg-3 col-12">
                                     <div class="col-12 d-flex justify-content-between">
-                                        <label for="exampleFormControlInput1" class="form-label"> الفئة </label>
+                                        <label for="exampleFormControlInput1" class="form-label"> فئة السيارة </label>
                                     </div>
                                     <div class="col-auto">
-                                        <select class="form-control" id="CategoryCarsId" name="CategoryCarsId" onchange="GetCarId()" asp-items="ViewBag.CategoryCarsId"><option value="0" selected>اختر</option></select>
+                                        <select class="form-control" id="CategoryCarsId" name="CategoryCarsId"  asp-items="ViewBag.CategoryCarsId"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div>
 
                                 <div class="my-3 col-lg-3 col-12">
                                     <div class="col-12 d-flex justify-content-between">
-                                        <label for="exampleFormControlInput1" class="form-label">السيارة</label>
+                                        <label for="exampleFormControlInput1" class="form-label"> السيارة</label>
                                     </div>
                                     <div class="col-auto">
-                                        <select class="form-control" id="CarId" name="CarId" asp-items="ViewBag.CarId"><option value="0" selected>اختر</option></select>
+                                        <select class="form-control" id="CarId" name="CarId" onchange="GetQuantity()" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div>
-
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> نوع الاستخدام</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="TypeOfUseID" name="TypeOfUseID" asp-items="ViewBag.VehicleUseTypeId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+                                
+                              
                                 <div class="my-3 col-lg-3 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label for="exampleFormControlInput1" class="form-label">الكمية</label>
@@ -179,6 +217,50 @@
                                         <input class="form-control" id="Quantity" name="Quantity" />
                                     </div>
                                 </div>
+
+
+
+                                <section id="NationalIDRecipientDIv">
+                                    <div class="my-3 col-lg-3 col-6">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label">   المستلم </label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="text" id="NationalIDRecipient" name="NationalIDRecipient" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control border-secondary" placeholder="  المستلم">
+                                        </div>
+                                    </div>
+
+                                    <div class="my-3 col-lg-9 col-12">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label">&nbsp;</label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="button" value="بحث" class="btn btn-primary" id="btngetInstallationRecipientMnglID">
+                                        </div>
+                                    </div>
+
+                                    <div class="my-3 col-lg-6 col-12">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label"> إسم المستلم </label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="text" id="TechnicaleEmployeeName" disabled="disabled" name="TechnicaleEmployeeName" class="form-control border-secondary" placeholder="2488543733">
+                                        </div>
+                                    </div>
+
+                                    <div class="my-3 col-lg-6 col-12">
+                                        <div class="col-12 d-flex justify-content-between">
+                                            <label for="exampleFormControlInput1" class="form-label"> رتبة المستلم</label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <input type="text" id="TechnicaleLevelName" name="TechnicaleLevelName" disabled="disabled" class="form-control border-secondary" placeholder="الرتبة">
+                                        </div>
+                                    </div>
+
+                                </section>
+
+
+
 
                                 <div class="col-12 my-3 text-center">
                                     <a href="#" class="btn bg-secondary text-white mb-0 me-3 toast-btn" alt="اضافة" onclick="IsVaild()">
@@ -214,6 +296,9 @@
                                             <th>الكمية</th>
                                             <th style="display:none"></th>
                                             <th style="display:none"></th>
+                                            <th style="display:none"></th>
+                                            <th style="display:none"></th>
+                                            <th>المستلم</th>
                                             <th></th>
                                         </tr>
                                     </thead>
@@ -235,6 +320,37 @@
 </div>
 <script>
 
+     $('#btngetInstallationRecipientMnglID').click(function () {
+
+            $.ajax({
+                url: '@Url.Action("GetEmployeeInfo", "Movments")',
+                type: 'Get',
+                data: {
+                    ID: $('#NationalIDRecipient').val(),
+                },
+                /*cache: false,*/
+                dataType: "json",
+                success: function (data) {
+                    if (data != false) {
+                        $('#InstallationRecipientMnglID').val(data[0].nationalid);
+                        $('#TechnicaleLevelName').val(data[0].hrgrdname);
+                        $('#TechnicaleMobail').val(data[0].mobail);
+                        $('#TechnicaleEmployeeName').val(data[0].name);
+                    }
+                    else {
+                        $('#InstallationRecipientMnglID').val("");
+                        $('#TechnicaleLevelName').val("");
+                        $('#TechnicaleMobail').val("");
+                        $('#TechnicaleEmployeeName').val("");
+                        alert('غير موجود');
+                    }
+
+                }
+            });
+
+    });
+
+
     function AddItems() {
 
         $('#tblitems').append('<tbody><tr id="' + $("#CarId option:selected").val() + 'R' + '"><td>  <input class="PerosnDeptMaped" type="hidden" value="' +
@@ -246,6 +362,9 @@
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarId option:selected").val() + '"/></td>' +
 
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").val() + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarCompanyId option:selected").val() + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#TypeOfUseID option:selected").val() + '"/></td>' +
+            '<td><input readonly class="form-control" value="' + $('#NationalIDRecipient').val() + '"/></td>' +
 
             '<td onclick="RemoveRow(\'' + $("#CarId option:selected").val() + 'R' + '\')"><a   href="javascript::" class="delete" >حذف<i class="glyphicon glyphicon-remove"  title="حذف"></i></a></td></tr></tbody>')
 
@@ -302,8 +421,10 @@
     function IsVaild() {
         var CategoryCarsId = $("#CategoryCarsId").val();
         var CarCompanyId = $("#CarCompanyId").val();
-        var CarId = $("#CarId").val();
+        var ItemId = $("#CarId").val();
+        var TypeOfUseID = $("#TypeOfUseID").val();
         var Quantity = $("#Quantity").val();
+        var TechnicaleEmp = $("#TechnicaleEmployeeName").val();
 
         var Text = "";
 
@@ -315,12 +436,18 @@
             Text = Text + ' -- ' + 'فضلاً اختيار الشركة';
         }
 
-        if (CarId == 0) {
+        if (ItemId == 0) {
             Text = Text + ' -- ' + 'فضلاً اختيار السيارة';
+        }
+        if (TypeOfUseID == 0) {
+            Text = Text + ' -- ' + 'فضلاً اختيار نوع الاستخدام';
         }
 
         if (Quantity == '' || Quantity == '0') {
             Text = Text + ' -- ' + 'فضلاً أدخل الكمية';
+        }
+        if (TechnicaleEmp == '' ) {
+            Text = Text + ' -- ' + 'فضلاً أدخل المستلم';
         }
 
         if (Text == '') {
@@ -349,26 +476,42 @@
     $(document).ready(function () {
        $.ajax({
 
-            url: "@Url.Action("GetEmpData", "VehicleRequestMasters")",
+            url: "@Url.Action("GetEmployeeInfo", "VehicleRequestMasters")",
             type: "GET",
-            dataType: "html",
-                     success: function (data) {
-                         var obj = jQuery.parseJSON(data);
-                         $('#NationalID').val(obj.hR_Employee.nationalid);
-                         $('#FullName').val(obj.hR_Employee.name);
-                         $('#MJR_ST_NAME').val(obj.hR_Employee.stpstdesc);
-                         $('#LevelName').val(obj.hR_Employee.hrgrdname);
-                         $('#Mobail').val(obj.hR_Employee.mobail);
-                         if (obj.hR_Employee.managerFlage == 0) {
-                             $('#ManagerFlag').val(obj.hR_Employee.managerFlage);
-                             $('#ManagerName').val("يجب تعيين مدير مباشر لإدارتك لكي تبدأ طلب الصرف");
+                        data: {currentDepartment2: $("#currentDepartment2").val(),
+                    RequestBeneficiarysID: 2,
+                },
+                dataType: "json",
+                    success: function (data) {
+                    if (data != false) {
+                         $('#NationalID').val(data.nationalid);
+                         $('#FullName').val(data.name);
+                        @*  $('#MJR_ST_NAME').val(data.stpstdesc); *@
+                           $('#DepartmentID').val($("#currentDepartment2").val());
+                            $('#DepartmentName').val($("#currentDepartmentName2").val());
+                         $('#LevelName').val(data.hrgrdname);
+                         $('#Mobail').val(data.mobail);
+                        if (data.managerFlage == 0) {
+                            $('#ManagerFlag').val(data.managerFlage);
+                            $('#ManagerName').val("يجب تعيين مدير مباشر لإدارتك لكي تبدأ طلب الصرف");
+                        }
+                        else {
+                            $('#ManagerName').val(data.managerName);
+                            $('#ManagerName2').val(data.managerName);
+                            $('#ManagerNationalID').val(data.managerID);
+                            $('#ManagerFlag').val(data.managerFlage);
+                        }
                          }
                          else {
-                             $('#ManagerName').val(obj.hR_Employee.managerName);
-                             $('#ManagerName2').val(obj.hR_Employee.managerName);
-                             $('#ManagerNationalID').val(obj.hR_Employee.managerID);
-                             $('#ManagerFlag').val(obj.hR_Employee.managerFlage);
-                         }
+                        $('#FullName').val("");
+                        $('#NationalID').val("");
+                        $('#STP_ST_ID').val("");
+                     @*    $('#MJR_ST_NAME').val(""); *@
+                        $('#LevelName').val("");
+                        $('#LevelId').val("");
+                        $('#Mobail').val("");
+                        alert('غير موجود');
+                    }
             },
             error: function (data) {
                 $('#EmployeesList').html(data);
@@ -379,22 +522,18 @@
         });
     });
 
-    function GetCarId() {
-    var id = $('#CarCompanyId').val();
-    var id2 = $('#CategoryCarsId').val();
-    var url = '@Url.Action("GetCarId", "VehicleRequestMasters")';
-    $('#CarId').empty();
-    if (id != '') {
-        $('#CarId').append($('<option></option>').text('اختر').val('0'));
-        $.getJSON(url, { Id: id, CategoryCarsId: id2 }, function (response) {
-                $.each(response, function (index, itemDescription) {
-                    $('#CarId').append($('<option></option>').text(itemDescription.text).val(itemDescription.id));
-            });
-            });
-        }
-        else {
-            $('#CarId').attr('disabled', 'disabled');
-        }
+    function GetQuantity() {
+ 
+         var ItemId = $('#CarId').val();
+         if (ItemId == 0) {
+             document.getElementById("Quantity").disabled = false;
+             $('#Quantity').prop('value', 0);
+         }
+         else {
+            document.getElementById("Quantity").disabled = true;
+             $('#Quantity').prop('value', 1);
+          
+         }
     };
 
 </script>
