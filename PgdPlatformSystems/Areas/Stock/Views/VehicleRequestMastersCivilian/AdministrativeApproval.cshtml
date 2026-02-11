@@ -19,7 +19,7 @@
 
 
 <div class="container-fluid pt-2 pb-2 px-3 bg-main">
-    <h1 class="text-white text-md pb-3">طلبات المركبات المدنية بإنتظار الإعتماد من قبل الشؤون الإدارية</h1>
+    <h1 class="text-white text-md pb-3">طلبات المركبات بإنتظار الإعتماد من قبل مسؤول الصرف </h1>
 
     <div class="row mt-3 pb-3 bg-white border-radius-lg">
         <h3 class="text-secondary text-md">أدخل رقم الطلب</h3>
@@ -231,14 +231,14 @@
             url: "@Url.Action("ConfirmVehicalOfficialRequest", "VehicleRequestMastersCivilian")",
             type: "GET",
             dataType: "html",
-             data: { id: $("#AcceptRequestID").val(),StatusID : 7},
+             data: { id: $("#AcceptRequestID").val(),StatusID : 5},
              success: function (data) {
                 // console.log(data)
                  var obj = jQuery.parseJSON(data);
                  if (obj.success == 1) {
                      $('#ComfirmDatemodal').modal('hide');
                      GetStockMovmentsList(1, 10);
-                     Swal.fire("تم", "تم قبول الطلب", "success");
+                     Swal.fire("تم", "تم قبول الطلب وتحويله الى مدير التموين والمستودعات", "success");
                  }
              },
              error: function (data) {

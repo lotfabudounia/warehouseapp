@@ -63,8 +63,25 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ViewBag.Page = Page;
             return View();
         }
-
-      //  [ClaimRequirement(ClaimTypes.Role, "VehicleRequestMastersCivil.DecisionCommitteeCivil")]
+      public IActionResult WarehouseLogisticsManager()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        public IActionResult OwnerAuthority()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        public IActionResult WarehouseManger()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        //  [ClaimRequirement(ClaimTypes.Role, "VehicleRequestMastersCivil.DecisionCommitteeCivil")]
         public IActionResult DecisionCommitteeCivil()
         {
             int Page = 1;
@@ -463,10 +480,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                     skip = ((Pages - 1) * Takes);
 
-                if (hrmjrstid == 1)
+                if (hrmjrstid == 25)
                 {
-                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && (x.MJR_ST_ID == hrmjrstid)).Count();
-                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && (x.MJR_ST_ID == hrmjrstid)).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 9 && (x.MJR_ST_ID == hrmjrstid)).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 9 && (x.MJR_ST_ID == hrmjrstid)).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
                     foreach (var item in data)
                     {
                         item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
@@ -476,8 +493,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
                 else
                 {
-                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
-                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 9 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 9 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
                     foreach (var item in data)
                     {
                         item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
@@ -493,10 +510,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else
                     skip = ((Pages - 1) * Takes);
 
-                if (hrmjrstid == 1)
+                if (hrmjrstid == 25)
                 {
-                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && (x.MJR_ST_ID == hrmjrstid)).Count();
-                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && (x.MJR_ST_ID == hrmjrstid)).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 9 && (x.MJR_ST_ID == hrmjrstid)).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 9 && (x.MJR_ST_ID == hrmjrstid)).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
                     foreach (var item in data)
                     {
                         item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
@@ -506,8 +523,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
                 else
                 {
-                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
-                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 9 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 9 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderBy(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
                     foreach (var item in data)
                     {
                         item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
@@ -537,7 +554,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                     skip = ((Pages - 1) * Takes);
 
-                if (hrmjrstid == 1)
+                if (hrmjrstid == 25)
                 {
                     total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).Count();
                     var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
@@ -567,7 +584,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 else
                     skip = ((Pages - 1) * Takes);
 
-                if (hrmjrstid == 1)
+                if (hrmjrstid == 25)
                 {
                     total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).Count();
                     var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
@@ -591,7 +608,219 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 }
             }
         }
+        public async Task<IActionResult> WarehouseLogisticsManagerList(int Pages, int Takes, int searchText, string searchval)
+        {
+            var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            var STP_ST_LVL1 = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstidlvl1).FirstOrDefault();
 
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+        }
+        public async Task<IActionResult> OwnerAuthorityList(int Pages, int Takes, int searchText, string searchval)
+        {
+            var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            var STP_ST_LVL1 = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstidlvl1).FirstOrDefault();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+        }
+        public async Task<IActionResult> WarehouseMangerList(int Pages, int Takes, int searchText, string searchval)
+        {
+            var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            var STP_ST_LVL1 = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstidlvl1).FirstOrDefault();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestCivilianMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestCivilianMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestCivilianMasterStatus.Where(a => a.Id == item.VehicleRequestCivilianMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+        }
 
         public async Task<IActionResult> DecisionCommitteeCivilList(int Pages, int Takes, int searchText, string searchval)
         {

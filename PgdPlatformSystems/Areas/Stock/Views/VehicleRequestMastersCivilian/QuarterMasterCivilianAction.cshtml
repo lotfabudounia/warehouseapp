@@ -492,12 +492,12 @@
                 url: "@Url.Action("ActionToWarehouse", "VehicleRequestMasters")",
                 type: "GET",
                 dataType: "html",
-                data: { id: $('#Id').val(), StatusID: 8 },
+                data: { id: $('#Id').val(), StatusID: 11 },
                 success: function (data) {
                     var obj = jQuery.parseJSON(data);
                     if (obj.success == 1) {
                         swal.fire({
-                            title: 'تم إرسال الطلب لصاحب الطالب',
+                            title: 'تم تجهيز الطلب وارسال رسالة نصية  الى مقدم الطلب بكود التسليم',
                             type: 'success',
                             buttonsStyling: false,
                             confirmButtonText: 'موافق',

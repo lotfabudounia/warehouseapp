@@ -790,24 +790,54 @@
                                 </div>
                             </a>
                         }
-                        @if (User.IsInRole("VehicleRequestMastersCivilAdministrativeApproval"))
+                        @if (User.IsInRole("SupplyandDispensing"))
                             {
                                 <a href="~/Stock/VehicleRequestMastersCivilian/AdministrativeApproval">
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                        <h5>الشؤون الإدارية</h5>
-                                        <h6> طلبات المركبات في إنتظار الموافقة من قبل الشؤون الإدارية </h6>
+                                        <h5>مسؤول الصرف</h5>
+                                    <h6> طلبات المركبات في إنتظار الموافقة من قبل مسؤول الصرف  </h6>
                                     </div>
                                 </a>
                             }
+                        @if (User.IsInRole("SupplyandWarehouseManager"))
+                        {
+                            <a href="~/Stock/VehicleRequestMastersCivilian/WarehouseLogisticsManager">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/DateIcon.png'); background-size: 90px; "></i>
+                                    <h5>مدير التموين والمستودعات</h5>
+                                    <h6> طلبات لدى مدير التموين والمستودعات </h6>
+                                </div>
+                            </a>
+                        }
+                        @if (User.IsInRole("RequestsAuthorizedPerson"))
+                        {
+                            <a href="~/Stock/VehicleRequestMastersCivilian/OwnerAuthority">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/DateIcon.png'); background-size: 90px; "></i>
+                                    <h5>صاحب صلاحية</h5>
+                                    <h6>صاحب صلاحية الصرف</h6>
+                                </div>
+                            </a>
+                        }
+                        @if (User.IsInRole("WarehouseManager"))
+                        {
+                            <a href="~/Stock/VehicleRequestMastersCivilian/WarehouseManger">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/DateIcon.png'); background-size: 90px; "></i>
+                                    <h5>مديرالمستودع</h5>
+                                    <h6> طلبات لدى مديرالمستودع </h6>
+                                </div>
+                            </a>
+                        }
 
-                            @if (User.IsInRole("VehicleRequestMastersCivilQuarterMasterCivilian"))
+                        @if (User.IsInRole("WarehouseKeeper"))
                             {
                                 <a href="~/Stock/VehicleRequestMastersCivilian/QuarterMasterCivilian">
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                        <h5>مدير المستودعات</h5>
-                                        <h6> أجراء مدير المستودعات على طلبات المركبات </h6>
+                                        <h5>تجهيز الطلبات</h5>
+                                    <h6> تجهيز الطلبات </h6>
                                     </div>
                                 </a>
                             }
@@ -816,8 +846,8 @@
                                 <a href="~/Stock/VehicleRequestMastersCivilian/ReceiptVehicleCivilian">
                                     <div class="Portfolio">
                                         <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
-                                        <h5>أمين المستودع</h5>
-                                        <h6> تسليم المركبات التي تم تعميدها </h6>
+                                        <h5>تسليم الطلبات</h5>
+                                    <h6> تسليم الطلبات التي تم تعميدها </h6>
                                     </div>
                                 </a>
                             }
