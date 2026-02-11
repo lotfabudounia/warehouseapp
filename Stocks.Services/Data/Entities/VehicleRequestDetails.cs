@@ -24,9 +24,16 @@ namespace Stocks.Services.Data.Entities
         [ForeignKey("CarsCompany")]
         public int CarCompanyId { get; set; }
 
-        [Display(Name = "النوع")]
+
+        [Display(Name = "السيارة")]
+        [ForeignKey("Items")]
+        public long? ItemId { get; set; }
+
+        [Display(Name = "السيارة")]
         [ForeignKey("Cars")]
-        public int CarId { get; set; }
+        public int? CarId { get; set; }
+
+
 
         [Display(Name = "الكمية")]  
         public long Quantity { get; set; }
@@ -41,6 +48,14 @@ namespace Stocks.Services.Data.Entities
         [Display(Name = "سبب الرفض")]
         public string ReasonRefuse { get; set; }
 
+        [Display(Name = "المستلم")]
+        public long? NationalIDRecipient { get; set; }
+        [Display(Name = "النوع")]
+        [ForeignKey("VehicleUseTypes")]
+        public int? TypeOfUseID { get; set; }
+
+
+
         public string CreatedBy { get; set; }
         public DateTime CreationDate { get; set; }
         public string ModifiedBy { get; set; }
@@ -50,6 +65,9 @@ namespace Stocks.Services.Data.Entities
         public CategoryCars CategoryCars { get; set; }
         public CarsCompany CarsCompany { get; set; }
         public Cars Cars { get; set; }
+        public Items Items { get; set; }
         public RequestStatusDetail RequestStatusDetails { get; set; }
+        public VehicleUseType VehicleUseTypes { get; set; }
+
     }
 }

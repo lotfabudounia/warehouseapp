@@ -28,7 +28,14 @@
             </td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Id)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CarsCompany.Name)</td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Cars.Name)</td>
+                @{
+                    var displayName = string.IsNullOrEmpty(vehicleRequestDetails.Cars?.Name)
+                    ? vehicleRequestDetails.Items?.Name
+                    : vehicleRequestDetails.Cars?.Name;
+                }
+                <td style="text-align:center">@Html.DisplayFor(modelItem => displayName)</td>
+
+           @*  <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Items.Name)</td> *@
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CategoryCars.Name)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.RequestStatusDetails.StatusName)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Quantity)</td>
