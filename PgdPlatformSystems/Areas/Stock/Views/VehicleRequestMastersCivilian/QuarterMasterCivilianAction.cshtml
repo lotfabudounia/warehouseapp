@@ -115,7 +115,7 @@
                                 <div class="my-3 col-lg-12 col-12">
                                     <div class="table-responsive mt-3">
                                         <input type="hidden" id="DetailsID" />
-                                        <table id="QuarterMasterActionList" class="table table-striped text-center">
+                                        <table id="QuarterMasterCivilianActionList" class="table table-striped text-center">
                                             <thead>
                                                 <tr>
                                                     <th>م</th>
@@ -438,7 +438,7 @@
 
         $.ajax({
 
-            url: "@Url.Action("GetVehicleRequestMaster", "VehicleRequestMasters")",
+            url: "@Url.Action("GetVehicleRequestMaster", "VehicleRequestMastersCivilian")",
             type: "GET",
             dataType: "html",
             data: { id: $('#Id').val()},
@@ -457,12 +457,12 @@
 
                          $.ajax({
 
-                             url: "@Url.Action("QuarterMasterActionList", "VehicleRequestMasters")",
+                                url: "@Url.Action("QuarterMasterCivilianActionList", "VehicleRequestMastersCivilian")",
                              type: "GET",
                              dataType: "html",
                              data: { id: $('#Id').val()},
                              success: function (data) {
-                                 $('#QuarterMasterActionList').html(data);
+                                 $('#QuarterMasterCivilianActionList').html(data);
 
                              },
                              error: function (data) {

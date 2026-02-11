@@ -26,7 +26,14 @@
                     @{i++;}
                     @i
                 </td>
-                <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.Car.Name)</td>
+                @{
+                    var displayName = string.IsNullOrEmpty(Custdys.Vehicle.Car?.Name)
+                    ? Custdys.Vehicle.Item?.Name
+                    : Custdys.Vehicle.Car?.Name;
+                }
+                <td style="text-align:center">@Html.DisplayFor(modelItem => displayName)</td>
+
+               @*  <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.Car.Name)</td> *@
                 <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.CarColor.Name)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.Letter1) @Html.DisplayFor(modelItem => Custdys.Vehicle.Letter2) @Html.DisplayFor(modelItem => Custdys.Vehicle.Letter3) @Html.DisplayFor(modelItem => Custdys.Vehicle.PlateNumber)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Vehicle.SerialNumber)</td>

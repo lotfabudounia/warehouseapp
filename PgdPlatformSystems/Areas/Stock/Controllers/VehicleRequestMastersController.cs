@@ -163,7 +163,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> ReceiptVehicleActionSelectedDone(long id)
         { 
-            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == id && x.BookVehicles == true).ToListAsync();
+            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t=> t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == id && x.BookVehicles == true).ToListAsync();
 
             return View(data);
         }
@@ -336,7 +336,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> MyVehicleRequestDetailsList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t => t.VehicleRequestMaster).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t => t.VehicleRequestMaster).Include(t=>t.Items).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
 
@@ -578,7 +578,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> QuarterMasterActionList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t=>t.Items).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
         public async Task<IActionResult> QuarterMasterActionCustdyList(int Carid,long WarehouseID,long DetailsID)

@@ -31,14 +31,15 @@
                 </td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.Id)</td>
                 <td style="text-align:center">
-                    @if (vehicleRequestMaster.VehicleRequestCivilianMasterStatusID == 0)
+                    @* @if (vehicleRequestMaster.VehicleRequestCivilianMasterStatusID == 0)
                     {
                         <span class="badge badge-sm badge-success">رسمية</span>
                     }
                     else
                     {
                         <span class="badge badge-sm badge-danger">مدنية</span>
-                    }
+                    } *@
+                        <span class="badge badge-sm badge-danger">مركبات الادارات</span>
                 </td>
 
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.FullName)</td>
