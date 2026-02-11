@@ -30,6 +30,11 @@
             InstallationRecipientMng = 24, //مدير الجهة المستلمة
             PermissionsUser = 26, //صاحب الصلاحية
         }
-
+        public enum CommiteEmpStatus 
+        {
+        active=1,//حاضر
+        Mission=2,//مهمة
+        vaction=3//اجازة
+        }
     }
 }

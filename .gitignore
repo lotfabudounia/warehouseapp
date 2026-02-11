@@ -363,3 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 /PgdPlatformSystems/_logs2
 /PgdPlatformSystems/appsettings.json
+/PgdPlatformSystems/wwwroot/Attachments/020213102927Screenshot 2026-02-01 145913.png
+/PgdPlatformSystems/wwwroot/Attachments/020213280974Screenshot 2026-02-01 145913.png
+/PgdPlatformSystems/appsettings.Development.json

@@ -35,6 +35,7 @@ namespace Stocks.Services.Data
         public DbSet<Suppliers> Supplier { get; set; }
         public DbSet<Committees> Committee { get; set; }
         public DbSet<CommitteeResponsibilities> CommitteeResponsibilitie { get; set; }
+        public DbSet<CommitteeEmpStates> CommitteeEmpState { get; set; }
         public DbSet<HR_Employee> HR_Employees { get; set; }
         public DbSet<OldCustdy> OldCustdys { get; set; }
         public DbSet<ApproveMovementComitPath> ApproveMovementComitPaths { get; set; }
@@ -154,6 +155,12 @@ namespace Stocks.Services.Data
             CommitteeResponsibilitie.Add(new CommitteeResponsibilities { ID = 1, Name = "رئيس اللجنة" });
             CommitteeResponsibilitie.Add(new CommitteeResponsibilities { ID = 2, Name = "عضو لجنة" });
             builder.Entity<CommitteeResponsibilities>().HasData(CommitteeResponsibilitie);
+
+            List<CommitteeEmpStates> CommitteeEmpState = new List<CommitteeEmpStates>();
+            CommitteeEmpState.Add(new CommitteeEmpStates { ID = 1, Name = "حاضر" });
+            CommitteeEmpState.Add(new CommitteeEmpStates { ID = 2, Name = "مهمة" });
+            CommitteeEmpState.Add(new CommitteeEmpStates { ID = 3, Name = "اجازة" });
+            builder.Entity<CommitteeEmpStates>().HasData(CommitteeEmpState);
 
 
             //List<SupplyDepartments> supplyDepartments = new List<SupplyDepartments>();
