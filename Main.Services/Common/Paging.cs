@@ -37,11 +37,11 @@ namespace Main.Services.Common
                     rowPerPage = Convert.ToDouble(total);
                 }
 
-                int totalPage = Convert.ToInt16(Math.Ceiling(Convert.ToDouble(total) / rowPerPage));
+                int totalPage = Convert.ToInt32(Math.Ceiling(Convert.ToDouble(total) / rowPerPage));
                 int current = page;
                 int record = offset;
-                int pageStart = Convert.ToInt16(Convert.ToDouble(current) - Convert.ToDouble(offset));
-                int pageEnd = Convert.ToInt16(Convert.ToDouble(current) + Convert.ToDouble(offset));
+                int pageStart = Convert.ToInt32(Convert.ToDouble(current) - Convert.ToDouble(offset));
+                int pageEnd = Convert.ToInt32(Convert.ToDouble(current) + Convert.ToDouble(offset));
                 string numPage = "";
                 if (totalPage < 1) return "";
                 numPage += "<div class='d-flex justify-content-between align-items-centerflex-wrap'>";
