@@ -156,7 +156,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             long[] VehicleRequestDetailsIDs = _context.VehicleRequestDetails.Where(a => a.VehicleRequestMasterId == id && (a.VehicleRequestDetailsStatusID == 2 || a.VehicleRequestDetailsStatusID == 3)).Select(a => a.Id).ToArray();
 
-            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => VehicleRequestDetailsIDs.Contains(x.VehicleRequestDetailsID) && x.Active == true && x.BookVehicles == true).ToListAsync();
+            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t=>t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => VehicleRequestDetailsIDs.Contains(x.VehicleRequestDetailsID) && x.Active == true && x.BookVehicles == true).ToListAsync();
 
             return View(data);
         }
@@ -336,7 +336,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> MyVehicleRequestDetailsList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t => t.VehicleRequestMaster).Include(t=>t.Items).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t => t.VehicleRequestMaster).Include(t=>t.Items).Include(t => t.CarsCompany).
+                Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Include(t=>t.VehicleUseTypes).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
 
@@ -385,38 +386,38 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return (int)hrempid;
         }
-        
-        //public async Task<IActionResult> GetEmpData()
-        //{ 
-        //    var HR_Employee = await _context.HR_Employees 
-        //        .FirstOrDefaultAsync(m => m.nationalid == User.Identity.GetUserName());
-        //    if (HR_Employee == null)
-        //    {
-        //        return NotFound();
-        //    }
-        //    int NationalIdMNG = GetManeger(HR_Employee.stpstid);
 
-        //    if (NationalIdMNG>0)
-        //    {
-        //        var HR_EmployeesMng = _context.HR_Employees.Where(a => a.nationalid == NationalIdMNG).FirstOrDefault();
-        //        if (HR_EmployeesMng is not null)
-        //        {
-        //            HR_Employee.ManagerName = HR_EmployeesMng.hrgrdname + " / " + HR_EmployeesMng.name;
-        //            HR_Employee.ManagerID = HR_EmployeesMng.nationalid;
-        //            HR_Employee.ManagerFlage = 1;
-        //        }
-        //        else
-        //        {
-        //            HR_Employee.ManagerFlage = 0;
-        //        }
-        //    }
-        //    else
-        //    {
-        //        HR_Employee.ManagerFlage = 0;
-        //    }
+        public async Task<IActionResult> GetEmpData()
+        {
+            var HR_Employee = await _context.HR_Employees
+                .FirstOrDefaultAsync(m => m.nationalid == User.Identity.GetUserName());
+            if (HR_Employee == null)
+            {
+                return NotFound();
+            }
+            int NationalIdMNG = GetManeger(HR_Employee.stpstid);
 
-        //    return Json(new { hR_Employee = HR_Employee });
-        //}
+            if (NationalIdMNG > 0)
+            {
+                var HR_EmployeesMng = _context.HR_Employees.Where(a => a.nationalid == NationalIdMNG.ToString()).FirstOrDefault();
+                if (HR_EmployeesMng is not null)
+                {
+                    HR_Employee.ManagerName = HR_EmployeesMng.hrgrdname + " / " + HR_EmployeesMng.name;
+                    HR_Employee.ManagerID = HR_EmployeesMng.nationalid;
+                    HR_Employee.ManagerFlage = 1;
+                }
+                else
+                {
+                    HR_Employee.ManagerFlage = 0;
+                }
+            }
+            else
+            {
+                HR_Employee.ManagerFlage = 0;
+            }
+
+            return Json(new { hR_Employee = HR_Employee });
+        }
         public JsonResult GetEmployeeInfo(int RequestBeneficiarysID, int currentDepartment2)
         {
             string UserName = User.Identity.GetUserName();
@@ -578,12 +579,12 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> QuarterMasterActionList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t=>t.Items).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t=>t.Items).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
         public async Task<IActionResult> QuarterMasterActionCustdyList(int Carid,long WarehouseID,long DetailsID)
         { 
-            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.Vehicle.CarID == Carid && x.WarehouseID == WarehouseID && x.Active == true && x.BookVehicles == false && x.Vehicle.TypeOfUseID == 1).ToListAsync();
+            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t=>t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.Vehicle.ItemID == Carid && x.WarehouseID == WarehouseID && x.Active == true && x.BookVehicles == false && x.Vehicle.TypeOfUseID == 1).ToListAsync();
 
 
             var VehicleRequestDetailsCount = _context.VehicleRequestDetails.Where(x => x.Id == DetailsID && (x.VehicleRequestDetailsStatusID == 2 || x.VehicleRequestDetailsStatusID == 3)).Count();
@@ -700,11 +701,12 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
             else
             {
-                if(StatusID == 7)
+                if(StatusID == 11)
                 {
                     string activateCode = GenerateRandomInt(1000, 9999).ToString();
                     VehicleRequestMasterByID.ActivateCode = activateCode;
                     VehicleRequestMasterByID.VehicleRequestOfficialMasterStatusID = StatusID;
+                    VehicleRequestMasterByID.VehicleRequestCivilianMasterStatusID = StatusID;
                 }
                 else
                 { 
@@ -721,7 +723,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 _context.Add(VehicleRequestMasterLog);
                 _context.SaveChanges();
 
-                if(VehicleRequestMasterByID.NationalID == "1111111111" && StatusID == 7)
+                if(VehicleRequestMasterByID.NationalID == "1111111111" && StatusID == 11)
                 {
                     VehicleRequestMasterByID.FromWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == VehicleRequestMasterByID.FromWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
 
@@ -730,14 +732,14 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
 
                 } 
-                else if (VehicleRequestMasterByID.NationalID == "1111111111" && StatusID == 8)
-                {
-                    VehicleRequestMasterByID.FromWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == VehicleRequestMasterByID.FromWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
+                //else if (VehicleRequestMasterByID.NationalID == "1111111111" && StatusID == 8)
+                //{
+                //    VehicleRequestMasterByID.FromWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == VehicleRequestMasterByID.FromWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
 
-                    var HR_EMP = _context.HR_Employees.Where(x => x.nationalid == VehicleRequestMasterByID.NationalID).FirstOrDefault();
-                    SendMessage(" تم تحديد كمية المركبات التي تم طلبها من قبلكم وبإمكانك الآن الدخول للنظام لإتمام الإجراء  ", HR_EMP.mobail);
+                //    var HR_EMP = _context.HR_Employees.Where(x => x.nationalid == VehicleRequestMasterByID.NationalID).FirstOrDefault();
+                //    SendMessage(" تم تحديد كمية المركبات التي تم طلبها من قبلكم وبإمكانك الآن الدخول للنظام لإتمام الإجراء  ", HR_EMP.mobail);
 
-                }
+                //}
             }
              
             return Json(new { success = Success });
@@ -1059,7 +1061,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         { 
             ViewData["CategoryCarsId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
-            ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+            // ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+            ViewData["ItemId"] = new SelectList(_context.Item.Where(e => e.GroupId == 87), "ItemID", "Name");
 
             return View();
         }
@@ -1112,20 +1115,21 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         VehicleRequestDetails vehicleRequestDetails = new VehicleRequestDetails();
 
                         var lines = item.Value.Split(',');
-                        long Qty = Convert.ToInt64(lines[2]);
-                        int CarId = Convert.ToInt32(lines[3]);
-                        int CategoryCarsId = Convert.ToInt32(lines[4]);
-
-                        var CarCompanyId = _context.Cars.Where(a => a.ID == CarId).Select(a => a.CarCompanyId).FirstOrDefault();
+                        long Qty = Convert.ToInt64(lines[3]);
+                        int ItemId = Convert.ToInt32(lines[4]);
+                        int CategoryCarsId = Convert.ToInt32(lines[5]);
+                        int CarCompanyID = Convert.ToInt32(lines[6]);
+                        int TypeOfUseID = Convert.ToInt32(lines[7]);
+                        //var CarCompanyId = _context.Cars.Where(a => a.ID == CarId).Select(a => a.CarCompanyId).FirstOrDefault();
 
                         vehicleRequestDetails.Quantity = Qty;
-                        vehicleRequestDetails.CarId = CarId;
+                        vehicleRequestDetails.ItemId = ItemId;
                         vehicleRequestDetails.CategoryCarsId = CategoryCarsId;
-                        vehicleRequestDetails.CarCompanyId = CarCompanyId;
+                        vehicleRequestDetails.CarCompanyId = CarCompanyID;
                         vehicleRequestDetails.VehicleRequestMasterId = VehicleRequestMasters.Id;
                         vehicleRequestDetails.VehicleRequestDetailsStatusID = 1;
                         vehicleRequestDetails.CreatedBy = User.Identity.GetUserName();
-                        vehicleRequestDetails.CreationDate = DateTime.Now; 
+                        vehicleRequestDetails.CreationDate = DateTime.Now;
 
                         _context.VehicleRequestDetails.Add(vehicleRequestDetails);
 
@@ -1149,7 +1153,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             ViewData["CategoryCarsId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
-            ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+            ViewData["ItemId"] = new SelectList(_context.Item.Where(e => e.GroupId == 87), "ItemID", "Name");
 
 
 

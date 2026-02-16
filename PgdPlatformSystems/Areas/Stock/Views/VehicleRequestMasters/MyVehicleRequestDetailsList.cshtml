@@ -7,11 +7,12 @@
 <table class="table table-striped text-center">
     <thead>
         <tr style="text-align:center">
-            <th></th>
+           
             <th>رقم الطلب</th>
             <th>الشركة</th>
             <th>السيارة</th>
             <th>فئة المركبة</th>
+            <th>طلب مركبة</th>
             <th>حالة الطلب</th>
             <th>الكمية</th>
             <th>الكمية الموافق عليها</th> 
@@ -26,17 +27,18 @@
                 @{i++;}
                 @i
             </td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Id)</td>
+                <td style="display:none">@Html.DisplayFor(modelItem => vehicleRequestDetails.Id)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CarsCompany.Name)</td>
-                @{
+               @*  @{
                     var displayName = string.IsNullOrEmpty(vehicleRequestDetails.Cars?.Name)
                     ? vehicleRequestDetails.Items?.Name
                     : vehicleRequestDetails.Cars?.Name;
                 }
-                <td style="text-align:center">@Html.DisplayFor(modelItem => displayName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => displayName)</td> *@
 
-           @*  <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Items.Name)</td> *@
+             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Items.Name)</td> 
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CategoryCars.Name)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.VehicleUseTypes.Name)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.RequestStatusDetails.StatusName)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Quantity)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.QuantityApproved)</td>

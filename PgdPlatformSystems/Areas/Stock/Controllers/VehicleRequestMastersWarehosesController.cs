@@ -52,7 +52,9 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ViewData["VehicleUseTypesID"] = new SelectList(_context.VehicleUseTypes, "ID", "Name");
             ViewData["CategoryCarsId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
-            ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+           // ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+            ViewData["ItemId"] = new SelectList(_context.Item.Where(e => e.GroupId == 87), "ItemID", "Name");
+
             return View();
         }
         public IActionResult ManagerApproval()
@@ -106,14 +108,14 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             long[] VehicleRequestDetailsIDs = _context.VehicleRequestDetails.Where(a => a.VehicleRequestMasterId == id && (a.VehicleRequestDetailsStatusID == 2 || a.VehicleRequestDetailsStatusID == 3)).Select(a => a.Id).ToArray();
 
-            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => VehicleRequestDetailsIDs.Contains(x.VehicleRequestDetailsID) && x.Active == true && x.BookVehicles == true).ToListAsync();
+            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t=>t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => VehicleRequestDetailsIDs.Contains(x.VehicleRequestDetailsID) && x.Active == true && x.BookVehicles == true).ToListAsync();
 
             return View(data);
         }
 
         public async Task<IActionResult> ReceiptRequestWarehosesActionSelectedDone(long id)
         {
-            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == id && x.BookVehicles == true).ToListAsync();
+            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t=>t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == id && x.BookVehicles == true).ToListAsync();
 
             return View(data);
         }
@@ -234,7 +236,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                 foreach (var item in VehicleRequestDetailsApproved)
                 {
-                    var CustdysBuDetailsID = _context.Custdys.Include(t => t.Item).Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == item.Id && x.Active == true && x.BookVehicles == true).FirstOrDefault();
+                    var CustdysBuDetailsID = _context.Custdys.Include(t => t.Item).Include(t => t.Vehicle).Include(t=>t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == item.Id && x.Active == true && x.BookVehicles == true).FirstOrDefault();
 
 
                     ItemQuantities ItemQuantitie = new ItemQuantities();
@@ -274,7 +276,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         _context.SaveChanges();
                     }
 
-                    var CustdysDone = _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == item.Id && x.Active == true && x.BookVehicles == true).ToList();
+                    var CustdysDone = _context.Custdys.Include(t => t.Vehicle).Include(t => t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.VehicleRequestDetailsID == item.Id && x.Active == true && x.BookVehicles == true).ToList();
 
                     foreach (var item2 in CustdysDone)
                     {
@@ -365,13 +367,13 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> MainManagerApprovalActionList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.VehicleRequestMaster).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t => t.Items).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.VehicleRequestMaster).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
 
         public async Task<IActionResult> MainManagerApprovalActionCustdyList(int Carid, long WarehouseID, long DetailsID,int TypeID)
         {
-            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.Vehicle.CarID == Carid && x.WarehouseID == WarehouseID && x.Active == true && x.BookVehicles == false && x.Vehicle.TypeOfUseID == TypeID).ToListAsync();
+            var data = await _context.Custdys.Include(t => t.Vehicle).Include(t => t.Item).Include(t => t.Vehicle.Car).Include(t => t.Vehicle.CarColor).Where(x => x.Vehicle.ItemID == Carid && x.WarehouseID == WarehouseID && x.Active == true && x.BookVehicles == false && x.Vehicle.TypeOfUseID == TypeID).ToListAsync();
 
 
             var VehicleRequestDetailsCount = _context.VehicleRequestDetails.Where(x => x.Id == DetailsID && (x.VehicleRequestDetailsStatusID == 2 || x.VehicleRequestDetailsStatusID == 3)).Count();
@@ -670,8 +672,9 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> NewRequest(VehicleRequestMaster VehicleRequestMasters)
         {
+            long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Warehouse.Mechanisms == true && (a.WarehouseOfficialTypeID == 5 || a.WarehouseOfficialTypeID == 10)).Select(a => a.WarehouseID).ToArray();
 
-         
+            VehicleRequestMasters.VehicleUseTypesID = 1;
             VehicleRequestMasters.NationalID = User.Identity.GetUserName();
             var Data = _context.HR_Employees.Where(a => a.nationalid == VehicleRequestMasters.NationalID).FirstOrDefault();
             var MJR_NAME = _context.HR_MJR_STS.Where(a => a.HR_MJR_ST_ID == Data.hrmjrstid).Select(a => a.Sec_unt_Nm).FirstOrDefault();
@@ -715,16 +718,17 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         VehicleRequestDetails vehicleRequestDetails = new VehicleRequestDetails();
 
                         var lines = item.Value.Split(',');
-                        long Qty = Convert.ToInt64(lines[2]);
-                        int CarId = Convert.ToInt32(lines[3]);
-                        int CategoryCarsId = Convert.ToInt32(lines[4]); 
+                        long Qty = Convert.ToInt64(lines[3]);
+                        int ItemId = Convert.ToInt32(lines[4]);
+                        int CategoryCarsId = Convert.ToInt32(lines[5]);
+                        int CarCompanyID = Convert.ToInt32(lines[6]);
 
-                        var CarCompanyId = _context.Cars.Where(a => a.ID == CarId).Select(a => a.CarCompanyId).FirstOrDefault();
-                         
+                        //var CarCompanyId = _context.Cars.Where(a => a.ID == CarId).Select(a => a.CarCompanyId).FirstOrDefault();
+
                         vehicleRequestDetails.Quantity = Qty;
-                        vehicleRequestDetails.CarId = CarId;
+                        vehicleRequestDetails.ItemId = ItemId;
                         vehicleRequestDetails.CategoryCarsId = CategoryCarsId;
-                        vehicleRequestDetails.CarCompanyId = CarCompanyId;
+                        vehicleRequestDetails.CarCompanyId = CarCompanyID;
                         vehicleRequestDetails.VehicleRequestMasterId = VehicleRequestMasters.Id;
                         vehicleRequestDetails.VehicleRequestDetailsStatusID = 1;
                         vehicleRequestDetails.CreatedBy = User.Identity.GetUserName();
@@ -752,8 +756,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             ViewData["CategoryCarsId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
-            ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
-
+            //ViewData["CarId"] = new SelectList(_context.Cars, "ID", "Name");
+            ViewData["ItemId"] = new SelectList(_context.Item.Where(e => e.GroupId == 87), "ItemID", "Name");
 
 
             return RedirectToAction(nameof(MyRequests));
@@ -763,7 +767,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             var total = _context.Vehicle.
         Where(x => x.WarehouseID == WarehouseID && (
-        string.IsNullOrEmpty(x.NationalID) ||
+       // string.IsNullOrEmpty(x.NationalID) ||
          x.CarColorId == 0 ||
          x.CarCategoryId == 0 ||
         string.IsNullOrEmpty(x.ChassisNumber) ||

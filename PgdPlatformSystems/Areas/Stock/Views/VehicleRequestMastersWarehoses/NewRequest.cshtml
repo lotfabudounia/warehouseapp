@@ -51,23 +51,23 @@
 
                             <div class="row mx-0">
 
-                                <div class="my-3 col-lg-6 col-12">
+                             @*    <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label asp-for="ToWarehouseID" class="control-label"></label>
                                     </div>
                                     <div class="col-auto">
                                         <select class="form-control" asp-for="ToWarehouseID" asp-items="ViewBag.ToWarehouseID"><option value="0" selected>اختر</option></select>
                                     </div>
-                                </div>
+                                </div> *@
 
-                                <div class="my-3 col-lg-6 col-12">
+                               @*  <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label asp-for="VehicleUseTypesID" class="control-label"></label>
                                     </div>
                                     <div class="col-auto">
                                         <select class="form-control" asp-for="VehicleUseTypesID" asp-items="ViewBag.VehicleUseTypesID"><option value="0" selected>اختر</option></select>
                                     </div>
-                                </div>
+                                </div> *@
 
                                 <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
@@ -86,14 +86,14 @@
                                         <input asp-for="FullName" disabled="disabled" class="form-control" />
                                     </div>
                                 </div>
-                                <div class="my-3 col-lg-6 col-12">
+                         @*        <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label class="control-label">الموقع</label>
                                     </div>
                                     <div class="col-auto">
                                         <input asp-for="MJR_ST_NAME" disabled="disabled" class="form-control" />
                                     </div>
-                                </div>
+                                </div> *@
 
                                 <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
@@ -179,7 +179,7 @@
                                         <label for="exampleFormControlInput1" class="form-label"> الفئة </label>
                                     </div>
                                     <div class="col-auto">
-                                        <select class="form-control" id="CategoryCarsId" name="CategoryCarsId" onchange="GetCarId()" asp-items="ViewBag.CategoryCarsId"><option value="0" selected>اختر</option></select>
+                                        <select class="form-control" id="CategoryCarsId" name="CategoryCarsId"  asp-items="ViewBag.CategoryCarsId"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div>
                                 <div class="my-3 col-lg-3 col-12">
@@ -187,7 +187,7 @@
                                         <label for="exampleFormControlInput1" class="form-label">السيارة</label>
                                     </div>
                                     <div class="col-auto">
-                                        <select class="form-control" id="CarId" name="CarId" asp-items="ViewBag.CarId"><option value="0" selected>اختر</option></select>
+                                        <select class="form-control" id="CarId" name="CarId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div>
 
@@ -229,9 +229,12 @@
                                     <thead>
                                         <tr>
                                             <th>م</th>
+                                            <th>الشركة</th>
                                             <th>الفئة</th>
                                             <th>السيارة</th>
                                             <th>الكمية</th>
+                                            <th style="display:none"></th>
+                                            <th style="display:none"></th>
                                             <th style="display:none"></th>
                                             <th style="display:none"></th>
                                             <th></th>
@@ -255,18 +258,23 @@
 </div>
 <script>
 
+
     function AddItems() {
 
         $('#tblitems').append('<tbody><tr id="' + $("#CarId option:selected").val() + 'R' + '"><td>  <input class="PerosnDeptMaped" type="hidden" value="' +
             $("#CarId option:selected").text() + 'X' + $('#CarId').val() + 'X' + $('#CategoryCarsId').val() + 'X' + $('#Quantity').val()
-            + '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").text() + '"/></td>' +
-            '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarId option:selected").text() + '"/></td>' + 
+            + '" /></td>'+
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarCompanyId option:selected").text() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").text() + '"/></td>' +
+            '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarId option:selected").text() + '"/></td>' +
             '<td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $('#Quantity').val() + '"/></td>' +
 
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarId option:selected").val() + '"/></td>' +
 
             '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").val() + '"/></td>' +
-             
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarCompanyId option:selected").val() + '"/></td>' +
+            '<td style = "display:none"><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#TypeOfUseID option:selected").val() + '"/></td>' +
+
 
             '<td onclick="RemoveRow(\'' + $("#CarId option:selected").val() + 'R' + '\')"><a   href="javascript::" class="delete" >حذف<i class="glyphicon glyphicon-remove"  title="حذف"></i></a></td></tr></tbody>')
 
