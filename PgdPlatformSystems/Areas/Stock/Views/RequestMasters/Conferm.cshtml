@@ -208,6 +208,7 @@
 
                             <div id="OpenDetails" class="row mx-0 mt-4">
                                 <input type="hidden" id="IdDetail" />
+                                <input type="hidden" id="IdRequestMaster" />
                                 <div class="my-3 col-lg-4 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label for="exampleFormControlInput1" class="form-label"> المجموعة </label>
@@ -620,6 +621,7 @@
                     if (data != false) {
                         console.log(data);
                         $('#IdDetail').val(data.id);
+                        $('#IdRequestMaster').val(data.requestID);
                         $("#GroupId option[value=" + data.groupID + "]").attr('selected', 'selected');
                         $("#ItemId option[value=" + data.itemID + "]").attr('selected', 'selected');
                         $('#Unit').val(data.mensuration.mensurationName);
@@ -649,7 +651,8 @@
                        
                         console.log(typeof data.StatusID, data.StatusID);
                         $('#Description').val(data.description);
-                        $('#RequestMasterID').val(data.id);
+                        $('#RequestMasterID').val(data.Id);
+                        $('#IdRequestMaster').val(data.requestID);
                         $('#ItemsQuantitiesInAllWarehouse').val(data.itemsQuantitiesInAllWarehouse);
                         $('#ItemsQuantitiesInWarehouse').val(data.itemsQuantitiesInWarehouse);
                         $('#QuantitieInReqWarehouse').val(data.quantitieInReqWarehouse);
@@ -721,6 +724,7 @@
                     if (data != false) {
                         console.log(data);
                         $('#IdDetail').val(data.id);
+                             $('#IdRequestMaster').val(data.requestID);
                         $("#GroupId option[value=" + data.groupID + "]").attr('selected', 'selected');
                         $("#ItemId option[value=" + data.itemID + "]").attr('selected', 'selected');
                         $('#Unit').val(data.mensuration.mensurationName);
@@ -813,7 +817,23 @@
         });
 
     }
+    function showData4(Id) {
+            $.ajax({
+               url: "@Url.Action("RequestDetailsListToConferm", "RequestMasters")",
+               type: "GET",
+               dataType: "html",
+               data: { id: Id },
+               success: function (data2) {
+                   $('#RequestDetailsListToConferm').html(data2);
+       },
+            error: function (data) {
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
 
+    }
 
     function ActionDetail() {
         var ItemId = $("#ItemId option:selected").val();
@@ -829,7 +849,7 @@
         var reasonRefuse = $('#ReasonRefuse').val();
         var ItemsQuantitiesInWarehouse = $('#ItemsQuantitiesInWarehouse').val();
         var ItemId = $('#ItemId').val();
-
+        var IdRequestMaster= $('#IdRequestMaster').val();
         if (ItemId == 0) {
             Swal.fire("خطأ", "يجب تحديد الصنف", "error");
         }
@@ -860,6 +880,10 @@
                 StatusId = 2;
                 StatusName = " تم قبول طلب الصنف  ";
             }
+              else if (Number(qtyApprove) == 0) {
+                StatusId =4;
+                StatusName = " تم رفض طلب الصنف  ";
+            }
             $.ajax({
                 url: "@Url.Action("ActionDetail", "RequestMasters")",
                 type: "GET",
@@ -876,14 +900,37 @@
                             confirmButtonClass: 'btn btn-secondary font-weight-bold'
                         });
                     }
-
-
+                    else if (obj.success == 1) {
+                            Swal.fire({
+                                title: 'تم حفظ الإجراء على الصنف بنجاح',
+                                icon: 'success',
+                                confirmButtonText: 'موافق',
+                                buttonsStyling: false,
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            });
+                           showData4(IdRequestMaster);
+                            $('#GroupId').val("");
+                            $('#ItemId').val("");
+                            $('#AttrebuteValuesNames').val("");
+                            $('#Unit').val("");
+                            $('#Qty').val("");
+                            $('#QtyApprove').val("");
+                            $('#Description').val("");
+                            $('#ItemsQuantitiesInAllWarehouse').val("");
+                            $('#ItemsQuantitiesInWarehouse').val("");
+                            $('#AttrebuteValuesID').val("");
+                            $('#RequestMasterID').val("");
+                            $('#ReasonRefuse').val("1");
+                            document.getElementById("ReasonRefuse").disabled = true;
+                            document.getElementById("Description").disabled = true;
+                        }
                 },
                 error: function (data) {
                     Swal.fire("خطأ", "خطأ", "error");
                 },
                 complete: function (xhr, status) {
-                    //$('#showresults').slideDown('slow')
+                       
+                    //$('#showresults').slideDown('slow')ItemsQuantitiesInWarehouse
                 }
             });
         }
