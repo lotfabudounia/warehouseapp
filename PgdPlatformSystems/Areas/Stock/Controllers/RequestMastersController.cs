@@ -1682,7 +1682,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             RequestDetailsLog RequestDetailsLogs = new RequestDetailsLog();
 
             var success = 1;
-
+            string message = "";
             var RequestDetails = _context.RequestDetail.Where(a => a.Id == idDetail).FirstOrDefault();
             var RequestMaster = _context.RequestMasters.Where(a => a.Id == RequestDetails.RequestID).FirstOrDefault();
 
@@ -1738,10 +1738,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var RequestDetails2 = _context.RequestDetail.Where(a => a.RequestID == RequestDetails.RequestID && a.StatusID == 1).Count();
             var RequestDetails3 = _context.RequestDetail.Where(a => a.RequestID == RequestDetails.RequestID && (a.StatusID == 2 || a.StatusID == 3)).Count();
             var RequestDetails5 = _context.RequestDetail.Where(a => a.RequestID == RequestDetails.RequestID && a.StatusID == 4).Count();
-
+            message = "تم حفظ الإجراء على الصنف";
             _context.SaveChanges();
-
-            return Json(new { success });
+            return Json(new { success = success,  message = message });
+           
         }
 
 
@@ -1752,8 +1752,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             try
             {
                 RequestMasterLog RequestMasterLogs = new RequestMasterLog();
-                var success = 1;
-                int statusId = 2;
+                var success = 0;
+                int statusId = 0;
                 string message = "";
 
                 var RequestMaster = _context.RequestMasters.Where(a => a.Id == id).FirstOrDefault();
@@ -1765,17 +1765,23 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
                 var RequestDetails = _context.RequestDetail.Where(a => a.RequestID == id).ToList();
 
-                foreach (var detail in RequestDetails)
-                {
-                    detail.StatusID = statusId;
-                    detail.ModifiedBy = User.Identity.Name;
-                    detail.ModifiedDate = DateTime.Now;
-                }
+                //foreach (var detail in RequestDetails)
+                //{
+                //    detail.StatusID = statusId;
+                //    detail.ModifiedBy = User.Identity.Name;
+                //    detail.ModifiedDate = DateTime.Now;
+                //}
 
                 var RequestDetails2 = _context.RequestDetail.Where(a => a.RequestID == id && a.StatusID == 1).Count();
                 var RequestDetails3 = _context.RequestDetail.Where(a => a.RequestID == id && (a.StatusID == 2 || a.StatusID == 3)).Count();
                 var RequestDetails5 = _context.RequestDetail.Where(a => a.RequestID == id && a.StatusID == 4).Count();
-
+                if (RequestDetails2 > 0 )
+                {
+                    success = 3;
+                    message = "يجب اتخاذ اجراء على جميع الاصناف قبل  الموافقة عليه";
+                }
+                else
+                {               
                 if (RequestDetails2 == 0 && RequestDetails3 != 0)
                 {
                     RequestMasterLogs.StatusIDOld = RequestMaster.StatusID;
@@ -1835,6 +1841,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     _context.Add(RequestMasterLogs);
                 }
                 _context.SaveChanges();
+                }
                 return Json(new { success = success, statusId = statusId, message = message });
 
             }

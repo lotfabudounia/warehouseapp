@@ -147,7 +147,16 @@
 
                         var obj = data;
 
-                        if (obj.success == 1) {
+                        if (obj.success == 3) {
+                            Swal.fire({
+                                title: 'يجب اتخاذ اجراء على جميع الاصناف قبل  الموافقة عليه',
+                                icon: 'success',
+                                confirmButtonText: 'موافق',
+                                buttonsStyling: false,
+                                confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                            });
+                        }
+                         else if (obj.success == 1) {
                             Swal.fire({
                                 title: 'تمت الموافقة بنجاح',
                                 icon: 'success',
