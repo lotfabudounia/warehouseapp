@@ -56,11 +56,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 switch (searchText)
                 {
                     case 1:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
-                            .Where(x => x.Car.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
+                            .Where(x => x.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -72,11 +72,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     string.IsNullOrEmpty(x.SerialNumber)
                      //&& (x.isconfirm != true)
                      )).Count();
-                        var data = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
-                            .Where(x => x.Car.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
+                        var data = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
+                            .Where(x => x.CarCompany.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -92,11 +92,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         ViewBag.Paging = paging;
                         return View(data);
                     case 2:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.VehicleUseTypes.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -108,11 +108,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     string.IsNullOrEmpty(x.SerialNumber)
                      //&& (x.isconfirm != true)
                      )).Count();
-                        var data5 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        var data5 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.VehicleUseTypes.Name.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -128,11 +128,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         ViewBag.Paging = paging;
                         return View(data5);
                     case 3:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.SerialNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -144,11 +144,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     string.IsNullOrEmpty(x.SerialNumber)
                     // && (x.isconfirm != true)
                      )).Count();
-                        var data2 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        var data2 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.SerialNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -164,11 +164,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         ViewBag.Paging = paging;
                         return View(data2);
                     case 4:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.ChassisNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -180,11 +180,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     string.IsNullOrEmpty(x.SerialNumber)
                     // && (x.isconfirm != true)
                      )).Count();
-                        var data3 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        var data3 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.ChassisNumber.Contains(searchval) && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -200,11 +200,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         ViewBag.Paging = paging;
                         return View(data3);
                     case 5:
-                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.PlateNumber == searchval && (WarehouseIDs.Contains(x.WarehouseID) || 
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -216,11 +216,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     string.IsNullOrEmpty(x.SerialNumber)
                     // && (x.isconfirm != true)
                             )).Count();
-                        var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor)
+                        var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor)
                             .Where(x => x.PlateNumber == searchval && (WarehouseIDs.Contains(x.WarehouseID) ||
                             string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -243,11 +243,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     skip = 0;
                 else
                     skip = ((Pages - 1) * Takes);
-                total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).
+                total = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor).
                     Where(x => (WarehouseIDs.Contains(x.WarehouseID) &&(
                     string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId == 0 ||
-                     x.CarID == 0 ||
+                     x.CarCategoryId == 0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -259,11 +259,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     string.IsNullOrEmpty(x.SerialNumber)
                     )) //&& (x.isconfirm!=true)
                     ).Count();
-                var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.Car).Include(x => x.Car.CarCompany).Include(x => x.CarColor).
+                var data4 = _context.Vehicle.Include(x => x.VehicleUseTypes).Include(x => x.Item).Include(x => x.CategoryCars).Include(x => x.CarCompany).Include(x => x.CarColor).
                     Where(x => (WarehouseIDs.Contains(x.WarehouseID) && (
                     string.IsNullOrEmpty(x.NationalID) ||
                      x.CarColorId==0 ||
-                     x.CarID==0 ||
+                     x.CarCategoryId ==0 ||
                     string.IsNullOrEmpty(x.ChassisNumber) ||
                     string.IsNullOrEmpty(x.PlateNumber) ||
                     string.IsNullOrEmpty(x.Letter1) ||
@@ -310,12 +310,13 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             ViewData["VehiclesStatusId"] = new SelectList(_context.VehiclesStatus, "ID", "Name");
             ViewData["VehicleUseTypeId"] = new SelectList(_context.VehicleUseTypes, "ID", "Name");
             ViewData["YearsTBId"] = new SelectList(_context.YearsTB, "ID", "Name");
-            ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name");
+            // ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name");
+            ViewData["CarCategoryId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarColorId"] = new SelectList(_context.CarColor, "ID", "Name");
             ViewData["id"] = id;
 
             var vehicles = await _context.Vehicle
-                .Include(v => v.Car)
+                .Include(v => v.CategoryCars)
                 .Include(v => v.CarColor)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (vehicles == null)
@@ -349,7 +350,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         
         public JsonResult ChangeCustdyToEmp(int VehicleID, string NationalIDH)
         {
-            var VehicleByID = _context.Vehicle.Include(a => a.Car).Where(a => a.ID == VehicleID).FirstOrDefault();
+            var VehicleByID = _context.Vehicle.Include(a => a.CategoryCars).Where(a => a.ID == VehicleID).FirstOrDefault();
             var HR_EmployeByID = _context.HR_Employees.Where(a => a.nationalid == NationalIDH).FirstOrDefault();
 
 
@@ -461,13 +462,15 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             ViewData["WarehouseID"] = new SelectList(_context.Warehouse.Where(a => a.Mechanisms == true && WarehouseIDs.Contains(a.WarehouseID)), "WarehouseID", "WarehouseName", vehicles.WarehouseID);
 
-            var CarCompanyId = _context.Cars.Where(a => a.ID == vehicles.CarID).Select(a => a.CarCompanyId).FirstOrDefault();
+          //  var CarCompanyId = _context.Cars.Where(a => a.ID == vehicles.CarID).Select(a => a.CarCompanyId).FirstOrDefault();
             ViewData["ItemId"] = new SelectList(_context.Item.Where(a => a.ItemsGroup.Mechanisms == true && a.IsActive == true), "ItemID", "Name");
-            ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name", CarCompanyId);
+            //ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name", CarCompanyId);
+            ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
             ViewData["VehiclesStatusId"] = new SelectList(_context.VehiclesStatus, "ID", "Name");
             ViewData["VehicleUseTypeId"] = new SelectList(_context.VehicleUseTypes, "ID", "Name");
             ViewData["YearsTBId"] = new SelectList(_context.YearsTB, "ID", "Name");
-            ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name", vehicles.CarID);
+            // ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name", vehicles.CarID);
+            ViewData["CarCategoryId"] = new SelectList(_context.CategoryCar, "ID", "Name",vehicles.CarCategoryId);
             ViewData["CarColorId"] = new SelectList(_context.CarColor, "ID", "Name", vehicles.CarColorId);
             return View(vehicles);
         }
@@ -512,13 +515,14 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             ViewData["WarehouseID"] = new SelectList(_context.Warehouse.Where(a => a.Mechanisms == true && WarehouseIDs.Contains(a.WarehouseID)), "WarehouseID", "WarehouseName", vehicles.WarehouseID);
 
-            var CarCompanyId = _context.Cars.Where(a => a.ID == vehicles.CarID).Select(a => a.CarCompanyId).FirstOrDefault();
+            //var CarCompanyId = _context.Cars.Where(a => a.ID == vehicles.CarID).Select(a => a.CarCompanyId).FirstOrDefault();
             ViewData["ItemId"] = new SelectList(_context.Item.Where(a => a.ItemsGroup.Mechanisms == true && a.IsActive == true), "ItemID", "Name");
-            ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name", CarCompanyId);
+            ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
             ViewData["VehiclesStatusId"] = new SelectList(_context.VehiclesStatus, "ID", "Name");
             ViewData["VehicleUseTypeId"] = new SelectList(_context.VehicleUseTypes, "ID", "Name");
             ViewData["YearsTBId"] = new SelectList(_context.YearsTB, "ID", "Name");
-            ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name", vehicles.CarID);
+            //ViewData["CarID"] = new SelectList(_context.Cars, "ID", "Name", vehicles.CarID);
+            ViewData["CarCategoryId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarColorId"] = new SelectList(_context.CarColor, "ID", "Name", vehicles.CarColorId);
             return View(vehicles);
         }

@@ -48,7 +48,7 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label asp-for="GroupId" class="control-label"></label>
-                            <select asp-for="GroupId" class="form-control" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
+                            <select asp-for="GroupId" onchange="GroupChange()" class="form-control" asp-items="ViewBag.GroupId"><option value="0" selected>اختر</option></select>
                         </div>
                     </div>
 
@@ -160,7 +160,7 @@
                     <div class="col-md-6">
                         <div class="form-group form-check">
                             <label class="form-check-label">
-                                <input class="form-check-input" asp-for="Custody" /> @Html.DisplayNameFor(model => model.Custody)
+                                <input class="form-check-input" id="Custody" asp-for="Custody" /> @Html.DisplayNameFor(model => model.Custody)
                             </label>
                             <br/>
                             <label class="form-check-label">
@@ -255,5 +255,27 @@
         });
     });
 
+     function GroupChange() {
 
+        // var HaveReleaseAndExpiryDate = document.getElementById("HaveReleaseAndExpiryDate").checked;
+          var groubId = $('#GroupId').val();
+         if (groubId == 87) {
+            document.getElementById("Custody").disabled = true;
+            document.getElementById("CustdysByid").disabled = true;
+            document.getElementById("TypeId").disabled = true;
+             $('#Custody').prop('checked', true);
+             $('#CustdysByid').prop('value', 2);
+             $('#TypeId').prop('value', 8);
+
+         }
+         else {
+             document.getElementById("Custody").disabled = false;
+             document.getElementById("CustdysByid").disabled = false;
+            document.getElementById("TypeId").disabled = false;
+             // $('#CustdysByid').prop('value', 0);
+             // $('#TypeId').prop('value', 0);
+             
+             $('#Custody').prop('checked', null);
+         }
+    };
 </script>

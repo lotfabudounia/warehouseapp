@@ -51,10 +51,10 @@ namespace Stocks.Services.Data.Entities
         public long PrisonNo { get; set; } 
 
         [ForeignKey("Car")]
-        [Required]
-        [Display(Name = "السيارة")]
-        [Range(1, int.MaxValue, ErrorMessage = "يجب اختيار سيارة")]
-        public int CarID { get; set; }
+       // [Required]
+        //[Display(Name = "السيارة")]
+        //[Range(1, int.MaxValue, ErrorMessage = "يجب اختيار سيارة")]
+        public int? CarID { get; set; }
 
         [ForeignKey("CarColor")]
         [Required]
@@ -121,7 +121,14 @@ namespace Stocks.Services.Data.Entities
         [StringLength(50)]
         [Display(Name = "ModifiedBy")]
         public string ModifiedBy { get; set; }
-
+       // [Required]
+        [ForeignKey("CategoryCars")]
+        [Display(Name = "فئة المركبة")]
+        public int? CarCategoryId { get; set; }
+      //  [Required]
+        [ForeignKey("CarCompany")]
+        [Display(Name = "الشركة")]
+        public int? CarCompanyId { get; set; }
         public bool? isconfirm { get; set; }
          
         public Items Item { get; set; }
@@ -130,6 +137,8 @@ namespace Stocks.Services.Data.Entities
         public YearsTB YearsTBB { get; set; }
         public VehiclesState VehiclesStatus { get; set; }
         public VehicleUseType VehicleUseTypes { get; set; }
-         
+
+        public CategoryCars CategoryCars { get; set; }
+        public CarsCompany CarCompany { get; set; }
     }
 }

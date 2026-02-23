@@ -475,7 +475,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         {
             var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName() && a.ismanager == true).Select(a => a.hrmjrstid).FirstOrDefault();
 
-            if (hrmjrstid == 1)
+            if (hrmjrstid == 25)
             {
                 Paging pg = new Paging(_httpContextAccessor);
                 int skip = 0;
@@ -765,7 +765,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         Where(x => x.WarehouseID == WarehouseID && (
         string.IsNullOrEmpty(x.NationalID) ||
          x.CarColorId == 0 ||
-         x.CarID == 0 ||
+         x.CarCategoryId == 0 ||
         string.IsNullOrEmpty(x.ChassisNumber) ||
         string.IsNullOrEmpty(x.PlateNumber) ||
         string.IsNullOrEmpty(x.Letter1) ||

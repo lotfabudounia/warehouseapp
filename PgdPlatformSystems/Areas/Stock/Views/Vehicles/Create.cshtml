@@ -67,22 +67,22 @@
     });
 
 
-    function GetItems() {
-        var id = $('#CarCompanyId').val();
-        var url = '@Url.Action("GetCars", "Vehicles")';
-        $('#CarID').empty();
-        if (id != '') {
-            $('#CarID').append($('<option></option>').text('اختر').val('0'));
-            $.getJSON(url, { Id: id }, function (response) {
-                $.each(response, function (index, item) {
-                    $('#CarID').append($('<option></option>').text(item.text).val(item.id));
-            });
-            });
-        }
-        else {
-            $('#CarID').attr('disabled', 'disabled');
-        }
-    };
+    // function GetItems() {
+    //     var id = $('#CarCompanyId').val();
+    //     var url = '@Url.Action("GetCars", "Vehicles")';
+    //     $('#CarID').empty();
+    //     if (id != '') {
+    //         $('#CarID').append($('<option></option>').text('اختر').val('0'));
+    //         $.getJSON(url, { Id: id }, function (response) {
+    //             $.each(response, function (index, item) {
+    //                 $('#CarID').append($('<option></option>').text(item.text).val(item.id));
+    //         });
+    //         });
+    //     }
+    //     else {
+    //         $('#CarID').attr('disabled', 'disabled');
+    //     }
+    // };
 </script>
 <div class="card card-custom">
     <div class="card-header">
@@ -126,13 +126,13 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="exampleFormControlInput1" class="form-label"> الشركة </label>
-                            <select class="form-control" id="CarCompanyId" name="CarCompanyId" onchange="GetItems()" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
+                            <select class="form-control" id="CarCompanyId" name="CarCompanyId" asp-items="ViewBag.CarCompanyId"><option value="0" selected>اختر</option></select>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label asp-for="CarID" class="control-label"></label>
-                            <select asp-for="CarID" class="form-control" asp-items="ViewBag.CarID"><option value="0" selected>اختر</option></select>
+                            <label asp-for="CarCategoryId" class="control-label"></label>
+                            <select asp-for="CarCategoryId" class="form-control" asp-items="ViewBag.CarCategoryId"><option value="0" selected>اختر</option></select>
                         </div>
                     </div>
                 </div>
@@ -261,7 +261,7 @@
     function submitForm() {
 
         var TypeOfUseID = $('#TypeOfUseID').val(); 
-        var CarID = $('#CarID').val();
+        var CarCategoryId = $('#CarCategoryId').val();
         var CarCompanyId = $('#CarCompanyId').val();
         var YearsID = $('#YearsID').val();
         var StatusID = $('#StatusID').val();
@@ -285,7 +285,7 @@
         }
          
 
-        if (CarID == '') {
+        if (CarCategoryId == '') {
             Text = Text + ' -- ' + 'فضلاً إختر السيارة';
         }
 

@@ -23,8 +23,8 @@
                      
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label asp-for="CarID" class="control-label"></label>
-                            <select asp-for="CarID" disabled="disabled" class="form-control" asp-items="ViewBag.CarID"><option value="0" selected>اختر</option></select>
+                            <label asp-for="CarCategoryId" class="control-label"></label>
+                            <select asp-for="CarCategoryId" disabled="disabled" class="form-control" asp-items="ViewBag.CarCategoryId"><option value="0" selected>اختر</option></select>
                         </div>
                     </div>
                 </div>
@@ -147,7 +147,7 @@
     function submitForm() {
         var id= $('#ID').val();
         var TypeOfUseID = $('#TypeOfUseID').val();
-        var CarID = $('#CarID').val();
+        var CarCategoryId = $('#CarCategoryId').val();
         var CarCompanyId = $('#CarCompanyId').val();
         var YearsID = $('#YearsID').val();
         var StatusID = $('#StatusID').val();
@@ -171,7 +171,7 @@
         }
 
 
-        if (CarID == '') {
+        if (CarCategoryId == '') {
             Text = Text + ' -- ' + 'فضلاً إختر السيارة';
         }
 
