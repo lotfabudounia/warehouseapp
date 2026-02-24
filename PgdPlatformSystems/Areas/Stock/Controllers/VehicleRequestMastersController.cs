@@ -282,6 +282,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         CustdyOld.ModifiedBy = User.Identity.GetUserName();
 
                         Custdy Custdys = new Custdy();
+                        Custdys.WarehouseID = VehicleRequestMasterByID.ToWarehouseID;
                         Custdys.Price = CustdyOld.Price;
                         Custdys.TaxValue = CustdyOld.TaxValue;
                         Custdys.SupplyDepartmentId = CustdyOld.SupplyDepartmentId;
