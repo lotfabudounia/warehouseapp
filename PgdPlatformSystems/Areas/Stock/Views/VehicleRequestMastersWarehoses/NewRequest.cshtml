@@ -59,7 +59,14 @@
                                         <select class="form-control" asp-for="ToWarehouseID" asp-items="ViewBag.ToWarehouseID"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div> *@
-
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label" asp-for="ToWarehouseID"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select asp-for="ToWarehouseID" onchange="GetMng()" class="form-control border-secondary" asp-items="ViewBag.ToWarehouseID"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
                                @*  <div class="my-3 col-lg-6 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label asp-for="VehicleUseTypesID" class="control-label"></label>
@@ -112,7 +119,7 @@
                                     </div>
                                 </div>
 
-                                <div class="my-3 col-lg-3 col-12">
+                                @* <div class="my-3 col-lg-3 col-12">
                                     <div class="col-12 d-flex justify-content-between">
                                         <label asp-for="ManagerName" class="control-label"></label>
                                     </div>
@@ -122,8 +129,18 @@
                                         <input asp-for="ManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
                                         <input hidden="hidden" id="ManagerFlag" name="ManagerFlag">
                                     </div>
+                                </div> *@
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> قائد المنطقة </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ManagerName2" name="ManagerName2" disabled="disabled" class="form-control" />
+                                        <input asp-for="ManagerName" hidden="hidden" class="form-control" />
+                                        <input asp-for="ManagerNationalID" hidden="hidden" onkeypress="return onlyNumberKey(event)" maxlength="10" class="form-control" />
+                                        <input hidden="hidden" id="ManagerFlag" name="ManagerFlag">
+                                    </div>
                                 </div>
-
 
                                 <div class="my-3 col-lg-12 col-12">
                                     <div class="col-12 d-flex justify-content-between">
@@ -188,6 +205,15 @@
                                     </div>
                                     <div class="col-auto">
                                         <select class="form-control" id="CarId" name="CarId" asp-items="ViewBag.ItemId"><option value="0" selected>اختر</option></select>
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> نوع الاستخدام</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select class="form-control" id="TypeOfUseID" name="TypeOfUseID" asp-items="ViewBag.VehicleUseTypesID"><option value="0" selected>اختر</option></select>
                                     </div>
                                 </div>
 
@@ -458,6 +484,36 @@
         else {
             $('#CarId').attr('disabled', 'disabled');
         }
+    };
+
+
+    function GetMng() {
+
+      $.ajax({
+          url: '@Url.Action("GetRegionMngWarehouse", "VehicleRequestMastersWarehoses")',
+          type: 'Get',
+          /*cache: false,*/
+          data: {
+              WarehouseID: $('#ToWarehouseID').val(),
+          },
+          dataType: "json",
+          success: function (data) {
+              if (data != false) {
+                  console.log(data);
+                  $('#ManagerName').val(data.managerName);
+                  $('#ManagerName2').val(data.managerName);
+                  $('#ManagerNationalID').val(data.managerID);
+                  $('#ManagerFlag').val(data.managerFlage);
+              }
+              else {
+                  $('#ManagerFlag').val(0);
+                  $('#ManagerName').val("يجب تعيين مدير مباشر لإدارتك لكي تبدأ طلب الصرف");
+              }
+          }
+      });
+     
+     
+
     };
 
 </script>

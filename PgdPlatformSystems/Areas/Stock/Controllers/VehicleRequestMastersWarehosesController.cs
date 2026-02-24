@@ -47,8 +47,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         public IActionResult NewRequest()
         {
             long[] WarehouseIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && a.Warehouse.Mechanisms == true && (a.WarehouseOfficialTypeID == 5 || a.WarehouseOfficialTypeID == 10)).Select(a => a.WarehouseID).ToArray();
+            
+            //ViewData["ToWarehouseID"] = new SelectList(_context.Warehouse.Where(a => WarehouseIDs.Contains(a.WarehouseID)), "WarehouseID", "WarehouseName");
+            ViewData["ToWarehouseID"] = new SelectList(_context.Warehouse.Where(a => WarehouseIDs.Contains(a.WarehouseID) && a.WarehouseNatureID == 2 && a.Mechanisms == true), "WarehouseID", "WarehouseName");
 
-            ViewData["ToWarehouseID"] = new SelectList(_context.Warehouse.Where(a => WarehouseIDs.Contains(a.WarehouseID)), "WarehouseID", "WarehouseName");
             ViewData["VehicleUseTypesID"] = new SelectList(_context.VehicleUseTypes, "ID", "Name");
             ViewData["CategoryCarsId"] = new SelectList(_context.CategoryCar, "ID", "Name");
             ViewData["CarCompanyId"] = new SelectList(_context.CarCompany, "ID", "Name");
@@ -202,8 +204,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     skip = ((Pages - 1) * Takes);
 
 
-                total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 5 && WarehouseIDs.Contains(x.FromWarehouseID)).Count();
-                var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 5 && WarehouseIDs.Contains(x.FromWarehouseID)).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 9 && WarehouseIDs.Contains(x.FromWarehouseID)).Count();
+                var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 9 && WarehouseIDs.Contains(x.FromWarehouseID)).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
                 foreach (var item in data)
                 {
                     item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
@@ -346,7 +348,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 return NotFound();
             }
 
-            var VehicleRequestMasterByID = _context.VehicleRequestMaster.Where(a => a.Id == id && a.VehicleRequestWarehousesMasterStatusID == 3).FirstOrDefault();
+            var VehicleRequestMasterByID = _context.VehicleRequestMaster.Where(a => a.Id == id && a.VehicleRequestWarehousesMasterStatusID == 9).FirstOrDefault();
             if (VehicleRequestMasterByID == null)
             {
                 return NotFound();
@@ -489,8 +491,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     else
 
                         skip = ((Pages - 1) * Takes);
-                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 3).Count();
-                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 3).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 9).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 9).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
                     foreach (var item in data)
                     {
                         item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
@@ -504,8 +506,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         skip = 0;
                     else
                         skip = ((Pages - 1) * Takes);
-                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 3).Count();
-                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 3).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 9).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 9).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
                     foreach (var item in data)
                     {
                         item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
@@ -564,7 +566,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var VehicleRequestDetails = _context.VehicleRequestDetails.Where(x => x.VehicleRequestMasterId == id && (x.VehicleRequestDetailsStatusID == 2 || x.VehicleRequestDetailsStatusID == 3)).ToList();
 
             int FlagCount = 0;
-            if(StatusID == 5)
+            if(StatusID == 9)
             {
                 foreach (var item in VehicleRequestDetails)
                 {
@@ -690,6 +692,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             VehicleRequestMasters.CreationDate = DateTime.Now;
             VehicleRequestMasters.CreatedBy = User.Identity.GetUserName();
             VehicleRequestMasters.VehicleRequestWarehousesMasterStatusID = 1;
+            VehicleRequestMasters.ToWarehouseID = WarehouseIDs[0];
             _context.Add(VehicleRequestMasters);
 
             await _context.SaveChangesAsync();
@@ -722,6 +725,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         int ItemId = Convert.ToInt32(lines[4]);
                         int CategoryCarsId = Convert.ToInt32(lines[5]);
                         int CarCompanyID = Convert.ToInt32(lines[6]);
+                        int TypeOfUseID = Convert.ToInt32(lines[7]);
 
                         //var CarCompanyId = _context.Cars.Where(a => a.ID == CarId).Select(a => a.CarCompanyId).FirstOrDefault();
 
@@ -733,6 +737,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         vehicleRequestDetails.VehicleRequestDetailsStatusID = 1;
                         vehicleRequestDetails.CreatedBy = User.Identity.GetUserName();
                         vehicleRequestDetails.CreationDate = DateTime.Now;
+                        vehicleRequestDetails.TypeOfUseID = TypeOfUseID;
 
                         _context.VehicleRequestDetails.Add(vehicleRequestDetails);
 
@@ -789,5 +794,385 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return Json(new { success = 1 });
         }
+
+        public JsonResult GetRegionMngWarehouse(long WarehouseID)
+        {
+            int Stp_ST_ID = _context.Warehouse.Where(a => a.WarehouseID == WarehouseID).Select(a => a.Stp_ST_ID).FirstOrDefault();
+            int? MAnagerSTP_ST_ID = _context.STP_STVW.Where(a => a.STP_ST_ID == Stp_ST_ID).Select(a => a.managerId).FirstOrDefault();
+            var Data = _context.HR_Employees.Where(a => a.hrempid == MAnagerSTP_ST_ID).FirstOrDefault();
+            //var Data = _context.HR_Employees.Where(a => a.nationalid == EF.Functions.Collate(NationalIdMNG, "SQL_Latin1_General_CP1_CI_AS")).FirstOrDefault();
+            if (Data is not null)
+            {
+                Data.ManagerName = Data.hrgrdname + " / " + Data.name;
+                Data.ManagerID = Data.nationalid;
+                Data.ManagerFlage = 1;
+            }
+
+            return Json(Data);
+        }
+        public IActionResult AdministrativeApproval()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+
+        public IActionResult WarehouseLogisticsManager()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        public IActionResult OwnerAuthority()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        public IActionResult WarehouseManger()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
+        public async Task<IActionResult> ConfirmVehicalOfficialRequest(int id, int StatusID)
+        {
+            var VehicleRequestMasterByID = _context.VehicleRequestMaster.Where(a => a.Id == id).FirstOrDefault();
+            VehicleRequestMasterByID.VehicleRequestWarehousesMasterStatusID = StatusID;
+            VehicleRequestMasterByID.ReasonRefuse = "";
+
+            if (StatusID == 11)
+            {
+                string activateCode = GenerateRandomInt(1000, 9999).ToString();
+                VehicleRequestMasterByID.ActivateCode = activateCode;
+            }
+
+            await _context.SaveChangesAsync();
+            VehicleRequestMasterLogs VehicleRequestMasterLog = new VehicleRequestMasterLogs();
+            VehicleRequestMasterLog.VehicleRequestMasterId = id;
+            VehicleRequestMasterLog.VehicleRequestMasterStatusId = StatusID;
+            VehicleRequestMasterLog.CreationDate = DateTime.Now;
+            VehicleRequestMasterLog.CreatedBy = User.Identity.GetUserName();
+            _context.Add(VehicleRequestMasterLog);
+
+            await _context.SaveChangesAsync();
+
+            if (VehicleRequestMasterByID.NationalID == "1111111111" || StatusID == 11)
+            {
+                VehicleRequestMasterByID.FromWarehouseName = _context.Warehouse.Where(a => a.WarehouseID == VehicleRequestMasterByID.FromWarehouseID).Select(a => a.WarehouseName).FirstOrDefault();
+
+                var HR_EMP = _context.HR_Employees.Where(x => x.nationalid == VehicleRequestMasterByID.NationalID).FirstOrDefault();
+                SendMessage(" تم تحديد كمية المركبات التي تم طلبها من قبلكم وبإمكانك الآن التوجه ل" + VehicleRequestMasterByID.FromWarehouseName + " لإستلامها عن طريق تسليم كود التحقق " + VehicleRequestMasterByID.ActivateCode + " لأمين المستودع ", HR_EMP.mobail);
+
+            }
+
+            return Json(new { success = 1 });
+        }
+        public async Task<IActionResult> RejectVehicalOfficialRequest(int id, string Reason, int StatusID)
+        {
+            var VehicleRequestMasterByID = _context.VehicleRequestMaster.Where(a => a.Id == id).FirstOrDefault();
+
+            VehicleRequestMasterByID.VehicleRequestWarehousesMasterStatusID = StatusID;
+            VehicleRequestMasterByID.ReasonRefuse = Reason;
+
+            await _context.SaveChangesAsync();
+            VehicleRequestMasterLogs VehicleRequestMasterLog = new VehicleRequestMasterLogs();
+            VehicleRequestMasterLog.VehicleRequestMasterId = id;
+            VehicleRequestMasterLog.VehicleRequestMasterStatusId = StatusID;
+            VehicleRequestMasterLog.Note = Reason;
+            VehicleRequestMasterLog.CreationDate = DateTime.Now;
+            VehicleRequestMasterLog.CreatedBy = User.Identity.GetUserName();
+            _context.Add(VehicleRequestMasterLog);
+
+            await _context.SaveChangesAsync();
+
+            return Json(new { success = 1 });
+        }
+        public async Task<IActionResult> AdministrativeApprovalList(int Pages, int Takes, int searchText, string searchval)
+        {
+            var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            var STP_ST_LVL1 = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstidlvl1).FirstOrDefault();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 3 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 3 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 3 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 3 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 3 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+        }
+        public async Task<IActionResult> WarehouseMangerList(int Pages, int Takes, int searchText, string searchval)
+        {
+            var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            var STP_ST_LVL1 = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstidlvl1).FirstOrDefault();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 10 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 10 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+        }
+        public async Task<IActionResult> OwnerAuthorityList(int Pages, int Takes, int searchText, string searchval)
+        {
+            var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            var STP_ST_LVL1 = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstidlvl1).FirstOrDefault();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 7 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 7 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+        }
+
+        public async Task<IActionResult> WarehouseLogisticsManagerList(int Pages, int Takes, int searchText, string searchval)
+        {
+            var hrmjrstid = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.hrmjrstid).FirstOrDefault();
+            var STP_ST_LVL1 = _context.HR_Employees.Where(a => a.nationalid == User.Identity.GetUserName()).Select(a => a.stpstidlvl1).FirstOrDefault();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.Id == Convert.ToInt32(searchval.Trim()) && x.VehicleRequestWarehousesMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                if (hrmjrstid == 25)
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 5 && x.MJR_ST_ID == hrmjrstid).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+                else
+                {
+                    total = _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).Count();
+                    var data = await _context.VehicleRequestMaster.Include(t => t.VehicleUseTypes).Where(x => x.VehicleRequestWarehousesMasterStatusID == 5 && x.STP_ST_ID_LVL1 == STP_ST_LVL1).OrderByDescending(x => x.Id).Skip(skip).Take(Takes).ToListAsync();
+                    foreach (var item in data)
+                    {
+                        item.StatusName = _context.VehicleRequestWarehousesMasterStatus.Where(a => a.Id == item.VehicleRequestWarehousesMasterStatusID).Select(i => i.Name).FirstOrDefault();
+                    }
+
+                    return View(data);
+                }
+            }
+        }
+       
     }
 }
