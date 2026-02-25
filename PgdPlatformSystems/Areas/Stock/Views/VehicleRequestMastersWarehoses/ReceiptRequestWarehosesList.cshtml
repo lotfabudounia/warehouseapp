@@ -12,7 +12,7 @@
         <tr style="text-align:center">
             <th></th>
             <th>رقم الطلب</th>
-            <th>نوع مركبة</th>
+            @* <th>نوع مركبة</th> *@
             <th>من</th>
             <th>إلى</th>
             <th>الإسم</th> 
@@ -31,7 +31,7 @@
                 @i
             </td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.Id)</td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.VehicleUseTypes.Name)</td>
+            @* <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.VehicleUseTypes.Name)</td> *@
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.FromWarehouseName)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.ToWarehouseName)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.FullName)</td> 

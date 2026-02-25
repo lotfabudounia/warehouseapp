@@ -12,7 +12,7 @@
         <tr style="text-align:center">
             <th></th>
             <th>رقم الطلب</th>
-            <th>طلب مركبة</th>
+            @* <th>طلب مركبة</th> *@
             <th>الإسم</th>
             <th>الهوية</th>
             <th>المنطقة</th>
@@ -31,7 +31,7 @@
                     @i
                 </td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.Id)</td>
-                <td style="text-align:center">
+               @*  <td style="text-align:center">
                     @if (vehicleRequestMaster.VehicleRequestCivilianMasterStatusID == 0)
                     {
                         <span class="badge badge-sm badge-success">رسمية</span>
@@ -40,7 +40,7 @@
                     {
                         <span class="badge badge-sm badge-danger">مدنية</span>
                     }
-                </td>
+                </td> *@
 
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.FullName)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestMaster.NationalID)</td>
