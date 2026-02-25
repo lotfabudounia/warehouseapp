@@ -578,7 +578,7 @@
                 url: "@Url.Action("ConfirmVehicalWarehousesRequest", "VehicleRequestMastersWarehoses")",
                 type: "GET",
                 dataType: "html",
-                data: { id: $('#Id').val(), StatusID: 5 },
+                data: { id: $('#Id').val(), StatusID: 9 },
                 success: function (data) {
                     var obj = jQuery.parseJSON(data);
                     if (obj.success == 1) {

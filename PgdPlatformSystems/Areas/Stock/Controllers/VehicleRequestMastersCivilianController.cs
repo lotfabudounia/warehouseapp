@@ -437,7 +437,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public async Task<IActionResult> QuarterMasterCivilianActionList(int id)
         {
-            var data = await _context.VehicleRequestDetails.Include(t => t.Items).Include(t => t.Cars).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
+            var data = await _context.VehicleRequestDetails.Include(t => t.Items).Include(t => t.CarsCompany).Include(t => t.CategoryCars).Include(t => t.RequestStatusDetails).Where(x => x.VehicleRequestMasterId == id).ToListAsync();
             return View(data);
         }
     
@@ -1089,11 +1089,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         VehicleRequestDetails vehicleRequestDetails = new VehicleRequestDetails();
 
                         var lines = item.Value.Split(',');
-                        long Qty = Convert.ToInt64(lines[2]);
-                        int ItemId = Convert.ToInt32(lines[3]);
-                        int CategoryCarsId = Convert.ToInt32(lines[4]);
-                        int CarCompanyID = Convert.ToInt32(lines[5]);
-                        int TypeOfUseID = Convert.ToInt32(lines[6]);
+                        long Qty = Convert.ToInt64(lines[3]);
+                        int ItemId = Convert.ToInt32(lines[4]);
+                        int CategoryCarsId = Convert.ToInt32(lines[5]);
+                        int CarCompanyID = Convert.ToInt32(lines[6]);
+                        int TypeOfUseID = Convert.ToInt32(lines[7]);
                         //var CarCompanyId = _context.Cars.Where(a => a.ID == CarId).Select(a => a.CarCompanyId).FirstOrDefault();
 
                         vehicleRequestDetails.Quantity = Qty;

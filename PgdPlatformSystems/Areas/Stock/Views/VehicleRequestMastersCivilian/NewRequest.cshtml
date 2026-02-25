@@ -291,6 +291,7 @@
                                     <thead>
                                         <tr>
                                             <th>م</th>
+                                            <th>الشركة</th>
                                             <th>الفئة</th>
                                             <th>السيارة</th>
                                             <th>الكمية</th>
@@ -355,7 +356,9 @@
 
         $('#tblitems').append('<tbody><tr id="' + $("#CarId option:selected").val() + 'R' + '"><td>  <input class="PerosnDeptMaped" type="hidden" value="' +
             $("#CarId option:selected").text() + 'X' + $('#CarId').val() + 'X' + $('#CategoryCarsId').val() + 'X' + $('#Quantity').val()
-            + '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").text() + '"/></td>' +
+            + '" /></td>'+
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarCompanyId option:selected").text() + '"/></td>' +
+            '<td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CategoryCarsId option:selected").text() + '"/></td>' +
             '" /></td><td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $("#CarId option:selected").text() + '"/></td>' +
             '<td><input readonly class="form-control" id ="tblValue ' + $("#CarId option:selected").val() + $('#AttrebutesValuesID').val() + '" name ="tblValue ' + $("#CarId option:selected").val() + '" value="' + $('#Quantity').val() + '"/></td>' +
 

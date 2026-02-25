@@ -110,7 +110,15 @@
                                         <input asp-for="Mobail" disabled="disabled" class="form-control" />
                                     </div>
                                 </div>
-                                <div class="my-3 col-lg-3 col-12">
+                                <div class="my-3 col-lg-3 col-12" id="activecodedv">
+
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ActivateCode" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input asp-for="ActivateCode" disabled="disabled" class="form-control" />
+                                    </div>
+
                                 </div>
 
 
@@ -236,6 +244,7 @@
 
 
      function GetFormNumber7(ID) {
+         document.getElementById("FormNumber7").style.display = "block";
             var dataPost = { id: ID };
             $.ajax({
                 url: "@Url.Action("FormNumber7", "VehicleRequestMastersCivilian")",
@@ -377,13 +386,14 @@
 
 
     function showData(RequestID) {
+            document.getElementById("FormNumber7").style.display = "none";
         $.ajax({
-
             url: "@Url.Action("GetVehicleRequestMaster", "VehicleRequestMasters")",
             type: "GET",
             dataType: "html",
                      data: { id:RequestID},
                      success: function (data) {
+                         debugger;
                          var obj = jQuery.parseJSON(data);
                          console.log(obj.vehicleRequestMasters);
                          $('#NationalID').val(obj.vehicleRequestMasters.nationalID);
@@ -391,6 +401,9 @@
                          $('#MJR_ST_NAME').val(obj.vehicleRequestMasters.mjR_ST_NAME);
                          $('#LevelName').val(obj.vehicleRequestMasters.levelName);
                          $('#Mobail').val(obj.vehicleRequestMasters.mobail);
+              
+                         $('#ActivateCode').val(obj.vehicleRequestMasters.activateCode);
+                         $('#activecodedv').toggle(obj?.vehicleRequestMasters?.activateCode != null);
                          $.ajax({
 
                              url: "@Url.Action("MyVehicleRequestDetailsList", "VehicleRequestMasters")",

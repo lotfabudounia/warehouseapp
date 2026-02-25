@@ -28,7 +28,7 @@
                 </td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Id)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CarsCompany.Name)</td>
-                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Cars.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Items.Name)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.CategoryCars.Name)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.RequestStatusDetails.StatusName)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => vehicleRequestDetails.Quantity)</td>
@@ -39,11 +39,11 @@
                         <a href="#" onclick="ApproveCarID(@vehicleRequestDetails.Id,@vehicleRequestDetails.Quantity)" class="btn bg-gradient-success" alt="قبول الطلب"> قبول الطلب  </a>
 
                         <a href="#" onclick="RejectCarID(@vehicleRequestDetails.Id)" class="btn btn-danger" alt="رفض الطلب">    رفض الطلب </a>
-                        <a href="#" onclick="showCustdy(@vehicleRequestDetails.Id,@vehicleRequestDetails.CarId,@vehicleRequestDetails.VehicleRequestMaster.VehicleUseTypesID)" class="btn btn-secondary">عرض المركبات المتاحة</a>
+                        <a href="#" onclick="showCustdy(@vehicleRequestDetails.Id,@vehicleRequestDetails.ItemId,@vehicleRequestDetails.VehicleRequestMaster.VehicleUseTypesID)" class="btn btn-secondary">عرض المركبات المتاحة</a>
                     }
                     else if (vehicleRequestDetails.VehicleRequestDetailsStatusID != 4)
                     {
-                        <a href="#" onclick="showCustdy(@vehicleRequestDetails.Id,@vehicleRequestDetails.CarId,@vehicleRequestDetails.VehicleRequestMaster.VehicleUseTypesID)" class="btn btn-secondary">عرض المركبات المتاحة</a>
+                        <a href="#" onclick="showCustdy(@vehicleRequestDetails.Id,@vehicleRequestDetails.ItemId,@vehicleRequestDetails.VehicleRequestMaster.VehicleUseTypesID)" class="btn btn-secondary">عرض المركبات المتاحة</a>
                     }
                 </td>
             </tr>
