@@ -326,8 +326,8 @@
             });
     };
 
-    function GetFormNumber10(ID) {
-          var dataPost = { id: ID, StatusID: 3};
+    function GetFormNumber10(ID,statusid) {
+          var dataPost = { id: ID, StatusID: statusid};
               $.ajax({
                   url: "@Url.Action("FormNumber10", "ReturnRequestMasters")",
                   type: "GET",

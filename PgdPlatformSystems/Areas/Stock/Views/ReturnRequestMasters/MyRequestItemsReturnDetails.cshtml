@@ -15,6 +15,7 @@
         <th>الوصف</th>
         <th>سبب الإرجاع</th>
         <th>حالة الطلب</th>
+        <th>   </th>
     </tr>
 </thead>
 <tbody>
@@ -30,6 +31,14 @@
         <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.Custdys.AttributeNames)</td>
         <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.reasonsReturn.Name)</td>
         <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnRequestDetails.returnRequestDetailsStatus.Name)</td>
+            <td style="text-align:center">
+                @if (ReturnRequestDetails.ReturnRequestMasters.StatusID == 9)
+                {
+
+                    <a href="#" onclick="GetFormNumber10(@ReturnRequestDetails.ID,@ReturnRequestDetails.StatusID)" class="btn btn-info">نموذج 10</a>
+                }
+            
+            </td>
     </tr>
     }
 
