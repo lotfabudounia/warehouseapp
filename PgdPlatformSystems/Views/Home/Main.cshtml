@@ -511,7 +511,8 @@
                             </a>
                            
                         }
-                        @if (User.IsInRole("ReturnStorekeepers") || User.IsInRole("WarehouseKeeper"))
+
+                        @if (User.IsInRole("WarehouseKeeper"))
                         {
                             <a href="~/Stock/ReturnToWarehouses/ReceiveItem">
                                 <div class="Portfolio">
@@ -519,9 +520,17 @@
                                     <h5> إدخال الأصناف لمستودع نظامي</h5>
                                     <h6> إستلام الأصناف من مستودع الرجيع </h6>
                                 </div>
-                            </a>
-
-                           
+                            </a>                           
+                        } 
+                        @if (User.IsInRole("ReceivingYardManager"))
+                        {
+                            <a href="~/Stock/ReturnToWarehouses/ReceiveItemConfirm">
+                                <div class="Portfolio">
+                                    <i class="" style="background-image: url('../services/approved.png'); background-size: 90px; "></i>
+                                    <h5> إعتماد إستلام الأصناف  </h5>
+                                    <h6> إعتماد إستلام الأصناف من قبل مدير المستودع </h6>
+                                </div>
+                            </a>                           
                         }
                     
                             @if (User.IsInRole("ReturnMaintenanceReceipt"))

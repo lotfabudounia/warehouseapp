@@ -76,15 +76,52 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
         }
 
-
         public IActionResult ReceiveItem()
         {
             int Page = 1;
             ViewBag.Page = Page;
             return View();
         }
+        public IActionResult ReceiveItemConfirm()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
 
-        public async Task<IActionResult> ReceiveItemList(int Pages, int Takes, int searchText, string searchval)
+        public async Task<IActionResult> ReceiveItemListConfirm(int Pages, int Takes, int searchText, string searchval)
+        {
+
+            long[] WarehouseReturnIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && (a.WarehouseOfficialTypeID == 4)).Select(a => a.WarehouseID).ToArray();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).Count();
+                var data = await _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).Count();
+                var data = await _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+        }
+     public async Task<IActionResult> ReceiveItemList(int Pages, int Takes, int searchText, string searchval)
         {
 
             long[] WarehouseReturnIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && (a.WarehouseOfficialTypeID == 5 || a.WarehouseOfficialTypeID == 10)).Select(a => a.WarehouseID).ToArray();
@@ -166,155 +203,24 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var ReturnToWarehouse = _context.ReturnToWarehouse.Where(a => a.ID == id).FirstOrDefault();
             var ReturnToWarehouseDetails = _context.ReturnToWarehouseDetails.Where(a => a.ReturnToWarehouseID == id && a.FlagInventoryWarehouse == false).Count();
             var WarehouseOfficials = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.ToWarehousesID && a.WarehouseOfficialTypeID == 5 && a.HR_EMP_ID == User.Identity.GetUserName()).FirstOrDefault();
-            var WarehouseOfficialsFrom = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.FromWarehousesID && a.WarehouseOfficialTypeID == 5).FirstOrDefault();
+          //  var WarehouseOfficialsFrom = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.FromWarehousesID && a.WarehouseOfficialTypeID == 5).FirstOrDefault();
 
-            if (WarehouseOfficials is null || WarehouseOfficialsFrom is null)
+            if (WarehouseOfficials is null )
             {
                 return Json(false);
             }
             else if (ReturnToWarehouseDetails == 0)
             {
                 ReturnToWarehouseLogs ReturnToWarehouseLog = new ReturnToWarehouseLogs(); 
-                ReturnToWarehouse.ReturnToWarehouseStatusID = 2;
+                ReturnToWarehouse.ReturnToWarehouseStatusID = 3;
                 ReturnToWarehouse.ModifiedBy = User.Identity.GetUserName();
                 ReturnToWarehouse.ModifiedDate = DateTime.Now;
                 ReturnToWarehouseLog.RequestID = ReturnToWarehouse.ID;
                 ReturnToWarehouseLog.NationalID = User.Identity.GetUserName();
-                ReturnToWarehouseLog.StatusID = 2;
+                ReturnToWarehouseLog.StatusID = 3;
                 ReturnToWarehouseLog.CreationDate = DateTime.Now;
                 _context.Add(ReturnToWarehouseLog);
                 _context.SaveChanges();
-
-                var ReturnRequestDetailsSave = _context.ReturnToWarehouseDetails.Include(a => a.ReturnToWarehouse).Include(a => a.Custdys).Where(a => a.ReturnToWarehouseID == id && a.FlagInventoryWarehouse == true).ToList();
-
-                foreach (var item in ReturnRequestDetailsSave)
-                {
-                    ItemQuantities ItemQuantitie = new ItemQuantities();
-                    ItemQuantitie.TypeID = 3;
-                    ItemQuantitie.ItemId = Convert.ToInt32(item.Custdys.ItemID);
-                    ItemQuantitie.AttributeIds = item.Custdys.AttributeIds;
-                    ItemQuantitie.AttributeNames = item.Custdys.AttributeNames;
-                    ItemQuantitie.WarehouseID = item.ReturnToWarehouse.ToWarehousesID;
-                    ItemQuantitie.NationalID = User.Identity.GetUserName();
-                    ItemQuantitie.BarCode = item.Custdys.BarCode;
-                    ItemQuantitie.ItemStatusID = item.Custdys.ItemStatusID;
-                    ItemQuantitie.TransactionID = item.ID;
-                    ItemQuantitie.InsideQuantity = 1;
-                    ItemQuantitie.OutsideQuantity = 0;
-                    ItemQuantitie.CreatedBy = User.Identity.GetUserName();
-                    ItemQuantitie.CreationDate = DateTime.Now;
-                    _context.ItemsQuantities.Add(ItemQuantitie);
-                    _context.SaveChanges();
-
-                    var TotalQuantitieOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.ToWarehousesID && a.ItemStatusID == item.Custdys.ItemStatusID).FirstOrDefault();
-
-                    if (TotalQuantitieOld != null)
-                    {
-                        TotalQuantitiesLogs TotalQuantitiesLog = new TotalQuantitiesLogs();
-                        TotalQuantitiesLog.TotalQuantitiesId = TotalQuantitieOld.ID;
-                        TotalQuantitiesLog.OldQuantitie = TotalQuantitieOld.Quantitie;
-                        TotalQuantitieOld.Quantitie = TotalQuantitieOld.Quantitie + 1;
-                        TotalQuantitieOld.LastUpdate = DateTime.Now;
-                        TotalQuantitieOld.LastUserUpdate = User.Identity.GetUserName();
-                        TotalQuantitiesLog.NewQuantitie = TotalQuantitieOld.Quantitie;
-                        TotalQuantitiesLog.LastDateUpdate = DateTime.Now;
-                        _context.Add(TotalQuantitiesLog);
-                        _context.SaveChanges();
-                    }
-                    else
-                    {
-                        TotalQuantities TotalQuantitie = new TotalQuantities();
-                        TotalQuantitie.ItemID = Convert.ToInt32(item.Custdys.ItemID);
-
-                        TotalQuantitie.AttributeIds = item.Custdys.AttributeIds;
-                        TotalQuantitie.AttributeNames = item.Custdys.AttributeNames;
-
-                        TotalQuantitie.WarehouseId = item.ReturnToWarehouse.ToWarehousesID;
-                        TotalQuantitie.BarCode = item.Custdys.BarCode;
-                        TotalQuantitie.Quantitie = 1;
-                        TotalQuantitie.ItemStatusID = item.Custdys.ItemStatusID;
-                        TotalQuantitie.LastUpdate = DateTime.Now;
-                        TotalQuantitie.LastUserUpdate = User.Identity.GetUserName();
-                        _context.Add(TotalQuantitie);
-                        _context.SaveChanges();
-
-                        TotalQuantitiesLogs TotalQuantitiesLog = new TotalQuantitiesLogs();
-                        TotalQuantitiesLog.TotalQuantitiesId = TotalQuantitie.ID;
-                        TotalQuantitiesLog.OldQuantitie = 0;
-                        TotalQuantitiesLog.NewQuantitie = 1;
-                        TotalQuantitiesLog.LastDateUpdate = DateTime.Now;
-
-                        _context.Add(TotalQuantitiesLog);
-                        _context.SaveChanges();
-                    }
-
-
-                    ItemQuantities ItemQuantitieFrom = new ItemQuantities();
-                    ItemQuantitieFrom.TypeID = 3;
-                    ItemQuantitieFrom.ItemId = Convert.ToInt32(item.Custdys.ItemID);
-                    ItemQuantitieFrom.AttributeIds = item.Custdys.AttributeIds;
-                    ItemQuantitieFrom.AttributeNames = item.Custdys.AttributeNames;
-                    ItemQuantitieFrom.WarehouseID = item.ReturnToWarehouse.FromWarehousesID;
-                    ItemQuantitieFrom.NationalID = User.Identity.GetUserName();
-                    ItemQuantitieFrom.BarCode = item.Custdys.BarCode;
-                    ItemQuantitieFrom.ItemStatusID = item.Custdys.ItemStatusID;
-                    ItemQuantitieFrom.TransactionID = item.ID;
-                    ItemQuantitieFrom.InsideQuantity = 0;
-                    ItemQuantitieFrom.OutsideQuantity = 1;
-                    ItemQuantitieFrom.CreatedBy = User.Identity.GetUserName();
-                    ItemQuantitieFrom.CreationDate = DateTime.Now;
-                    _context.ItemsQuantities.Add(ItemQuantitieFrom);
-                    _context.SaveChanges();
-
-                    var TotalQuantitieFromOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.FromWarehousesID && a.ItemStatusID == item.Custdys.ItemStatusID).FirstOrDefault();
-
-                    if (TotalQuantitieFromOld != null)
-                    {
-                        TotalQuantitiesLogs TotalQuantitiesFromLog = new TotalQuantitiesLogs();
-                        TotalQuantitiesFromLog.TotalQuantitiesId = TotalQuantitieFromOld.ID;
-                        TotalQuantitiesFromLog.OldQuantitie = TotalQuantitieFromOld.Quantitie;
-                        TotalQuantitieFromOld.Quantitie = TotalQuantitieFromOld.Quantitie - 1;
-                        TotalQuantitieFromOld.LastUpdate = DateTime.Now;
-                        TotalQuantitieFromOld.LastUserUpdate = User.Identity.GetUserName();
-                        TotalQuantitiesFromLog.NewQuantitie = TotalQuantitieFromOld.Quantitie;
-                        TotalQuantitiesFromLog.LastDateUpdate = DateTime.Now;
-                        _context.Add(TotalQuantitiesFromLog);
-                        _context.SaveChanges();
-                    }
-
-
-                    var CustdyOld = _context.Custdys.Where(a => a.ID == item.CustdyID).FirstOrDefault();
-
-                    CustdyOld.Active = false;
-                    CustdyOld.EndDate = DateTime.Now;
-                    CustdyOld.ModifiedDate = DateTime.Now;
-                    CustdyOld.ModifiedBy = User.Identity.GetUserName();
-
-
-                    Custdy Custdys = new Custdy();
-                    Custdys.BarCodeInternal = CustdyOld.BarCodeInternal;
-                    Custdys.SerialNumber = CustdyOld.SerialNumber;
-                    Custdys.WarehouseID = item.ReturnToWarehouse.ToWarehousesID;
-                    Custdys.TransactionID = item.ID;
-                    Custdys.FiscalYear = DateTime.Now.Year.ToString();
-                    Custdys.NationalID = User.Identity.GetUserName();
-                    Custdys.ItemID = Convert.ToInt32(item.Custdys.ItemID);
-                    Custdys.AttributeIds = item.Custdys.AttributeIds;
-                    Custdys.AttributeNames = item.Custdys.AttributeNames;
-                    Custdys.Quantity = 1;
-                    Custdys.ItemStatusID = item.Custdys.ItemStatusID;
-                    Custdys.BarCode = item.Custdys.BarCode;
-                    Custdys.Description = item.Custdys.Description;
-                    Custdys.CustdyById = 6;
-                    Custdys.TransactionID = Custdys.ID;
-                    Custdys.ItemsQuantitiesID = ItemQuantitie.ID;
-                    Custdys.Active = true;
-                    Custdys.StartDate = DateTime.Now;
-                    Custdys.CreationDate = DateTime.Now;
-                    Custdys.CreatedBy = User.Identity.GetUserName();
-                    _context.Add(Custdys);
-                    _context.SaveChanges();
-                }
 
                 return Json(true);
             }
@@ -323,7 +229,168 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 return Json(false);
             }
         }
+       public JsonResult ActionDeliveryToWarehouseConfirm(int id)
+            {
+                var ReturnToWarehouse = _context.ReturnToWarehouse.Where(a => a.ID == id).FirstOrDefault();
+                var ReturnToWarehouseDetails = _context.ReturnToWarehouseDetails.Where(a => a.ReturnToWarehouseID == id && a.FlagInventoryWarehouse == false).Count();
+                var WarehouseOfficials = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.ToWarehousesID && a.WarehouseOfficialTypeID == 4 && a.HR_EMP_ID == User.Identity.GetUserName()).FirstOrDefault();
+                //var WarehouseOfficialsFrom = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.FromWarehousesID && a.WarehouseOfficialTypeID == 4).FirstOrDefault();
 
+                if (WarehouseOfficials is null)
+                {
+                    return Json(false);
+                }
+                else if (ReturnToWarehouseDetails == 0)
+                {
+                    ReturnToWarehouseLogs ReturnToWarehouseLog = new ReturnToWarehouseLogs(); 
+                    ReturnToWarehouse.ReturnToWarehouseStatusID = 2;
+                    ReturnToWarehouse.ModifiedBy = User.Identity.GetUserName();
+                    ReturnToWarehouse.ModifiedDate = DateTime.Now;
+                    ReturnToWarehouseLog.RequestID = ReturnToWarehouse.ID;
+                    ReturnToWarehouseLog.NationalID = User.Identity.GetUserName();
+                    ReturnToWarehouseLog.StatusID = 2;
+                    ReturnToWarehouseLog.CreationDate = DateTime.Now;
+                    _context.Add(ReturnToWarehouseLog);
+                    _context.SaveChanges();
+
+                    var ReturnRequestDetailsSave = _context.ReturnToWarehouseDetails.Include(a => a.ReturnToWarehouse).Include(a => a.Custdys).Where(a => a.ReturnToWarehouseID == id && a.FlagInventoryWarehouse == true).ToList();
+
+                    foreach (var item in ReturnRequestDetailsSave)
+                    {
+                        ItemQuantities ItemQuantitie = new ItemQuantities();
+                        ItemQuantitie.TypeID = 3;
+                        ItemQuantitie.ItemId = Convert.ToInt32(item.Custdys.ItemID);
+                        ItemQuantitie.AttributeIds = item.Custdys.AttributeIds;
+                        ItemQuantitie.AttributeNames = item.Custdys.AttributeNames;
+                        ItemQuantitie.WarehouseID = item.ReturnToWarehouse.ToWarehousesID;
+                        ItemQuantitie.NationalID = User.Identity.GetUserName();
+                        ItemQuantitie.BarCode = item.Custdys.BarCode;
+                        ItemQuantitie.ItemStatusID = item.Custdys.ItemStatusID;
+                        ItemQuantitie.TransactionID = item.ID;
+                        ItemQuantitie.InsideQuantity = 1;
+                        ItemQuantitie.OutsideQuantity = 0;
+                        ItemQuantitie.CreatedBy = User.Identity.GetUserName();
+                        ItemQuantitie.CreationDate = DateTime.Now;
+                        _context.ItemsQuantities.Add(ItemQuantitie);
+                        _context.SaveChanges();
+
+                        var TotalQuantitieOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.ToWarehousesID && a.ItemStatusID == item.Custdys.ItemStatusID).FirstOrDefault();
+
+                        if (TotalQuantitieOld != null)
+                        {
+                            TotalQuantitiesLogs TotalQuantitiesLog = new TotalQuantitiesLogs();
+                            TotalQuantitiesLog.TotalQuantitiesId = TotalQuantitieOld.ID;
+                            TotalQuantitiesLog.OldQuantitie = TotalQuantitieOld.Quantitie;
+                            TotalQuantitieOld.Quantitie = TotalQuantitieOld.Quantitie + 1;
+                            TotalQuantitieOld.LastUpdate = DateTime.Now;
+                            TotalQuantitieOld.LastUserUpdate = User.Identity.GetUserName();
+                            TotalQuantitiesLog.NewQuantitie = TotalQuantitieOld.Quantitie;
+                            TotalQuantitiesLog.LastDateUpdate = DateTime.Now;
+                            _context.Add(TotalQuantitiesLog);
+                            _context.SaveChanges();
+                        }
+                        else
+                        {
+                            TotalQuantities TotalQuantitie = new TotalQuantities();
+                            TotalQuantitie.ItemID = Convert.ToInt32(item.Custdys.ItemID);
+
+                            TotalQuantitie.AttributeIds = item.Custdys.AttributeIds;
+                            TotalQuantitie.AttributeNames = item.Custdys.AttributeNames;
+
+                            TotalQuantitie.WarehouseId = item.ReturnToWarehouse.ToWarehousesID;
+                            TotalQuantitie.BarCode = item.Custdys.BarCode;
+                            TotalQuantitie.Quantitie = 1;
+                            TotalQuantitie.ItemStatusID = item.Custdys.ItemStatusID;
+                            TotalQuantitie.LastUpdate = DateTime.Now;
+                            TotalQuantitie.LastUserUpdate = User.Identity.GetUserName();
+                            _context.Add(TotalQuantitie);
+                            _context.SaveChanges();
+
+                            TotalQuantitiesLogs TotalQuantitiesLog = new TotalQuantitiesLogs();
+                            TotalQuantitiesLog.TotalQuantitiesId = TotalQuantitie.ID;
+                            TotalQuantitiesLog.OldQuantitie = 0;
+                            TotalQuantitiesLog.NewQuantitie = 1;
+                            TotalQuantitiesLog.LastDateUpdate = DateTime.Now;
+
+                            _context.Add(TotalQuantitiesLog);
+                            _context.SaveChanges();
+                        }
+
+
+                        ItemQuantities ItemQuantitieFrom = new ItemQuantities();
+                        ItemQuantitieFrom.TypeID = 3;
+                        ItemQuantitieFrom.ItemId = Convert.ToInt32(item.Custdys.ItemID);
+                        ItemQuantitieFrom.AttributeIds = item.Custdys.AttributeIds;
+                        ItemQuantitieFrom.AttributeNames = item.Custdys.AttributeNames;
+                        ItemQuantitieFrom.WarehouseID = item.ReturnToWarehouse.FromWarehousesID;
+                        ItemQuantitieFrom.NationalID = User.Identity.GetUserName();
+                        ItemQuantitieFrom.BarCode = item.Custdys.BarCode;
+                        ItemQuantitieFrom.ItemStatusID = item.Custdys.ItemStatusID;
+                        ItemQuantitieFrom.TransactionID = item.ID;
+                        ItemQuantitieFrom.InsideQuantity = 0;
+                        ItemQuantitieFrom.OutsideQuantity = 1;
+                        ItemQuantitieFrom.CreatedBy = User.Identity.GetUserName();
+                        ItemQuantitieFrom.CreationDate = DateTime.Now;
+                        _context.ItemsQuantities.Add(ItemQuantitieFrom);
+                        _context.SaveChanges();
+
+                        var TotalQuantitieFromOld = _context.TotalQuantitie.Where(a => a.ItemID == Convert.ToInt32(item.Custdys.ItemID) && a.AttributeIds == item.Custdys.AttributeIds && a.BarCode == item.Custdys.BarCode && a.WarehouseId == item.ReturnToWarehouse.FromWarehousesID && a.ItemStatusID == item.Custdys.ItemStatusID).FirstOrDefault();
+
+                        if (TotalQuantitieFromOld != null)
+                        {
+                            TotalQuantitiesLogs TotalQuantitiesFromLog = new TotalQuantitiesLogs();
+                            TotalQuantitiesFromLog.TotalQuantitiesId = TotalQuantitieFromOld.ID;
+                            TotalQuantitiesFromLog.OldQuantitie = TotalQuantitieFromOld.Quantitie;
+                            TotalQuantitieFromOld.Quantitie = TotalQuantitieFromOld.Quantitie - 1;
+                            TotalQuantitieFromOld.LastUpdate = DateTime.Now;
+                            TotalQuantitieFromOld.LastUserUpdate = User.Identity.GetUserName();
+                            TotalQuantitiesFromLog.NewQuantitie = TotalQuantitieFromOld.Quantitie;
+                            TotalQuantitiesFromLog.LastDateUpdate = DateTime.Now;
+                            _context.Add(TotalQuantitiesFromLog);
+                            _context.SaveChanges();
+                        }
+
+
+                        var CustdyOld = _context.Custdys.Where(a => a.ID == item.CustdyID).FirstOrDefault();
+
+                        CustdyOld.Active = false;
+                        CustdyOld.EndDate = DateTime.Now;
+                        CustdyOld.ModifiedDate = DateTime.Now;
+                        CustdyOld.ModifiedBy = User.Identity.GetUserName();
+
+
+                        Custdy Custdys = new Custdy();
+                        Custdys.BarCodeInternal = CustdyOld.BarCodeInternal;
+                        Custdys.SerialNumber = CustdyOld.SerialNumber;
+                        Custdys.WarehouseID = item.ReturnToWarehouse.ToWarehousesID;
+                        Custdys.TransactionID = item.ID;
+                        Custdys.FiscalYear = DateTime.Now.Year.ToString();
+                        Custdys.NationalID = User.Identity.GetUserName();
+                        Custdys.ItemID = Convert.ToInt32(item.Custdys.ItemID);
+                        Custdys.AttributeIds = item.Custdys.AttributeIds;
+                        Custdys.AttributeNames = item.Custdys.AttributeNames;
+                        Custdys.Quantity = 1;
+                        Custdys.ItemStatusID = item.Custdys.ItemStatusID;
+                        Custdys.BarCode = item.Custdys.BarCode;
+                        Custdys.Description = item.Custdys.Description;
+                        Custdys.CustdyById = 6;
+                        Custdys.TransactionID = Custdys.ID;
+                        Custdys.ItemsQuantitiesID = ItemQuantitie.ID;
+                        Custdys.Active = true;
+                        Custdys.StartDate = DateTime.Now;
+                        Custdys.CreationDate = DateTime.Now;
+                        Custdys.CreatedBy = User.Identity.GetUserName();
+                        _context.Add(Custdys);
+                        _context.SaveChanges();
+                    }
+
+                    return Json(true);
+                }
+                else
+                {
+                    return Json(false);
+                }
+            }
 
         public async Task<IActionResult> MyReturnToWarehousesDetailsList(int id)
         {
@@ -378,7 +445,23 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             return Json(new { success });
         }
 
+        public async Task<IActionResult> MoveToWarehouseActionConfirm(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
 
+            var ReturnToWarehouse = await _context.ReturnToWarehouse.FindAsync(id);
+            if (ReturnToWarehouse == null)
+            {
+                return NotFound();
+            }
+
+
+            ViewData["StatusId"] = new SelectList(_context.RequestStatusDetails.Where(x => x.Id != 1), "Id", "StatusName");
+            return View(ReturnToWarehouse);
+        }
 
         public async Task<IActionResult> MoveToWarehouseAction(int? id)
         {
@@ -404,7 +487,12 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return View(data);
         }
+public IActionResult MoveToWarehouseActionListConfirm(int id)
+        {
+            var data = _context.ReturnToWarehouseDetails.Where(x => x.ReturnToWarehouseID == id).Include(t => t.ReturnToWarehouse).Include(t => t.Custdys.Item.ItemsGroup).Include(t => t.Custdys.Item).ToList();
 
+            return View(data);
+        }
         // GET: Stock/ReturnToWarehouses/Create
         public IActionResult Create()
         {

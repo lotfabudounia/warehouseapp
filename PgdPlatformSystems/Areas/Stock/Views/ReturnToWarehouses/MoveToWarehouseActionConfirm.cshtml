@@ -1,0 +1,209 @@
+﻿@model Stocks.Services.Data.Entities.ReturnToWarehouse
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "MoveToWarehouseActionConfirm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/NewCalender/css/ummalqura.calendars.picker.css" rel="stylesheet" />
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.plugin.js"></script>
+
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.plus.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.picker-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/jquery.calendars.ummalqura-ar.js"></script>
+<script type="text/javascript" src="~/NewCalender/js/calendar-convert.js"></script>
+
+
+<script>
+    function onlyNumberKey(evt) {
+
+        // Only ASCII character in that range allowed
+        var ASCIICode = (evt.which) ? evt.which : evt.keyCode
+        if (ASCIICode > 31 && (ASCIICode < 48 || ASCIICode > 57))
+            return false;
+        return true;
+    }
+</script>
+
+<div class="container-fluid pt-2 pb-2 px-3 bg-main">
+    <h1 class="text-white text-md pb-3"> إعتماد إستلام اصناف الرجيع </h1>
+    <div class="row">
+        <div class="col-12 mt-3 pb-3 bg-white border-radius-lg">
+            <div id="stepper1" class="bs-stepper">
+                <div class="bs-stepper-header" role="tablist">
+
+                    <div class="step" data-target="#test-l-2">
+                        <button type="button" class="btn btn-link step-trigger" role="tab" id="stepper1trigger2" aria-controls="test-l-2">
+                            <span class="bs-stepper-circle"></span>
+                            <span class="bs-stepper-label">بيانات الطلب</span>
+                        </button>
+                    </div>
+                    <div class="line"></div>
+                </div>
+
+                <div class="bs-stepper-content">
+                    <form onSubmit="return false" id="">
+                        @*معلومات التعميد*@
+                        <div id="test-l-2" role="tabpanel" class="content" aria-labelledby="stepper1trigger2">
+
+                            <div class="row mx-0">
+                                <input type="hidden" asp-for="ID" />
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="FromWarehousesID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="FromWarehousesID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ToWarehousesID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ToWarehousesID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="my-3 col-lg-6 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label asp-for="ReturnToWarehouseStatusID" class="control-label"></label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input id="ReturnToWarehouseStatusID" disabled="disabled" class="form-control" />
+                                    </div>
+                                </div>
+
+                             @*    <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label">  الرقم التسلسلي</label>
+                                        <a href="#" class="" data-bs-toggle="tooltip" title="" data-bs-original-title=" الرقم التسلسلي">
+                                            <img src="~/assets/img/icons/info-circle.png" class="img-fluid">
+                                        </a>
+                                    </div>
+                                    <div class="col-auto">
+                                        <input type="text" id="txtBarcodeNo" class="form-control border-secondary" placeholder="123456789" tabindex="0">
+                                        <span class="text-danger">ادخال الرقم التسلسلي </span>
+                                    </div>
+                                </div> *@
+
+                                <div class="my-3 col-lg-9 col-12">
+                                </div>
+
+                                <div class="my-3 col-lg-3 col-12">
+                                    <div class="col-12 d-flex justify-content-between">
+                                        <label for="exampleFormControlInput1" class="form-label"> </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="button" class="btn bg-gradient-success" onclick="ActionToDeliveryConfirm()">إعتماد إستلام الأصناف </button>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-3 pb-3 bg-white border-radius-lg">
+
+                                </div>
+
+                                <div class="table-responsive mt-3">
+                                    <table id="MoveToWarehouseActionListConfirm" class="table table-striped text-center">
+                                    </table>
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+ 
+
+    function ReceiptItemList() {
+
+        var dataPost = { id: $('#ID').val()};
+
+      	$.ajax({
+                url: "@Url.Action("MoveToWarehouseActionListConfirm", "ReturnToWarehouses")",
+				type: "GET",
+                dataType: "html",
+                data: dataPost,
+				success: function (data) {
+                    $('#MoveToWarehouseActionListConfirm').html(data);
+				},
+                error: function (data) {
+				},
+                complete: function (xhr, status) {
+					//$('#showresults').slideDown('slow')
+				}
+            });
+    };
+
+    $(document).ready(function () {
+
+        $.ajax({
+            url: "@Url.Action("RequestDetails", "ReturnToWarehouses")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#ID').val() },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                console.log(obj.returnToWarehouse);
+                $('#FromWarehousesID').val(obj.returnToWarehouse.warehouses.warehouseName);
+                $('#ToWarehousesID').val(obj.returnToWarehouse.warehouses2.warehouseName);
+                $('#ReturnToWarehouseStatusID').val(obj.returnToWarehouse.returnToWarehouseStatus.name);
+            }
+        });
+
+        ReceiptItemList();
+    });
+
+
+ 
+
+    function ActionToDeliveryConfirm() {
+
+        $.ajax({
+            url: "@Url.Action("ActionDeliveryToWarehouseConfirm", "ReturnToWarehouses")",
+            type: "GET",
+            dataType: "html",
+            data: { id: $('#ID').val() },
+            success: function (data) {
+                var obj = jQuery.parseJSON(data);
+                if (data == 'true') {
+                    swal.fire({
+                        title: 'تم إعتماد إستلام الأصناف و إدخالها للمستودع',
+                        type: 'success',
+                        buttonsStyling: false,
+                        confirmButtonText: 'موافق',
+                        confirmButtonClass: 'btn btn-secondary font-weight-bold'
+                    }).then((result) => {
+                        window.location = "/Stock/ReturnToWarehouses/ReceiveItemConfirm";
+                    });
+                }
+                else if (data == 'false') {
+                    Swal.fire("عدم تطابق", "هناك أصناف لم يتم جردها", "error");
+                }
+                //else if (obj.success == 3) {
+                //    Swal.fire("عدم وجود أمين مستودع", "يجب تنطيق أمين مستودع للمستودع المراد إدخال الأصناف إليه", "error");
+                //}
+            },
+            error: function (data) {
+                Swal.fire("خطأ", "خطأ", "error");
+            },
+            complete: function (xhr, status) {
+                //$('#showresults').slideDown('slow')
+            }
+        });
+    }
+
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

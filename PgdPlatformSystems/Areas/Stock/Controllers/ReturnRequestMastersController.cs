@@ -1877,8 +1877,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             if (StatusID == 2 || StatusID == 3)
             {
              var data5_1 = _context.ReturnToWarehouseDetails.Where(a => a.CustdyID == data6.CustdyId2 ).FirstOrDefault();
-             var data4 = _context.ReturnToWarehouseLogs.Where(a => a.RequestID == data5_1.ReturnToWarehouseID && a.StatusID==3 ).FirstOrDefault();
-             var data5 = _context.ReturnToWarehouseLogs.Where(a => a.RequestID == data5_1.ReturnToWarehouseID && a.StatusID == 2).FirstOrDefault();
+             var data4 = _context.ReturnToWarehouseLogs.Where(a => a.RequestID == data5_1.ReturnToWarehouseID && a.StatusID==2 ).FirstOrDefault();
+             var data5 = _context.ReturnToWarehouseLogs.Where(a => a.RequestID == data5_1.ReturnToWarehouseID && a.StatusID == 3).FirstOrDefault();
 
                 if (data4 is not null)
                 {
