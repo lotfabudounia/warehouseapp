@@ -34,13 +34,20 @@
                 }
                 else
                 {
-                    <td style="text-align:center;color:darkseagreen"> تم الإتلاف</td>
-                    }
+                    <td style="text-align:center;color:darkseagreen">تم الإتلاف </td>
+                }
             <td>
                 @if (ReturnRequestDetails.DestroyDetailsStatusId == 0)
                 {
                     <a href="#" onclick="DestroyItemByID(@ReturnRequestDetails.ID)" class="btn bg-gradient-success">تاكيد الإتلاف</a>
                     }
+                    else
+                    {
+                    
+                        
+                        <a href="#" onclick="GetFormNumber10(@ReturnRequestDetails.ID,@ReturnRequestDetails.StatusID)" class="btn btn-info">نموذج 10</a>
+                     
+                }
             </td>
         </tr>
         }
