@@ -76,14 +76,51 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
         }
 
-
         public IActionResult ReceiveItem()
         {
             int Page = 1;
             ViewBag.Page = Page;
             return View();
         }
+        public IActionResult ReceiveItemConfirm()
+        {
+            int Page = 1;
+            ViewBag.Page = Page;
+            return View();
+        }
 
+        public async Task<IActionResult> ReceiveItemListConfirm(int Pages, int Takes, int searchText, string searchval)
+        {
+
+            long[] WarehouseReturnIDs = _context.WarehouseOfficial.Where(a => a.HR_EMP_ID == User.Identity.GetUserName() && (a.WarehouseOfficialTypeID == 4)).Select(a => a.WarehouseID).ToArray();
+
+
+            Paging pg = new Paging(_httpContextAccessor);
+            int skip = 0;
+            int total = 0;
+            if (searchText == 1)
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).Count();
+                var data = await _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ID == Convert.ToInt32(searchval.Trim()) && x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+            else
+            {
+                if (Pages == 1)
+                    skip = 0;
+                else
+                    skip = ((Pages - 1) * Takes);
+
+                total = _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).Count();
+                var data = await _context.ReturnToWarehouse.Include(t => t.Warehouses).Include(t => t.Warehouses2).Include(t => t.ReturnToWarehouseStatus).Where(x => x.ReturnToWarehouseStatusID == 3 && WarehouseReturnIDs.Contains(x.ToWarehousesID)).OrderByDescending(x => x.ID).Skip(skip).Take(Takes).ToListAsync();
+                return View(data);
+            }
+        }
         public async Task<IActionResult> ReceiveItemList(int Pages, int Takes, int searchText, string searchval)
         {
 
@@ -154,7 +191,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             if (ReturnToWarehouse == null)
             {
                 return NotFound();
-            } 
+            }
 
             return Json(new { returnToWarehouse = ReturnToWarehouse });
         }
@@ -166,15 +203,46 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             var ReturnToWarehouse = _context.ReturnToWarehouse.Where(a => a.ID == id).FirstOrDefault();
             var ReturnToWarehouseDetails = _context.ReturnToWarehouseDetails.Where(a => a.ReturnToWarehouseID == id && a.FlagInventoryWarehouse == false).Count();
             var WarehouseOfficials = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.ToWarehousesID && a.WarehouseOfficialTypeID == 5 && a.HR_EMP_ID == User.Identity.GetUserName()).FirstOrDefault();
-            var WarehouseOfficialsFrom = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.FromWarehousesID && a.WarehouseOfficialTypeID == 5).FirstOrDefault();
+            //  var WarehouseOfficialsFrom = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.FromWarehousesID && a.WarehouseOfficialTypeID == 5).FirstOrDefault();
 
-            if (WarehouseOfficials is null || WarehouseOfficialsFrom is null)
+            if (WarehouseOfficials is null)
             {
                 return Json(false);
             }
             else if (ReturnToWarehouseDetails == 0)
             {
-                ReturnToWarehouseLogs ReturnToWarehouseLog = new ReturnToWarehouseLogs(); 
+                ReturnToWarehouseLogs ReturnToWarehouseLog = new ReturnToWarehouseLogs();
+                ReturnToWarehouse.ReturnToWarehouseStatusID = 3;
+                ReturnToWarehouse.ModifiedBy = User.Identity.GetUserName();
+                ReturnToWarehouse.ModifiedDate = DateTime.Now;
+                ReturnToWarehouseLog.RequestID = ReturnToWarehouse.ID;
+                ReturnToWarehouseLog.NationalID = User.Identity.GetUserName();
+                ReturnToWarehouseLog.StatusID = 3;
+                ReturnToWarehouseLog.CreationDate = DateTime.Now;
+                _context.Add(ReturnToWarehouseLog);
+                _context.SaveChanges();
+
+                return Json(true);
+            }
+            else
+            {
+                return Json(false);
+            }
+        }
+        public JsonResult ActionDeliveryToWarehouseConfirm(int id)
+        {
+            var ReturnToWarehouse = _context.ReturnToWarehouse.Where(a => a.ID == id).FirstOrDefault();
+            var ReturnToWarehouseDetails = _context.ReturnToWarehouseDetails.Where(a => a.ReturnToWarehouseID == id && a.FlagInventoryWarehouse == false).Count();
+            var WarehouseOfficials = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.ToWarehousesID && a.WarehouseOfficialTypeID == 4 && a.HR_EMP_ID == User.Identity.GetUserName()).FirstOrDefault();
+            //var WarehouseOfficialsFrom = _context.WarehouseOfficial.Where(a => a.WarehouseID == ReturnToWarehouse.FromWarehousesID && a.WarehouseOfficialTypeID == 4).FirstOrDefault();
+           var UserActionDeliveryToWarehouse = _context.ReturnToWarehouseLogs.Where(a => a.RequestID == id && a.StatusID == 3 ).FirstOrDefault();
+            if (WarehouseOfficials is null)
+            {
+                return Json(false);
+            }
+            else if (ReturnToWarehouseDetails == 0)
+            {
+                ReturnToWarehouseLogs ReturnToWarehouseLog = new ReturnToWarehouseLogs();
                 ReturnToWarehouse.ReturnToWarehouseStatusID = 2;
                 ReturnToWarehouse.ModifiedBy = User.Identity.GetUserName();
                 ReturnToWarehouse.ModifiedDate = DateTime.Now;
@@ -195,7 +263,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     ItemQuantitie.AttributeIds = item.Custdys.AttributeIds;
                     ItemQuantitie.AttributeNames = item.Custdys.AttributeNames;
                     ItemQuantitie.WarehouseID = item.ReturnToWarehouse.ToWarehousesID;
-                    ItemQuantitie.NationalID = User.Identity.GetUserName();
+                    ItemQuantitie.NationalID = UserActionDeliveryToWarehouse.NationalID;
                     ItemQuantitie.BarCode = item.Custdys.BarCode;
                     ItemQuantitie.ItemStatusID = item.Custdys.ItemStatusID;
                     ItemQuantitie.TransactionID = item.ID;
@@ -255,7 +323,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     ItemQuantitieFrom.AttributeIds = item.Custdys.AttributeIds;
                     ItemQuantitieFrom.AttributeNames = item.Custdys.AttributeNames;
                     ItemQuantitieFrom.WarehouseID = item.ReturnToWarehouse.FromWarehousesID;
-                    ItemQuantitieFrom.NationalID = User.Identity.GetUserName();
+                    ItemQuantitieFrom.NationalID = UserActionDeliveryToWarehouse.NationalID;
                     ItemQuantitieFrom.BarCode = item.Custdys.BarCode;
                     ItemQuantitieFrom.ItemStatusID = item.Custdys.ItemStatusID;
                     ItemQuantitieFrom.TransactionID = item.ID;
@@ -297,7 +365,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     Custdys.WarehouseID = item.ReturnToWarehouse.ToWarehousesID;
                     Custdys.TransactionID = item.ID;
                     Custdys.FiscalYear = DateTime.Now.Year.ToString();
-                    Custdys.NationalID = User.Identity.GetUserName();
+                    Custdys.NationalID = UserActionDeliveryToWarehouse.NationalID;
                     Custdys.ItemID = Convert.ToInt32(item.Custdys.ItemID);
                     Custdys.AttributeIds = item.Custdys.AttributeIds;
                     Custdys.AttributeNames = item.Custdys.AttributeNames;
@@ -323,7 +391,6 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 return Json(false);
             }
         }
-
 
         public async Task<IActionResult> MyReturnToWarehousesDetailsList(int id)
         {
@@ -359,7 +426,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             if (IsReserved == true)
             {
                 var data = _context.Custdys.Include(a => a.Item).Where(x => x.Active == true && x.NationalID == User.Identity.GetUserName() && x.IsReserved == true && (x.ItemStatusID == 4 || x.ItemStatusID == 7) && x.WarehouseID == fromWarehousesID).ToList();
-                
+
                 return View(data);
             }
             else
@@ -371,14 +438,30 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         public JsonResult selectionItem(int Custdyid, bool IsReserved)
         {
-            var CustdysSelection2 = _context.Custdys.Where(x => x.ID == Custdyid).FirstOrDefault(); 
+            var CustdysSelection2 = _context.Custdys.Where(x => x.ID == Custdyid).FirstOrDefault();
             CustdysSelection2.IsReserved = IsReserved;
             _context.SaveChangesAsync();
             var success = 1;
             return Json(new { success });
         }
 
+        public async Task<IActionResult> MoveToWarehouseActionConfirm(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
 
+            var ReturnToWarehouse = await _context.ReturnToWarehouse.FindAsync(id);
+            if (ReturnToWarehouse == null)
+            {
+                return NotFound();
+            }
+
+
+            ViewData["StatusId"] = new SelectList(_context.RequestStatusDetails.Where(x => x.Id != 1), "Id", "StatusName");
+            return View(ReturnToWarehouse);
+        }
 
         public async Task<IActionResult> MoveToWarehouseAction(int? id)
         {
@@ -404,7 +487,12 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
             return View(data);
         }
+        public IActionResult MoveToWarehouseActionListConfirm(int id)
+        {
+            var data = _context.ReturnToWarehouseDetails.Where(x => x.ReturnToWarehouseID == id).Include(t => t.ReturnToWarehouse).Include(t => t.Custdys.Item.ItemsGroup).Include(t => t.Custdys.Item).ToList();
 
+            return View(data);
+        }
         // GET: Stock/ReturnToWarehouses/Create
         public IActionResult Create()
         {
@@ -421,10 +509,10 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(ReturnToWarehouse returnToWarehouse)
-        { 
-            returnToWarehouse.ReturnToWarehouseStatusID = 1; 
+        {
+            returnToWarehouse.ReturnToWarehouseStatusID = 1;
             returnToWarehouse.CreationDate = DateTime.Now;
-            returnToWarehouse.CreatedBy = User.Identity.GetUserName(); 
+            returnToWarehouse.CreatedBy = User.Identity.GetUserName();
             _context.Add(returnToWarehouse);
             await _context.SaveChangesAsync();
 
@@ -436,19 +524,19 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             _context.Add(returnToWarehouseLogs);
             await _context.SaveChangesAsync();
 
-            var Custdy = _context.Custdys.Where(a => a.WarehouseID == returnToWarehouse.FromWarehousesID && a.IsReserved == true && a.Active==true && a.NationalID == User.Identity.GetUserName()).ToList();
-            
+            var Custdy = _context.Custdys.Where(a => a.WarehouseID == returnToWarehouse.FromWarehousesID && a.IsReserved == true && a.Active == true && a.NationalID == User.Identity.GetUserName()).ToList();
+
 
             foreach (var item in Custdy)
             {
                 ReturnToWarehouseDetails ReturnToWarehouseDetail = new ReturnToWarehouseDetails();
                 ReturnToWarehouseDetail.ReturnToWarehouseID = returnToWarehouse.ID;
-                ReturnToWarehouseDetail.CustdyID = item.ID; 
+                ReturnToWarehouseDetail.CustdyID = item.ID;
                 ReturnToWarehouseDetail.CreationDate = DateTime.Now;
                 ReturnToWarehouseDetail.CreatedBy = User.Identity.GetUserName();
                 item.FlagReturn = 2;
                 _context.Add(ReturnToWarehouseDetail);
-                await _context.SaveChangesAsync(); 
+                await _context.SaveChangesAsync();
             }
 
 

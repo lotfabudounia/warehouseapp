@@ -19,8 +19,7 @@
         <div class="col-4 text-end fs-7">
             <p>المملكة العربية السعودية</p>
             <p>الجهة <span>إدارة المستودعات</span></p>
-            <p> الجهة المرجعة <span>........................</span></p>
-            <p>مستودع <span>@Model.Warehouse.WarehouseName</span></p>
+             <p> <span>@Model.Warehouse.WarehouseName</span></p>
         </div>
         <div class="col-4 text-center d-flex flex-column justify-content-end">
             <p>مستند صرف أصناف رجيع</p>
@@ -31,7 +30,17 @@
                     <td class="p-0 border-0">
                         <table class="table mb-0">
                             <tr>
-                                <th class="border-end-1" style="text-align:center"> - </th>
+                                @if (ViewBag.StatusID != 3)
+                                {
+                                    <th class="border-end-1" style="text-align:center"> - </th>
+                                }
+                                else
+                                {
+                                    <th class="border-end-1" style="text-align:center"><i class="fas fa-check"></i></th>
+                                    
+
+                                }
+                              
                             </tr>
                         </table>
                     </td>
@@ -45,7 +54,17 @@
                     <td class="p-0 border-0">
                         <table class="table mb-0">
                             <tr>
-                                <th class="border-end-0" style="text-align:center"> - </th>
+                               
+                                @if (ViewBag.StatusID != 6)
+                                {
+                                    <th class="border-end-0" style="text-align:center"> - </th>
+                                }
+                                else
+                                {
+                                    <th class="border-end-0" style="text-align:center"><i class="fas fa-check"></i></th>
+
+
+                                }
                             </tr>
                         </table>
                     </td>
@@ -59,7 +78,16 @@
                     <td class="p-0 border-0">
                         <table class="table mb-0">
                             <tr>
-                                <th class="border-end-0" style="text-align:center"> - </th>
+                                @if (ViewBag.StatusID != 4)
+                                {
+                                    <th class="border-end-0" style="text-align:center"> - </th>
+                                }
+                                else
+                                {
+                                    <th class="border-end-0" style="text-align:center"><i class="fas fa-check"></i></th>
+
+
+                                }
                             </tr>
                         </table>
                     </td>
@@ -73,7 +101,16 @@
                     <td class="p-0 border-0">
                         <table class="table mb-0">
                             <tr>
-                                <th class="border-end-0" style="text-align:center"> - </th>
+                                @if (ViewBag.StatusID != 5)
+                                {
+                                    <th class="border-end-0" style="text-align:center"> - </th>
+                                }
+                                else
+                                {
+                                    <th class="border-end-0" style="text-align:center"><i class="fas fa-check"></i></th>
+
+
+                                }
                             </tr>
                         </table>
                     </td>
@@ -103,55 +140,62 @@
         <div class="col-12">
             @{ var i = 0;}
             <table class="table table-bordered text-center">
-                <tr class="bg-table-header">
-                    <th scope="col">الرقم</th>
-                    <th scope="col">رقم الصنف</th>
-                    <th scope="col">اسم الصنف ووصفه</th>
-                    <th scope="col">الوحدة</th>
-                    <th scope="col">الكمية</th>
-                    <th scope="col">ملاحظات</th>
-                    <th class="p-0 border-0">
-                        <table class="table mb-0">
-                            <tr>
-                                <th colspan="6" class="border-top-0 border-end-0 ">توصيات لجنة فحص الرجيع</th>
-                            </tr>
-                            <tr>
-                                <th width="5" class="border-bottom-0 border-end-0">للإصلاح</th>
-                                <th width="5" class="border-bottom-0 border-start-0">للبيع</th>
-                                <th width="5" class="border-bottom-0 border-start-0">للإتلاف</th>
-                                <th colspan="3" scope="col">ملاحظات</th>
-                            </tr>
-                        </table>
-                    </th>
+                <tr class="bg-table-header text-center align-middle">
+                    <th>الرقم</th>
+                    <th>رقم الصنف</th>
+                    <th>اسم الصنف ووصفه</th>
+                    <th>الوحدة</th>
+                    <th>الكمية</th>
+                    <th>ملاحظات</th>
+                 
                 </tr>
+                
                 @foreach (var item in ViewBag.ReturnRequestDetails)
                 {
-                    <tr>
+                    <tr class="text-center align-middle">
                         <td>
-                            @{i++;}
+                            @{
+                                i++;
+                            }
                             @i
                         </td>
+
                         <td>@item.Custdys.BarCodeInternal</td>
-                        @if (item.Custdys.AttributeNames == "")
+
+                        @if (string.IsNullOrEmpty(item.Custdys.AttributeNames))
                         {
                             <td>@item.Custdys.Item.Name</td>
                         }
                         else
                         {
-                            <td>@item.Custdys.Item.Name (@item.Custdys.AttributeNames) </td>
+                            <td>
+                                @item.Custdys.Item.Name
+                                (@item.Custdys.AttributeNames)
+                            </td>
                         }
 
                         <td>@item.Custdys.Item.Mensuration2.MensurationName</td>
                         <td>1</td>
-                        <td></td>
+                   
+                        <td>
+                            @if (item.StatusID != 2)
+                            {
+                                <span> </span>
+                            }
+                            else
+                            {
+                                <span>  الصنف صالح للإستعمال</span>
+                              
+                            }
+                        </td> <!-- ملاحظات اللجنة -->
                     </tr>
                 }
-
                 <tr>
+                    <td colspan="6">
                     <table class="table mb-0">
                         <tr>
                             <td rowspan="6" class="pt-5 text-start">
-                                <p class="mb-1 mb-3">الأسم</p>
+                                <p class="mb-1 mb-3">الإسم</p>
                                 <p class="mb-1 mb-3">التوقيع</p>
                                 <p class="mt-2">التاريخ</p>
                             </td>
@@ -187,7 +231,17 @@
                             }
                             else
                             {
-                                @foreach (var item in ViewBag.HR_Employees3)
+                                 
+                                    <td> @ViewBag.HR_Employees3 </td>
+                                 
+                            }
+                            @if (ViewBag.HR_Employees == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.HR_Employees)
                                 {
                                     <td> @item.name </td>
                                 }
@@ -203,16 +257,48 @@
                                     <td> @item.name </td>
                                 }
                             }
+                            @if (ViewBag.HR_Employees4 == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
+
+                                <td> @ViewBag.HR_Employees4 </td>
+                                 
+                            }
+                        </tr>
+
+                        <tr>
+                            @if (ViewBag.HR_Employees3 == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
+                                 
+                                    <td>تم التوقيع إلكترونيا </td>
+                                
+                            }
                             @if (ViewBag.HR_Employees == null)
                             {
                                 <td> .............................. </td>
                             }
                             else
                             {
-                                @foreach (var item in ViewBag.HR_Employees)
-                                {
-                                    <td> @item.name </td>
-                                }
+                                 
+                                    <td>تم التوقيع إلكترونيا </td>
+                                 
+                            }
+                            @if (ViewBag.HR_Employees2 == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
+                                
+                                    <td>تم التوقيع إلكترونيا </td>
+                                
                             }
                             @if (ViewBag.HR_Employees4 == null)
                             {
@@ -220,54 +306,105 @@
                             }
                             else
                             {
-                                @foreach (var item in ViewBag.HR_Employees4)
-                                {
-                                    <td> @item.name </td>
-                                }
+                                
+                                    <td>تم التوقيع إلكترونيا </td>
+                                 
                             }
                         </tr>
+                        <tr>
+                            @if (ViewBag.HR_Employees3 == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
 
-                        <tr>
-                            <td>
-                                ..............................
-                            </td>
-                            <td>
-                                ..............................
-                            </td>
-                            <td>
-                                ..............................
-                            </td>
-                            <td>
-                                ..............................
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                ..............................
-                            </td>
-                            <td>
-                                ..............................
-                            </td>
-                            <td>
-                                ..............................
-                            </td>
-                            <td>
-                                ..............................
-                            </td>
+                                <td> @ViewBag.HR_EmployeesSign3 </td>
+                                 
+                            }
+                            @if (ViewBag.HR_Employees == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
+
+
+                                <td> @ViewBag.HR_EmployeesSign </td>
+                             
+                            }
+                            @if (ViewBag.HR_Employees2 == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
+
+                                <td> @ViewBag.HR_EmployeesSign2 </td>
+                                
+                            }
+                            @if (ViewBag.HR_Employees4 == null)
+                            {
+                                <td> .............................. </td>
+                            }
+                            else
+                            {
+
+                                <td> @ViewBag.HR_EmployeesSign4 </td>
+                                
+                            }
                         </tr>
                     </table>
+                    </td>
                 </tr>
                 <tr>
-                    <table class="table mb-0">
-                        <tr>
-                            <td rowspan="4" class="pt-5 text-start">
-                                <p class="mb-1 mb-3">صاحب الصاحية :</p>
-                                <p class="mb-1 mb-3">التوقيع :</p>
-                            </td>
-                            <td class=" border-end-0">
-                            </td>
-                        </tr>
-                    </table>
+                    <td rowspan="3" colspan="5" class="pt-5 text-start border-end-1 border-start-0"></td>
+                    <td class="pt-5 text-start border-end-0">
+                   
+                            
+                                    <p class="mb-1 mb-3">
+                                        صاحب الصلاحية :   @if (ViewBag.HR_Employees7 == null)
+                                        {
+                                            <span>  .............................. </span>
+                                        }
+                                                                                else
+                                        {
+                                            @foreach (var item in ViewBag.HR_Employees7)
+                                            {
+                                                <span> @item.name </span>
+
+                                            }
+                                        }
+                                    </p>
+                                    <p class="mb-1 mb-3">
+                                        التوقيع :@if (ViewBag.HR_Employees7 == null)
+                                        {
+                                            <span>  .............................. </span>
+                                        }
+                                                                                else
+                                        {
+                                            @foreach (var item in ViewBag.HR_Employees7)
+                                            {
+                                                <span> تم التوقيع الالكترونيا </span>
+
+                                            }
+                                        }
+                                    </p>
+                                    <p class="mb-1 mb-3">
+                                        التاريخ :@if (ViewBag.HR_Employees7 == null)
+                                        {
+                                            <span>  .............................. </span>
+                                        }
+                                                                                else
+                                        {
+                                            @foreach (var item in ViewBag.HR_Employees7)
+                                            {
+                                                <span>@ViewBag.HR_EmployeesSign7</span>
+
+                                            }
+                                        }
+                                    </p>
+                          </td>
                 </tr>
             </table>
 

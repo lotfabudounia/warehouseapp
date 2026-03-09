@@ -1,0 +1,43 @@
+﻿@using PgdPlatformApis.Models
+@model IEnumerable<Stocks.Services.Data.Entities.ReturnToWarehouse>
+
+@{
+    ViewData["Title"] = "ReceiveItemListConfirm";
+    Layout = null;
+}
+
+
+<table class="table table-striped text-center">
+    <thead>
+        <tr style="text-align:center">
+            <th></th>
+            <th>رقم الطلب</th>
+            <th>من المستودع</th>
+            <th>إلى المستودع</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ var i = 0;}
+        @foreach (var ReturnToWarehouses in Model)
+        {
+        <tr>
+            <td style="text-align:center">
+                @{i++;}
+                @i
+            </td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouses.ID)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouses.Warehouses.WarehouseName)</td>
+            <td style="text-align:center">@Html.DisplayFor(modelItem => ReturnToWarehouses.Warehouses2.WarehouseName)</td>
+            <td>
+                <a href="#" onclick="showData(@ReturnToWarehouses.ID)" class="btn btn-secondary">التفاصيل</a>
+            </td>
+            <td>
+                @Html.ActionLink("إعتماد إستلام الأصناف", "MoveToWarehouseActionConfirm", new { id = ReturnToWarehouses.ID }, new { @class = "btn bg-gradient-success", title = "تعديل" })
+            </td>
+        </tr>
+        }
+
+    </tbody>
+</table>
+<div> @Html.Raw(ViewBag.Paging)</div>
+
