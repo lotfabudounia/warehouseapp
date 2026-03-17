@@ -776,6 +776,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     Custdys.AttributeNames = MovementsItem.AttributeNames;
                     Custdys.WarehouseID = DelevriysADD.WarehouseID;
                     Custdys.CustdyById = 1;
+                    Custdys.RequestBeneficiaryID = 3;
                     Custdys.TransactionID = Movment.ID;
                     Custdys.IsReserved = false;
                     Custdys.ToRegionID = DelevriysADD.RegionID;
@@ -1034,6 +1035,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     Custdys.AttributeIds = MovementsItem.AttributeIds;
                     Custdys.AttributeNames = MovementsItem.AttributeNames;
                     Custdys.CustdyById = 4;
+                    Custdys.RequestBeneficiaryID = 3;
                     Custdys.TransactionID = DelevriysADD.ID;
                     Custdys.ItemsQuantitiesID = ItemQuantitie.ID;
                     Custdys.IsReserved = true;

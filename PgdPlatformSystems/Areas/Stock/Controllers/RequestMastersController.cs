@@ -510,28 +510,57 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
 
         }
 
-
         public async Task<IActionResult> FormNumber8(string id)
         {
-            try
-            {
-                var data2 = _context.Custdys.Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.NationalID == id && a.Active == true && a.RequestBeneficiaryID != 3 && a.Item.TypeId == 8).FirstOrDefault();
-                var HR_EMP = _context.HR_Employees.Where(a => a.nationalid == id).FirstOrDefault();
+            var custdys = await _context.Custdys
+                .Include(a => a.Item)
+                .Include(a => a.Item.Mensuration)
+                .Include(a => a.ItemStatus)
+                .Where(a => a.NationalID == id
+                         && a.Active
+                         && a.RequestBeneficiaryID != 3
+                         && a.Item.TypeId == 8)
+                .ToListAsync();
 
+            if (!custdys.Any())
+                return NotFound();
+
+            var data2 = custdys.First();
+
+            var HR_EMP = await _context.HR_Employees
+                .FirstOrDefaultAsync(a => a.nationalid == id);
+
+            if (HR_EMP != null)
+            {
                 data2.FullName = HR_EMP.name;
                 data2.DrpartmentName = HR_EMP.stpstname;
-
-                ViewBag.custdys = _context.Custdys.Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.NationalID == id && a.Active == true && a.RequestBeneficiaryID != 3 && a.Item.TypeId == 8).ToList();
-
-                return View(data2);
             }
-            catch
-            {
 
-            }
-            return View();
+            ViewBag.custdys = custdys;
+
+            return View(data2);
         }
 
+        //public async Task<IActionResult> FormNumber8(string id)
+        //{
+        //    try
+        //    {
+        //        var data2 = _context.Custdys.Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.NationalID == id && a.Active == true && a.RequestBeneficiaryID != 3 && a.Item.TypeId == 8).FirstOrDefault();
+        //        var HR_EMP = _context.HR_Employees.Where(a => a.nationalid == id).FirstOrDefault();
+
+        //        data2.FullName = HR_EMP.name;
+        //        data2.DrpartmentName = HR_EMP.stpstname;
+
+        //        ViewBag.custdys = _context.Custdys.Include(a => a.Item).Include(a => a.Item.Mensuration).Include(a => a.ItemStatus).Where(a => a.NationalID == id && a.Active == true && a.RequestBeneficiaryID != 3 && a.Item.TypeId == 8).ToList();
+
+        //        return View(data2);
+        //    }
+        //    catch
+        //    {
+
+        //    }
+        //    return View();
+        //}
 
         public async Task<IActionResult> FormNumber4(int Itemid, int Warehouseid, string AttributeIds)
         {

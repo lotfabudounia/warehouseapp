@@ -94,15 +94,15 @@
         </div>
 
         <div id="FormNumber8"></div>
-        <div  class="my-3 col-lg-6 col-12">
-            <span  class="bs-stepper-label">العهد في النظام الجديد</span>
+        <div  class="my-6 col-lg-12 col-12">
+            <span  class="bs-stepper-label">العهد المسجلة على الموظف</span>
             <div id="CustdyList"></div>
         </div>
 
-        <div class="my-3 col-lg-6 col-12">
+      @*   <div class="my-3 col-lg-6 col-12">
             <span class="bs-stepper-label">العهد في النظام القديم</span>
             <div id="OldCustdyList"></div>
-        </div>
+        </div> *@
 
 
     </div>
@@ -160,7 +160,7 @@
                         $('#EmployeeName').val(data[0].name);
                         searchText = 1;
                         GetCustdy(1, 10000);
-                        GetCustdyOld(1,10000);
+                        //GetCustdyOld(1,10000);
                     }
                     else {
                         $('#LevelName').val("");
@@ -180,25 +180,25 @@
     })
 
 
-    function GetCustdyOld(pages, takes) {
-        var searchVal = $("#txtNationalId").val();
-        var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
-        $.ajax({
-            url: "@Url.Action("OldCustdyList", "RequestMasters")",
-            type: "GET",
-            dataType: "html",
-            data: dataPost,
-            success: function (data) {
-                $('#OldCustdyList').html(data); 
-            },
-            error: function (data) {
-                $('#EmployeesList').html(data);
-            },
-            complete: function (xhr, status) {
-                //$('#showresults').slideDown('slow')
-            }
-        });
-    };
+    // function GetCustdyOld(pages, takes) {
+    //     var searchVal = $("#txtNationalId").val();
+    //     var dataPost = { Pages: pages, Takes: takes, searchText: searchText, searchval: searchVal };
+    //     $.ajax({
+    //         url: "@Url.Action("OldCustdyList", "RequestMasters")",
+    //         type: "GET",
+    //         dataType: "html",
+    //         data: dataPost,
+    //         success: function (data) {
+    //             $('#OldCustdyList').html(data); 
+    //         },
+    //         error: function (data) {
+    //             $('#EmployeesList').html(data);
+    //         },
+    //         complete: function (xhr, status) {
+    //             //$('#showresults').slideDown('slow')
+    //         }
+    //     });
+    // };
 
     function GetCustdy(pages, takes) {
         var searchVal = $("#txtNationalId").val();

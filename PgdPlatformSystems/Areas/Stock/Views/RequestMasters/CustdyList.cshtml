@@ -15,7 +15,7 @@
             @*<th>الرقم التسلسلي للشركة</th>*@
             <th>الرقم التسلسلي الداخلي</th>
             @*<th>QRCode</th>*@
-            @*<th>النوع</th>*@
+            <th>النوع</th>
             <th>تاريخ العهدة</th>
             @*<th>حالة العهدة ( فعالة )</th>*@
         </tr>
@@ -35,7 +35,16 @@
             @*<td style="text-align:center">
                 <img style="width:150px;" src="@Html.DisplayFor(modelItem => Custdys.ImageQRCode)" alt="Image" />
             </td>*@
-            @*<td style="text-align:center">@Html.DisplayFor(modelItem => Custdys.Item.ItemsType.Name)</td>*@
+             <td style="text-align:center">   @if (Custdys.RequestBeneficiaryID==1)
+                {
+                        <span class="badge badge-lg badge-success">عهدة موظف</span>
+                }
+                    else if (Custdys.RequestBeneficiaryID == 2)
+                {
+                        <span class="badge badge-lg badge-danger">عهدة إدارة</span>
+
+                }
+             </td>
             <td style="text-align:center">@Custdys.StartDate.ToString("yyyy/MM/dd") </td>
             @*<td style="text-align:center">
                 @if (Custdys.Active)

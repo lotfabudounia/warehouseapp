@@ -370,12 +370,13 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     Custdys.AttributeIds = item.Custdys.AttributeIds;
                     Custdys.AttributeNames = item.Custdys.AttributeNames;
                     Custdys.Quantity = 1;
+                    Custdys.RequestBeneficiaryID = 3;
                     Custdys.ItemStatusID = item.Custdys.ItemStatusID;
                     Custdys.BarCode = item.Custdys.BarCode;
+                    Custdys.InternalCode = CustdyOld.InternalCode;
                     Custdys.Description = item.Custdys.Description;
                     Custdys.CustdyById = 6;
-                    Custdys.TransactionID = Custdys.ID;
-                    Custdys.ItemsQuantitiesID = ItemQuantitie.ID;
+                   Custdys.ItemsQuantitiesID = ItemQuantitie.ID;
                     Custdys.Active = true;
                     Custdys.StartDate = DateTime.Now;
                     Custdys.CreationDate = DateTime.Now;

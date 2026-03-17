@@ -1029,6 +1029,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                         AttributeNames = AttributesValueNames,
                         CustdyById = 7,
                         WarehouseID = WarehouseID,
+                        RequestBeneficiaryID=3,
                         Active = true,
                         StartDate = DateTime.Now,
                         CreationDate = DateTime.Now,
