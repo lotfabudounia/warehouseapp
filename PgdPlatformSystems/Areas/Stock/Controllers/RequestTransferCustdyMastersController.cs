@@ -96,7 +96,7 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             try
             {
                 var data = _context.RequestTransferCustdyMaster.Where(a => a.Id == Id).FirstOrDefault();  
-                ViewBag.RequestTransferCustdyDetail = _context.RequestTransferCustdyDetails.Include(a => a.Custdy.Item).Include(a => a.Custdy.Item.Mensuration).Include(a => a.Custdy.Item.ItemsType).Where(a => a.MasterID == Id &&  a.StatusID == 3).ToList();
+                ViewBag.RequestTransferCustdyDetail = _context.RequestTransferCustdyDetails.Include(a => a.Custdy.ItemStatus).Include(a => a.Custdy.Item).Include(a => a.Custdy.Item.Mensuration).Include(a => a.Custdy.Item.ItemsType).Where(a => a.MasterID == Id &&  a.StatusID == 3).ToList();
 
                 data.FullNameFrom = _context.HR_Employees.Where(a => a.nationalid == data.FromNationalID).Select(a => a.name).FirstOrDefault();
                 data.FullNameTo = _context.HR_Employees.Where(a => a.nationalid == data.ToNationalID).Select(a => a.name).FirstOrDefault();
