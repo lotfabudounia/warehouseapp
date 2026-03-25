@@ -15,10 +15,9 @@
     <div class="row mt-3 pb-3 bg-white border-radius-lg text-dark invoice">
         <div class="col-3 text-end fs-7">
             <p>المملكة العربية السعودية</p>
-            <p>الوزارة <span>........................</span></p>
-            <p>إدارة المستودعات <span>........................</span></p>
-            <p>الجهة الطالبة <span>........................</span></p>
-            <p>مستودع :<span></span></p>
+            <p> <span>قوات أمن المنشآت</span></p>
+            <p>إدارة المستودعات </p>
+            <p><span>@Model.Warehouses.WarehouseName</span></p>
         </div>
         <div class="col-6 text-center d-flex flex-column justify-content-end">
             <p>استمارة جرد</p>
@@ -44,11 +43,15 @@
                     <th colspan="4" class="p-0 border-0">
                         <table class="table mb-0">
                             <tr>
-                                <th colspan="4" class="border-top-0 border-end-0 border-start-0">الجرد</th>
+                                <th colspan="4"  class="border-top-0 border-end-0 border-start-0">الجرد</th>
                             </tr>
                             <tr>
-                                <th class="border-bottom-0 border-end-0">الموجودالفعلي</th>
-                                <th class="border-bottom-0 border-start-0">الرصيد القيدي</th>
+                                <th rowspan="2" class="border-bottom-0 border-end-0">الموجودالفعلي</th>
+                                <th rowspan ="2" class="border-bottom-0 border-start-0">الرصيد القيدي</th>
+                                <th colspan="2" class="border-bottom-1 border-start-0">الفارق</th>
+                               
+                            </tr>
+                            <tr>
                                 <th class="border-bottom-0 border-start-0">الزيادة</th>
                                 <th class="border-bottom-0 border-start-0">النقصان</th>
                             </tr>
@@ -92,14 +95,13 @@
                                 <p class="mb-1 mb-3">التوقيع</p>
                                 <p class="mt-2">التاريخ</p>
                             </td>
-                        </tr>
-                        <tr>
+                        
                             <td class="text-center">
                                 <p>
                                     أمين المستودع / مأمور العهدة
                                 </p>
                             </td>
-                            <td class="text-center">
+                            <td colspan="4" class="text-center">
                                 <p>
                                     أعضاء لجنة الجرد
                                 </p>
@@ -113,7 +115,7 @@
                         <tr>
                             @if (ViewBag.HR_Employees2 == null)
                             {
-                                <td></td>
+                                <td> ..............................</td>
                             }
                             else
                             {
@@ -124,11 +126,58 @@
 
                             }
 
-                            <td>..............................</td>
+                            @if (ViewBag.Committee1 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee1)
+                                {
+                                    <td>@item.name</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee2 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee2)
+                                {
+                                    <td>@item.name</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee3 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee3)
+                                {
+                                    <td>@item.name</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee4 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee4)
+                                {
+                                    <td>@item.name</td>
+                                }
+
+                            }
 
                             @if (ViewBag.HR_Employees == null)
                             {
-                                <td></td>
+                                <td> ..............................</td>
                             }
                             else
                             {
@@ -145,9 +194,54 @@
                             <td>
                                 ..............................
                             </td>
-                            <td>
-                                ..............................
-                            </td>
+                            @if (ViewBag.Committee1 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee1)
+                                {
+                                    <td>تم التوقيع الإلكترونيا</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee2 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee2)
+                                {
+                                    <td>تم التوقيع الإلكترونيا</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee3 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee3)
+                                {
+                                    <td>تم التوقيع الإلكترونيا</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee4 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee4)
+                                {
+                                    <td>تم التوقيع الإلكترونيا</td>
+                                }
+
+                            }
                             <td>
                                 ..............................
                             </td>
@@ -156,9 +250,54 @@
                             <td>
                                 ..............................
                             </td>
-                            <td>
-                                ..............................
-                            </td>
+                            @if (ViewBag.Committee1 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee1)
+                                {
+                                    <td>@ViewBag.Committee1SignDate</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee2 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee2)
+                                {
+                                    <td>@ViewBag.Committee2SignDate</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee3 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee3)
+                                {
+                                    <td>@ViewBag.Committee3SignDate</td>
+                                }
+
+                            }
+                            @if (ViewBag.Committee4 == null)
+                            {
+                                <td> ..............................</td>
+                            }
+                            else
+                            {
+                                @foreach (var item in ViewBag.Committee4)
+                                {
+                                    <td>@ViewBag.Committee4SignDate</td>
+                                }
+
+                            }
                             <td>
                                 ..............................
                             </td>

@@ -14,6 +14,7 @@
             <th>حالة الطلب</th>
             <th>إسم المستودع</th>
             <th> نوع الجرد</th>
+            <th> تاريخ الجرد</th>
             <th> </th>
         </tr>
     </thead>
@@ -30,6 +31,7 @@
                 <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterStatus.Name)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.Warehouses.WarehouseName)</td>
                 <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterType.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryDateH)</td>
                 <td>
                     <a href="#" onclick="showData(@InventoryMasters.ID)" class="btn btn-secondary">التفاصيل</a>
                 </td>

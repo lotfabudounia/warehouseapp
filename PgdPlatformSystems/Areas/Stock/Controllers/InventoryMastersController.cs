@@ -92,16 +92,13 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             try
             {
                 var data2 = _context.InventoryMaster.Include(a => a.Warehouses).Where(a => a.ID == id).FirstOrDefault();
-
-
-
+               
                 var InventoryMasterLog = _context.InventoryMasterLogs.Where(a => a.InventoryMasterID == id && a.InventoryMasterStatusID == 4).FirstOrDefault();
 
                 data2.InventoryDate = StringExtensions.ConvertNumerals(data2.InventoryDateG.ToString("yyyy/MM/dd"), CultureInfo.GetCultureInfo("ar-SA"));
                 data2.InventoryEndDate = StringExtensions.ConvertNumerals(InventoryMasterLog.CreateDate.ToString("yyyy/MM/dd"), CultureInfo.GetCultureInfo("ar-SA"));
 
                 ViewBag.InventoryDetails = _context.InventoryDetails.Include(a => a.Items.Mensuration).Include(a => a.Items).Include(a => a.Items).Where(a => a.InventoryMaster.ID == id && a.InventoryMaster.InventoryMasterStatusId == 4).ToList();
-
 
                 foreach (var item in ViewBag.InventoryDetails)
                 {
@@ -122,7 +119,6 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                     }
                 }
 
-
                 var data3 = _context.WarehouseOfficial.Where(a => a.WarehouseID == data2.WarehouseId && a.WarehouseOfficialTypeID == 4).FirstOrDefault();
                 var data4 = _context.WarehouseOfficial.Where(a => a.WarehouseID == data2.WarehouseId && a.WarehouseOfficialTypeID == 5).FirstOrDefault();
                 string HR_Emp_id = "0";
@@ -137,6 +133,62 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
                 {
                     HR_Emp_id2 = data4.HR_EMP_ID;
                     ViewBag.HR_Employees2 = _context.HR_Employees.Where(a => a.nationalid == HR_Emp_id2).ToList();
+                }
+
+                var data5 = _context.InventoryCommittee.Where(a => a.InventoryMasterId == id).ToList();
+               
+                if (data5 != null && data5.Any())
+                {
+                    int index = 1;
+
+                    foreach (var item in data5.Take(4))
+                    {
+                        var empId = item.NationalID;
+
+                        var emp = _context.HR_Employees
+                            .Where(a => a.nationalid == empId)
+                            .ToList();
+
+                        // ✅ جلب تاريخ التوقيع
+                        var log = _context.InventoryCommitteeLogs
+                            .Where(a => a.InventoryCommitteeID == item.ID )
+                            .OrderByDescending(a => a.CreateDate)
+                            .FirstOrDefault();
+
+                        string signDate = "";
+
+                        if (log != null)
+                        {
+                            signDate = StringExtensions.ConvertNumerals(
+                                log.CreateDate.ToString("yyyy/MM/dd"),
+                                CultureInfo.GetCultureInfo("ar-SA")
+                            );
+                        }
+
+                        // تخزين في ViewBag بشكل ديناميكي
+                      
+                        if (index == 1)
+                        {
+                            ViewBag.Committee1 = emp;
+                            ViewBag.Committee1SignDate = signDate;
+                        }                           
+                        else if (index == 2)
+                        {
+                            ViewBag.Committee2 = emp;
+                            ViewBag.Committee2SignDate = signDate;
+                        }
+                        else if (index == 3)
+                        {
+                            ViewBag.Committee3 = emp;
+                            ViewBag.Committee3SignDate = signDate;
+                        }
+                        else if (index == 4)
+                        {
+                            ViewBag.Committee4 = emp;
+                            ViewBag.Committee4SignDate = signDate;
+                        }
+                     index++;
+                    }
                 }
 
                 return View(data2);
@@ -185,10 +237,11 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
             }
 
             var InventoryDetailsCount = _context.InventoryDetails.Include(a => a.InventoryMaster).Include(a => a.Items).Where(x => x.InventoryMasterId == id).Count();
-
+            var Warehouse = _context.Warehouse.Where(x => x.WarehouseID == inventoryMaster.WarehouseId).FirstOrDefault();
+      
             if (InventoryDetailsCount == 0 && inventoryMaster.InventoryTypeId == 1)
             {
-                var Items = _context.Item.Where(x => x.IsActive == true).ToList();
+                var Items = _context.Item.Where(x => x.IsActive && _context.ItemsGroup.Where(g => g.SupplyDepartmentID == Warehouse.SupplyDepartmentID).Select(g => g.Id).Contains(x.GroupId)).ToList();
 
                 foreach (var Item in Items)
                 {
@@ -530,8 +583,8 @@ namespace PgdPlatformSystems.Areas.Stock.Controllers
         // [ClaimRequirement(ClaimTypes.Role, "Inventory.AddNew")]
         public IActionResult Create()
         {
-            // ViewData["RegionID"] = new SelectList(_context.Region, "Id", "Name");
-            ViewData["RegionID"] = new SelectList(_context.STP_STVW.Where(a => a.PRNT_ST_ID == 1 && a.VSBL == true && a.HR_MJR_ST_ID != 1), "STP_ST_ID", "NM_A");
+             //ViewData["RegionID"] = new SelectList(_context.Region, "Id", "Name");
+            ViewData["RegionID"] = new SelectList(_context.STP_STVW.Where(a => a.PRNT_ST_ID == 12928 && a.VSBL == true && a.HR_MJR_ST_ID != 25 && a.HR_MJR_ST_ID !=-1), "STP_ST_ID", "NM_A");
             ViewData["InventoryTypeId"] = new SelectList(_context.InventoryMasterType, "ID", "Name");
             ViewData["GroupId"] = new SelectList(_context.ItemsGroup, "Id", "ItemsGroupName");
             ViewData["ItemId"] = new SelectList(_context.Item.OrderBy(a => a.Name), "ItemID", "Name");

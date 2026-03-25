@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<Stocks.Services.Data.Entities.InventoryMaster>
+﻿@model IEnumerable<Stocks.Services.Data.Entities.InventoryMaster>
 
 @{
     ViewData["Title"] = "InventoryMastersRequestsList";
@@ -14,26 +13,41 @@
             <th>رقم الطلب</th>
             <th>حالة الطلب</th>
             <th>إسم المستودع</th>
+            <th> تاريخ الجرد</th>
             <th> نوع الجرد</th>
+            <th>    </th>
         </tr>
     </thead>
     <tbody>
-        @{ var i = 0;}
+        @{
+            var i = 0;
+        }
         @foreach (var InventoryMasters in Model)
         {
-        <tr>
-            <td style="text-align:center">
-                @{i++;}
-                @i
-            </td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.ID)</td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterStatus.Name)</td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.Warehouses.WarehouseName)</td>
-            <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterType.Name)</td>
-            <td>
-                <a href="#" onclick="showData(@InventoryMasters.ID)" class="btn btn-secondary">التفاصيل</a>
-            </td>
-        </tr>
+            <tr>
+                <td style="text-align:center">
+                    @{
+                        i++;
+                    }
+                    @i
+                </td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.ID)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterStatus.Name)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.Warehouses.WarehouseName)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryDateH)</td>
+                <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryMasters.InventoryMasterType.Name)</td>
+                <td>
+                    <a href="#" onclick="showData(@InventoryMasters.ID)" class="btn btn-secondary">التفاصيل</a>
+              
+                @if (InventoryMasters.InventoryMasterStatusId == 4)
+                {
+                    <a href="#" onclick="GetFormNumber11(@InventoryMasters.ID)" class="btn btn-info">إستمارة الجرد</a>
+                }
+                else
+                {
+                    
+                }  </td>
+            </tr>
         }
 
     </tbody>

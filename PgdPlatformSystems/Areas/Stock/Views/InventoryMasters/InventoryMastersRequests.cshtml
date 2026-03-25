@@ -217,6 +217,7 @@
 
         <div id="InventoryMastersRequestsList" class="table-responsive mt-3">
         </div>
+        <div id="FormNumber11"></div>
     </div>
 </div>
 <script>
@@ -439,6 +440,23 @@
 			});
     };
 
+      function GetFormNumber11(ID) {
+            var dataPost = { ConfermationNo: $('#txtConfermationNo').val(),StatusID: 8,id:ID };
+            $.ajax({
+                url: "@Url.Action("FormNumber11", "InventoryMasters")",
+                type: "GET",
+                dataType: "html",
+                data: dataPost,
+                success: function (data) {
+                    $('#FormNumber11').html(data);
+                },
+                error: function (data) {
+                },
+                complete: function (xhr, status) {
+                    //$('#showresults').slideDown('slow')
+                }
+            });
+    };
 
 </script>
 

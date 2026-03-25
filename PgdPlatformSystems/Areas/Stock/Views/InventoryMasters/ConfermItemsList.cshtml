@@ -32,7 +32,7 @@
         {
             <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.TotalItemsCount)</td>
             <td style="text-align:center">@Html.DisplayFor(modelItem => InventoryDetail.RemainingItemsCount)</td>
-            <td style="text-align:center"></td>
+                <td style="text-align:center">  <a href="#" onclick="ActionDetails(@InventoryDetail.ID)" class="btn bg-gradient-primary"> تعديل الكمية</a></td>
 
         }
         else
